@@ -22,7 +22,7 @@ const SK={
  mag:[
   {n:'Lôi tiễn',loai:'chủ động',lv:10,cd:[6,5.4],vung:true,soLan:[1,5],atkMoiLan:[3,2.4]},
   {n:'Giáp băng',loai:'chủ động',lv:5,cd:[16,14.4],tg:7,giamTocDanhKeDanh:[0.30,0.50],tgGiam:5},
-  {n:'Ma Lực',loai:'bị động',lv:10,stKyNang:[0.10,0.40],stThemQuaiBiChậm:[0.10,0.20]}],
+  {n:'Ma Lực',loai:'bị động',lv:10,stKyNang:[0.10,0.40],stThemQuaiBiCham:[0.10,0.20]}],
  kni:[
   {n:'Ánh sáng thần',loai:'chủ động',lv:10,cd:[8,5.7],vung:true,atk:[4.3,16]},
   {n:'Lá chắn',loai:'chủ động',lv:5,cd:[16,11.4],tg:7,def:[0.36,0.60]},
