@@ -1171,17 +1171,21 @@ const THUOC={
 
 // Tòa thị chính + 4 công trình mở bằng nó. Mỗi công trình 3 cấp (c1–c3), mỗi cấp mở 1 chỉ số.
 // Giá trị ở lv n = lv1 + moiLv × (n − 1). Tỉ lệ dạng thập phân (0.0515 = 5,15%).
-// Chưa chốt: cấp Tòa thị chính mở công trình nào, giới hạn cấp các công trình khác, giá nâng.
+// Tòa thị chính: cấp 0 → 7, gộp Hội quán. Công trình khác không vượt cấp Tòa thị chính.
+// Giá nâng Tòa thị chính: cấp 1–5 vàng + nguyên liệu cùng bậc; cấp 6 + nguyên liệu hiếm; cấp 7 + nguyên liệu hiếm hơn (số lượng chưa chốt).
+// Nâng lv 4 công trình: trả vàng, tăng dần (số chưa chốt).
+const TTC={maxCap:7,gopHoiQuan:true,gioiHanCongTrinhKhac:true,moCongTrinh:{1:'bank',2:'library',3:'spring',4:'stele'},
+ giaNang:{'1-5':'vàng + nguyên liệu cùng bậc',6:'vàng + nguyên liệu hiếm',7:'vàng + nguyên liệu hiếm hơn'}};
 const TTC4={
- bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:150},
-                                     {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:150},
-                                     {k:'tinhThe',     n:'Tỉ lệ nhận thêm Tinh thể cường hóa',lv1:0.0515,moiLv:0.0015,maxLv:150}]},
- spring: {n:'Suối nước sinh mệnh', c:[{k:'nhuCauMax',   n:'No đủ, Thể lực, Tâm trạng tối đa',  lv1:0.0515,moiLv:0.0015,maxLv:150},
-                                     {k:'hp',          n:'HP',                               lv1:0.0515,moiLv:0.0015,maxLv:150},
-                                     {k:'def',         n:'DEF',                              lv1:0.0515,moiLv:0.0015,maxLv:150}]},
- library:{n:'Thư viện tri thức',   c:[{k:'xp',          n:'EXP thợ săn nhận',                 lv1:0.10,  moiLv:0.005, maxLv:150},
-                                     {k:'daHacLinh',   n:'Đá Hắc Linh nhận',                 lv1:0.0515,moiLv:0.0015,maxLv:150},
-                                     {k:'sachKyThuat', n:'Sách kỹ thuật nhận',               lv1:0.0515,moiLv:0.0015,maxLv:150}]},
+ bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:200},
+                                     {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:200},
+                                     {k:'tinhThe',     n:'Tỉ lệ nhận thêm Tinh thể cường hóa',lv1:0.0515,moiLv:0.0015,maxLv:200}]},
+ spring: {n:'Suối nước sinh mệnh', c:[{k:'nhuCauMax',   n:'No đủ, Thể lực, Tâm trạng tối đa',  lv1:0.0515,moiLv:0.0015,maxLv:200},
+                                     {k:'hp',          n:'HP',                               lv1:0.0515,moiLv:0.0015,maxLv:200},
+                                     {k:'def',         n:'DEF',                              lv1:0.0515,moiLv:0.0015,maxLv:200}]},
+ library:{n:'Thư viện tri thức',   c:[{k:'xp',          n:'EXP thợ săn nhận',                 lv1:0.10,  moiLv:0.005, maxLv:200},
+                                     {k:'daHacLinh',   n:'Đá Hắc Linh nhận',                 lv1:0.0515,moiLv:0.0015,maxLv:200},
+                                     {k:'sachKyThuat', n:'Sách kỹ thuật nhận',               lv1:0.0515,moiLv:0.0015,maxLv:200}]},
  stele:  {n:'Bia đá dũng cảm',     c:[{k:'tocChay',     n:'Tốc chạy',                         lv1:0.0515,moiLv:0.0015,maxLv:300},
                                      {k:'atk',         n:'ATK',                              lv1:0.0515,moiLv:0.0015,maxLv:300},
                                      {k:'stChiMang',   n:'Sát thương chí mạng',              lv1:0.0515,moiLv:0.0015,maxLv:300}]}};
