@@ -39,17 +39,17 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Kỹ năng:** học ở Học viện, có tự học. Mỗi nghề có 3 kỹ năng:
   - **Kỹ năng 1:** chủ động, 10 cấp.
   - **Kỹ năng 2:** chủ động, 5 cấp.
-  - **Kỹ năng 3:** giữ nguyên như game cũ (`SKD`, ô thứ 3), 10 cấp.
+  - **Kỹ năng 3:** bị động (luôn có tác dụng, không có thời gian hồi), 10 cấp.
 
-  Kỹ năng 1 và 2 là **thay đổi so với game cũ**. Game cũ có kỹ năng 1 là đòn chủ động, kỹ năng 2 là nội tại. Các số dưới đây ghi dạng **cấp 1 → cấp tối đa**. Giá trị ở các cấp giữa tăng đều.
+  Cả 3 kỹ năng đều là **thay đổi so với game cũ**. Game cũ có kỹ năng 1 là đòn chủ động, kỹ năng 2 là nội tại, kỹ năng 3 là chiêu lớn có thời gian hồi dài. Các số dưới đây ghi dạng **cấp 1 → cấp tối đa**. Giá trị ở các cấp giữa tăng đều.
 
-  | Nghề | Kỹ năng 1 (10 cấp) | Kỹ năng 2 (5 cấp) |
-  |---|---|---|
-  | Chiến binh | **Cuồng nộ**: hồi 15 → 10,9 giây. Tốc đánh ×2,38 → ×4 trong 10 → 15 giây, sát thương đòn thường +10% → +100%. | **Thét xông trận**: hồi 16 → 11,7 giây. Trong 7 giây, mỗi đòn đánh tiếp theo có 18% → 30% tỉ lệ làm choáng địch 3 giây. |
-  | Cung thủ | **Bắn liên thanh**: hồi 6 → 4,5 giây. Bắn 4 → 13 phát, mỗi phát 143% → 134% ATK. | **Tránh né**: hồi 16 → 12,1 giây. Né tránh +20% → +32% trong 7 giây. |
-  | Pháp sư | **Lôi tiễn**: hồi 6 → 5,4 giây. Đánh diện rộng 1 → 5 lần, mỗi lần 300% → 240% ATK. | **Giáp băng**: hồi 16 → 14,4 giây. Trong 7 giây, kẻ nào đánh trúng thì bị giảm tốc đánh 30% → 50% trong 5 giây. |
-  | Hiệp sĩ | **Ánh sáng thần**: hồi 8 → 5,7 giây. Đánh diện rộng 430% → 1600% ATK. | **Lá chắn**: hồi 16 → 11,4 giây. DEF +36% → +60% trong 7 giây. |
-  | Sát thủ | **Chém vòng cung**: hồi 6 giây ở mọi cấp. Đánh diện rộng 300% → 1200% DPS. | **Tập trung**: hồi 16 → 10,8 giây. CRIT +12% → +20% trong 7 giây. |
+  | Nghề | Kỹ năng 1 (10 cấp) | Kỹ năng 2 (5 cấp) | Kỹ năng 3 bị động (10 cấp) |
+  |---|---|---|---|
+  | Chiến binh | **Cuồng nộ**: hồi 15 → 10,9 giây. Tốc đánh ×2,38 → ×4 trong 10 → 15 giây, sát thương đòn thường +10% → +100%. | **Thét xông trận**: hồi 16 → 11,7 giây. Trong 7 giây, mỗi đòn đánh tiếp theo có 18% → 30% tỉ lệ làm choáng địch 3 giây. | **Khát Máu**: đòn thường hồi HP bằng 2% → 6% sát thương gây ra. Khi HP dưới 50%, ATK +10% → 30%. |
+  | Cung thủ | **Bắn liên thanh**: hồi 6 → 4,5 giây. Bắn 4 → 13 phát, mỗi phát 143% → 134% ATK. | **Tránh né**: hồi 16 → 12,1 giây. Né tránh +20% → +32% trong 7 giây. | **Thiện Xạ**: đòn thường có 10% → 25% bắn thêm 1 mũi tên 100% ATK. Tầm đánh +10 → +30. |
+  | Pháp sư | **Lôi tiễn**: hồi 6 → 5,4 giây. Đánh diện rộng 1 → 5 lần, mỗi lần 300% → 240% ATK. | **Giáp băng**: hồi 16 → 14,4 giây. Trong 7 giây, kẻ nào đánh trúng thì bị giảm tốc đánh 30% → 50% trong 5 giây. | **Ma Lực**: sát thương kỹ năng +10% → 40%. Quái đang bị giảm tốc đánh nhận thêm 10% → 20% sát thương. |
+  | Hiệp sĩ | **Ánh sáng thần**: hồi 8 → 5,7 giây. Đánh diện rộng 430% → 1600% ATK. | **Lá chắn**: hồi 16 → 11,4 giây. DEF +36% → +60% trong 7 giây. | **Kiên Thủ**: HP +10% → 30%. 10% → 20% cơ hội chặn một nửa sát thương của một đòn. |
+  | Sát thủ | **Chém vòng cung**: hồi 6 giây ở mọi cấp. Đánh diện rộng 300% → 1200% DPS. | **Tập trung**: hồi 16 → 10,8 giây. CRIT +12% → +20% trong 7 giây. | **Sát Ý**: sát thương chí mạng +20% → 60%. Mỗi lần chí mạng, tốc đánh +3% → 6% trong 3 giây, cộng dồn tối đa 3 lần. |
 
   - **Vượt giới hạn:** né tránh và CRIT cộng thêm từ kỹ năng **không bị tính vào giới hạn**. Game cũ giới hạn né tránh 50% và CRIT 100%. Phần cộng từ kỹ năng được cộng sau khi đã áp giới hạn.
 - **Bí Pháp** (`BP`, `BPG`): cây điểm riêng. Reset hoàn 100%.
