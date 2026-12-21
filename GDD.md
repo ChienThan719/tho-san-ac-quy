@@ -275,7 +275,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`.
 - **Chế tạo:** theo bậc, công thức tăng theo bậc (`RC`, `RCT`). Mỗi bậc chế được 2 loại thường và 1 loại hiếm.
 - **Chất lượng và dòng phụ** (`QL`, `SUBW/SUBR/SUBK`, `NSUB`): dòng phụ theo từng ô. Có khóa dòng và roll giá trị bằng đá quý. Có "Đổi 1 dòng".
-  - **Dòng phụ mới theo nhóm quái:** +30% → 45% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Chỉ có trên trang bị **bậc 5**. Giá trị roll trong khoảng 30–45% như các dòng phụ khác.
+  - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1**. Ở bậc 5 roll trong khoảng 30% → 45%; giá trị các bậc khác: **chưa chốt**.
 - **Cường hóa:** đến +20, chỉ tốn đá cường hóa.
 - **Cường hóa Thần:** 5 cấp, tốn Đá Thần (`THN`, `THG`…).
 - **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
