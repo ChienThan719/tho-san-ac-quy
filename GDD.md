@@ -1,0 +1,149 @@
+# Thợ Săn Ác Quỷ: bản thiết kế game (GDD)
+
+Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan719/thi-tran-tho-san`, commit `53700e0`) để làm lại từ đầu mà vẫn giữ ý tưởng.
+- **Số liệu chính xác** (giá, tỉ lệ, chỉ số, tên, lời thoại) nằm trong `solieu-cu.js`. File này trích tự động từ code cũ, có 311 bảng và giữ nguyên giá trị. Khi làm lại, **lấy số từ đó, không tự đổi**. Muốn đổi thì đề xuất rồi chờ người dùng duyệt.
+- **Tên bảng** trong ngoặc (ví dụ `ZONES`) là tên trong `solieu-cu.js`, dùng để tra cứu.
+- **Ký hiệu đánh dấu:** ⭐ = cốt lõi, làm trước. ◻ = làm sau, có thể bỏ hoặc gộp.
+
+## 1. Tổng quan
+
+- **Thể loại:** idle quản lý thị trấn. Người chơi không điều khiển trực tiếp. Thợ săn tự đi săn, tự ăn, nghỉ, mua đồ. Người chơi xây thị trấn, rèn đồ, dạy kỹ năng và ra lệnh khi cần.
+- **Phong cách:** pixel, nhìn từ trên xuống nghiêng. Không khí trung cổ hậu tận thế, tông hơi u ám.
+- **Thiết bị:** chơi trên iPad là chính. Phải đẹp trên cả điện thoại 390px và iPad, giao diện tối.
+- **Nguyên bản:** phải hoàn toàn tự sáng tác. Không chép tên, hình, chữ hay cốt truyện của game khác.
+- **Ngôn ngữ:** tiếng Việt. Số viết theo kiểu Việt Nam: "1,5" và "1.000".
+- **Vòng chơi chính:**
+  1. Thợ săn săn quái và nhận vàng, kinh nghiệm, nguyên liệu.
+  2. Thợ săn tiêu vàng ở công trình (ăn, nghỉ, mua đồ). Thị trấn thu thuế.
+  3. Người chơi nâng công trình, rèn đồ, mở khu mới.
+  4. Thợ săn mạnh hơn, săn được quái khó hơn, rồi lên bậc thế giới.
+
+## 2. Thợ săn ⭐
+
+- **Nghề gốc** (`CLS`): Chiến binh, Cung thủ, Pháp sư, Hiệp sĩ, Sát thủ. Mỗi nghề có tầm đánh và chỉ số cộng riêng.
+- **Chỉ số:** HP, ATK, DEF, tốc đánh, tốc chạy, chí mạng, né tránh. Sát thương = `atk × 1000 / (1000 + DEF quái)`.
+- **Nhu cầu** (`SVC`, `NEEDB`): mỗi nhu cầu đi kèm một công trình.
+
+  | Nhu cầu | Công trình |
+  |---|---|
+  | HP | Điện thờ |
+  | No đủ | Quán ăn |
+  | Tâm trạng | Quán rượu |
+  | Thể lực | Nhà trọ |
+
+  Thợ săn tự đi tới công trình khi nhu cầu thấp.
+- **Tính cách** (`TRAITS`): mỗi người có 1 tính cách. Đổi được bằng thuốc tính cách.
+- **Bậc phẩm chất** (`TIERS`): Bình thường, Hiếm, Siêu việt, Anh hùng, Huyền thoại, Tối thượng. Cấp tối đa và triệu hồi theo bậc. Có tự đến mỗi 10 phút và Phòng chờ.
+- **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng Ấn ký ở Học viện. Có Lệnh Hoàn Nghề để đổi.
+- **Nghề 3** (`J3`): 15 nhánh. Mở bằng Ấn Ký và Cổ Thư.
+- **Kỹ năng** (`SKD`, `SKN`): học ở Học viện. Có tự học.
+- **Bí Pháp** (`BP`, `BPG`): cây điểm riêng. Reset hoàn 100%.
+- **Quan hệ:** đạt 500 điểm thì thành bạn. Mỗi người bạn cùng bãi cho +5% công, tối đa 3 người.
+- **Danh hiệu** (`TTL`, `TTLQ`): đến từ kỷ lục, bảng vinh danh và sự kiện.
+- **Ngoại hình:** lớp trang bị LPC, nhuộm tóc bằng Tinh chất biến dị, mũ theo mùa.
+
+## 3. Bản đồ và khu săn ⭐
+
+- **Bản đồ:** 4 cảnh nối bằng cổng.
+  - Thị trấn ở trên.
+  - Rừng Sương ở trái, cấp 1–30.
+  - Đầm Lầy ở dưới, cấp 31–60.
+  - Núi Lửa ở phải, cấp 61–100.
+
+  Chỉ số quái từng khu nằm ở `ZONES`.
+- **Loại quái** (`MT`): Thường, Tinh anh và Thủ lĩnh. So với quái thường, Tinh anh có máu ×10, Thủ lĩnh máu ×100.
+- **Bậc thế giới:** đến bậc 50. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
+- **Ngày đêm** (`DAYL`): ban đêm quái ×1,2 và rơi đồ ×1,3.
+- **Thời tiết** (`WXD`):
+
+  | Thời tiết | Tỉ lệ | Ảnh hưởng |
+  |---|---|---|
+  | Mưa | 30% | đánh chậm, trượt nhiều hơn |
+  | Sương | 20% | cung thủ, pháp sư mất 25% tầm |
+  | Giông | 10% | đánh chậm 15%, hao thể lực, sét đánh |
+- **Quái Biến dị** (`VRP`, `VRHP`, `VRD`): máu ×5, nguyên liệu ×3, rơi Tinh chất.
+- **Đội hình bãi săn** (`FMB`): +10% công.
+
+## 4. Thị trấn và công trình ⭐
+
+- **Công trình** (`BLD`):
+  - Cây Thế Giới, Hội quán, Khu tập luyện;
+  - Quán ăn, Quán rượu, Nhà trọ, Điện thờ;
+  - Shop trang bị, Tiệm thuốc, Chợ, Lò rèn;
+  - Thánh đàn, Học viện, Bảng tin làng.
+- **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. Thợ săn trả tiền dịch vụ, thị trấn thu thuế. Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
+- **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
+- **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.
+- ◻ **Tái thiết tường** (`WRN`, `WRZ`…): 6 đoạn, mỗi đoạn chặn 5% quái công thành.
+- ◻ **Tị nạn** (`RF*`): một đoàn mỗi 3 giờ, +2% vàng công trình được chọn.
+- **Xong ngay bằng đá quý:** 1 💎 mỗi phút.
+
+## 5. Trang bị và Lò rèn ⭐
+
+- **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`.
+- **Chế tạo:** theo bậc, công thức tăng theo bậc (`RC`, `RCT`). Mỗi bậc chế được 2 loại thường và 1 loại hiếm.
+- **Chất lượng và dòng phụ** (`QL`, `SUBW/SUBR/SUBK`, `NSUB`): dòng phụ theo từng ô. Có khóa dòng và roll giá trị bằng đá quý. Có "Đổi 1 dòng".
+- **Cường hóa:** đến +20, chỉ tốn đá cường hóa.
+- **Cường hóa Thần:** 5 cấp, tốn Đá Thần (`THN`, `THG`…).
+- **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
+- **Tiềm ẩn và Nghi thức** (`RITE`): Nước Mắt Hư Không, Đá Hy Vọng, thuộc tính bộ (`SETS`).
+- **Vũ khí bậc 6:** cần 4 Lõi Boss. Có 20 dòng độc nhất, kèm Sổ tay vũ khí.
+- **Kho:** lọc, sắp xếp, khóa đồ, chọn nhiều để phân rã, đánh dấu đồ mới.
+- **Thanh toán:** Lò rèn trả bằng vàng của thợ săn đang mặc đồ.
+
+## 6. Nội dung chiến đấu
+
+- ⭐ **Boss Kẻ Giữ Cửa:** người chơi gọi boss. Cứ 5 giây gom thêm thợ săn đủ điều kiện (`BPT`).
+- **Ngục Sâu** (`DG*`): đánh theo tầng. Chìa khóa, Chúa Ngục, rương huy hiệu, 3 đội hình đặt sẵn, né vòng đỏ.
+- **Thử thách tuần** (`WKR`): 4 luật xoay vòng.
+- ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
+- ◻ **Boss tuần** (`WB*`): từ thế giới 6, máu ×300, giữ máu cả tuần.
+- ◻ **Hư Không:** một bản đồ riêng.
+- ◻ **Đấu Trường** (`AT*`): 3 đấu 3 với đội AI, 5 lượt mỗi ngày.
+
+## 7. Hệ thống phụ ◻
+
+- **Thú cưng** (`PETS`, `PRR`…): trứng rơi trong Ngục, ấp 30 phút. 5 loài, mỗi loài 3 bậc. Ghép 3 con lên 1 bậc. Có thú theo mùa.
+- **Thám hiểm** (`EXD`, `EXN`, `EXM`…): nhóm 2–4 người đi 30 phút, 2 giờ hoặc 8 giờ. Nhận rương và nhật ký chuyến đi.
+- **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc.
+- **Nhiệm vụ ngày** (`DQP`), **thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
+- **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
+- **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
+- **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**, **Sổ tay quái vật**.
+- **Vắng mặt:** khi quay lại nhận 50% thu nhập, tối đa 8 giờ.
+- **Code quà tặng** (`RWD`): chỉ được thêm vào cuối danh sách.
+
+## 8. Giao diện
+
+- **Màn hình chính:** bản đồ canvas, HUD ở trên, thanh tab ở dưới. Các tab xem trong `TT`.
+- **Bảng và thẻ:** dạng lưới, ô vừa với 3 cột trên điện thoại. Nút cao ít nhất 34px, chữ ít nhất 10,5px.
+- **Thẻ thợ săn:** 5 tab gồm Thông tin, Kỹ năng, Trang bị, Bí Pháp, Quản lý.
+- ⭐ **Thanh lệnh của Linh:** thư ký Linh, giọng vui.
+  - Bấm 📍 trên một thợ săn để mở. Có 5 nhóm: Đồ đạc, Đi đến, Học, Sinh hoạt, Quản lý.
+  - Thợ săn trả lời theo tâm trạng (`LNL`, `RHV`, `RHT`, `RHO`, `RHN`).
+  - Mục chưa mở bị gạch chéo đỏ.
+- **Kế hoạch giao diện mới:**
+  - Đợt 2: danh sách thợ săn dạng lưới.
+  - Đợt 3: trang chi tiết thợ săn.
+- **Dễ nhìn:** 3 cỡ chữ, tương phản cao, giảm hiệu ứng.
+- **PWA:** chơi offline, sao lưu và khôi phục, báo khi có bản mới.
+
+## 9. Tài nguyên dùng lại được
+
+- **Hình có giấy phép:** danh sách nguồn và giấy phép từng bộ ở `CREDITS-cu.md`. Gồm LPC, OpenGameArt, Jungle Ruins, pixelfx (MIT), font Baloo 2 và Nunito (OFL).
+- **Ảnh Linh và 5 icon nhóm:** người chơi tạo bằng Gemini. File gốc lưu trên máy ở `thietke/thuki.png` và `thietke/5icon.png`.
+- **Lời thoại:** người chơi soạn bằng ChatGPT, nằm trong `solieu-cu.js` (`LNL`, `RHV`…).
+- **File hình của game cũ:** `sprites.js`, `bgart.js`, `gear.js`, `fxart.js`, `skills.js`, `pets.js`. Chép sang được nếu vẫn dùng.
+
+## 10. Thứ tự làm lại đề xuất
+
+Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đợt trước khi làm.
+
+1. **Khung:** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
+2. **Thợ săn đi lại:** nhu cầu và 4 công trình dịch vụ, thẻ thợ săn.
+3. **Săn quái:** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
+4. **Trang bị:** Shop, Lò rèn (chế tạo, cường hóa), Kho.
+5. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.
+6. **Học viện:** kỹ năng, nghề 2. Thanh lệnh của Linh.
+7. **Ngục Sâu.** Nghề 3, Bí Pháp.
+8. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.
