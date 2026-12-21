@@ -282,6 +282,29 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | Thuốc sức mạnh: ATK +, trong 15 giây (dùng lại sau 60 giây) | 10% | 15% | 20% | 25% | 30% | 35% |
   | Thuốc phòng ngự: DEF +, trong 15 giây (dùng lại sau 60 giây) | 10% | 15% | 20% | 25% | 30% | 35% |
   | Thuốc may mắn: +100% nguyên liệu nhặt được, trong (dùng lại sau 300 giây) | 60 giây | 90 giây | 120 giây | 150 giây | 180 giây | 210 giây |
+- **Tòa thị chính** (công trình mới, ban đầu cấp 0). Đây là thay đổi so với game cũ.
+  - Phải nâng Tòa thị chính lên dần thì các công trình khác mới nâng tiếp được.
+  - Nâng Tòa thị chính sẽ dần mở thêm 4 công trình: **Ngân hàng, Thư viện tri thức, Suối nước sinh mệnh, Bia đá dũng cảm**.
+  - **Chưa chốt:** công trình khác được nâng tới cấp mấy so với Tòa thị chính; Tòa thị chính cấp mấy thì mở công trình nào; giá nâng; có gộp Hội quán vào không.
+- **Bốn công trình mở bằng Tòa thị chính.** Mỗi công trình có 3 cấp (c1, c2, c3); mỗi cấp mở thêm 1 chỉ số. Mỗi chỉ số nâng riêng từ lv1. Hiệu quả cộng cho mọi thợ săn.
+  - Giá trị ở lv n = giá trị lv1 + mức tăng mỗi lv × (n − 1).
+
+  | Công trình | Cấp | Chỉ số | lv1 | Mỗi lv | lv tối đa | Giá trị ở lv tối đa |
+  |---|---|---|---|---|---|---|
+  | 🏦 Ngân hàng | c1 | Vàng thợ săn nhận +% | 5,15% | +0,15% | 150 | 27,5% |
+  | 🏦 Ngân hàng | c2 | Khi nhặt Đá cường hóa: tỉ lệ nhận thêm 1 viên | 5,15% | +0,15% | 150 | 27,5% |
+  | 🏦 Ngân hàng | c3 | Khi nhặt Tinh thể cường hóa: tỉ lệ nhận thêm 1 viên | 5,15% | +0,15% | 150 | 27,5% |
+  | ⛲ Suối nước sinh mệnh | c1 | No đủ, Thể lực, Tâm trạng tối đa +% | 5,15% | +0,15% | 150 | 27,5% |
+  | ⛲ Suối nước sinh mệnh | c2 | HP +% | 5,15% | +0,15% | 150 | 27,5% |
+  | ⛲ Suối nước sinh mệnh | c3 | DEF +% | 5,15% | +0,15% | 150 | 27,5% |
+  | 📚 Thư viện tri thức | c1 | EXP thợ săn nhận +% | 10% | +0,5% | 150 | 84,5% |
+  | 📚 Thư viện tri thức | c2 | Đá Hắc Linh nhận +% | 5,15% | +0,15% | 150 | 27,5% |
+  | 📚 Thư viện tri thức | c3 | Sách kỹ thuật nhận +% | 5,15% | +0,15% | 150 | 27,5% |
+  | 🪨 Bia đá dũng cảm | c1 | Tốc chạy +% | 5,15% | +0,15% | 300 | 50% |
+  | 🪨 Bia đá dũng cảm | c2 | ATK +% | 5,15% | +0,15% | 300 | 50% |
+  | 🪨 Bia đá dũng cảm | c3 | Sát thương chí mạng +% | 5,15% | +0,15% | 300 | 50% |
+
+  - **Chưa chốt:** giá nâng mỗi lv, và lấy gì để nâng.
 - **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. Thợ săn trả tiền dịch vụ, thị trấn thu thuế. Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
 - **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
 - **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.

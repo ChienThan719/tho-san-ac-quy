@@ -1168,3 +1168,20 @@ const THUOC={
  phongNgu:{n:'Thuốc phòng ngự',def:[0.10,0.15,0.20,0.25,0.30,0.35], tg:15, cd:60},
  mayMan: {n:'Thuốc may mắn', nguyenLieuX:2, tg:[60,90,120,150,180,210], cd:300},
  toiDaMoiLoai:5};
+
+// Tòa thị chính + 4 công trình mở bằng nó. Mỗi công trình 3 cấp (c1–c3), mỗi cấp mở 1 chỉ số.
+// Giá trị ở lv n = lv1 + moiLv × (n − 1). Tỉ lệ dạng thập phân (0.0515 = 5,15%).
+// Chưa chốt: cấp Tòa thị chính mở công trình nào, giới hạn cấp các công trình khác, giá nâng.
+const TTC4={
+ bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:150},
+                                     {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:150},
+                                     {k:'tinhThe',     n:'Tỉ lệ nhận thêm Tinh thể cường hóa',lv1:0.0515,moiLv:0.0015,maxLv:150}]},
+ spring: {n:'Suối nước sinh mệnh', c:[{k:'nhuCauMax',   n:'No đủ, Thể lực, Tâm trạng tối đa',  lv1:0.0515,moiLv:0.0015,maxLv:150},
+                                     {k:'hp',          n:'HP',                               lv1:0.0515,moiLv:0.0015,maxLv:150},
+                                     {k:'def',         n:'DEF',                              lv1:0.0515,moiLv:0.0015,maxLv:150}]},
+ library:{n:'Thư viện tri thức',   c:[{k:'xp',          n:'EXP thợ săn nhận',                 lv1:0.10,  moiLv:0.005, maxLv:150},
+                                     {k:'daHacLinh',   n:'Đá Hắc Linh nhận',                 lv1:0.0515,moiLv:0.0015,maxLv:150},
+                                     {k:'sachKyThuat', n:'Sách kỹ thuật nhận',               lv1:0.0515,moiLv:0.0015,maxLv:150}]},
+ stele:  {n:'Bia đá dũng cảm',     c:[{k:'tocChay',     n:'Tốc chạy',                         lv1:0.0515,moiLv:0.0015,maxLv:300},
+                                     {k:'atk',         n:'ATK',                              lv1:0.0515,moiLv:0.0015,maxLv:300},
+                                     {k:'stChiMang',   n:'Sát thương chí mạng',              lv1:0.0515,moiLv:0.0015,maxLv:300}]}};
