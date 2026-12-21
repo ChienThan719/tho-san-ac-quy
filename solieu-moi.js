@@ -1147,5 +1147,6 @@ const ZNHOM=[ // theo thứ tự khu: Rừng Sương, Đầm Lầy, Núi Lửa
  {nhom:'xac',quai:['Thây Ma Đầm Lầy','Bóng Ma']},
  {nhom:'quy',quai:['Quỷ Lửa','Quỷ Dung Nham']}];
 
-// Dòng phụ mới: +% sát thương lên 1 nhóm quái. Mọi ô trang bị, từ bậc 1. [min,max] dưới đây là ở BẬC 5; các bậc khác chưa chốt.
-const SUBNHOM={nhom:['thu','xac','quy'],tuBac:1,oTrangBi:'mọi ô',bac5:[0.30,0.45]};
+// Dòng phụ mới: +% sát thương lên 1 nhóm quái. Mọi ô trang bị, từ bậc 1.
+// Khoảng roll = bac5 × hệ số theo bậc (0,5 + 0,1 × bậc, tối đa 1).
+const SUBNHOM={nhom:['thu','xac','quy'],tuBac:1,oTrangBi:'mọi ô',bac5:[0.30,0.45],heSo:{1:0.6,2:0.7,3:0.8,4:0.9,5:1,6:1}};
