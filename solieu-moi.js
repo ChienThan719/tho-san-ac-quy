@@ -1158,7 +1158,7 @@ const DV={
  food:  {cong:'Quán ăn',  hoi:'sat', luong:[140,448,1433,4587,14680,46976], tg:10, nguyenLieu:'đồ rơi của quái cùng bậc'},
  tavern:{cong:'Quán rượu',hoi:'mood',luong:[140,448,1433,4587,14680,46976], tg:10, nguyenLieu:'đồ rơi của quái cùng bậc'},
  inn:   {cong:'Nhà trọ',  hoi:'sta', luong:[140,448,1433,4587,14680,46976], tg:10, nguyenLieu:'đồ rơi của quái cùng bậc'},
- temple:{cong:'Điện thờ', hoi:'hp',  luong:[9216,23040,57600,144000,360000,9000000], tg:10},
+ temple:{cong:'Điện thờ', hoi:'hp',  luong:[9216,23040,57600,144000,360000,9000000], tg:10}, // bậc 5 = 9.000.000 là cố ý (người dùng xác nhận)
  altar: {cong:'Thánh đàn',hoiSinhHP:[0.20,0.22,0.24,0.26,0.28,0.30], tgHoiSinh:[30,27,24,21,18,15]}};
 // Tiệm thuốc: mỗi loại tối đa 5 chai trong túi mỗi thợ săn. cd = thời gian chờ dùng lại (giây).
 const THUOC={

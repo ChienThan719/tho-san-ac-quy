@@ -274,7 +274,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   |---|---|---|---|---|---|---|
   | Giá (vàng) | 90 | 270 | 810 | 2.430 | 7.290 | 21.870 |
   | Quán ăn / Quán rượu / Nhà trọ: hồi No đủ / Tâm trạng / Thể lực trong 10 giây | 140 | 448 | 1.433 | 4.587 | 14.680 | 46.976 |
-  | Điện thờ: hồi HP trong 10 giây | 9.216 | 23.040 | 57.600 | 144.000 | 360.000 | 9.000.000 |
+  | Điện thờ: hồi HP trong 10 giây | 9.216 | 23.040 | 57.600 | 144.000 | 360.000 | 9.000.000 (cố ý, đã xác nhận) |
   | Thánh đàn: hồi sinh với % HP | 20% | 22% | 24% | 26% | 28% | 30% |
   | Thánh đàn: thời gian hồi sinh | 30 giây | 27 giây | 24 giây | 21 giây | 18 giây | 15 giây |
   | Thuốc hồi máu: hồi HP (dùng lại sau 20 giây) | 4.000 | 12.000 | 32.000 | 77.800 | 163.300 | 294.000 |
