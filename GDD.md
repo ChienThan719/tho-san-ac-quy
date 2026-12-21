@@ -36,7 +36,22 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Bậc phẩm chất** (`TIERS`): Bình thường, Hiếm, Siêu việt, Anh hùng, Huyền thoại, Tối thượng. Cấp tối đa và triệu hồi theo bậc. Có tự đến mỗi 10 phút và Phòng chờ.
 - **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng Ấn ký ở Học viện. Có Lệnh Hoàn Nghề để đổi.
 - **Nghề 3** (`J3`): 15 nhánh. Mở bằng Ấn Ký và Cổ Thư.
-- **Kỹ năng** (`SKD`, `SKN`): học ở Học viện. Có tự học.
+- **Kỹ năng:** học ở Học viện, có tự học. Mỗi nghề có 3 kỹ năng:
+  - **Kỹ năng 1:** chủ động, 10 cấp.
+  - **Kỹ năng 2:** chủ động, 5 cấp.
+  - **Kỹ năng 3:** giữ nguyên như game cũ (`SKD`, ô thứ 3), 10 cấp.
+
+  Kỹ năng 1 và 2 là **thay đổi so với game cũ**. Game cũ có kỹ năng 1 là đòn chủ động, kỹ năng 2 là nội tại. Các số dưới đây ghi dạng **cấp 1 → cấp tối đa**. Giá trị ở các cấp giữa tăng đều.
+
+  | Nghề | Kỹ năng 1 (10 cấp) | Kỹ năng 2 (5 cấp) |
+  |---|---|---|
+  | Chiến binh | **Cuồng nộ**: hồi 15 → 10,9 giây. Tốc đánh ×2,38 → ×4 trong 10 → 15 giây, sát thương đòn thường +10% → +100%. | **Thét xông trận**: hồi 16 → 11,7 giây. Trong 7 giây, mỗi đòn có 18% → 30% làm choáng địch 3 giây. |
+  | Cung thủ | **Bắn liên thanh**: hồi 6 → 4,5 giây. Bắn 4 → 13 phát, mỗi phát 143% → 134% ATK. | **Tránh né**: hồi 16 → 12,1 giây. Né tránh +20% → +32% trong 7 giây. |
+  | Pháp sư | **Lôi tiễn**: hồi 6 → 5,4 giây. Đánh diện rộng 1 → 5 lần, mỗi lần 300% → 240% ATK. | **Giáp băng**: hồi 16 → 14,4 giây. Trong 7 giây, kẻ nào đánh trúng thì bị giảm tốc đánh 30% → 50% trong 5 giây. |
+  | Hiệp sĩ | **Ánh sáng thần**: hồi 8 → 5,7 giây. Đánh diện rộng 430% → 1600% ATK. | **Lá chắn**: hồi 16 → 11,4 giây. DEF +36% → +60% trong 7 giây. |
+  | Sát thủ | **Chém vòng cung**: hồi 6 giây ở mọi cấp. Đánh diện rộng bằng 300% DPS. | **Tập trung**: hồi 16 → 10,8 giây. CRIT +12% → +20% trong 7 giây. |
+
+  - **Vượt giới hạn:** né tránh và CRIT cộng thêm từ kỹ năng **không bị tính vào giới hạn**. Game cũ giới hạn né tránh 50% và CRIT 100%. Phần cộng từ kỹ năng được cộng sau khi đã áp giới hạn.
 - **Bí Pháp** (`BP`, `BPG`): cây điểm riêng. Reset hoàn 100%.
 - **Quan hệ:** đạt 500 điểm thì thành bạn. Mỗi người bạn cùng bãi cho +5% công, tối đa 3 người.
 - **Danh hiệu** (`TTL`, `TTLQ`): đến từ kỷ lục, bảng vinh danh và sự kiện.
