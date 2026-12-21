@@ -30,7 +30,16 @@
 7. **Bản lưu có số phiên bản và hàm chuyển đổi**, để đổi cấu trúc dữ liệu không làm hỏng save cũ.
 8. **Đợt nhỏ, đẩy thường xuyên.** Mỗi đợt nên xong trong 1 buổi; chạy cả bộ test chỉ ở cuối đợt.
 
+## Cấu trúc code
+
+- `game/`: toàn bộ bản chạy, không cần build. `data/` số liệu, `logic/` luật chơi (hàm thuần, không đụng giao diện), `ui/` vẽ và bảng, `art/` hình.
+- `game/art/*`, `game/data/nguon.js` và `CREDITS.md` do công cụ tạo, **không sửa tay**: `python3 tools/art/cat-hinh.py` (công trình, icon), `node tools/art/ve-nen.mjs` (nền; chạy lại khi đổi chỗ công trình), `python3 tools/art/ghi-nguon.py` (ghi nguồn).
+- Icon Gemini: lưu `thietke/icon-app.png` và `thietke/icon-giaodien.png` (lưới 4 × 3, thứ tự ở `TEN_ICON` trong `cat-hinh.py`) rồi chạy `cat-hinh.py`. Chưa có thì game dùng icon tạm.
+- Đổi cấu trúc bản lưu: tăng `PHIEN_BAN` và thêm hàm vào `CHUYEN_DOI` trong `game/logic/luu.js`.
+- Kiểm tra: `npm test` (logic, dưới 1 giây) và `npm run test:man-hinh` (điện thoại, iPad ngang, iPad dọc; khoảng 10 giây). Chạy thử: `npm start`.
+
 ## Nơi đăng
 
-- Git: nhánh `main`, đẩy thẳng lên `main` (không tạo pull request). Chưa có artifact và GitHub Pages; khi có thì ghi slug vào đây.
+- Git: nhánh `main`, đẩy thẳng lên `main` (không tạo pull request). Chưa có GitHub Pages.
+- **Bản chơi (artifact riêng của người dùng):** slug `3af3ae43-9793-4f3d-be7e-d8127ed0a5d5`. Cuối đợt: `get_artifact` lấy version, rồi `publish_files` các file trong `game/` đã đổi, giữ nguyên đường dẫn. Khung artifact chặn service worker, tải file xuống và `alert/confirm`.
 - Game cũ vẫn giữ nguyên ở repo cũ và artifact cũ để người chơi tiếp tục chơi.

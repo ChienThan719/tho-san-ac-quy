@@ -444,7 +444,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đợt trước khi làm.
 
-1. **Khung:** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
+1. ✅ **Khung (xong 21/12/2026):** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
 2. **Thợ săn đi lại:** nhu cầu và 4 công trình dịch vụ, thẻ thợ săn.
 3. **Săn quái:** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
 4. **Trang bị:** Shop, Lò rèn (chế tạo, cường hóa), Kho.

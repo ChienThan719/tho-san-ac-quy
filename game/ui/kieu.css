@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --than: #17110d; --go: #231a13; --go2: #30241a; --vien: #4d3a28;
+  --chu: #f6ead3; --mo: #bfae97; --vang: #e9b44c; --do: #d9604a;
+  --duoi: calc(62px + env(safe-area-inset-bottom)); --co: 16px;
+}
+[data-chu="0"] { --co: 14.5px } [data-chu="1"] { --co: 16px } [data-chu="2"] { --co: 18.5px }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent }
+[hidden] { display: none !important }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #14100d }
+body { color: var(--chu); font: 500 var(--co)/1.5 Nunito, system-ui, sans-serif; -webkit-user-select: none; user-select: none }
+h1, h2, h3 { font-family: 'Baloo 2', Nunito, sans-serif; line-height: 1.2; margin: 0; font-weight: 700 }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--vang); outline-offset: 2px }
+.an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.ic { display: inline-block; width: 1.25em; height: 1.25em; line-height: 1.25em; text-align: center; vertical-align: -.16em; flex: none }
+.ic.hinh { background: url(../art/icon.webp) 0 0 / 400% 300% no-repeat }
+
+#bando { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block }
+
+#tren { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: calc(8px + env(safe-area-inset-left)); right: 8px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none }
+.the { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 8px; background: #17110de8; border: 1px solid var(--vien); border-radius: 8px; font-variant-numeric: tabular-nums; font-size: 15px }
+.the .ic { font-size: 18px; vertical-align: 0; display: block }
+.buoi #conlai { color: var(--mo) }
+
+#duoi { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; height: var(--duoi); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display: flex; justify-content: center; background: var(--than); border-top: 2px solid var(--vien) }
+#duoi button { flex: 1; max-width: 132px; font-weight: 700; font-size: 12.5px; line-height: 1.2; color: var(--mo); display: grid; place-content: center; justify-items: center; gap: 2px; border-top: 3px solid transparent; margin-top: -2px }
+#duoi .ic { font-size: 23px }
+#duoi button[aria-current=true] { color: var(--chu); border-color: var(--vang); background: var(--go2) }
+
+#bang { position: fixed; z-index: 2; left: 0; right: 0; bottom: var(--duoi); height: min(56dvh, 520px); display: flex; flex-direction: column; background: var(--go); border-top: 2px solid var(--vien); border-radius: 14px 14px 0 0; transform: translateY(105%); visibility: hidden; transition: transform .22s ease-out, visibility 0s .22s }
+.cobang #bang { transform: none; visibility: visible; transition-delay: 0s }
+.daubang { display: flex; align-items: center; gap: 8px; padding: 10px 10px 8px 16px; border-bottom: 1px solid var(--vien) }
+.daubang h2 { flex: 1; font-size: 1.4em }
+#ve { margin-left: -8px } .vuong { width: 44px; height: 44px; border-radius: 8px; background: var(--go2); font-size: 20px; line-height: 1 }
+#noidung { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 24px; -webkit-overflow-scrolling: touch }
+#noidung p { margin: 0 0 10px } #noidung h3 { font-size: 1.1em; margin: 20px 0 6px; color: var(--vang) } #noidung > h3:first-child { margin-top: 2px }
+.phu, small { color: var(--mo); font-size: .88em } .dong small { display: block; line-height: 1.35 }
+#noidung .nhan { display: inline-block; padding: 3px 12px; border-radius: 6px; background: var(--vang); color: #24160a; font-weight: 800 }
+#noidung .nhan.khoa { background: var(--go2); color: var(--chu) }
+.dong { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid #3a2c1f }
+.dong > b { text-align: right; flex: none; max-width: 58% } .dong.khoa { color: var(--mo) }
+.luoi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.o { padding: 8px 4px 9px; background: var(--go2); border-radius: 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .88em }
+.o canvas { width: 72px; height: 60px; margin-bottom: 5px } .o small { font-size: 12px; margin-top: 2px } .o.khoa b { color: var(--mo) }
+.sapco { text-align: center; padding: 26px 10px } .sapco .ic { font-size: 52px } #noidung .sapco h3 { font-size: 1.4em; margin: 10px 0 4px }
+.nut { display: block; width: 100%; min-height: 44px; margin: 8px 0; padding: 8px 14px; border-radius: 9px; background: var(--go2); border: 1px solid var(--vien); font-weight: 700 }
+.nut.chinh { background: var(--vang); border-color: var(--vang); color: #24160a } .nut.nguy { color: #ffb3a4; border-color: #7c3a2d }
+.doi { display: flex; gap: 8px }
+.chon { display: flex; flex: none; border-radius: 9px; background: var(--than); padding: 3px } .chon button { min-height: 38px; padding: 0 11px; border-radius: 7px; font-weight: 700; font-size: 14px }
+.chon [aria-pressed=true] { background: var(--vang); color: #24160a }
+.gat { flex: none; width: 60px; height: 44px; padding: 7px 2px } .gat i { display: block; height: 30px; border-radius: 15px; background: var(--than); border: 1px solid var(--vien); position: relative }
+.gat i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--mo); transition: transform .15s }
+.gat[aria-checked=true] i { background: var(--vang) } .gat[aria-checked=true] i::after { transform: translateX(26px); background: #24160a }
+label { display: block; margin: 14px 0 4px; font-weight: 700 }
+textarea { width: 100%; font: 16px/1.4 ui-monospace, monospace; color: var(--chu); background: var(--than); border: 1px solid var(--vien); border-radius: 9px; padding: 9px; resize: none; -webkit-user-select: text; user-select: text }
+textarea::placeholder { color: #948571 }
+.loi { color: #ffb3a4; font-weight: 700 } summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer }
+.nguon { padding-left: 18px; font-size: .88em; overflow-wrap: anywhere } .nguon li { margin-bottom: 10px }
+
+#bao { position: fixed; z-index: 5; left: 50%; bottom: calc(var(--duoi) + 14px); transform: translate(-50%, 20px); width: max-content; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 9px; background: var(--chu); color: #24160a; font-weight: 700; opacity: 0; pointer-events: none; transition: .2s }
+#bao.hien { opacity: 1; transform: translate(-50%, 0) }
+#tai { position: fixed; z-index: 9; inset: 0; background: #14100d; display: grid; place-content: center; text-align: center; padding: 20px; transition: opacity .4s, visibility 0s .4s }
+#tai h1 { font-size: clamp(34px, 9vw, 56px); color: var(--vang) } #tai p { color: var(--mo) } .xong #tai { opacity: 0; visibility: hidden }
+
+@media (min-width: 760px) {
+  #bang { left: auto; top: 0; height: auto; width: 392px; border: 0; border-left: 2px solid var(--vien); border-radius: 0; padding-top: env(safe-area-inset-top); transform: translateX(105%) }
+  #duoi button { font-size: 13.5px }
+}
+.tinh * { transition: none !important }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

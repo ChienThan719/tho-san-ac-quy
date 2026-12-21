@@ -1,0 +1,10 @@
+{
+  "name": "tho-san-ac-quy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/logic.test.js",
+    "test:man-hinh": "node test/man-hinh.mjs",
+    "start": "node tools/may-chu.mjs"
+  }
+}

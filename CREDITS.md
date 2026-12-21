@@ -1,0 +1,113 @@
+# Ghi nguồn
+
+Hình và chữ dùng trong Thợ Săn Ác Quỷ. Tạo tự động bởi `tools/art/ghi-nguon.py`; danh sách này cũng hiện trong game ở Cài đặt → Ghi nguồn.
+
+Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa giữ nguyên giấy phép của từng bộ.
+
+## [LPC] Trees
+
+- **Tác giả:** bluecarrot16, Jetrel, Zabin, Hyptosis, Surt, Buch, Johann Charlot, Stephen Challener & Open Surge team, Gaurav Munjal, Ivan Voirol (Silver IV), Guido Bos, Yar, Paulina Riva (PauR), William.Thompsonj, Casper Nilsson, ansimuz, qubodup, Bart K., Blarumyrran, Lanea Zimmerman (Sharm), Leonard Pabin, Chris Phillips, Barbara Rivera, Talosaurus
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-trees
+
+## [LPC] Terrains
+
+- **Tác giả:** bluecarrot16, Lanea Zimmerman (Sharm), Daniel Eddeland (Daneeklu), Richard Kettering (Jetrel), Zachariah Husiar (Zabin), Hyptosis, Casper Nilsson, Buko Studios, Nushio, ZaPaper, billknye, William Thompson, caeles, Redshrike, Bertram, Rayane Félix (RayaneFLX)
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-terrains
+
+## [LPC] Medieval Village Decorations
+
+- **Tác giả:** bluecarrot16, Lanea Zimmerman (Sharm), Reemax (Tuomo Untinen), Xenodora, Johann C, Johannes Sjölund, Casper Nilsson, Daniel Cook, Rayane Félix (RayaneFLX), Wolthera van Hövell tot Westerflier (TheraHedwig), Hyptosis, mold, Zachariah Husiar (Zabin)
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-medieval-village-decorations
+
+## LPC Thatched-roof Cottage
+
+- **Tác giả:** bluecarrot16
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-thatched-roof-cottage
+
+## LPC Windows & Doors
+
+- **Tác giả:** bluecarrot16, Lanea Zimmerman (Sharm), Daniel Armstrong (HughSpectrum), Casper Nilsson, Anamaris, Krusmira, Keith Karnage, Guido Bos, Talosaurus
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-windows-doors
+
+## [LPC] Cavern and ruin tiles
+
+- **Tác giả:** Lanea Zimmerman (Sharm), Hyptosis, Tuomo Untinen (Reemax), Johann C và các tác giả trong credits.txt
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-cavern-and-ruin-tiles
+
+## [LPC] Jungle Ruins
+
+- **Tác giả:** bluecarrot16 (đặt hàng bởi Pierre Vigier)
+- **Giấy phép:** CC-BY 3.0
+- **Nguồn:** opengameart.org/content/lpc-jungle-ruins
+
+## [LPC] Flowers / Plants / Fungi / Wood
+
+- **Tác giả:** bluecarrot16, Guido Bos, Ivan Voirol (Silver IV), SpiderDave, William.Thompsonj, Yar, Stephen Challener & Open Surge team, Gaurav Munjal, Johann Charlot, Casper Nilsson, Jetrel, Zabin, Hyptosis, Surt, Lanea Zimmerman, George Bailey, ansimuz, Buch, Open Pixel Project
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-flowers-plants-fungi-wood
+
+## LPC Grave Markers Rework
+
+- **Tác giả:** Barbara Rivera, Casper Nilsson, Carlo Enrico Victoria, Tuomo Untinen, ak-blanc, Johann C, Jordan Irwin (AntumDeluge)
+- **Giấy phép:** CC-BY-SA 3.0 / GPL 3.0
+- **Nguồn:** opengameart.org/content/lpc-grave-markers-remix
+
+## [LPC] Dungeon Elements
+
+- **Tác giả:** Lanea Zimmerman (Sharm), William.Thompsonj
+- **Giấy phép:** CC-BY 3.0 / OGA-BY 3.0
+- **Nguồn:** opengameart.org/content/lpc-dungeon-elements
+
+## [LPC] Containers
+
+- **Tác giả:** bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Tuomo Untinen (Reemax), Evert, Buch, Blarumyrran, n2liquid, Jetrel, Guido Bos, Hyptosis, Bonsaiheldin, NaRNeRZz, PriorBlue, Jerom, 7Soul, Wolthera van Hövell tot Westerflier (TheraHedwig)
+- **Giấy phép:** CC-BY-SA 4.0
+- **Nguồn:** opengameart.org/content/lpc-containers
+
+## [LPC] Castle Mega-Pack
+
+- **Tác giả:** bluecarrot16, Zabin, Evert, theidiotmachine, Daniel Armstrong, Lanea Zimmerman (Sharm)
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-castle-mega-pack
+
+## RPG Tiles: Cobble stone paths & town objects
+
+- **Tác giả:** Zabin, Jetrel
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/rpg-tiles-cobble-stone-paths-town-objects
+
+## [LPC] Blacksmith Workshop
+
+- **Tác giả:** bluecarrot16
+- **Giấy phép:** OGA-BY 3.0 / CC-BY 3.0+ / GPL 2.0+
+- **Nguồn:** opengameart.org/content/lpc-blacksmith
+
+## [LPC] Farm
+
+- **Tác giả:** bluecarrot16, Wolthera van Hövell tot Westerflier (TheraHedwig), Ivan Voirol
+- **Giấy phép:** CC-BY 4.0
+- **Nguồn:** opengameart.org/content/lpc-farm
+
+## [LPC] Mine
+
+- **Tác giả:** bluecarrot16, Lanea Zimmerman (Sharm), Ivan Voirol
+- **Giấy phép:** CC-BY 4.0
+- **Nguồn:** opengameart.org/content/lpc-mine
+
+## Font Baloo 2 và Nunito
+
+- **Tác giả:** Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)
+- **Giấy phép:** SIL Open Font License 1.1
+- **Nguồn:** fonts.google.com
+
+## Ngân hàng, Thư viện, Suối nước, Bia đá
+
+- **Tác giả:** Chủ dự án tạo bằng Google Gemini cho game này
+- **Giấy phép:** dùng riêng cho game này, phi thương mại
+- **Nguồn:** thietke/
