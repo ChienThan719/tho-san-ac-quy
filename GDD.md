@@ -315,14 +315,14 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | ⛲ Suối nước sinh mệnh | c2 | HP +% | 5,15% | +0,15% | 200 | 35% |
   | ⛲ Suối nước sinh mệnh | c3 | DEF +% | 5,15% | +0,15% | 200 | 35% |
   | 📚 Thư viện tri thức | c1 | EXP thợ săn nhận +% | 10% | +0,5% | 200 | 109,5% |
-  | 📚 Thư viện tri thức | c2 | Đá Hắc Linh nhận +% | 5,15% | +0,15% | 200 | 35% |
-  | 📚 Thư viện tri thức | c3 | Sách kỹ thuật nhận +% | 5,15% | +0,15% | 200 | 35% |
+  | 📚 Thư viện tri thức | c2 | Ấn Ký nhận +% | 5,15% | +0,15% | 200 | 35% |
+  | 📚 Thư viện tri thức | c3 | Cổ Thư nhận +% | 5,15% | +0,15% | 200 | 35% |
   | 🪨 Bia đá dũng cảm | c1 | Tốc chạy +% | 5,15% | +0,15% | 300 | 50% |
   | 🪨 Bia đá dũng cảm | c2 | ATK +% | 5,15% | +0,15% | 300 | 50% |
   | 🪨 Bia đá dũng cảm | c3 | Sát thương chí mạng +% | 5,15% | +0,15% | 300 | 50% |
 
   - **Giá nâng mỗi lv:** trả bằng vàng, giá lv n = 1.000 × 1,03^(n − 1) (Claude đề xuất). Ví dụ: lv1 1.000; lv50 ≈ 4.256; lv100 ≈ 18.659; lv150 ≈ 81.799; lv200 ≈ 358.598; lv300 ≈ 6,9 triệu. Tổng để nâng 1 chỉ số lên lv200 ≈ 12,3 triệu; lên lv300 ≈ 237 triệu.
-- **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. Thợ săn trả tiền dịch vụ, thị trấn thu thuế. Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
+- **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. **Mọi khoản vàng thợ săn tiêu** (dịch vụ ở công trình, mua đồ, mua thuốc, cường hóa, rèn đồ…) **đều chảy về vàng thị trấn, đủ 100%.** Ngoài ra thị trấn vẫn thu thuế như cũ. Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
 - **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
 - **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.
 - ◻ **Tái thiết tường** (`WRN`, `WRZ`…): 6 đoạn, mỗi đoạn chặn 5% quái công thành.
@@ -349,8 +349,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
 - **Vật phẩm nâng cấp mới:**
   - **Tinh thể cường hóa:** dùng cùng Đá Thần để Cường hóa Thần.
-  - **Đá Hắc Linh:** dùng để mở và tăng cấp nghề 2.
-  - **Sách kỹ thuật:** dùng để nâng nghề 3.
+  - **Ấn Ký:** dùng để mở và tăng cấp nghề 2.
+  - **Cổ Thư:** dùng để nâng nghề 3.
 - **Tiềm ẩn và Nghi thức** (`RITE`): Nước Mắt Hư Không, Đá Hy Vọng, thuộc tính bộ (`SETS`).
 - **Vũ khí bậc 6:** cần 4 Lõi Boss. Có 20 dòng độc nhất, kèm Sổ tay vũ khí.
 - **Kho:** lọc, sắp xếp, khóa đồ, chọn nhiều để phân rã, đánh dấu đồ mới.

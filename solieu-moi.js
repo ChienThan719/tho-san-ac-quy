@@ -1182,7 +1182,7 @@ const TTC={maxCap:7,gopHoiQuan:true,gioiHanCongTrinhKhac:true,moCongTrinh:{1:'ba
 // Giá nâng 1 lv chỉ số của 4 công trình (vàng): 1.000 × 1,03^(lv − 1). Claude đề xuất.
 const TTC4GIA=lv=>Math.round(1000*Math.pow(1.03,lv-1));
 // Vật phẩm nâng cấp mới
-const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',daHacLinh:'mở và tăng cấp nghề 2',sachKyThuat:'nâng nghề 3'};
+const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',anKy:'mở và tăng cấp nghề 2',coThu:'nâng nghề 3'};
 const TTC4={
  bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:200},
                                      {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:200},
@@ -1191,8 +1191,11 @@ const TTC4={
                                      {k:'hp',          n:'HP',                               lv1:0.0515,moiLv:0.0015,maxLv:200},
                                      {k:'def',         n:'DEF',                              lv1:0.0515,moiLv:0.0015,maxLv:200}]},
  library:{n:'Thư viện tri thức',   c:[{k:'xp',          n:'EXP thợ săn nhận',                 lv1:0.10,  moiLv:0.005, maxLv:200},
-                                     {k:'daHacLinh',   n:'Đá Hắc Linh nhận',                 lv1:0.0515,moiLv:0.0015,maxLv:200},
-                                     {k:'sachKyThuat', n:'Sách kỹ thuật nhận',               lv1:0.0515,moiLv:0.0015,maxLv:200}]},
+                                     {k:'anKy',   n:'Ấn Ký nhận',                 lv1:0.0515,moiLv:0.0015,maxLv:200},
+                                     {k:'coThu', n:'Cổ Thư nhận',               lv1:0.0515,moiLv:0.0015,maxLv:200}]},
  stele:  {n:'Bia đá dũng cảm',     c:[{k:'tocChay',     n:'Tốc chạy',                         lv1:0.0515,moiLv:0.0015,maxLv:300},
                                      {k:'atk',         n:'ATK',                              lv1:0.0515,moiLv:0.0015,maxLv:300},
                                      {k:'stChiMang',   n:'Sát thương chí mạng',              lv1:0.0515,moiLv:0.0015,maxLv:300}]}};
+
+// Kinh tế: mọi vàng thợ săn tiêu (dịch vụ, mua đồ, thuốc, cường hóa, rèn…) chảy 100% về vàng thị trấn.
+const VANG_VE_THI_TRAN=1;
