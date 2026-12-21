@@ -289,7 +289,12 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     - Cấp 1–5: vàng + nguyên liệu cùng bậc.
     - Cấp 6: vàng + nguyên liệu **hiếm**.
     - Cấp 7: vàng + nguyên liệu **hiếm hơn**.
-    - Số lượng cụ thể: **chưa chốt**.
+    - Số lượng (Claude đề xuất, người dùng giao quyền chọn):
+
+      | Cấp | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+      |---|---|---|---|---|---|---|---|
+      | Vàng | 2.000 | 10.000 | 50.000 | 250.000 | 1.250.000 | 6.250.000 | 31.250.000 |
+      | Nguyên liệu | 100 thường bậc 1 | 100 thường bậc 2 | 100 thường bậc 3 | 100 thường bậc 4 | 100 thường bậc 5 | 50 hiếm bậc 5 | 20 hiếm hơn bậc 5 |
   - **Mở công trình mới:**
 
     | Cấp Tòa thị chính | Mở |
@@ -298,7 +303,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     | 2 | 📚 Thư viện tri thức |
     | 3 | ⛲ Suối nước sinh mệnh |
     | 4 | 🪨 Bia đá dũng cảm |
-- **Bốn công trình mở bằng Tòa thị chính.** Mỗi công trình có 3 cấp (c1, c2, c3); mỗi cấp mở thêm 1 chỉ số. Mỗi chỉ số nâng riêng từ lv1. Hiệu quả cộng cho mọi thợ săn.
+- **Bốn công trình mở bằng Tòa thị chính.** Mỗi công trình có 3 cấp (c1, c2, c3); mỗi cấp mở thêm 1 chỉ số. c1 mở cùng công trình; **c2 mở khi Tòa thị chính cấp 6, c3 mở khi Tòa thị chính cấp 7.** Mỗi chỉ số nâng riêng từ lv1. Hiệu quả cộng cho mọi thợ săn.
   - Giá trị ở lv n = giá trị lv1 + mức tăng mỗi lv × (n − 1).
 
   | Công trình | Cấp | Chỉ số | lv1 | Mỗi lv | lv tối đa | Giá trị ở lv tối đa |
@@ -316,7 +321,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | 🪨 Bia đá dũng cảm | c2 | ATK +% | 5,15% | +0,15% | 300 | 50% |
   | 🪨 Bia đá dũng cảm | c3 | Sát thương chí mạng +% | 5,15% | +0,15% | 300 | 50% |
 
-  - **Giá nâng mỗi lv:** trả bằng vàng, giá tăng dần theo lv. Số cụ thể: **chưa chốt**.
+  - **Giá nâng mỗi lv:** trả bằng vàng, giá lv n = 1.000 × 1,03^(n − 1) (Claude đề xuất). Ví dụ: lv1 1.000; lv50 ≈ 4.256; lv100 ≈ 18.659; lv150 ≈ 81.799; lv200 ≈ 358.598; lv300 ≈ 6,9 triệu. Tổng để nâng 1 chỉ số lên lv200 ≈ 12,3 triệu; lên lv300 ≈ 237 triệu.
 - **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. Thợ săn trả tiền dịch vụ, thị trấn thu thuế. Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
 - **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
 - **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.
@@ -342,6 +347,10 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Cường hóa:** đến +20, chỉ tốn đá cường hóa.
 - **Cường hóa Thần:** 5 cấp, tốn Đá Thần (`THN`, `THG`…).
 - **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
+- **Vật phẩm nâng cấp mới:**
+  - **Tinh thể cường hóa:** dùng cùng Đá Thần để Cường hóa Thần.
+  - **Đá Hắc Linh:** dùng để mở và tăng cấp nghề 2.
+  - **Sách kỹ thuật:** dùng để nâng nghề 3.
 - **Tiềm ẩn và Nghi thức** (`RITE`): Nước Mắt Hư Không, Đá Hy Vọng, thuộc tính bộ (`SETS`).
 - **Vũ khí bậc 6:** cần 4 Lõi Boss. Có 20 dòng độc nhất, kèm Sổ tay vũ khí.
 - **Kho:** lọc, sắp xếp, khóa đồ, chọn nhiều để phân rã, đánh dấu đồ mới.

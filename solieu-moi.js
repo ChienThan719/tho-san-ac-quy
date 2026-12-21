@@ -1175,7 +1175,14 @@ const THUOC={
 // Giá nâng Tòa thị chính: cấp 1–5 vàng + nguyên liệu cùng bậc; cấp 6 + nguyên liệu hiếm; cấp 7 + nguyên liệu hiếm hơn (số lượng chưa chốt).
 // Nâng lv 4 công trình: trả vàng, tăng dần (số chưa chốt).
 const TTC={maxCap:7,gopHoiQuan:true,gioiHanCongTrinhKhac:true,moCongTrinh:{1:'bank',2:'library',3:'spring',4:'stele'},
- giaNang:{'1-5':'vàng + nguyên liệu cùng bậc',6:'vàng + nguyên liệu hiếm',7:'vàng + nguyên liệu hiếm hơn'}};
+ giaNang:{ // Claude đề xuất (người dùng giao quyền chọn)
+  vang:[2000,10000,50000,250000,1250000,6250000,31250000], // cấp 1 → 7
+  nguyenLieu:[{loai:'thường',bac:1,sl:100},{loai:'thường',bac:2,sl:100},{loai:'thường',bac:3,sl:100},{loai:'thường',bac:4,sl:100},{loai:'thường',bac:5,sl:100},{loai:'hiếm',bac:5,sl:50},{loai:'hiếm hơn',bac:5,sl:20}]},
+ moChiSo:{c1:'khi mở công trình',c2:6,c3:7}}; // c2/c3 của 4 công trình mở khi Tòa thị chính cấp 6/7
+// Giá nâng 1 lv chỉ số của 4 công trình (vàng): 1.000 × 1,03^(lv − 1). Claude đề xuất.
+const TTC4GIA=lv=>Math.round(1000*Math.pow(1.03,lv-1));
+// Vật phẩm nâng cấp mới
+const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',daHacLinh:'mở và tăng cấp nghề 2',sachKyThuat:'nâng nghề 3'};
 const TTC4={
  bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:200},
                                      {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:200},
