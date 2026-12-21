@@ -1,6 +1,7 @@
 # Thợ Săn Ác Quỷ: bản thiết kế game (GDD)
 
 Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan719/thi-tran-tho-san`, commit `53700e0`) để làm lại từ đầu mà vẫn giữ ý tưởng.
+- **Số liệu mới** đã chốt khi làm lại nằm trong `solieu-moi.js` và **được ưu tiên** hơn số cũ.
 - **Số liệu chính xác** (giá, tỉ lệ, chỉ số, tên, lời thoại) nằm trong `solieu-cu.js`. File này trích tự động từ code cũ, có 311 bảng và giữ nguyên giá trị. Khi làm lại, **lấy số từ đó, không tự đổi**. Muốn đổi thì đề xuất rồi chờ người dùng duyệt.
 - **Tên bảng** trong ngoặc (ví dụ `ZONES`) là tên trong `solieu-cu.js`, dùng để tra cứu.
 - **Ký hiệu đánh dấu:** ⭐ = cốt lõi, làm trước. ◻ = làm sau, có thể bỏ hoặc gộp.
@@ -35,23 +36,23 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Tính cách** (`TRAITS`): mỗi người có 1 tính cách. Đổi được bằng thuốc tính cách.
 - **Bậc phẩm chất** (`TIERS`): Bình thường, Hiếm, Siêu việt, Anh hùng, Huyền thoại, Tối thượng. Cấp tối đa và triệu hồi theo bậc. Có tự đến mỗi 10 phút và Phòng chờ.
 - **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng Ấn ký ở Học viện. Có Lệnh Hoàn Nghề để đổi.
-  Mỗi hướng có 1 kỹ năng riêng. Các số ghi dạng cấp thấp nhất → cấp cao nhất. Bảng dưới là **bản mới**; tên hướng giữ như game cũ, tác dụng đổi theo bộ kỹ năng mới (có nhắc tới Ánh sáng thần, Chém vòng cung).
+  Mỗi hướng có 1 kỹ năng riêng. Các số ghi dạng cấp thấp nhất → cấp cao nhất. Số liệu dạng bảng ở `solieu-moi.js`. Bảng dưới là **bản mới**; tên hướng giữ như game cũ, tác dụng đổi theo bộ kỹ năng mới (có nhắc tới Ánh sáng thần, Chém vòng cung).
 
   | Nghề gốc | Hướng – Kỹ năng | Loại | Tác dụng |
   |---|---|---|---|
-  | Chiến binh | Song Kiếm Khách – **Song Thủ Kiếm** | nội tại | Mỗi đòn thường có thêm 1 đòn tay trái gây 30,7% → 80% sát thương. |
+  | Chiến binh | Song Kiếm Khách – **Song Thủ Kiếm** | nội tại | Mỗi đòn thường có thêm 1 đòn tay trái gây 30,7% → 80% sát thương của đòn gốc. |
   | Chiến binh | Huyết Ma – **Vòng Tử Khí** | hồi 15 → 11,7 giây | 950% → 2400% DPS lên 1 mục tiêu, bỏ qua né tránh, hồi HP bằng 62% → 120% sát thương gây ra. |
   | Chiến binh | Cuồng Chiến Sĩ – **Búa Nghiền Đất** | nội tại | 15,5% → 30% tỉ lệ gây 42% → 100% DPS cả vùng, bỏ qua DEF. |
   | Cung thủ | Ưng Nhãn – **Vạn Tiễn** | hồi 20 → 15 giây | 5 đợt, mỗi đợt 176% → 350% DPS cả vùng. |
   | Cung thủ | Thần Xạ – **Xuyên Tâm Tiễn** | hồi 15 → 10,9 giây | 1055% → 2650% DPS, bỏ qua né tránh, choáng 2,5 giây. |
   | Cung thủ | Linh Cung Sư – **Gọi Chu Tước** | nội tại | 35% tỉ lệ gây 200% → 500% DPS; quái trúng nhận thêm 3,4% → 15% sát thương trong 3 giây. Chờ 2 giây giữa 2 lần. |
   | Pháp sư | Đạo Trưởng – **Băng Phong Bão** | hồi 20 → 15 giây | 3 đợt, mỗi đợt 247% → 450% DPS cả vùng, quái trúng −50% tốc đánh trong 3 giây. |
-  | Pháp sư | Tà Thuật Sư – **Thạch Nguyền** | hồi 15 giây | 950% → 2400% DPS, bỏ qua né tránh, hóa đá 2,08 → 4,4 giây. |
+  | Pháp sư | Tà Thuật Sư – **Thạch Nguyền** | hồi 15 → 10,9 giây | 950% → 2400% DPS, bỏ qua né tránh, hóa đá 2,08 → 4,4 giây. |
   | Pháp sư | Viêm Đế – **Hỏa Vũ Thiên Thạch** | hồi 20 → 15 giây | 1017% → 1800% DPS cả vùng. |
   | Hiệp sĩ | Thánh Kỵ Sĩ – **Thánh Ân** | hồi 20 → 15 giây | Miễn nhiễm sát thương 3,1 → 6 giây, mỗi giây hồi 6,2% → 12% HP. |
-  | Hiệp sĩ | Ngân Giáp Vệ – **Ngân Nhận** | nội tại | ATK +9,7% → 30%. Ánh sáng thần đánh 2 đòn, đòn thêm gây 25,2% → 60%. |
+  | Hiệp sĩ | Ngân Giáp Vệ – **Ngân Nhận** | nội tại | ATK +9,7% → 30%. Ánh sáng thần đánh 2 đòn, đòn thêm gây 25,2% → 60% sát thương của đòn gốc. |
   | Hiệp sĩ | Hắc Hiệp Sĩ – **Hắc Nhận** | nội tại | Đòn thường lan 9,7% → 30% ATK ra quái quanh mục tiêu; quái trúng nhận thêm 3,3% → 12% sát thương trong 4 giây. |
-  | Sát thủ | Thiết Kỵ – **Chiến Mã Xung Phong** | nội tại | Cưỡi ngựa, sát thương nhận −8,4% → −20%. Chém vòng cung đánh thêm 1 đòn gây 25,2% → 60%. |
+  | Sát thủ | Thiết Kỵ – **Chiến Mã Xung Phong** | nội tại | Cưỡi ngựa, sát thương nhận −8,4% → −20%. Chém vòng cung đánh thêm 1 đòn gây 25,2% → 60% sát thương của đòn gốc. |
   | Sát thủ | Ảnh Thương Khách – **Ảnh Tập** | hồi 15 → 10,9 giây | 1050% → 2500% DPS, bỏ qua né tránh, choáng 2,5 giây. |
   | Sát thủ | Thương Thánh – **Toàn Phong Thương** | nội tại | 25% tỉ lệ xoay 2 giây, mỗi 0,4 giây gây 22% → 80% DPS cả vùng, bỏ qua DEF. Chờ 2 giây giữa 2 lần. |
 - **Nghề 3** (`J3`): 15 nhánh. Mở bằng Ấn Ký và Cổ Thư.
@@ -60,7 +61,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - **Kỹ năng 2:** chủ động, 5 cấp.
   - **Kỹ năng 3:** bị động (luôn có tác dụng, không có thời gian hồi), 10 cấp.
 
-  Cả 3 kỹ năng đều là **thay đổi so với game cũ**. Game cũ có kỹ năng 1 là đòn chủ động, kỹ năng 2 là nội tại, kỹ năng 3 là chiêu lớn có thời gian hồi dài. Các số dưới đây ghi dạng **cấp 1 → cấp tối đa**. Giá trị ở các cấp giữa tăng đều.
+  Cả 3 kỹ năng đều là **thay đổi so với game cũ**. Game cũ có kỹ năng 1 là đòn chủ động, kỹ năng 2 là nội tại, kỹ năng 3 là chiêu lớn có thời gian hồi dài. Các số dưới đây ghi dạng **cấp 1 → cấp tối đa**. Giá trị ở các cấp giữa tăng đều. Số liệu dạng bảng ở `solieu-moi.js`.
 
   | Nghề | Kỹ năng 1 (10 cấp) | Kỹ năng 2 (5 cấp) | Kỹ năng 3 bị động (10 cấp) |
   |---|---|---|---|

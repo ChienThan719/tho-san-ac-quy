@@ -5,6 +5,7 @@
 ## Đọc trước khi làm
 
 - `GDD.md`: bản thiết kế, gồm mọi hệ thống của game cũ và thứ tự làm lại đề xuất.
+- `solieu-moi.js`: số liệu mới đã chốt khi làm lại (quái Biến dị, kỹ năng). **Ưu tiên hơn số cũ.** Người dùng chốt số mới nào thì ghi cả vào `GDD.md` lẫn file này.
 - `solieu-cu.js`: 311 bảng số liệu trích nguyên từ game cũ (giá, tỉ lệ, chỉ số, tên, lời thoại). Số liệu cân bằng **lấy từ đây**; không tự đổi.
 - `CREDITS-cu.md`: nguồn và giấy phép hình/âm/font game cũ đã dùng, có thể dùng lại (ghi nguồn sang `CREDITS.md` khi dùng).
 
