@@ -346,6 +346,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     | 6 (vũ khí) | ×1 | 30% → 45% |
 - **Cường hóa:** đến +20, tốn đá cường hóa **và vàng** (vàng chảy về thị trấn). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá, tỉ lệ 100% → 5%).
   - **Tỉ lệ thành công:** giảm đều từ 100% (lên +1) xuống 50% (lên +20).
+  - **Thất bại:** mất đá và vàng đã dùng. Đồ dưới +10 giữ nguyên cấp. Đồ đang **từ +10 trở lên** thì **tụt 1 cấp**.
+  - **Đá Ánh Sáng** (vật phẩm mới): dùng 1 viên khi cường hóa để tỉ lệ thành công +10% (cộng thẳng, ví dụ 50% thành 60%), tối đa 100%.
   - **Vàng** (Claude đề xuất): 100 × 1,25^(n − 1) × 3^bậc trang bị. Bảng dưới là trang bị bậc 0; bậc 1 ×3, bậc 2 ×9, bậc 3 ×27, bậc 4 ×81, bậc 5 ×243.
   - Số đá cường hóa mỗi cấp giữ như game cũ (`ENS`).
 
