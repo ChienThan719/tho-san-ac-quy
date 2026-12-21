@@ -103,7 +103,7 @@ export const NGUON = [
   "link": "fonts.google.com"
  },
  {
-  "ten": "Ngân hàng, Thư viện, Suối nước, Bia đá",
+  "ten": "Ngân hàng, Thư viện, Suối nước, Bia đá và 12 icon giao diện",
   "tg": "Chủ dự án tạo bằng Google Gemini cho game này",
   "gp": "dùng riêng cho game này, phi thương mại",
   "link": "thietke/"

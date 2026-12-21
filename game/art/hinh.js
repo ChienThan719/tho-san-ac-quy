@@ -32,4 +32,4 @@ export const HINH = {
 // hiệu ứng: sang (đèn đêm) [x, y, bán kính], lua [x, y, cỡ], khoi [x, y, màu]
 export const HIEU_UNG = {"hall": {"sang": [[0, -4, 22]]}, "food": {"lua": [[47, 24, 0.5]], "khoi": [[-105, -136, "g"]]}, "shop": {"khoi": [[41, -93, "p"]]}, "tavern": {"lua": [[-55, -13, 0.32], [0, -13, 0.32]], "khoi": [[71, -119, "g"]]}, "smith": {"sang": [[-16, -18, 53]], "khoi": [[-16, -125, "d"]]}, "temple": {"sang": [[-66, -14, 34], [66, -14, 34]]}, "aca": {"sang": [[0, -17, 16]]}, "train": {"lua": [[14, 7, 0.55]]}};
 // thứ tự icon trong art/icon.webp (lưới 4 × 3); rỗng = chưa có hình, dùng icon tạm
-export const ICON = [];
+export const ICON = ["vang", "da", "ngay", "dem", "thosan", "xaydung", "kho", "caidat", "nguyenlieu", "khoa", "nangcap", "thitran"];

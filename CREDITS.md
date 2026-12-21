@@ -106,7 +106,7 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Giấy phép:** SIL Open Font License 1.1
 - **Nguồn:** fonts.google.com
 
-## Ngân hàng, Thư viện, Suối nước, Bia đá
+## Ngân hàng, Thư viện, Suối nước, Bia đá và 12 icon giao diện
 
 - **Tác giả:** Chủ dự án tạo bằng Google Gemini cho game này
 - **Giấy phép:** dùng riêng cho game này, phi thương mại

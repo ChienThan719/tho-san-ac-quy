@@ -72,6 +72,15 @@ for k, f, r, chan in (('bank', 'nganhang.png', 225, .80), ('library', 'thuvien.p
     g = np.asarray(im).astype(np.float32); y = g[..., :3] @ np.array([.3, .59, .11])
     g = np.dstack([y * .62 + 14, y * .62 + 15, y * .66 + 22, g[..., 3]])
     H[k + '_khoa'] = (Image.fromarray(np.clip(g, 0, 255).astype(np.uint8), 'RGBA'), K, im.width / 2, im.height * chan)
+# Công trình vẽ lại bằng Gemini: có file trong thietke/ thì thay hình cũ và bỏ khói lửa đặt theo hình cũ.
+# id: (file, rộng theo đơn vị bản đồ, vị trí chân tính từ trên xuống)
+VE_LAI = {'hall': ('toathichinh', 300, .84), 'tree': ('caythegioi', 230, .90), 'board': ('bangtin', 120, .90),
+          'food': ('quanan', 235, .82), 'tavern': ('quanruou', 235, .82), 'inn': ('nhatro', 240, .82), 'temple': ('dientho', 215, .84),
+          'altar': ('thanhdan', 150, .80), 'shop': ('tiemthuoc', 185, .82), 'eq': ('shoptrangbi', 200, .82), 'smith': ('loren', 215, .82),
+          'market': ('cho', 260, .80), 'aca': ('hocvien', 235, .84), 'train': ('tapluyen', 240, .78)}
+for k, (f, r, chan) in VE_LAI.items():
+    if os.path.exists(P('thietke', f + '.png')):
+        im = moi(f + '.png', r); H[k] = (im, K, im.width / 2, im.height * chan); FX.pop(k, None); print('vẽ lại', k)
 for i in range(5): f = cut(f'fire{i}'); H[f'lua{i}'] = (f, .85, f.width / 2, f.height)
 
 W, x, y, hh, out = 1500, 0, 0, 0, {}
