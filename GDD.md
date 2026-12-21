@@ -46,9 +46,9 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 - **Bản đồ:** 4 cảnh nối bằng cổng.
   - Thị trấn ở trên.
-  - Rừng Sương ở trái, cấp 1–30.
-  - Đầm Lầy ở dưới, cấp 31–60.
-  - Núi Lửa ở phải, cấp 61–100.
+  - Rừng Sương ở trái, cấp 1–33.
+  - Đầm Lầy ở dưới, cấp 34–66.
+  - Núi Lửa ở phải, cấp 67–100.
 
   Chỉ số quái từng khu nằm ở `ZONES`.
 - **Loại quái** (`MT`): Thường, Tinh anh và Thủ lĩnh. So với quái thường, Tinh anh có máu ×10, Thủ lĩnh máu ×100.
