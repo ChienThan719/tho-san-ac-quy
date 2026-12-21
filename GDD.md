@@ -344,7 +344,33 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     | 4 | ×0,9 | 27% → 40,5% |
     | 5 | ×1 | 30% → 45% |
     | 6 (vũ khí) | ×1 | 30% → 45% |
-- **Cường hóa:** đến +20, tốn đá cường hóa **và vàng** (vàng chảy về thị trấn; lượng vàng mỗi cấp: **chưa chốt**). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá).
+- **Cường hóa:** đến +20, tốn đá cường hóa **và vàng** (vàng chảy về thị trấn). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá, tỉ lệ 100% → 5%).
+  - **Tỉ lệ thành công:** giảm đều từ 100% (lên +1) xuống 50% (lên +20).
+  - **Vàng** (Claude đề xuất): 100 × 1,25^(n − 1) × 3^bậc trang bị. Bảng dưới là trang bị bậc 0; bậc 1 ×3, bậc 2 ×9, bậc 3 ×27, bậc 4 ×81, bậc 5 ×243.
+  - Số đá cường hóa mỗi cấp giữ như game cũ (`ENS`).
+
+    | Lên cấp | Tỉ lệ thành công | Vàng (bậc 0) |
+    |---|---|---|
+    | +1 | 100% | 100 |
+    | +2 | 97,4% | 125 |
+    | +3 | 94,7% | 156 |
+    | +4 | 92,1% | 195 |
+    | +5 | 89,5% | 244 |
+    | +6 | 86,8% | 305 |
+    | +7 | 84,2% | 381 |
+    | +8 | 81,6% | 477 |
+    | +9 | 78,9% | 596 |
+    | +10 | 76,3% | 745 |
+    | +11 | 73,7% | 931 |
+    | +12 | 71,1% | 1.164 |
+    | +13 | 68,4% | 1.455 |
+    | +14 | 65,8% | 1.819 |
+    | +15 | 63,2% | 2.274 |
+    | +16 | 60,5% | 2.842 |
+    | +17 | 57,9% | 3.553 |
+    | +18 | 55,3% | 4.441 |
+    | +19 | 52,6% | 5.551 |
+    | +20 | 50% | 6.939 |
 - **Cường hóa Thần:** 5 cấp, tốn Đá Thần (`THN`, `THG`…).
 - **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
 - **Vật phẩm nâng cấp mới:**
@@ -352,7 +378,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - **Ấn Ký:** dùng để mở và tăng cấp nghề 2.
   - **Đá Thức Tỉnh:** dùng để mở nghề 3.
   - **Cổ Thư:** dùng để nâng cấp nghề 3.
-  - Đá Thức Tỉnh và Cổ Thư **chia theo nghề gốc** (5 loại mỗi thứ: Chiến binh, Cung thủ, Pháp sư, Hiệp sĩ, Sát thủ); loại của nghề nào chỉ dùng cho nghề đó.
+  - Đá Thức Tỉnh và Cổ Thư **chia theo 15 nhánh nghề 3** (15 loại mỗi thứ, ví dụ Đá Thức Tỉnh Chiến Tướng, Cổ Thư Long Kỵ); loại của nhánh nào chỉ dùng cho nhánh đó.
   - **Cổ Thư Toàn Năng:** dùng thay Cổ Thư của bất kỳ nghề nào.
 - **Tiềm ẩn và Nghi thức** (`RITE`): Nước Mắt Hư Không, Đá Hy Vọng, thuộc tính bộ (`SETS`).
 - **Vũ khí bậc 6:** cần 4 Lõi Boss. Có 20 dòng độc nhất, kèm Sổ tay vũ khí.

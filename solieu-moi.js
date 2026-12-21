@@ -1184,9 +1184,10 @@ const TTC4GIA=lv=>Math.round(1000*Math.pow(1.03,lv-1));
 // Vật phẩm nâng cấp mới
 const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',anKy:'mở và tăng cấp nghề 2',
  daThucTinh:'mở nghề 3',coThu:'nâng cấp nghề 3',coThuToanNang:'thay Cổ Thư của bất kỳ nghề nào',
- chiaTheoNghe:['daThucTinh','coThu'], // mỗi thứ có 5 loại theo nghề gốc: war, arc, mag, kni, ass
- nghe:['war','arc','mag','kni','ass']};
-// Cường hóa tốn đá cường hóa + vàng (lượng vàng mỗi cấp chưa chốt). Thuế thị trấn vẫn giữ.
+ chiaTheoNhanhNghe3:['daThucTinh','coThu']}; // mỗi thứ có 15 loại theo 15 nhánh nghề 3 (xem SK3)
+// Cường hóa +1 → +20: tốn đá cường hóa (số đá như ENS cũ) + vàng. Thuế thị trấn vẫn giữ.
+// tiLe: giảm đều 100% → 50%. vang (Claude đề xuất): 100 × 1,25^(n−1) × 3^bậc trang bị.
+const CH={max:20,tiLe:n=>1-(n-1)*0.5/19,vang:(n,bac)=>Math.round(100*Math.pow(1.25,n-1)*Math.pow(3,bac))};
 const TTC4={
  bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:200},
                                      {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:200},
