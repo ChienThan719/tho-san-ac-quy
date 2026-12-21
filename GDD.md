@@ -61,7 +61,15 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | Mưa | 30% | đánh chậm, trượt nhiều hơn |
   | Sương | 20% | cung thủ, pháp sư mất 25% tầm |
   | Giông | 10% | đánh chậm 15%, hao thể lực, sét đánh |
-- **Quái Biến dị** (`VRP`, `VRHP`, `VRD`): máu ×5, nguyên liệu ×3, rơi Tinh chất.
+- **Quái Biến dị:** chia làm 2 loại, mỗi loại xuất hiện với tỉ lệ 1/200. Đây là thay đổi so với game cũ: game cũ chỉ có 1 loại (`VRP`, `VRHP`, `VRD`) với máu ×5, nguyên liệu ×3, rơi Tinh chất.
+
+  | | 🟢 Biến dị Xanh | 🔴 Biến dị Đỏ |
+  |---|---|---|
+  | Màu | ánh xanh lá | ánh đỏ |
+  | Máu | ×5 | ×15 |
+  | Kinh nghiệm | ×1 | ×5 |
+  | Nguyên liệu | ×5 | ×1 (như quái thường) |
+  | Tinh chất (nhuộm tóc) | có | không |
 - **Đội hình bãi săn** (`FMB`): +10% công.
 
 ## 4. Thị trấn và công trình ⭐
