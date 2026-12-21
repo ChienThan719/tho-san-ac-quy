@@ -92,124 +92,124 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
   - **Vượt giới hạn:** né tránh và CRIT cộng thêm từ kỹ năng **không bị tính vào giới hạn**. Game cũ giới hạn né tránh 50% và CRIT 100%. Phần cộng từ kỹ năng được cộng sau khi đã áp giới hạn.
 - **Nghề 4** (cây kỹ năng; **cách nâng: chưa chốt**). Nguồn: `thietke/nghe4.xlsx` (người dùng điền). Số liệu dạng bảng: `SK4` trong `solieu-moi.js`.
-  - Mỗi nghề gốc có **2 hướng** nghề 4; mỗi thợ săn chỉ chọn **1 hướng**.
-  - Điều kiện học: nghề 2 và nghề 3 đều ít nhất cấp 1. Nghề 4 là cây riêng, không đi tiếp từ nhánh nghề 3.
-  - Cây có 7 dòng, số nút mỗi dòng: 1 – 3 – 2 – 3 – 2 – 3 – 2. **Mỗi dòng chỉ chọn 1 nút.** Mọi nút 10 cấp. Số ghi dạng cấp 1 → cấp 10.
-  - Dòng 1: kỹ năng nghề 4 (riêng từng hướng). Dòng 7: 2 lựa chọn biến đổi kỹ năng nghề 4 (riêng từng hướng).
-  - Dòng 2, 4, 6: chung cho cả 2 hướng của một nghề. Dòng 4 **tự theo hướng nghề 2**, dòng 6 **tự theo nhánh nghề 3** của thợ săn (không chọn).
-  - Dòng 3 và 5: giống nhau ở mọi nghề:
-    - Dòng 3: **ATK tăng 23 → 50%** hoặc **HP tăng 23 → 50%**.
-    - Dòng 5: **CRIT DMG + 13 → 40%** hoặc **Sát thương phải nhận giảm 6 → 15%**.
+ - Mỗi nghề gốc có **2 hướng** nghề 4; mỗi thợ săn chỉ chọn **1 hướng**.
+ - Điều kiện học: nghề 2 và nghề 3 đều ít nhất cấp 1. Nghề 4 là cây riêng, không đi tiếp từ nhánh nghề 3.
+ - Cây có 7 dòng, số nút mỗi dòng: 1 – 3 – 2 – 3 – 2 – 3 – 2. **Mỗi dòng chỉ chọn 1 nút.** Mọi nút 10 cấp. Số ghi dạng cấp 1 → cấp 10.
+ - Dòng 1: kỹ năng nghề 4 (riêng từng hướng). Dòng 7: 2 lựa chọn biến đổi kỹ năng nghề 4 (riêng từng hướng).
+ - Dòng 2, 4, 6: chung cho cả 2 hướng của một nghề. Dòng 4 **tự theo hướng nghề 2**, dòng 6 **tự theo nhánh nghề 3** của thợ săn (không chọn).
+ - Dòng 3 và 5: giống nhau ở mọi nghề:
+  - Dòng 3: **ATK tăng 23 → 50%** hoặc **HP tăng 23 → 50%**.
+  - Dòng 5: **Sát thương chí mạng + 13 → 40%** hoặc **Sát thương phải nhận giảm 6 → 15%**.
 
-  **Chiến binh**
+ **Chiến binh**
 
-  | | Hướng 1: **Kiếm Vương** | Hướng 2: **Chỉ Huy Trận Chiến** |
-  |---|---|---|
-  | Dòng 1 – kỹ năng nghề 4 | **Thiên kiếm** (10 cấp, hồi 20 → 15 giây): triệu hồi kiếm tấn công đơn với sát thương 3500 → 8000 DPS | **Tiếng Hét Chỉ Huy** (hồi 30 → 22,5 giây 10 cấp): Lượng sát thương CRIT của quân đồng minh xung quanh tăng 13 → 40% trong vòng 30 giây |
-  | Dòng 7 – lựa chọn A | **Lưỡi Kiếm Hủy Diệt**: ATK kỹ năng Hoàn tất Lưỡi kiếm giảm mạnh 70 → 25%. Thay đổi thành kỹ năng tấn công diện rộng, tấn công nhiều mục tiêu trong phạm vi. | **Tư Lệnh Dũng Cảm**: Tiếng Hét Chỉ Huy áp dụng dũng cảm cho đồng minh xung quanh trong vòng 30 giây. Dũng cảm làm tăng 13 → 40% lượng sát thương CRIT quân đồng minh. |
-  | Dòng 7 – lựa chọn B | **Kiếm Mũi**: ATK kỹ năng Hoàn tất Lưỡi kiếm giảm mạnh 90%. Khi tấn công thường, với 16 → 25% xác suất thay đổi thành kỹ năng được phát động | **Tư Lệnh Kiên Cường**: Khi nhận hiệu ứng Tiếng Hét Chỉ Huy, thêm hiệu ứng miễn nhiễm CC và hiệu ứng giảm 11 → 20% sát thương phải nhận |
+ | | Hướng 1: **Kiếm Thánh** | Hướng 2: **Thống Soái** |
+ |---|---|---|
+ | Dòng 1 – kỹ năng nghề 4 | **Thiên Kiếm Giáng** (10 cấp, hồi 20 → 15 giây): triệu hồi kiếm tấn công đơn với sát thương 3500 → 8000 DPS | **Hiệu Triệu Ba Quân** (hồi 30 → 22,5 giây 10 cấp): sát thương chí mạng của đồng đội xung quanh tăng 13 → 40% trong vòng 30 giây |
+ | Dòng 7 – lựa chọn A | **Vạn Kiếm Quy Tông**: ATK kỹ năng Thiên Kiếm Giáng giảm 70 → 25%. Thay đổi thành kỹ năng tấn công diện rộng, tấn công nhiều mục tiêu trong phạm vi. | **Tư Lệnh Dũng Cảm**: Hiệu Triệu Ba Quân áp dụng dũng cảm cho đồng minh xung quanh trong vòng 30 giây. Dũng cảm làm tăng 13 → 40% sát thương chí mạng đồng đội. |
+ | Dòng 7 – lựa chọn B | **Kiếm Ảnh Tùy Thân**: ATK kỹ năng Thiên Kiếm Giáng giảm 90%. Khi tấn công thường, với 16 → 25% xác suất thay đổi thành kỹ năng được phát động | **Tư Lệnh Kiên Cường**: Khi nhận hiệu ứng Hiệu Triệu Ba Quân, thêm hiệu ứng miễn nhiễm CC và hiệu ứng giảm 11 → 20% sát thương phải nhận |
 
-  Dòng 2, 4, 6 (chung cho cả 2 hướng):
+ Dòng 2, 4, 6 (chung cho cả 2 hướng):
 
-  | Dòng | Nút | Điều kiện | Tác dụng |
-  |---|---|---|---|
-  | 2 | **Kiếm thuật thành thạo** | chọn 1 trong 3 | Khi thi triển Cuồng nộ, lượng tăng sát thương tấn công thường tăng thêm 10 → 100% |
-  | 2 | **Kiếm Thuật Cấm** | chọn 1 trong 3 | Khi thi triển Cuồng nộ, không tăng sát thương tấn công thường nhưng ATK mỗi giây tăng mạnh 5 → 50% |
-  | 2 | **Xe Tăng Bọc Thép** | chọn 1 trong 3 | Trong thời gian duy trì Thét Xông Trận, sát thương phải nhận của người thi triển giảm 11 → 20% |
-  | 4 | **Vũ Điệu Kiếm** | nghề 2: Song Kiếm Khách | Khi học Vũ Khí Đôi, có 6 → 15% xác suất kích hoạt Vũ Điệu Kiếm khi tấn công thường. Khi thi triển Vũ Điệu Kiếm thêm 5 lần sát thương tấn công thường. |
-  | 4 | **Giáp Tử Thần** | nghề 2: Huyết Ma | Khi Vòng tử khí đánh trúng đích, tạo ra một lá chắn bằng 11,5 → 25% HP tối đa của người thi triển trong vòng 5 giây. |
-  | 4 | **Cú Đánh Tập Trung** | nghề 2: Cuồng Chiến Sĩ | Phạm vi tấn công của Búa Nghiền Đất giảm 50%, ATK kỹ năng tăng mạnh 5 → 50% |
-  | 6 | **Tiếng Thét Vô Tận** | nghề 3: Chiến Tướng | thời gian duy trì Hiệu Lệnh Xung Trận tăng 6 → 15 giây |
-  | 6 | **Vết Thương Hở** | nghề 3: Kiếm Khí Sư | Khi đòn tấn công bỏ qua phòng thủ và né tránh của Kiếm Khí Sư trúng đích, áp dụng debuff Vết thương hở trong 1 giây. Debuff Vết thương hở làm tăng sát thương phải chịu thêm 5 → 15% |
-  | 6 | **Cơn Lốc Nặng Nề** | nghề 3: Cuồng Phong | ATK kĩ năng Lốc Xoáy Thép tăng 14 → 50% |
+ | Dòng | Nút | Điều kiện | Tác dụng |
+ |---|---|---|---|
+ | 2 | **Kiếm thuật thành thạo** | chọn 1 trong 3 | Khi thi triển Cuồng nộ, lượng tăng sát thương tấn công thường tăng thêm 10 → 100% |
+ | 2 | **Cấm Kiếm** | chọn 1 trong 3 | Khi thi triển Cuồng nộ, không tăng sát thương tấn công thường nhưng ATK mỗi giây tăng 5 → 50% |
+ | 2 | **Thiết Giáp Thân** | chọn 1 trong 3 | Trong thời gian duy trì Thét Xông Trận, sát thương phải nhận của người thi triển giảm 11 → 20% |
+ | 4 | **Vũ Điệu Kiếm** | nghề 2: Song Kiếm Khách | Khi học Vũ Khí Đôi, có 6 → 15% xác suất kích hoạt Vũ Điệu Kiếm khi tấn công thường. Khi thi triển Vũ Điệu Kiếm thêm 5 lần sát thương tấn công thường. |
+ | 4 | **Giáp Tử Thần** | nghề 2: Huyết Ma | Khi Vòng tử khí đánh trúng đích, tạo ra một lá chắn bằng 11,5 → 25% HP tối đa của người thi triển trong vòng 5 giây. |
+ | 4 | **Cú Đánh Tập Trung** | nghề 2: Cuồng Chiến Sĩ | Phạm vi tấn công của Búa Nghiền Đất giảm 50%, sát thương kỹ năng +5 → 50% |
+ | 6 | **Tiếng Thét Vô Tận** | nghề 3: Chiến Tướng | thời gian duy trì Hiệu Lệnh Xung Trận tăng 6 → 15 giây |
+ | 6 | **Vết Thương Hở** | nghề 3: Kiếm Khí Sư | Khi đòn tấn công bỏ qua phòng thủ và né tránh của Kiếm Khí Sư trúng đích, áp dụng debuff Vết thương hở trong 1 giây. Debuff Vết thương hở làm tăng sát thương phải chịu thêm 5 → 15% |
+ | 6 | **Cơn Lốc Nặng Nề** | nghề 3: Cuồng Phong | ATK kĩ năng Lốc Xoáy Thép tăng 14 → 50% |
 
-  **Cung thủ**
+ **Cung thủ**
 
-  | | Hướng 1: **Người đối lập** | Hướng 2: **Xạ Thủ Ngôi Sao** |
-  |---|---|---|
-  | Dòng 1 – kỹ năng nghề 4 | **(chưa có tên)** (hồi 30 → 22,5 giây 10 cấp): Trong vòng 10 giây khi tấn công thường, có 100% cơ hội để thi triển Mũi Tên Báo Thù. Mũi Tên Báo Thù gây một cú đánh đơn với sát thương bằng 290 → 650% DPS của bản thân | **Sao rơi** (hồi 20 → 15 giây, 10 cấp): Trong vòng 7 giây, tấn công diện rộng mỗi 1 giây với sát thương bằng 240 → 600% DPS của bản thân. |
-  | Dòng 7 – lựa chọn A | **Báo Thù Kiên Trì**: Thời gian duy trì Báo Thù tăng 1 → 10 giây | **Sao Băng Tấn Công**: ATK kỹ năng Sao băng tăng mạnh 6 → 15%. Chu kỳ tấn công giảm xuống 0,7 giây. |
-  | Dòng 7 – lựa chọn B | **Nội Tâm Bình Yên**: Không thể sử dụng kỹ năng Báo thù nhưng khi thi triển Liên thanh, tạo Mũi tên phục thù với ATK kỹ năng tăng mạnh 120 → 300% | **Sao Suy Nhược**: ATK kỹ năng Sao băng tăng mạnh 7 → 25%. ATK của kẻ địch trong phạm vi giảm mạnh 6 → 15%. |
+ | | Hướng 1: **Phục Thù Giả** | Hướng 2: **Tinh Xạ Thủ** |
+ |---|---|---|
+ | Dòng 1 – kỹ năng nghề 4 | **Tiễn Phục Thù** (hồi 30 → 22,5 giây 10 cấp): Trong vòng 10 giây khi tấn công thường, có 100% cơ hội để thi triển Tiễn Phục Thù. Tiễn Phục Thù gây một cú đánh đơn với sát thương bằng 290 → 650% DPS của bản thân | **Mưa Sao Băng** (hồi 20 → 15 giây, 10 cấp): Trong vòng 7 giây, tấn công diện rộng mỗi 1 giây với sát thương bằng 240 → 600% DPS của bản thân. |
+ | Dòng 7 – lựa chọn A | **Báo Thù Kiên Trì**: Thời gian duy trì Tiễn Phục Thù tăng 1 → 10 giây | **Sao Băng Tấn Công**: sát thương kỹ năng Mưa Sao Băng +6 → 15%. Chu kỳ tấn công giảm xuống 0,7 giây. |
+ | Dòng 7 – lựa chọn B | **Tĩnh Tâm Tiễn**: Không thể sử dụng kỹ năng Tiễn Phục Thù nhưng khi thi triển Liên thanh, tạo Tiễn Phục Thù với sát thương kỹ năng tăng 120 → 300% | **Sao Suy Nhược**: ATK kỹ năng Mưa Sao Băng +7 → 25%. ATK của kẻ địch trong phạm vi giảm 6 → 15%. |
 
-  Dòng 2, 4, 6 (chung cho cả 2 hướng):
+ Dòng 2, 4, 6 (chung cho cả 2 hướng):
 
-  | Dòng | Nút | Điều kiện | Tác dụng |
-  |---|---|---|---|
-  | 2 | **Ba Mũi Tên** | chọn 1 trong 3 | ATK kỹ năng Liên thanh tăng mạnh 7 → 25%. Tổng lượng sát thương kỹ năng Liên thanh được chia đều cho 3 phát. |
-  | 2 | **Nạp Đạn Nhanh** | chọn 1 trong 3 | Khi thi triển Liên thanh, có 15 → 33% tỉ lệ tái thi triển. |
-  | 2 | **Tách Rời Thể Xác** | chọn 1 trong 3 | Trong thời gian duy trì Tránh né, sát thương phải nhận giảm 1 → 10% |
-  | 4 | **Mưa Chết Chóc** | nghề 2: Ưng Nhãn | Lượng sát thương CRIT của kỹ năng Vạn Tiễn tăng 26 → 80% |
-  | 4 | **Cú Bắn Chính Xác** | nghề 2: Thần Xạ | ATK kỹ năng Xuyên Tâm Tiễn tăng mạnh 13 → 40% |
-  | 4 | **Phượng Hoàng Trưởng thành** | nghề 2: Linh Cung Sư | ATK kỹ năng Gọi Chu Tước tăng mạnh 55 → 100% |
-  | 6 | **Thánh Ca Bảo Vệ** | nghề 3: Du Ca | Lượng hồi HP của Khúc Ca An Bình tăng 0,5 → 5% |
-  | 6 | **Độc Thần Kinh** | nghề 3: Độc Xạ | ATK kỹ năng Bình Độc Khói Mù tăng mạnh 7,5 → 30%. Lượng giảm né tránh tăng 5% |
-  | 6 | **Mũi Tên Không Gian** | nghề 3: Huyền Xạ | Khi kích hoạt đòn tấn công bỏ qua phòng thủ và né tránh của Huyền Tiễn, ATK của phát bắn đó tăng mạnh 14 → 50% |
+ | Dòng | Nút | Điều kiện | Tác dụng |
+ |---|---|---|---|
+ | 2 | **Ba Mũi Tên** | chọn 1 trong 3 | sát thương kỹ năng Liên thanh +7 → 25%. Tổng lượng sát thương kỹ năng Liên thanh được chia đều cho 3 phát. |
+ | 2 | **Nạp Đạn Nhanh** | chọn 1 trong 3 | Khi thi triển Liên thanh, có 15 → 33% tỉ lệ tái thi triển. |
+ | 2 | **Thân Ảnh Hư Không** | chọn 1 trong 3 | Trong thời gian duy trì Tránh né, sát thương phải nhận giảm 1 → 10% |
+ | 4 | **Mưa Chết Chóc** | nghề 2: Ưng Nhãn | sát thương chí mạng của kỹ năng Vạn Tiễn tăng 26 → 80% |
+ | 4 | **Cú Bắn Chính Xác** | nghề 2: Thần Xạ | sát thương kỹ năng Xuyên Tâm Tiễn +13 → 40% |
+ | 4 | **Chu Tước Trưởng Thành** | nghề 2: Linh Cung Sư | sát thương kỹ năng Gọi Chu Tước +55 → 100% |
+ | 6 | **Thánh Ca Bảo Vệ** | nghề 3: Du Ca | Lượng hồi HP của Khúc Ca An Bình tăng 0,5 → 5% |
+ | 6 | **Độc Thần Kinh** | nghề 3: Độc Xạ | sát thương kỹ năng Bình Độc Khói Mù +7,5 → 30%. Lượng giảm né tránh tăng 5% |
+ | 6 | **Hư Không Tiễn** | nghề 3: Huyền Xạ | Khi kích hoạt đòn tấn công bỏ qua phòng thủ và né tránh của Huyền Tiễn, ATK của phát bắn đó tăng 14 → 50% |
 
-  **Pháp sư**
+ **Pháp sư**
 
-  | | Hướng 1: **Chúa Tể Mana** | Hướng 2: **Người Nguyên Tố** |
-  |---|---|---|
-  | Dòng 1 – kỹ năng nghề 4 | **Tích Tụ Mana** (10 cấp): Khi một thợ săn thi triển skill, nhận được 1 quả cầu mana. Quả cầu mana duy trì trong 30 giây, và có thể sở hữu tối đa 5 Quả cầu. Khi thi triển kỹ năng, sử dụng 1 quả cầu mana để tăng ATK kỹ năng lên 14 → 50% | **Lực Lượng Nguyên Tố** (10 cấp): Khi tấn công thường, có 25% cơ hội để thi triển Lực Lượng Nguyên Tố để hoặc gây một cú đánh lửa đơn với sát thương bằng 180 → 450% DPS, hoặc đòn tấn công diện rộng băng với sát thương bằng 83 → 200% của DPS |
-  | Dòng 7 – lựa chọn A | **Nạp Quá Mức**: Khi thi triển Lôi Tiễn, có 55 → 100% tỉ lệ nhận thêm 1 → 4 Quả cầu Mana. Khi thi triển Kỹ năng tiêu thụ Quả cầu mana, tiêu thụ tối đa 2 Quả cầu mana, và có thể tăng mạnh ATK kỹ năng | **Ma Phép Lực**: ATK kỹ năng của Lực Lượng Nguyên Tố tăng mạnh 46 → 100% |
-  | Dòng 7 – lựa chọn B | **Quả Cầu Sét**: Hiệu ứng tiêu thụ Quả cầu Mana biến mất, nhưng tăng mạnh 1 → 10% ATK kỹ năng Lôi tiễn với mỗi 1 Quả cầu sấm sét đang có. | **Hợp Nhất Lực**: Khi thi triển Lực Lượng Nguyên Tố, áp dụng buff Ngọn lửa băng cho bản thân trong vòng 7 giây. Ngọn lửa băng sẽ gây sát thương diện rộng cho kẻ thù xung quanh với sát thương bằng 115 → 250% DPS mỗi 2 giây. |
+ | | Hướng 1: **Ma Lực Tông Sư** | Hướng 2: **Nguyên Tố Sư** |
+ |---|---|---|
+ | Dòng 1 – kỹ năng nghề 4 | **Tụ Linh Cầu** (10 cấp): Khi một thợ săn thi triển skill, nhận được 1 quả cầu mana. Quả cầu mana duy trì trong 30 giây, và có thể sở hữu tối đa 5 Quả cầu. Khi thi triển kỹ năng, sử dụng 1 quả cầu mana để tăng ATK kỹ năng lên 14 → 50% | **Băng Hỏa Song Hành** (10 cấp): Khi tấn công thường, có 25% cơ hội để thi triển Băng Hỏa Song Hành để hoặc gây một cú đánh lửa đơn với sát thương bằng 180 → 450% DPS, hoặc đòn tấn công diện rộng băng với sát thương bằng 83 → 200% của DPS |
+ | Dòng 7 – lựa chọn A | **Quá Tải Ma Lực**: Khi thi triển Lôi Tiễn, có 55 → 100% tỉ lệ nhận thêm 1 → 4 Quả cầu Mana. Khi thi triển Kỹ năng tiêu thụ Quả cầu mana, tiêu thụ tối đa 2 Quả cầu mana, và có thể tăng sát thương kỹ năng | **Ma Phép Lực**: ATK kỹ năng của Băng Hỏa Song Hành +46 → 100% |
+ | Dòng 7 – lựa chọn B | **Lôi Cầu Hấp Thu**: Hiệu ứng tiêu thụ Quả cầu Mana biến mất, nhưng tăng 1 → 10% ATK kỹ năng Lôi tiễn với mỗi 1 Quả cầu Mana đang có. | **Hợp Nhất Lực**: Khi thi triển Băng Hỏa Song Hành, áp dụng buff Ngọn lửa băng cho bản thân trong vòng 7 giây. Ngọn lửa băng sẽ gây sát thương diện rộng cho kẻ thù xung quanh với sát thương bằng 115 → 250% DPS mỗi 2 giây. |
 
-  Dòng 2, 4, 6 (chung cho cả 2 hướng):
+ Dòng 2, 4, 6 (chung cho cả 2 hướng):
 
-  | Dòng | Nút | Điều kiện | Tác dụng |
-  |---|---|---|---|
-  | 2 | **Sét Đánh Chí Mạng** | chọn 1 trong 3 | Khi thi triển Lôi tiễn, thêm cho bản thân buff xác suất CRIT tăng 5,5 → 10% trong vòng 12 giây |
-  | 2 | **Cột Thu Lôi** | chọn 1 trong 3 | Thi triển Lôi tiễn tập trung vào mục tiêu đang bị tấn công. ATK kỹ năng tăng mạnh 3,7 → 10% |
-  | 2 | **Khiên Băng** | chọn 1 trong 3 | Khi thi triển Giáp Băng, tạo lớp bảo vệ bằng 11,5 → 25% HP tối đa của kẻ thi triển. Lớp bảo vệ này duy trì trong thời gian duy trì Giáp Băng |
-  | 4 | **Bão Tuyết Dữ Dội** | nghề 2: Đạo Trưởng | Khi thi triển Băng Phong Bão, với tỉ lệ 24 → 60% tấn công diện rộng thêm 3 lần |
-  | 4 | **Lời Nguyền Cao Cấp** | nghề 2: Tà Thuật Sư | ATK kỹ năng Thạch Nguyền tăng mạnh 12 → 30%. Thời gian duy trì hóa đá tăng 2 giây |
-  | 4 | **Cụm Sao Chổi** | nghề 2: Viêm Đế | Khi thi triển Hỏa Vũ Thiên Thạch, thêm 3 lần tấn công diện rộng với sát thương 110 → 200% của DPS. |
-  | 6 | **Thú Triệu Hồi Cao Cấp** | nghề 3: Triệu Linh Sư | ATK kỹ năng tái thi triển của Linh Thú Song Hành tăng 5,5 → 10% |
-  | 6 | **Bảo Vệ Bóng Tối** | nghề 3: Ma Hóa Sư | Khi học Hóa Thân Dạ Quỷ, sát thương phải nhận bình thường giảm 7 → 25% |
-  | 6 | **Bậc Thầy Khủng Bố** | nghề 3: Mộng Yểm Sư | Khi thi triển Mộng Yểm Kinh Hồn, ATK của người thi triển tăng mạnh 7 → 25% trong vòng 15 giây |
+ | Dòng | Nút | Điều kiện | Tác dụng |
+ |---|---|---|---|
+ | 2 | **Sét Đánh Chí Mạng** | chọn 1 trong 3 | Khi thi triển Lôi tiễn, thêm cho bản thân buff xác suất CRIT tăng 5,5 → 10% trong vòng 12 giây |
+ | 2 | **Cột Thu Lôi** | chọn 1 trong 3 | Thi triển Lôi tiễn tập trung vào mục tiêu đang bị tấn công. sát thương kỹ năng +3,7 → 10% |
+ | 2 | **Khiên Băng** | chọn 1 trong 3 | Khi thi triển Giáp Băng, tạo lớp bảo vệ bằng 11,5 → 25% HP tối đa của kẻ thi triển. Lớp bảo vệ này duy trì trong thời gian duy trì Giáp Băng |
+ | 4 | **Bão Tuyết Dữ Dội** | nghề 2: Đạo Trưởng | Khi thi triển Băng Phong Bão, với tỉ lệ 24 → 60% tấn công diện rộng thêm 3 lần |
+ | 4 | **Lời Nguyền Cao Cấp** | nghề 2: Tà Thuật Sư | sát thương kỹ năng Thạch Nguyền +12 → 30%. Thời gian duy trì hóa đá tăng 2 giây |
+ | 4 | **Cụm Sao Chổi** | nghề 2: Viêm Đế | Khi thi triển Hỏa Vũ Thiên Thạch, thêm 3 lần tấn công diện rộng với sát thương 110 → 200% của DPS. |
+ | 6 | **Linh Thú Thức Tỉnh** | nghề 3: Triệu Linh Sư | ATK kỹ năng tái thi triển của Linh Thú Song Hành tăng 5,5 → 10% |
+ | 6 | **Bảo Vệ Bóng Tối** | nghề 3: Ma Hóa Sư | Khi học Hóa Thân Dạ Quỷ, sát thương phải nhận bình thường giảm 7 → 25% |
+ | 6 | **Bậc Thầy Khủng Bố** | nghề 3: Mộng Yểm Sư | Khi thi triển Mộng Yểm Kinh Hồn, ATK của người thi triển tăng 7 → 25% trong vòng 15 giây |
 
-  **Hiệp sĩ**
+ **Hiệp sĩ**
 
-  | | Hướng 1: **Xạ Thủ Sao** | Hướng 2: **Linh mục cao cấp** |
-  |---|---|---|
-  | Dòng 1 – kỹ năng nghề 4 | **Dấu Hiệu Trừng Phạt** (10 cấp): Khi tấn công thường, có 16 → 25% xác suất nhận Dấu Hiệu Trừng Phạt. Dấu hiệu duy trì trong vòng 30 giây, và với mỗi Dấu hiệu trừng phạt ATK của bản thân tăng mạnh 2%. Có thể sở hữu tối đa 5 Dấu Hiệu Trừng Phạt | **Ân Sủng của Ánh Sáng** (hồi 30-22,5s, 10 cấp): Thêm cho quân đồng minh xung quanh lớp màn bảo vệ tương đương 6 → 15% HP tối đa của quân đồng minh. Lớp màn bảo vệ này kéo dài trong 5 → 7,5 giây |
-  | Dòng 7 – lựa chọn A | **Vụ Nổ Nova**: Khi đạt được 5 Dấu Ấn Trừng Phạt, kích hoạt Vụ Nổ Thánh, tấn công diện rộng kẻ thù xung quanh với sát thương bằng 920 → 2000% DPS. Tiêu hao 5 Dấu Ấn Trừng Phạt khi kích hoạt Vụ Nổ Thánh | **Ánh Sáng Lửa Thánh**: Khi thi triển Ân Sủng của Ánh Sáng, thêm Ánh sáng Thanh tẩy cho quân đồng minh xung quanh. Ánh sáng Thanh tẩy làm ATK của quân đồng minh tăng mạnh 5,5 → 10% trong vòng 10 giây. |
-  | Dòng 7 – lựa chọn B | **Trừng Phạt Dâng Trào**: Mỗi Dấu Ấn Trừng Phạt tăng thêm 2% ATK. Trong khi duy trì 5 Dấu Ấn Trừng Phạt, lượng sát thương CRIT tăng 13 → 40% | **Ánh Sáng của Sự Sống**: Khi thi triển Ân Sủng của Ánh Sáng, thêm Ánh sáng Tẩy tủy cho quân đồng minh xung quanh. Ánh sáng Tẩy tủy hồi HP của quân đồng minh mỗi 2%/s trong vòng 10 giây. |
+ | | Hướng 1: **Thẩm Phán** | Hướng 2: **Thánh Tế Sư** |
+ |---|---|---|
+ | Dòng 1 – kỹ năng nghề 4 | **Ấn Trừng Phạt** (10 cấp): Khi tấn công thường, có 16 → 25% xác suất nhận Ấn Trừng Phạt. Ấn duy trì trong vòng 30 giây, và với mỗi Ấn Trừng Phạt ATK của bản thân tăng 2%. Có thể sở hữu tối đa 5 Ấn Trừng Phạt | **Thánh Quang Hộ Thể** (hồi 30-22,5s, 10 cấp): Thêm cho đồng đội xung quanh lớp màn bảo vệ tương đương 6 → 15% HP tối đa của đồng đội. Lớp màn bảo vệ này kéo dài trong 5 → 7,5 giây |
+ | Dòng 7 – lựa chọn A | **Thánh Quang Bộc Phá**: Khi đạt được 5 Ấn Trừng Phạt, kích hoạt Thánh Quang Bộc Phá, tấn công diện rộng kẻ thù xung quanh với sát thương bằng 920 → 2000% DPS. Tiêu hao 5 Ấn Trừng Phạt khi kích hoạt Thánh Quang Bộc Phá | **Ánh Sáng Lửa Thánh**: Khi thi triển Thánh Quang Hộ Thể, thêm Ánh sáng Thanh tẩy cho đồng đội xung quanh. Ánh sáng Thanh tẩy làm ATK của đồng đội tăng 5,5 → 10% trong vòng 10 giây. |
+ | Dòng 7 – lựa chọn B | **Trừng Phạt Dâng Trào**: Mỗi Ấn Trừng Phạt tăng thêm 2% ATK. Trong khi duy trì 5 Ấn Trừng Phạt, sát thương chí mạng tăng 13 → 40% | **Ánh Sáng của Sự Sống**: Khi thi triển Thánh Quang Hộ Thể, thêm Ánh sáng Tẩy tủy cho đồng đội xung quanh. Ánh sáng Tẩy tủy hồi HP của đồng đội mỗi 2%/s trong vòng 10 giây. |
 
-  Dòng 2, 4, 6 (chung cho cả 2 hướng):
+ Dòng 2, 4, 6 (chung cho cả 2 hướng):
 
-  | Dòng | Nút | Điều kiện | Tác dụng |
-  |---|---|---|---|
-  | 2 | **Ánh Sáng Trừng Phạt** | chọn 1 trong 3 | ATK kỹ năng Ánh Sáng Thần tăng mạnh 12 → 30%. Trường hợp học kỹ năng Dấu Hiệu Trừng Phạt, khi thi triển Ánh Sáng Thần sẽ tạo ra Dấu Hiệu Trừng Phạt x2 |
-  | 2 | **Ánh Sáng Chói Lóa** | chọn 1 trong 3 | Khi thi triển Ánh Sáng Thần, áp dụng hiệu ứng làm lóa mắt kẻ địch, trong vòng 3 giây tỉ lệ trúng đòn tấn công thường giảm 23 → 50% |
-  | 2 | **Rào Cản Thánh** | chọn 1 trong 3 | Trong khi duy trì Lá Chắn, tấn công kẻ thù xung quanh với sát thương bằng 66 → 120% của DPS mỗi 1 giây. |
-  | 4 | **Thoát khỏi nguy cơ** | nghề 2: Thánh Kỵ Sĩ | Trong khi duy trì Thánh Ân, sát thương phải nhận của người thi triển giảm 16 → 25% |
-  | 4 | **Kẻ Sát Quái** | nghề 2: Ngân Giáp Vệ | Khi học Ngân Nhận, sát thương gây cho quái tăng 11 → 20%, sát thương lên quá quỷ và xác sống tăng 14 → 50% |
-  | 4 | **Ngọn Lửa Đen** | nghề 2: Hắc Hiệp Sĩ | Khi học Hắc Nhận, ATK kỹ năng Ánh Sáng Thần tăng mạnh 14 → 50%. Thời gian duy trì hiệu ứng tăng sát thương phải nhận tăng 4 giây. |
-  | 6 | **Tư thế sắt đá** | nghề 3: Hộ Vệ | Khi thi triển Kết Giới Hộ Thân, thêm Tư thế sắt đá cho người thi triển. Tư thế sắt đá làm giảm 12 → 30% sát thương phải nhận, và khiêu khích kẻ thù xung quanh mỗi 3 giây. Tư thế sắt đá duy trì trong thời gian duy trì Kết Giới Hộ Thân của người thi triển. |
-  | 6 | **Nắm Đấm Cuồng Nộ** | nghề 3: Thần Phạt | Trong số hiệu ứng kỹ năng của Thiên Thủ Phán Xét, ATK kỹ năng của tấn công bỏ qua Phòng thủ và né tránh tăng mạnh 55 → 100% |
-  | 6 | **Kẻ Đoạt Hồn** | nghề 3: Hành Hình | Trong số hiệu ứng Phán Quyết Bóng Tối, ATK kỹ năng của tấn công bỏ qua né tránh và phòng thủ tăng mạnh 23 → 50% |
+ | Dòng | Nút | Điều kiện | Tác dụng |
+ |---|---|---|---|
+ | 2 | **Ánh Sáng Trừng Phạt** | chọn 1 trong 3 | sát thương kỹ năng Ánh Sáng Thần +12 → 30%. Trường hợp học kỹ năng Ấn Trừng Phạt, khi thi triển Ánh Sáng Thần sẽ tạo ra Ấn Trừng Phạt x2 |
+ | 2 | **Ánh Sáng Chói Lóa** | chọn 1 trong 3 | Khi thi triển Ánh Sáng Thần, áp dụng hiệu ứng làm lóa mắt kẻ địch, trong vòng 3 giây tỉ lệ trúng đòn tấn công thường giảm 23 → 50% |
+ | 2 | **Rào Cản Thánh** | chọn 1 trong 3 | Trong khi duy trì Lá Chắn, tấn công kẻ thù xung quanh với sát thương bằng 66 → 120% của DPS mỗi 1 giây. |
+ | 4 | **Thoát khỏi nguy cơ** | nghề 2: Thánh Kỵ Sĩ | Trong khi duy trì Thánh Ân, sát thương phải nhận của người thi triển giảm 16 → 25% |
+ | 4 | **Diệt Ma** | nghề 2: Ngân Giáp Vệ | Khi học Ngân Nhận, sát thương gây cho quái tăng 11 → 20%, sát thương lên Ác quỷ và Xác sống tăng 14 → 50% |
+ | 4 | **Ngọn Lửa Đen** | nghề 2: Hắc Hiệp Sĩ | Khi học Hắc Nhận, sát thương kỹ năng Ánh Sáng Thần +14 → 50%. Thời gian duy trì hiệu ứng tăng sát thương phải nhận tăng 4 giây. |
+ | 6 | **Tư thế sắt đá** | nghề 3: Hộ Vệ | Khi thi triển Kết Giới Hộ Thân, thêm Tư thế sắt đá cho người thi triển. Tư thế sắt đá làm giảm 12 → 30% sát thương phải nhận, và khiêu khích kẻ thù xung quanh mỗi 3 giây. Tư thế sắt đá duy trì trong thời gian duy trì Kết Giới Hộ Thân của người thi triển. |
+ | 6 | **Nắm Đấm Cuồng Nộ** | nghề 3: Thần Phạt | Trong số hiệu ứng kỹ năng của Thiên Thủ Phán Xét, sát thương kỹ năng tấn công bỏ qua Phòng thủ và né tránh +55 → 100% |
+ | 6 | **Kẻ Đoạt Hồn** | nghề 3: Hành Hình | Trong số hiệu ứng Phán Quyết Bóng Tối, sát thương kỹ năng tấn công bỏ qua né tránh và phòng thủ +23 → 50% |
 
-  **Sát thủ**
+ **Sát thủ**
 
-  | | Hướng 1: **Chúa tể** | Hướng 2: **Sứ giả Tử thần** |
-  |---|---|---|
-  | Dòng 1 – kỹ năng nghề 4 | **Tốc Kích Tối Đa** (10 cấp): Khi tấn công thường, có 25% tỉ lệ thi triển 5 đòn tấn công diện rộng với sát thương bằng 35 → 80% DPS. Tốc Kích Tối Đa bỏ qua DEF của kẻ địch | **Mistilteinn** (hồi 20 → 15 giây, 10 cấp): Thi triển đòn tấn công diện rộng với sát thương bằng 700 → 2500% DPS. Tạo ra một vùng đất nguyền rủa trong 7 giây, gây hiệu ứng trạng thái làm tăng 6 → 15% sát thương CRIT phải nhận cho kẻ địch trong phạm vi |
-  | Dòng 7 – lựa chọn A | **Cuồng Kích**: ATK kỹ năng Tốc Kích Tối Đa tăng mạnh 16 → 70% | **Kẻ Nuốt Lời Nguyền**: Khi thi triển Mistilteinn, ATK của người thi triển tăng mạnh 6,5 → 20% trong vòng 7 giây, sát thương phải nhận giảm 5,5 → 10% |
-  | Dòng 7 – lựa chọn B | **Hắc Kích**: Có thể thi triển Hắc Kích. Bỏ qua DEF của kẻ địch, tấn công diện rộng 5 lần với sát thương bằng 240 → 600% DPS. [không thể thi triển trong 10 giây sau khi thi triển | **Vùng Chết Chóc**: Trong thời gian duy trì của Mistilteinn, cứ mỗi 1 giây sẽ tấn công diện rộng với sát thương bằng 125 → 350% DPS |
+ | | Hướng 1: **Chúa tể** | Hướng 2: **Tử Thần Sứ** |
+ |---|---|---|
+ | Dòng 1 – kỹ năng nghề 4 | **Ảnh Tốc Liên Trảm** (10 cấp): Khi tấn công thường, có 25% tỉ lệ thi triển 5 đòn tấn công diện rộng với sát thương bằng 35 → 80% DPS. Ảnh Tốc Liên Trảm bỏ qua DEF của kẻ địch | **Huyết Chú Thương** (hồi 20 → 15 giây, 10 cấp): Thi triển đòn tấn công diện rộng với sát thương bằng 700 → 2500% DPS. Tạo ra một vùng đất nguyền rủa trong 7 giây, gây hiệu ứng trạng thái làm tăng 6 → 15% sát thương CRIT phải nhận cho kẻ địch trong phạm vi |
+ | Dòng 7 – lựa chọn A | **Cuồng Kích**: sát thương kỹ năng Ảnh Tốc Liên Trảm +16 → 70% | **Hấp Chú**: Khi thi triển Huyết Chú Thương, ATK của người thi triển tăng 6,5 → 20% trong vòng 7 giây, sát thương phải nhận giảm 5,5 → 10% |
+ | Dòng 7 – lựa chọn B | **Hắc Kích**: Có thể thi triển Hắc Kích. Bỏ qua DEF của kẻ địch, tấn công diện rộng 5 lần với sát thương bằng 240 → 600% DPS. [không thể thi triển trong 10 giây sau khi thi triển | **Tử Địa**: Trong thời gian duy trì của Huyết Chú Thương, cứ mỗi 1 giây sẽ tấn công diện rộng với sát thương bằng 125 → 350% DPS |
 
-  Dòng 2, 4, 6 (chung cho cả 2 hướng):
+ Dòng 2, 4, 6 (chung cho cả 2 hướng):
 
-  | Dòng | Nút | Điều kiện | Tác dụng |
-  |---|---|---|---|
-  | 2 | **Trảm Lực** | chọn 1 trong 3 | ATK kỹ năng Chém Vòng Cung tăng mạnh 6,5 → 20% |
-  | 2 | **Lực Xoáy** | chọn 1 trong 3 | Khi thi triển Chém Vòng Cung, sát thương nhận vào của người thi triển giảm 1 → 10% trong 3 giây |
-  | 2 | **Duy Trì Tập Trung** | chọn 1 trong 3 | Thời gian duy trì Tập Trung tăng 1 → 10 giây |
-  | 4 | **Xung Kích Kỵ Binh** | nghề 2: Thiết Kỵ | Khi áp dụng Chiến Mã Xung Phong, ATK tăng mạnh 6,5 → 20% |
-  | 4 | **Giáp Bóng Đêm** | nghề 2: Ảnh Thương Khách | ATK kỹ năng Ảnh Tập tăng mạnh 6,5 → 20%, và khi thi triển Ảnh Tập sát thương phải nhận của người thi triển giảm 11 → 20% trong 8 giây |
-  | 4 | **Xoay Tốc Độ** | nghề 2: Thương Thánh | Chu kỳ tấn công Toàn Phong Thương giảm 0,02 → 0,2 giây, nhưng đổi lại thời gian không thể thi triển được đổi thành 3 giây |
-  | 6 | **Khiên Hắc Ám** | nghề 3: Phá Trận Thương | Tạo màn chắn bằng 3,7 → 10% HP tối đa của người thi triển cho mỗi kẻ địch nằm trong phạm vi kỹ năng Xuyên Tâm Thương. (Cộng dồn tối đa 3) Màn chắn duy trì trong 5 giây. |
-  | 6 | **Kết Liễu** | nghề 3: Vong Linh Thương | Ám Hồn Thương áp dụng lượng sát thương gấp 2 lần cho kẻ địch có HP bằng hoặc dưới 14 → 50% |
-  | 6 | **Ngọn Lửa Tối Đa** | nghề 3: Long Kỵ | ATK kỹ năng Long Viêm tăng mạnh 14 → 50% |
+ | Dòng | Nút | Điều kiện | Tác dụng |
+ |---|---|---|---|
+ | 2 | **Trảm Lực** | chọn 1 trong 3 | sát thương kỹ năng Chém Vòng Cung +6,5 → 20% |
+ | 2 | **Lực Xoáy** | chọn 1 trong 3 | Khi thi triển Chém Vòng Cung, sát thương nhận vào của người thi triển giảm 1 → 10% trong 3 giây |
+ | 2 | **Duy Trì Tập Trung** | chọn 1 trong 3 | Thời gian duy trì Tập Trung tăng 1 → 10 giây |
+ | 4 | **Thiết Kỵ Xung Phong** | nghề 2: Thiết Kỵ | Khi áp dụng Chiến Mã Xung Phong, ATK tăng 6,5 → 20% |
+ | 4 | **Giáp Bóng Đêm** | nghề 2: Ảnh Thương Khách | sát thương kỹ năng Ảnh Tập +6,5 → 20%, và khi thi triển Ảnh Tập sát thương phải nhận của người thi triển giảm 11 → 20% trong 8 giây |
+ | 4 | **Toàn Phong Tốc Xoáy** | nghề 2: Thương Thánh | Chu kỳ tấn công Toàn Phong Thương giảm 0,02 → 0,2 giây, nhưng đổi lại thời gian không thể thi triển được đổi thành 3 giây |
+ | 6 | **Khiên Hắc Ám** | nghề 3: Phá Trận Thương | Tạo màn chắn bằng 3,7 → 10% HP tối đa của người thi triển cho mỗi kẻ địch nằm trong phạm vi kỹ năng Xuyên Tâm Thương. (Cộng dồn tối đa 3) Màn chắn duy trì trong 5 giây. |
+ | 6 | **Kết Liễu** | nghề 3: Vong Linh Thương | Ám Hồn Thương áp dụng lượng sát thương gấp 2 lần cho kẻ địch có HP bằng hoặc dưới 14 → 50% |
+ | 6 | **Ngọn Lửa Tối Đa** | nghề 3: Long Kỵ | sát thương kỹ năng Long Viêm +14 → 50% |
 - **Bí Pháp** (`BP`, `BPG`): cây điểm riêng. Reset hoàn 100%.
 - **Quan hệ:** đạt 500 điểm thì thành bạn. Mỗi người bạn cùng bãi cho +5% công, tối đa 3 người.
 - **Danh hiệu** (`TTL`, `TTLQ`): đến từ kỷ lục, bảng vinh danh và sự kiện.
@@ -224,6 +224,17 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Núi Lửa ở phải, cấp 67–100.
 
   Chỉ số quái từng khu nằm ở `ZONES`.
+- **Nhóm quái:** mỗi khu săn là một nhóm. Đây là thay đổi so với game cũ (game cũ có Slime, Hoa ăn thịt, Sâu đầm lầy, Hồn ma, Bọ lửa, Golem dung nham).
+
+  | Khu | Nhóm | Quái thường |
+  |---|---|---|
+  | Rừng Sương | 🐺 Thú nhân | Sói Nhân, Trư Nhân |
+  | Đầm Lầy | 💀 Xác sống | Thây Ma Đầm Lầy, Bóng Ma |
+  | Núi Lửa | 😈 Ác quỷ | Quỷ Lửa, Quỷ Dung Nham |
+
+  - Tinh anh, Thủ lĩnh, Biến dị Xanh/Đỏ thuộc cùng nhóm với quái gốc. Ngục Sâu có lẫn cả 3 nhóm.
+  - **Ngoài nhóm:** boss (Kẻ Giữ Cửa, boss tuần, Chúa Ngục) và quái sự kiện theo mùa. Các hiệu ứng "+% sát thương lên nhóm" không áp dụng lên chúng.
+  - Nhóm dùng cho: kỹ năng Diệt Ma (Hiệp sĩ nghề 4), dòng phụ trang bị theo nhóm, Sổ tay quái vật chia theo nhóm.
 - **Loại quái** (`MT`): Thường, Tinh anh và Thủ lĩnh. So với quái thường, Tinh anh có máu ×10, Thủ lĩnh máu ×100.
 - **Bậc thế giới:** đến bậc 50. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
 - **Ngày đêm** (`DAYL`): ban đêm quái ×1,2 và rơi đồ ×1,3.
@@ -264,6 +275,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`.
 - **Chế tạo:** theo bậc, công thức tăng theo bậc (`RC`, `RCT`). Mỗi bậc chế được 2 loại thường và 1 loại hiếm.
 - **Chất lượng và dòng phụ** (`QL`, `SUBW/SUBR/SUBK`, `NSUB`): dòng phụ theo từng ô. Có khóa dòng và roll giá trị bằng đá quý. Có "Đổi 1 dòng".
+  - **Dòng phụ mới theo nhóm quái:** +30% → 45% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Chỉ có trên trang bị **bậc 5**. Giá trị roll trong khoảng 30–45% như các dòng phụ khác.
 - **Cường hóa:** đến +20, chỉ tốn đá cường hóa.
 - **Cường hóa Thần:** 5 cấp, tốn Đá Thần (`THN`, `THG`…).
 - **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
