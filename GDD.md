@@ -56,6 +56,25 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | Sát thủ | Ảnh Thương Khách – **Ảnh Tập** | hồi 15 → 10,9 giây | 1050% → 2500% DPS, bỏ qua né tránh, choáng 2,5 giây. |
   | Sát thủ | Thương Thánh – **Toàn Phong Thương** | nội tại | 25% tỉ lệ xoay 2 giây, mỗi 0,4 giây gây 22% → 80% DPS cả vùng, bỏ qua DEF. Chờ 2 giây giữa 2 lần. |
 - **Nghề 3** (`J3`): 15 nhánh. Mở bằng Ấn Ký và Cổ Thư.
+  Mỗi nhánh có 1 kỹ năng riêng. Số ghi dạng cấp thấp nhất → cấp cao nhất. Bảng dưới là **bản mới** (đổi theo bộ kỹ năng mới); số liệu dạng bảng ở `solieu-moi.js`.
+
+  | Nghề gốc | Nhánh – Kỹ năng | Loại | Tác dụng |
+  |---|---|---|---|
+  | Chiến binh | Chiến Tướng – **Hiệu Lệnh Xung Trận** | hồi 20 → 15 giây | Đồng đội ở gần +13,4% → 25% ATK trong 10 giây, không cộng dồn. |
+  | Chiến binh | Kiếm Khí Sư – **Kiếm Khí Phi Không** | nội tại | Đòn thường thành đánh xa, 15,2% → 50% tỉ lệ bỏ qua DEF và né tránh. |
+  | Chiến binh | Cuồng Phong – **Lốc Xoáy Thép** | hồi 20 → 15 giây | Trong 3 giây, cứ 0,25 giây gây 134% → 250% DPS lên quái xung quanh, bỏ qua DEF. Sát thương nhận khi thi triển giảm 40%. |
+  | Cung thủ | Du Ca – **Khúc Ca An Bình** | nội tại | Mỗi 5 giây, đồng đội ở gần hồi 1,65% → 6% HP, No đủ và Tâm trạng, không cộng dồn. |
+  | Cung thủ | Độc Xạ – **Bình Độc Khói Mù** | hồi 20 → 15 giây | Trong 7 giây, cứ 0,5 giây gây 84% → 200% DPS diện rộng, bỏ qua né tránh và DEF. Quái trúng −10,5% → 25% né tránh và ATK, không cộng dồn. |
+  | Cung thủ | Huyền Xạ – **Huyền Tiễn** | nội tại | ATK +15,2% → 50%. Đòn thường và liên đòn có 15,2% → 50% tỉ lệ bỏ qua né tránh và DEF. |
+  | Pháp sư | Triệu Linh Sư – **Linh Thú Song Hành** | nội tại | Linh thú lặp lại Lôi tiễn và kỹ năng nghề 2 của chủ với 100% xác suất, gây 36,5% → 80% sát thương gốc. |
+  | Pháp sư | Ma Hóa Sư – **Hóa Thân Dạ Quỷ** | nội tại | Đòn thường thành cận chiến, thời gian duy trì của Giáp băng ×2, quái xung quanh −13,4% → 25% ATK. |
+  | Pháp sư | Mộng Yểm Sư – **Mộng Yểm Kinh Hồn** | hồi 20 → 15 giây | 315% → 750% ATK lên quái quanh mục tiêu; quái trúng hoảng loạn (bỏ chạy, không đánh) 1,1 → 4 giây. |
+  | Hiệp sĩ | Hộ Vệ – **Kết Giới Hộ Thân** | hồi 20 → 15 giây | Trong 10 giây, đồng đội ở gần nhận ít hơn 13,4% → 25% sát thương, không cộng dồn. |
+  | Hiệp sĩ | Thần Phạt – **Thiên Thủ Phán Xét** | nội tại | Mỗi 2 giây đánh quái xung quanh bằng 2,5 lần DPS, 12,3% → 50% tỉ lệ bỏ qua DEF và né tránh. |
+  | Hiệp sĩ | Hành Hình – **Phán Quyết Bóng Tối** | hồi 30 → 22,5 giây | Trong 10 giây: nhận ít hơn 25% sát thương, ATK +42% → 100%, mỗi giây có 20,5% → 35% tỉ lệ đánh 400% ATK bỏ qua DEF và né tránh. |
+  | Sát thủ | Phá Trận Thương – **Xuyên Tâm Thương** | hồi 15 → 10,9 giây | 940% → 2100% DPS diện rộng; mỗi quái trúng làm giảm 4,2% → 10% sát thương phải nhận (tối đa 3 lần, kéo dài 10 giây). |
+  | Sát thủ | Vong Linh Thương – **Ám Hồn Thương** | hồi 15 → 10,9 giây | 970% → 3000% DPS, bỏ qua né tránh, quái hoảng loạn 1,1 → 4 giây. |
+  | Sát thủ | Long Kỵ – **Long Viêm** | hồi 20 → 15 giây | Trong 2 giây, cứ 0,4 giây gây 207% → 700% DPS diện rộng; lúc phun lửa không bị ngắt. |
 - **Kỹ năng:** học ở Học viện, có tự học. Mỗi nghề có 3 kỹ năng:
   - **Kỹ năng 1:** chủ động, 10 cấp.
   - **Kỹ năng 2:** chủ động, 5 cấp.

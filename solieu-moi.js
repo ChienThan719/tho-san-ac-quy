@@ -54,3 +54,26 @@ const SK2={
   {huong:'Thiết Kỵ',n:'Chiến Mã Xung Phong',loai:'nội tại',giamSTNhan:[0.084,0.20],chemVongCungDonThem:[0.252,0.60]},
   {huong:'Ảnh Thương Khách',n:'Ảnh Tập',loai:'chủ động',cd:[15,10.9],dps:[10.5,25],boQuaNe:true,choang:2.5},
   {huong:'Thương Thánh',n:'Toàn Phong Thương',loai:'nội tại',tiLe:0.25,tgXoay:2,nhip:0.4,vung:true,dpsMoiNhip:[0.22,0.80],boQuaDEF:true,cho:2}]};
+
+// Kỹ năng nghề 3: 15 nhánh (thay mô tả J3 cũ). "gần" = đồng đội ở gần; khongCongDon = nhiều người cùng dùng không cộng dồn.
+const SK3={
+ war:[
+  {nhanh:'Chiến Tướng',n:'Hiệu Lệnh Xung Trận',loai:'chủ động',cd:[20,15],tg:10,atkDongDoi:[0.134,0.25],khongCongDon:true},
+  {nhanh:'Kiếm Khí Sư',n:'Kiếm Khí Phi Không',loai:'nội tại',danhXa:true,tiLeBoQuaDEFvaNe:[0.152,0.50]},
+  {nhanh:'Cuồng Phong',n:'Lốc Xoáy Thép',loai:'chủ động',cd:[20,15],tg:3,nhip:0.25,vung:true,dpsMoiNhip:[1.34,2.5],boQuaDEF:true,giamSTNhan:0.4}],
+ arc:[
+  {nhanh:'Du Ca',n:'Khúc Ca An Bình',loai:'nội tại',nhip:5,hoiHPNoDuTamTrang:[0.0165,0.06],khongCongDon:true},
+  {nhanh:'Độc Xạ',n:'Bình Độc Khói Mù',loai:'chủ động',cd:[20,15],tg:7,nhip:0.5,vung:true,dpsMoiNhip:[0.84,2],boQuaNe:true,boQuaDEF:true,giamNeVaAtkQuai:[0.105,0.25],khongCongDon:true},
+  {nhanh:'Huyền Xạ',n:'Huyền Tiễn',loai:'nội tại',atk:[0.152,0.50],tiLeBoQuaNeVaDEF:[0.152,0.50]}],
+ mag:[
+  {nhanh:'Triệu Linh Sư',n:'Linh Thú Song Hành',loai:'nội tại',lapLai:['Lôi tiễn','kỹ năng nghề 2'],tiLe:1,stGoc:[0.365,0.80]},
+  {nhanh:'Ma Hóa Sư',n:'Hóa Thân Dạ Quỷ',loai:'nội tại',canChien:true,giapBangTgX:2,giamAtkQuaiQuanh:[0.134,0.25]},
+  {nhanh:'Mộng Yểm Sư',n:'Mộng Yểm Kinh Hồn',loai:'chủ động',cd:[20,15],vung:true,atk:[3.15,7.5],hoangLoan:[1.1,4]}],
+ kni:[
+  {nhanh:'Hộ Vệ',n:'Kết Giới Hộ Thân',loai:'chủ động',cd:[20,15],tg:10,giamSTNhanDongDoi:[0.134,0.25],khongCongDon:true},
+  {nhanh:'Thần Phạt',n:'Thiên Thủ Phán Xét',loai:'nội tại',nhip:2,vung:true,dpsX:2.5,tiLeBoQuaDEFvaNe:[0.123,0.50]},
+  {nhanh:'Hành Hình',n:'Phán Quyết Bóng Tối',loai:'chủ động',cd:[30,22.5],tg:10,giamSTNhan:0.25,atk:[0.42,1],tiLeMoiGiay:[0.205,0.35],atkDonThem:4,boQuaDEFvaNe:true}],
+ ass:[
+  {nhanh:'Phá Trận Thương',n:'Xuyên Tâm Thương',loai:'chủ động',cd:[15,10.9],vung:true,dps:[9.4,21],giamSTNhanMoiQuai:[0.042,0.10],toiDa:3,tg:10},
+  {nhanh:'Vong Linh Thương',n:'Ám Hồn Thương',loai:'chủ động',cd:[15,10.9],dps:[9.7,30],boQuaNe:true,hoangLoan:[1.1,4]},
+  {nhanh:'Long Kỵ',n:'Long Viêm',loai:'chủ động',cd:[20,15],tg:2,nhip:0.4,vung:true,dpsMoiNhip:[2.07,7],khongBiNgat:true}]};
