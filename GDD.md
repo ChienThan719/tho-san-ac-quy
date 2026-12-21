@@ -263,6 +263,25 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Quán ăn, Quán rượu, Nhà trọ, Điện thờ;
   - Shop trang bị, Tiệm thuốc, Chợ, Lò rèn;
   - Thánh đàn, Học viện, Bảng tin làng.
+- **Công trình dịch vụ bán theo bậc.** Đây là thay đổi so với game cũ. Có 6 bậc hàng, từ bậc 0 đến bậc 5, ứng với thế giới W0 đến W5. Muốn bán hàng bậc n thì công trình phải đạt **cấp n**. Ban đầu mọi công trình ở cấp 0. Giá chung cho mọi bậc: **90 / 270 / 810 / 2.430 / 7.290 / 21.870 vàng** (bậc 0 → 5, mỗi bậc ×3).
+  - **Quán ăn / Quán rượu / Nhà trọ** bán đồ hồi No đủ / Tâm trạng / Thể lực. Hiệu quả hồi trong 10 giây.
+    - Nguyên liệu để làm đồ lấy từ đồ rơi của quái cùng bậc.
+  - **Điện thờ** bán đồ hồi HP trong 10 giây.
+  - **Thánh đàn** hồi sinh thợ săn đã chết.
+  - **Tiệm thuốc** bán 5 loại thuốc. Mỗi loại, mỗi thợ săn mang tối đa **5 chai** trong túi.
+
+  | Bậc | 0 | 1 | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|---|---|
+  | Giá (vàng) | 90 | 270 | 810 | 2.430 | 7.290 | 21.870 |
+  | Quán ăn / Quán rượu / Nhà trọ: hồi No đủ / Tâm trạng / Thể lực trong 10 giây | 140 | 448 | 1.433 | 4.587 | 14.680 | 46.976 |
+  | Điện thờ: hồi HP trong 10 giây | 9.216 | 23.040 | 57.600 | 144.000 | 360.000 | 9.000.000 |
+  | Thánh đàn: hồi sinh với % HP | 20% | 22% | 24% | 26% | 28% | 30% |
+  | Thánh đàn: thời gian hồi sinh | 30 giây | 27 giây | 24 giây | 21 giây | 18 giây | 15 giây |
+  | Thuốc hồi máu: hồi HP (dùng lại sau 20 giây) | 4.000 | 12.000 | 32.000 | 77.800 | 163.300 | 294.000 |
+  | Thuốc tốc độ: tốc đánh và tốc chạy ×, trong 15 giây (dùng lại sau 60 giây) | ×1,1 | ×1,15 | ×1,2 | ×1,25 | ×1,3 | ×1,35 |
+  | Thuốc sức mạnh: ATK +, trong 15 giây (dùng lại sau 60 giây) | 10% | 15% | 20% | 25% | 30% | 35% |
+  | Thuốc phòng ngự: DEF +, trong 15 giây (dùng lại sau 60 giây) | 10% | 15% | 20% | 25% | 30% | 35% |
+  | Thuốc may mắn: +100% nguyên liệu nhặt được, trong (dùng lại sau 300 giây) | 60 giây | 90 giây | 120 giây | 150 giây | 180 giây | 210 giây |
 - **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. Thợ săn trả tiền dịch vụ, thị trấn thu thuế. Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
 - **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
 - **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.

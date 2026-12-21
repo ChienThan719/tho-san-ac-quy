@@ -1150,3 +1150,21 @@ const ZNHOM=[ // theo thứ tự khu: Rừng Sương, Đầm Lầy, Núi Lửa
 // Dòng phụ mới: +% sát thương lên 1 nhóm quái. Mọi ô trang bị, từ bậc 1.
 // Khoảng roll = bac5 × hệ số theo bậc (0,5 + 0,1 × bậc, tối đa 1).
 const SUBNHOM={nhom:['thu','xac','quy'],tuBac:1,oTrangBi:'mọi ô',bac5:[0.30,0.45],heSo:{1:0.6,2:0.7,3:0.8,4:0.9,5:1,6:1}};
+
+// Công trình dịch vụ bán theo bậc 0–5 (ứng với thế giới W0–W5). Công trình phải đạt cấp n mới bán bậc n (ban đầu cấp 0).
+// Mảng 6 phần tử = bậc 0 → 5.
+const DVGIA=[90,270,810,2430,7290,21870]; // vàng, chung cho mọi món
+const DV={
+ food:  {cong:'Quán ăn',  hoi:'sat', luong:[140,448,1433,4587,14680,46976], tg:10, nguyenLieu:'đồ rơi của quái cùng bậc'},
+ tavern:{cong:'Quán rượu',hoi:'mood',luong:[140,448,1433,4587,14680,46976], tg:10, nguyenLieu:'đồ rơi của quái cùng bậc'},
+ inn:   {cong:'Nhà trọ',  hoi:'sta', luong:[140,448,1433,4587,14680,46976], tg:10, nguyenLieu:'đồ rơi của quái cùng bậc'},
+ temple:{cong:'Điện thờ', hoi:'hp',  luong:[9216,23040,57600,144000,360000,9000000], tg:10},
+ altar: {cong:'Thánh đàn',hoiSinhHP:[0.20,0.22,0.24,0.26,0.28,0.30], tgHoiSinh:[30,27,24,21,18,15]}};
+// Tiệm thuốc: mỗi loại tối đa 5 chai trong túi mỗi thợ săn. cd = thời gian chờ dùng lại (giây).
+const THUOC={
+ mau:    {n:'Thuốc hồi máu', hp:[4000,12000,32000,77800,163300,294000], cd:20},
+ tocDo:  {n:'Thuốc tốc độ',  tocDanhVaChayX:[1.1,1.15,1.2,1.25,1.3,1.35], tg:15, cd:60},
+ sucManh:{n:'Thuốc sức mạnh',atk:[0.10,0.15,0.20,0.25,0.30,0.35], tg:15, cd:60},
+ phongNgu:{n:'Thuốc phòng ngự',def:[0.10,0.15,0.20,0.25,0.30,0.35], tg:15, cd:60},
+ mayMan: {n:'Thuốc may mắn', nguyenLieuX:2, tg:[60,90,120,150,180,210], cd:300},
+ toiDaMoiLoai:5};
