@@ -55,7 +55,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | Sát thủ | Thiết Kỵ – **Chiến Mã Xung Phong** | nội tại | Cưỡi ngựa, sát thương nhận −8,4% → −20%. Chém vòng cung đánh thêm 1 đòn gây 25,2% → 60% sát thương của đòn gốc. |
   | Sát thủ | Ảnh Thương Khách – **Ảnh Tập** | hồi 15 → 10,9 giây | 1050% → 2500% DPS, bỏ qua né tránh, choáng 2,5 giây. |
   | Sát thủ | Thương Thánh – **Toàn Phong Thương** | nội tại | 25% tỉ lệ xoay 2 giây, mỗi 0,4 giây gây 22% → 80% DPS cả vùng, bỏ qua DEF. Chờ 2 giây giữa 2 lần. |
-- **Nghề 3** (`J3`): 15 nhánh. Mở bằng Ấn Ký và Cổ Thư.
+- **Nghề 3** (`J3`): 15 nhánh. **Mở bằng Đá Thức Tỉnh, nâng cấp bằng Cổ Thư** (xem "Vật phẩm nâng cấp mới" ở mục 5).
   Mỗi nhánh có 1 kỹ năng riêng. Số ghi dạng cấp thấp nhất → cấp cao nhất. Bảng dưới là **bản mới** (đổi theo bộ kỹ năng mới); số liệu dạng bảng ở `solieu-moi.js`.
 
   | Nghề gốc | Nhánh – Kỹ năng | Loại | Tác dụng |
@@ -344,13 +344,16 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     | 4 | ×0,9 | 27% → 40,5% |
     | 5 | ×1 | 30% → 45% |
     | 6 (vũ khí) | ×1 | 30% → 45% |
-- **Cường hóa:** đến +20, chỉ tốn đá cường hóa.
+- **Cường hóa:** đến +20, tốn đá cường hóa **và vàng** (vàng chảy về thị trấn; lượng vàng mỗi cấp: **chưa chốt**). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá).
 - **Cường hóa Thần:** 5 cấp, tốn Đá Thần (`THN`, `THG`…).
 - **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
 - **Vật phẩm nâng cấp mới:**
   - **Tinh thể cường hóa:** dùng cùng Đá Thần để Cường hóa Thần.
   - **Ấn Ký:** dùng để mở và tăng cấp nghề 2.
-  - **Cổ Thư:** dùng để nâng nghề 3.
+  - **Đá Thức Tỉnh:** dùng để mở nghề 3.
+  - **Cổ Thư:** dùng để nâng cấp nghề 3.
+  - Đá Thức Tỉnh và Cổ Thư **chia theo nghề gốc** (5 loại mỗi thứ: Chiến binh, Cung thủ, Pháp sư, Hiệp sĩ, Sát thủ); loại của nghề nào chỉ dùng cho nghề đó.
+  - **Cổ Thư Toàn Năng:** dùng thay Cổ Thư của bất kỳ nghề nào.
 - **Tiềm ẩn và Nghi thức** (`RITE`): Nước Mắt Hư Không, Đá Hy Vọng, thuộc tính bộ (`SETS`).
 - **Vũ khí bậc 6:** cần 4 Lõi Boss. Có 20 dòng độc nhất, kèm Sổ tay vũ khí.
 - **Kho:** lọc, sắp xếp, khóa đồ, chọn nhiều để phân rã, đánh dấu đồ mới.

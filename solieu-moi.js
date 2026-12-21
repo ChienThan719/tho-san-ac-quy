@@ -1182,7 +1182,11 @@ const TTC={maxCap:7,gopHoiQuan:true,gioiHanCongTrinhKhac:true,moCongTrinh:{1:'ba
 // Giá nâng 1 lv chỉ số của 4 công trình (vàng): 1.000 × 1,03^(lv − 1). Claude đề xuất.
 const TTC4GIA=lv=>Math.round(1000*Math.pow(1.03,lv-1));
 // Vật phẩm nâng cấp mới
-const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',anKy:'mở và tăng cấp nghề 2',coThu:'nâng nghề 3'};
+const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',anKy:'mở và tăng cấp nghề 2',
+ daThucTinh:'mở nghề 3',coThu:'nâng cấp nghề 3',coThuToanNang:'thay Cổ Thư của bất kỳ nghề nào',
+ chiaTheoNghe:['daThucTinh','coThu'], // mỗi thứ có 5 loại theo nghề gốc: war, arc, mag, kni, ass
+ nghe:['war','arc','mag','kni','ass']};
+// Cường hóa tốn đá cường hóa + vàng (lượng vàng mỗi cấp chưa chốt). Thuế thị trấn vẫn giữ.
 const TTC4={
  bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:200},
                                      {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:200},
