@@ -30,7 +30,7 @@ test('trang bị: số liệu khớp solieu-moi.js và solieu-cu.js', () => {
   for (const k in D.LOAI) for (const o in D.O_TB) for (const l in D.LOAI[k][D.nhomCua(o)]) assert.equal(D.TEN_MON[k][o][l].length, 2);
   const vc = r.vuKhi.cong; assert.equal(B.giaTB(mon('wpn', 'cong')), vc.gia); assert.deepEqual(B.canRen('rung', 'wpn', 'cong').map(c => c[1]), [...vc.congThuc]); assert.equal(B.giaTB(mon('wpn', 'nhanh')), 900);
   assert.equal(D.CH.max, CH.max); assert.deepEqual(D.DA_CH, [...ENS]); for (const n of [1, 7, 20]) assert.ok(Math.abs(D.tiLeCH(n) - CH.tiLe(n)) < 1e-9); assert.equal(D.CHAT.reduce((a, c) => a + c[3], 0), 100); assert.equal(D.CHAT.length, QL.length);
-  assert.deepEqual(Object.keys(D.ROI_DA).sort(), Object.keys(HANG).filter(k => k !== "boss").sort());
+  assert.deepEqual(Object.keys(D.ROI_DA).sort(), Object.keys(HANG).filter(k => !["boss", "de"].includes(k)).sort());
   assert.deepEqual([0, 1, 4].map(b => B.chinh(mon('arm', 'thu', { b }))), [105, 315, 8505]); assert.deepEqual([B.chinh(mon('pant', 'cong')), B.chinh(mon('glv', 'thu')), B.chinh(mon('ring', 'cong')), B.chinh(mon('wpn', 'nhanh', { n: 'ass' })), B.chinh(mon('wpn', 'cong', { n: 'kni' }))], [65, 79, 800, 221, 211]);
 });
 
@@ -95,7 +95,7 @@ test('phân rã trả nửa nguyên liệu và nửa đá; đồ khóa và đồ
 
 test('đá rơi từ quái; bản lưu cũ và món hỏng', () => {
   const [S, h] = mot(), R = rnd(21); S.gio = 100; h.tui = {}; for (let i = 0; i < 20000; i++) { roiDo(S, { loai: 0, hang: 'thuong' }, h, R); if (S.r) S.r.tin = []; } assert.ok(Math.abs(h.tui['cuong.0'] - 200) < 60 && Math.abs(S.kho['sang.0'] - 40) < 25, h.tui['cuong.0'] + ' ' + S.kho['sang.0']);
-  const cu = JSON.parse(chuoiLuu(S)); cu.v = 5; delete cu.tb; delete cu.idTb; delete cu.sang; delete cu.thoSan[0].tb; const m = docLuu(JSON.stringify(cu)); assert.deepEqual([m.v, m.tb, m.idTb, m.thoSan[0].tb], [9, [], 1, {}]);
+  const cu = JSON.parse(chuoiLuu(S)); cu.v = 5; delete cu.tb; delete cu.idTb; delete cu.sang; delete cu.thoSan[0].tb; const m = docLuu(JSON.stringify(cu)); assert.deepEqual([m.v, m.tb, m.idTb, m.thoSan[0].tb], [10, [], 1, {}]);
   // bản 6: đồ cũ thành đồ Rừng Sương, dòng phụ giữ nguyên số
   const s6 = JSON.parse(chuoiLuu(S)); s6.v = 6; s6.dem = [3, 4]; delete s6.demTL; s6.tb = [{ id: 1, o: 'arm', l: 'thu', b: 0, q: 3, p: 4, en: 7 }]; s6.thoSan[0].tb = { wpn: { id: 2, o: 'wpn', l: 'nhanh', n: 'war', b: 0, q: 2, p: 5, en: 1 } }; const m6 = docLuu(JSON.stringify(s6)), w6 = m6.thoSan[0].tb.wpn;
   assert.deepEqual([m6.tb[0], m6.dem, m6.demTL, w6.k, w6.p, B.chinh(w6)], [{ id: 1, k: 'rung', o: 'arm', l: 'thu', b: 0, q: 3, p: [4], en: 7 }, [3, 4, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], 'rung', [5], 304]);

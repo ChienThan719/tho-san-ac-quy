@@ -8,3 +8,14 @@ export const BOSS = {
   thuong: { tinh: 1, vang: 9000, xp: 45000, cuong: 10, da: 20, sang: .3 },
   bai: { x: 1400, y: 300, rx: 300, ry: 125 }, // miệng núi lửa: góc trên của Núi Lửa
 };
+// Boss Hư Không: thay boss Núi Lửa từ thế giới 5, đánh cùng chỗ. Số người dùng chốt 22/12/2026 (mota/boss-hu-khong.md; BOSS_HU trong solieu-moi.js).
+export const HU = {
+  ten: 'Kẻ Canh Cổng Hư Không', khu: 'nui', hp: 4200000, atk: 16630000, def: 120, nhip: 6,
+  cho: 60, danh: 600, nghi: 300, capTu: 67, nguoi: 2,
+  rut: .55, hoi: .6,                          // thợ săn dưới 55% HP thì về chữa; trên 60% là quay lại
+  giam: BOSS.giam, gian: BOSS.gian,
+  de: { ten: 'Đệ Hư Không', moi: .2, n: 8, hp: 27600, atk: 750, def: 96, nhip: 1.5 },   // mỗi khi mất thêm 20% máu gọi n đệ; mạnh bằng 1,2 lần Tinh anh Núi Lửa
+  thuong: { ...BOSS.thuong, loi: .1 },        // loi: tỉ lệ rơi Lõi thế giới
+  bai: BOSS.bai,
+};
+export const BO = { nui: BOSS, hu: HU }, TG_HU = 5;

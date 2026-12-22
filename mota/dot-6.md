@@ -9,7 +9,7 @@ Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm
 | | Chuyện | Đề xuất |
 |---|---|---|
 | A | Cách mở thế giới mới | Giữ như game cũ: thợ săn cấp 100 **thức tỉnh** ở Cây Thế Giới, đủ số người thì mở (mục 5). `GDD.md` chưa ghi phần thức tỉnh nên cần chốt. |
-| B | Boss Kẻ Giữ Cửa | **Dời sang sau Đợt 8.** Theo luật cũ boss chỉ gọi được từ W5, tức là cần 10 người thức tỉnh 5 lần. Làm bây giờ thì rất lâu nữa mới gặp (mục 6). |
+| B | Boss Kẻ Giữ Cửa | **Đã đổi: làm ở 6c thành boss Hư Không.** Lý do từng dời sang sau Đợt 8: Theo luật cũ boss chỉ gọi được từ W5, tức là cần 10 người thức tỉnh 5 lần. Làm bây giờ thì rất lâu nữa mới gặp (mục 6). |
 | C | Đồ của hai khu mới | Đầm Lầy: **đã chốt** 22/12/2026, mục 4. Núi Lửa: **đã chốt**. |
 
 Chia làm 2 lần: **6a** hai khu, Thủ lĩnh, đồ mới; **6b** thức tỉnh, thế giới W1–W5, nâng công trình.
@@ -117,7 +117,7 @@ Dòng thứ 3 của vũ khí **[mới]**:
 
 ## 5. Thức tỉnh và bậc thế giới (6b)
 
-Người dùng duyệt 22/12/2026, đã làm. Boss Kẻ Giữ Cửa dời sang sau Đợt 8.
+Người dùng duyệt 22/12/2026, đã làm. Boss và thế giới 6 trở lên làm ở 6c (mục 6).
 
 **Thức tỉnh** [cũ]:
 
@@ -152,15 +152,9 @@ Người dùng duyệt 22/12/2026, đã làm. Boss Kẻ Giữ Cửa dời sang s
 
 **Mô phỏng (6 người, 2 giờ, vừa vào thế giới mới ở cấp 1):** mặc đồ bậc trước +5 thì không ai chết, không ai nợ ở W1, W2, W3, W5 (chưa thử W4). Không mặc đồ thì W1 đến W3 có 0 đến 3 người nợ, W5 có 5 đến 6 người nợ. Mặc đồ đúng bậc +5 thì W1 đến W5 không ai nợ, dù nhà cấp 0 hay cấp bằng thế giới.
 
-## 6. Boss Kẻ Giữ Cửa
+## 6. Boss Hư Không (6c)
 
-Theo game cũ [cũ], nếu làm:
-
-- Gọi được từ **W5**. Gọi xong thợ săn về chuẩn bị 60 giây, cứ 5 giây gom thêm người. Đánh tối đa 10 phút, nghỉ 5 phút mới gọi lại được.
-- Máu 2.760.000 × hệ số thế giới, công 15.000 × hệ số. Dưới nửa máu thì gọi đệ tử, phút cuối nổi giận.
-- Có 10% rơi Lõi thế giới để mở W6 trở lên. Ngoài ra rơi Đá Nâng Cấp, Bùa bảo hộ, Nước Mắt Hư Không, Đá Ánh Sáng; ba thứ đầu chưa dùng được vì hệ thống của chúng chưa làm.
-
-Vì vậy mình đề xuất dời boss sang sau Đợt 8. Nếu bạn muốn gặp boss sớm, cách khác là mỗi lần mở thế giới phải hạ một Kẻ Giữ Cửa bản yếu hơn; khi đó mình sẽ đề xuất bảng máu và công riêng.
+Người dùng đổi ý 22/12/2026: làm luôn, thay cho Kẻ Giữ Cửa của game cũ. Mô tả và số liệu ở `mota/boss-hu-khong.md`.
 
 ## 7. Màn hình
 
@@ -172,7 +166,7 @@ Vì vậy mình đề xuất dời boss sang sau Đợt 8. Nếu bạn muốn g�
 
 ## 8. Chưa làm ở đợt này
 
-- Boss và W6 trở lên, Hư Không; Thuộc tính bộ (để cùng Ngục Sâu, lúc đó đủ cả Mũ và Đai).
+- Thuộc tính bộ (để cùng Ngục Sâu, lúc đó đủ cả Mũ và Đai).
 - Mũ và Đai, Tiệm thuốc, thời tiết.
 
 ## 9. Hình và chữ (làm song song)

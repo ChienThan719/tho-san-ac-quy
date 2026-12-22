@@ -19,7 +19,7 @@ const chay = (S, giay, R, dung = () => false) => { let t = 0; for (; t < giay &&
 test('thế giới: số liệu khớp game cũ và solieu-moi.js', () => {
   const s = readFileSync(new URL('../solieu-cu.js', import.meta.url), 'utf8'), so = ten => JSON.parse('[' + s.match(new RegExp(`\\nconst ${ten}=\\[?([^\\];]*)`))[1] + ']');
   assert.deepEqual([D.THUC_TINH.vang, D.TAP.vang, D.CAN_TG, [D.THUC_TINH.xpDu]], [so('AWC'), so('TRC'), so('REQ'), [Number(s.match(/\nconst AWXP=([.\d]+)/)[1])]]);
-  const M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return {TG,CH}')(); assert.deepEqual([D.HE_TG, D.CAN_TG, D.THUC_TINH, D.TAP], [M.TG.he, M.TG.can, M.TG.thucTinh, M.TG.tap]);
+  const M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return {TG,CH}')(); assert.deepEqual([D.HE_TG.slice(0, 6), D.CAN_TG, D.THUC_TINH, D.TAP], [M.TG.he, M.TG.can, M.TG.thucTinh, M.TG.tap]);
   assert.equal(M.CH.chinhMoiCap, .1); assert.equal(M.CH.phuToiDa, 1.5);
 });
 
@@ -33,7 +33,7 @@ test('thức tỉnh: cấp 100 đủ vàng thì tự đi, về cấp 1, chỉ s�
 });
 
 test('mở thế giới: đủ người mới mở, quái và thưởng mạnh lên, rơi nguyên liệu bậc 1, người chưa thức tỉnh đi luyện', () => {
-  const R = rnd(9), S = doi(2, 40, R), [a, b] = S.thoSan; assert.equal(G.moTG(S, R), false); a.sao = 1; assert.deepEqual({ ...G.xetTG(S) }, { n: 1, can: 1, co: 1, boss: false, ket: 1, duoc: true });
+  const R = rnd(9), S = doi(2, 40, R), [a, b] = S.thoSan; assert.equal(G.moTG(S, R), false); a.sao = 1; assert.deepEqual({ ...G.xetTG(S) }, { n: 1, loi: false, can: 1, co: 1, boss: false, ket: 1, duoc: true });
   chay(S, 200, R, () => a.r.st === 'san' && b.r.st === 'san'); b.vang = 0; b.no = 0; b.tui = {}; day(a); day(b); assert.equal(G.moTG(S, R), true); assert.equal(S.tg, 1); assert.equal(S.r.dam.quai.length, 0);
   const m = N.sinhQuai(S, R, { loai: 2, hang: 'thuong' }); assert.deepEqual([m.mhp, m.atk, m.def], [5550, 390, 195]); const x = { r: a.r, tui: {}, ten: 'x' }; for (let i = 0; i < 60; i++) N.roiDo(S, m, x, R); assert.ok(x.tui['vai.1'] > 0 && !Object.keys(x.tui).some(k => /^(vai|xuong|tim)\.0$/.test(k)));
   a.vang = 0; a.no = 0; m.st = { [a.id]: 1 }; N.haQuai(S, m, a, R); assert.equal(a.vang, 180);

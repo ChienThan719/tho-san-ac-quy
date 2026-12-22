@@ -9,6 +9,7 @@ import { trongTran, chiSo, dangTrong } from '../logic/thosan.js';
 import { NC, NHU_CAU, NGUONG } from '../data/thosan.js';
 import { DS_KHU, HANG, KHU, VI_TRI, THE_GIOI } from '../data/quai.js';
 import { BOSS } from '../data/boss.js';
+import { soGon } from '../logic/dinhdang.js';
 import { taiKhu, tenQuai } from '../logic/san.js';
 import { trongNha } from '../logic/duong.js';
 import { hinhNguoi, khung } from './nguoi.js';
@@ -23,7 +24,7 @@ const VE = [...TT, ...VAT.map(([id, x, y, lat]) => ({ id, x, y, lat, vat: true }
 const taiAnh = src => new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => loi(new Error('Không tải được hình ' + src)); i.src = src; });
 
 export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, doiCanh }) {
-  const [hinh, hinhQuai, hinhBoss, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/boss.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
+  const [hinh, hinhQuai, hinhBoss, hinhHu, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/boss.webp', 'art/boss-hu.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
   const g = canvas.getContext('2d', { alpha: false });
   const cam = { x: GIUA.x, y: 800, z: 1 }; let canh = 'tran';
   let W = 0, H = 0, dpr = 1, chon = null, theo = null, bay = null, quan = { x: 0, y: 0 };
@@ -81,34 +82,36 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
   }
   // --- quái --- CQ: đơn vị bản đồ cho mỗi điểm ảnh; CHAN: chỗ chân đứng trong từng ô
   const CQ = .42, CHAN = [[[90, 182], [84, 182]], [[88, 184], [84, 184]], [[80, 182], [76, 181]], [[88, 184], [86, 184]], [[90, 184], [82, 184]], [[89, 185], [80, 185]]];
+  // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím
+  const hinhDe = document.createElement('canvas'); { hinhDe.width = 384; hinhDe.height = 384; const x = hinhDe.getContext('2d'), v = () => x.drawImage(hinhQuai, 0, 768, 384, 384, 0, 0, 384, 384); v(); x.globalCompositeOperation = 'color'; x.globalAlpha = .7; x.fillStyle = '#6b4a9e'; x.fillRect(0, 0, 384, 384); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; v(); }
   function veQuai(m, T, tinh) {
     const H = HANG[m.hang], k = .95 * H.to, nhun = tinh || !m.buoc ? 0 : Math.abs(Math.sin(m.buoc)) * 2.5, cot = m.danh > 0 ? 1 : 0, lao = m.danh > .25 ? 5 : 0;
     if (H.mau) { g.globalAlpha = .5; g.fillStyle = H.mau; g.beginPath(); g.ellipse(m.x, m.y, 24 * H.to, 10 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = H.mau; g.lineWidth = 2; g.stroke(); }
     g.fillStyle = '#0006'; g.beginPath(); g.ellipse(m.x, m.y, 17 * H.to, 6 * H.to, 0, 0, 7); g.fill();
-    const [ax, ay] = CHAN[m.loai][cot], ve = () => g.drawImage(hinhQuai, cot * 192, m.loai * 192, 192, 192, -ax * CQ, -ay * CQ, 192 * CQ, 192 * CQ);
+    const [ax, ay] = CHAN[m.loai][cot], ve = () => g.drawImage(m.de ? hinhDe : hinhQuai, cot * 192, (m.de ? m.loai - 4 : m.loai) * 192, 192, 192, -ax * CQ, -ay * CQ, 192 * CQ, 192 * CQ);
     g.save(); g.translate(m.x + m.mat * lao, m.y - nhun); g.scale(m.mat * k, k); g.imageSmoothingEnabled = true; ve();
     if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .6; ve(); } g.restore();
   }
   function mauQuai(S, m) {
     const H = HANG[m.hang], [px, py] = raMan(m.x, m.y - 70 * H.to, m.khu); if (px < -60 || px > W + 60 || py < -20 || py > cao() + 20) return; const w = 34 * H.to;
     if (m.hp < m.mhp || H.mau) { g.fillStyle = '#17110ddd'; g.fillRect(px - w / 2 - 1, py - 3, w + 2, 6); g.fillStyle = H.mau || '#d9604a'; g.fillRect(px - w / 2, py - 2, w * Math.max(0, m.hp / m.mhp), 4); }
-    if (H.mau) { const co = 11 + S.caiDat.chu * 1.5; g.font = `700 ${co}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 3.5; g.strokeText(tenQuai(m), px, py - 6 - co / 2); g.fillStyle = H.mau; g.fillText(tenQuai(m), px, py - 6 - co / 2); }
+    if (H.mau && !m.de) { const co = 11 + S.caiDat.chu * 1.5; g.font = `700 ${co}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 3.5; g.strokeText(tenQuai(m), px, py - 6 - co / 2); g.fillStyle = H.mau; g.fillText(tenQuai(m), px, py - 6 - co / 2); }
   }
   const cao = () => H;
   // --- boss --- CB: đơn vị bản đồ cho mỗi điểm ảnh của art/boss.webp (2 ô 400 × 400: đứng, nện búa)
   const CB = .6;
   function veBoss(m, T, tinh) {
     const cot = m.danh > 0 || m.no > 0 ? 1 : 0, G = BOSS.giam, nhun = m.bao > 0 && !tinh ? -8 * Math.sin((G.bao - m.bao) / G.bao * 1.57) : 0;
-    if (m.bao > 0) { const k = 1 - m.bao / G.bao; g.fillStyle = '#ff3b2a'; g.globalAlpha = .16; g.beginPath(); g.ellipse(m.x, m.y, G.tam, G.tam / 2, 0, 0, 7); g.fill(); g.globalAlpha = .3; g.beginPath(); g.ellipse(m.x, m.y, G.tam * k, G.tam / 2 * k, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = '#ff5a4f'; g.lineWidth = 3; g.beginPath(); g.ellipse(m.x, m.y, G.tam, G.tam / 2, 0, 0, 7); g.stroke(); }
-    if (m.no > 0) { const k = 1 - m.no / .45; g.strokeStyle = '#ffb35a'; g.globalAlpha = 1 - k; g.lineWidth = 8 * (1 - k) + 1; g.beginPath(); g.ellipse(m.x, m.y, G.tam * (.4 + .6 * k), G.tam / 2 * (.4 + .6 * k), 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
+    if (m.bao > 0) { const k = 1 - m.bao / G.bao; g.fillStyle = m.k === 'hu' ? '#8a3dff' : '#ff3b2a'; g.globalAlpha = .16; g.beginPath(); g.ellipse(m.x, m.y, G.tam, G.tam / 2, 0, 0, 7); g.fill(); g.globalAlpha = .3; g.beginPath(); g.ellipse(m.x, m.y, G.tam * k, G.tam / 2 * k, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = m.k === 'hu' ? '#c79bff' : '#ff5a4f'; g.lineWidth = 3; g.beginPath(); g.ellipse(m.x, m.y, G.tam, G.tam / 2, 0, 0, 7); g.stroke(); }
+    if (m.no > 0) { const k = 1 - m.no / .45; g.strokeStyle = m.k === 'hu' ? '#c79bff' : '#ffb35a'; g.globalAlpha = 1 - k; g.lineWidth = 8 * (1 - k) + 1; g.beginPath(); g.ellipse(m.x, m.y, G.tam * (.4 + .6 * k), G.tam / 2 * (.4 + .6 * k), 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
     g.fillStyle = '#0007'; g.beginPath(); g.ellipse(m.x, m.y - 4, 74, 24, 0, 0, 7); g.fill(); if (m.gian) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .5; g.drawImage(quang.d, m.x - 150, m.y - 230, 300, 300); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
-    const ve = () => g.drawImage(hinhBoss, cot * 400, 0, 400, 400, -160 * CB, -378 * CB, 400 * CB, 400 * CB);
+    const ve = () => g.drawImage(m.k === 'hu' ? hinhHu : hinhBoss, cot * 400, 0, 400, 400, -(m.k === 'hu' ? [170, 138][cot] : 160) * CB, -(m.k === 'hu' ? 386 : 378) * CB, 400 * CB, 400 * CB);
     g.save(); g.translate(m.x, m.y + nhun); g.scale(m.mat, 1); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .25; ve(); } g.restore();
   }
   function mauBoss(S, m) {
     const [px, py] = raMan(m.x, m.y - 236, 'nui'), w = Math.max(90, 170 * cam.z), co = 13 + S.caiDat.chu * 1.5; if (px < -120 || px > W + 120 || py < -20 || py > H + 20) return;
-    g.fillStyle = '#17110ddd'; g.fillRect(px - w / 2 - 2, py - 5, w + 4, 11); g.fillStyle = m.gian ? '#ff5a4f' : '#ff9f43'; g.fillRect(px - w / 2, py - 3, w * Math.max(0, m.hp / m.mhp), 7);
-    g.font = `800 ${co}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 4; g.strokeText(BOSS.ten, px, py - 9 - co / 2); g.fillStyle = '#ffc37a'; g.fillText(BOSS.ten, px, py - 9 - co / 2);
+    g.fillStyle = '#17110ddd'; g.fillRect(px - w / 2 - 2, py - 5, w + 4, 11); g.fillStyle = m.gian ? '#ff5a4f' : m.k === 'hu' ? '#a566ff' : '#ff9f43'; g.fillRect(px - w / 2, py - 3, w * Math.max(0, m.hp / m.mhp), 7);
+    g.font = `800 ${co}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 4; g.strokeText(m.ten, px, py - 9 - co / 2); g.fillStyle = m.k === 'hu' ? '#d9c2ff' : '#ffc37a'; g.fillText(m.ten, px, py - 9 - co / 2);
   }
   // thu nhỏ thì hiện tên từng mảnh thay cho tên công trình
   function tenManh(S) {
@@ -118,7 +121,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
   }
   function chuBay(S, canh, tinh) {
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 3;
-    for (const b of taiKhu(S, canh).bay) { const [px, py] = raMan(b.x, b.y, canh); g.globalAlpha = Math.min(1, (.9 - b.t) * 3); g.font = `800 ${(b.to ? 16 : 13) + S.caiDat.chu * 1.5}px Nunito, sans-serif`; const y = py - (tinh ? 0 : b.t * 26); g.strokeText(b.chu, px, y); g.fillStyle = b.mau; g.fillText(b.chu, px, y); }
+    for (const b of taiKhu(S, canh).bay) { const [px, py] = raMan(b.x, b.y, canh); g.globalAlpha = Math.min(1, (.9 - b.t) * 3); g.font = `800 ${(b.to ? 16 : 13) + S.caiDat.chu * 1.5}px Nunito, sans-serif`; const y = py - (tinh ? 0 : b.t * 26), chu = b.chu.replace(/\d{6,}/, n => soGon(+n)); g.strokeText(chu, px, y); g.fillStyle = b.mau; g.fillText(chu, px, y); }
     g.globalAlpha = 1;
   }
   function tenTS(S, h) {
@@ -201,12 +204,12 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     const boss = S.r?.boss?.m;
     for (const c of thay) {
       datGoc(c); if (c === 'tran') { veTran(); continue; }
-      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => a.y - b.y)) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
+      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => a.y - b.y)) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
     }
     datGoc('tran'); dem(S, T, tinh); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }
     for (const c of TT) if (c.nhom === 'dichvu' && ro) vongCho(S, c);
-    if (ro) for (const c of thay) if (c !== 'tran') for (const m of taiKhu(S, c).quai) mauQuai(S, m);
+    if (ro) for (const c of thay) if (c !== 'tran') for (const m of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? S.r.boss.de : [])]) mauQuai(S, m);
     if (boss) mauBoss(S, boss); oNoi = []; if (ht && hien(ht)) tenTS(S, ht); if (ro) { for (const h of moi) if (h.id !== theo) tenTS(S, h); for (const c of thay) if (c !== 'tran') chuBay(S, c, tinh); }
     function veTran() {
     let iN = 0; const veToi = y => { while (iN < N.length && N[iN].r.y < y) veTS(N[iN++], T, tinh); };

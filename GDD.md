@@ -238,11 +238,11 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | Núi Lửa | 😈 Ác quỷ | Quỷ Lửa, Quỷ Dung Nham |
 
   - Tinh anh, Thủ lĩnh, Biến dị Xanh/Đỏ thuộc cùng nhóm với quái gốc. Ngục Sâu có lẫn cả 3 nhóm.
-  - **Ngoài nhóm:** boss (Kẻ Giữ Cửa, boss tuần, Chúa Ngục) và quái sự kiện theo mùa. Các hiệu ứng "+% sát thương lên nhóm" không áp dụng lên chúng.
+  - **Ngoài nhóm:** boss (Núi Lửa, Hư Không và đệ của nó, boss tuần, Chúa Ngục) và quái sự kiện theo mùa. Các hiệu ứng "+% sát thương lên nhóm" không áp dụng lên chúng.
   - Nhóm dùng cho: kỹ năng Diệt Ma (Hiệp sĩ nghề 4), dòng phụ trang bị theo nhóm, Sổ tay quái vật chia theo nhóm.
 - **Sức quái khi chưa có trang bị (chốt ở Đợt 3):** dùng chỉ số gốc trong `ZONES`, chưa nhân `MBUF` và `FB`. Bàn lại khi có trang bị.
 - **Loại quái** (`MT`): Thường, Tinh anh và Thủ lĩnh. So với quái thường, Tinh anh có máu ×10, Thủ lĩnh máu ×100.
-- **Bậc thế giới:** đến bậc 50. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
+- **Bậc thế giới:** đến bậc 50. Từ thế giới 5, mở thế giới kế cần 1 Lõi thế giới rơi từ boss Hư Không. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
 - **Ngày đêm** (`DAYL`): ban đêm quái ×1,2 và rơi đồ ×1,3.
   - **Đồng hồ (mới):** thanh trên hiện giờ trong game dạng 24 giờ. 6:00–18:00 là ngày (14 phút thật), 18:00–6:00 là đêm (6 phút thật).
 - **Thời tiết** (`WXD`):
@@ -414,7 +414,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 ## 6. Nội dung chiến đấu
 
-- ⭐ **Boss Kẻ Giữ Cửa:** người chơi gọi boss. Cứ 5 giây gom thêm thợ săn đủ điều kiện (`BPT`).
+- ✅ **Boss Hư Không** (thay Kẻ Giữ Cửa của game cũ, chốt 22/12/2026, `mota/boss-hu-khong.md`): từ thế giới 5 thay boss Núi Lửa. Máu 4.200.000, công 16.630.000 (nhân hệ số thế giới), 6 giây một đòn, cứ mất 20% máu gọi 8 đệ. 10% rơi Lõi thế giới.
 - **Ngục Sâu** (`DG*`): đánh theo tầng. Chìa khóa, Chúa Ngục, rương huy hiệu, 3 đội hình đặt sẵn, né vòng đỏ.
 - **Thử thách tuần** (`WKR`): 4 luật xoay vòng.
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
@@ -465,7 +465,7 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thưởng săn quái, nâng công trình.
 4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
-6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 5, đồ theo bậc.
+6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
 7. **Học viện:** kỹ năng, nghề 2.
-8. **Ngục Sâu.** Nghề 3, Bí Pháp. Sau đó tới boss Kẻ Giữ Cửa và thế giới 6 trở lên.
+8. **Ngục Sâu.** Nghề 3, Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

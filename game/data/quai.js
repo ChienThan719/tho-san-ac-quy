@@ -22,6 +22,7 @@ export const HANG = {
   thulinh: { ten: 'Thủ lĩnh', hp: 100, atk: 6, xp: 50, vang: 50, thue: 10, to: 2, mau: '#ff5a4f' },
   xanh: { ten: 'Biến dị Xanh', hp: 5, atk: 1, xp: 1, vang: 1, thue: 1, to: 1.2, mau: '#5ee07a' },
   do: { ten: 'Biến dị Đỏ', hp: 15, atk: 1, xp: 5, vang: 1, thue: 1, to: 1.2, mau: '#ff5a4f' },
+  de: { ten: '', to: 1.3, mau: '#b07cff' },     // đệ của boss Hư Không, số liệu ở data/boss.js
   boss: { ten: '', to: 3, mau: '#ff9f43' },   // số liệu ở data/boss.js
 };
 export const TI_LE_BIEN_DI = 1 / 200;                    // mỗi loại

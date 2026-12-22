@@ -8,10 +8,10 @@ import { tra, buocThue, banHang, coHang } from './kinhte.js';
 import { ghiNhip } from './vangmat.js';
 import { NGHI_TRAN } from '../data/linh.js';
 import { BAN_TG, NGUYEN_LIEU, KHU, laKhu, VI_TRI, doiCho } from '../data/quai.js';
-import { BOSS } from '../data/boss.js';
+import { BOSS, BO } from '../data/boss.js';
 import { dangBay, tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.js';
 import { MUA_TG, HIEU_LUC } from '../data/trangbi.js';
-import { THUC_TINH, TG_MAX, TAP } from '../data/thegioi.js';
+import { THUC_TINH, SAO_MAX, TAP } from '../data/thegioi.js';
 import { sanDuoc, viecTG, duViec, xongViec } from './thegioi.js';
 import { phutGiay } from './dinhdang.js';
 import { choSan, buocSan, buocKhu, khuCua } from './san.js';
@@ -95,7 +95,7 @@ export function quyetDinh(S, h, R = Math.random) {
   if (h.mua != null) return di(h, 'eq');   // lệnh Mua đồ
   if (h.r.ve) return di(h, 'hall');   // lệnh Về thị trấn
   if (thamGia(S, h) && !h.goi) {   // boss được gọi: hồi đầy 4 thanh rồi tới; boss đã ra thì chỉ về chữa khi dưới ngưỡng
-    const c = chiSo(h), k = NC.filter(k => h[k] < c[k] * (S.r.boss.m ? NGUONG : .9)).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0]; delete h.diBan;
+    const c = chiSo(h), k = NC.filter(k => h[k] < c[k] * (S.r.boss.m ? k === 'hp' && BO[S.r.boss.k].hoi || NGUONG : .9)).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0]; delete h.diBan;
     if (k) return di(h, NHU_CAU[k].o); return di(h, 'boss', choBoss(h));
   }
   if (h.diBan && coHang(h)) return di(h, 'market');   // lệnh Bán nguyên liệu
@@ -145,7 +145,7 @@ export function buocThoSan(S, dt, R = Math.random) {
     } else if (r.st === 'san') {
       if (h.veCho || h.goi || h.mua != null || h.diBan || r.ve || khuCua(h) !== r.c || thamGia(S, h) || !sanDuoc(S, h) || duViec(S, h) || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
     } else if (r.st === 'boss') {
-      if (!thamGia(S, h) || h.goi || h.mua != null || r.ve || S.r.boss.m && NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocDanhBoss(S, h, dt, R);
+      if (!thamGia(S, h) || h.goi || h.mua != null || r.ve || S.r.boss.m && NC.some(k => h[k] < c[k] * (k === 'hp' && BO[S.r.boss.k].rut || NGUONG))) quyetDinh(S, h, R); else buocDanhBoss(S, h, dt, R);
     }
   }
 }
@@ -181,7 +181,7 @@ export function trangThai(h) {
   if (h.viec) return (h.viec.o === 'tree' ? 'Đang thức tỉnh' : 'Đang luyện cấp') + ', còn ' + phutGiay(h.viec.t);
   if (r?.doi) return h.cap >= CAP_MAX ? 'Đang chờ đủ vàng để thức tỉnh' : 'Đang chờ đủ vàng để luyện cấp';
   if (!r || r.st === 'ranh') return 'Đang nghĩ xem làm gì';
-  if (r.st === 'boss') return r.cho ? 'Đang chờ boss xuất hiện' : 'Đang đánh ' + BOSS.ten;
+  if (r.st === 'boss') return r.cho ? 'Đang chờ boss xuất hiện' : 'Đang đánh ' + r.boss;
   if (r.st === 'di' && r.dich === 'boss') return 'Đang kéo tới chỗ boss';
   if (r.st === 'di') return r.dich === 'hall' ? (h.veCho ? 'Đang về Phòng chờ' : 'Đang về thị trấn') : laKhu(r.dich) ? 'Đang tới ' + KHU[r.dich].ten : 'Đang tới ' + CONG_TRINH[r.dich].ten;
   if (r.st === 'san') return 'Đang săn ở ' + KHU[r.c].ten;
@@ -196,12 +196,12 @@ export const docKho = o => Object.fromEntries(Object.entries(o && typeof o === '
 // Kiểm tra dữ liệu người khi đọc bản lưu; hỏng thì bỏ người đó.
 export function docThoSan(h, co = new Set()) {
   if (!h || !Number.isInteger(h.id) || !Object.hasOwn(NGHE, h.nghe) || !TINH_CACH[h.tc] || !Array.isArray(h.diem) || h.diem.length !== 10 || !h.diem.every(d => Number.isInteger(d) && d >= 0 && d <= TINH_THE.max)) return null;
-  const o = { id: h.id, ten: TEN.includes(h.ten) ? h.ten : TEN[0], gt: h.gt === 'female' ? 'female' : 'male', nghe: h.nghe, tc: h.tc, diem: h.diem, cap: Number.isInteger(h.cap) ? kep(h.cap, 1, CAP_MAX) : 1, sao: Number.isInteger(h.sao) ? kep(h.sao, 0, TG_MAX) : 0, xp: duong(h.xp),
+  const o = { id: h.id, ten: TEN.includes(h.ten) ? h.ten : TEN[0], gt: h.gt === 'female' ? 'female' : 'male', nghe: h.nghe, tc: h.tc, diem: h.diem, cap: Number.isInteger(h.cap) ? kep(h.cap, 1, CAP_MAX) : 1, sao: Number.isInteger(h.sao) ? kep(h.sao, 0, SAO_MAX) : 0, xp: duong(h.xp),
     vang: duong(h.vang), no: Math.floor(duong(h.no)), ha: Math.floor(duong(h.ha)), da: DA.includes(h.da) ? h.da : DA[0], toc: TOC.includes(h.toc) ? h.toc : TOC[0], o: h.o === 'cho' ? 'cho' : 'tran' };
   if (h.khoa === true) o.khoa = true; if (typeof h.khu === 'string' && laKhu(h.khu)) o.khu = h.khu; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   o.tb = {}; for (const k of Object.keys(h.tb && typeof h.tb === 'object' ? h.tb : {})) { const it = docMon(h.tb[k], co); if (it && it.o === k && (k !== 'wpn' || it.n === o.nghe)) o.tb[k] = it; }
   if (Number.isInteger(h.mua) && o.o === 'tran') o.mua = h.mua;
-  if (o.o === 'tran' && ['tree', 'train'].includes(h.viec?.o) && h.viec.t > 0 && (h.viec.o === 'train' || o.sao < TG_MAX)) o.viec = { o: h.viec.o, t: Math.min(h.viec.t, (h.viec.o === 'tree' ? THUC_TINH : TAP).tg * (o.sao + 1)) };
+  if (o.o === 'tran' && ['tree', 'train'].includes(h.viec?.o) && h.viec.t > 0 && (h.viec.o === 'train' || o.sao < SAO_MAX)) o.viec = { o: h.viec.o, t: Math.min(h.viec.t, (h.viec.o === 'tree' ? THUC_TINH : TAP).tg * (o.sao + 1)) };
   const c = chiSo(o); for (const k of NC) o[k] = Number.isFinite(h[k]) ? kep(h[k], k === 'hp' ? 1 : 0, c[k]) : c[k];
   o.tui = docKho(h.tui);
   if (h.chet === true) { o.chet = true; o.hp = 0; }
