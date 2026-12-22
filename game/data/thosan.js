@@ -50,7 +50,7 @@ export const VANG_DAU = 100, CAP_MAX = 100;
 // điểm chỉ số: [xác suất, ít nhất, nhiều nhất]; mỗi chỉ số tối đa 3 điểm
 export const DIEM = [[.5, 0, 6], [.3, 7, 12], [.15, 13, 18], [.05, 19, 24]];
 // 10 chỉ số theo thứ tự trong h.diem: [tên, mỗi điểm cộng bao nhiêu %]
-export const O_DIEM = [['HP', 10], ['No đủ', 10], ['Tâm trạng', 10], ['Thể lực', 10], ['ATK', 10], ['DEF', 10], ['CRIT', 1], ['ST chí mạng', 5], ['Tốc đánh', 10], ['Né tránh', 1]];
+export const O_DIEM = [['HP', 10], ['No đủ', 10], ['Tâm trạng', 10], ['Thể lực', 10], ['ATK', 10], ['DEF', 10], ['CRIT', 1], ['ST CRIT', 5], ['Tốc đánh', 10], ['Né tránh', 1]];
 // Tinh thể cộng điểm, như game cũ: cộng tối đa tới 'max' mỗi chỉ số; người có từ 'tu' điểm rời đi thì nhận 1 viên.
 export const TINH_THE = { max: 4, tu: 20 };
 

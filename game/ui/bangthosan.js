@@ -32,12 +32,14 @@ export function khoiTrieuHoi(S, moi) {
     ${dong('Trong thị trấn', `${trongTran(S).length} / ${sucChua(S)}`)}${dong('Người mới tự tìm đến sau', '<span data-song="den"></span>')}`;
 }
 
-// Điểm chỉ số: 4 chấm mỗi chỉ số; có Tinh thể thì hiện nút cộng.
+// Dấu + trước chỉ số i: chỉ hiện khi có Tinh thể; chỉ số đã đủ điểm thì để trống chỗ cho thẳng hàng.
+const cong = (S, h, i) => !(S.tinhThe > 0) ? '' : h.diem[i] < TINH_THE.max ? `<button class="cong" data-act="diem:${h.id}/${i}" aria-label="Cộng 1 điểm ${O_DIEM[i][0]}">+</button>` : '<span class="cong"></span>';
+// Điểm chỉ số: 4 chấm mỗi chỉ số.
 function khoiDiem(S, h) {
   const n = tongDiem(h), sau = BAC[bacCua(h) + 1];
   return `<h3 class="dtde">Điểm chỉ số <span>${n} / ${O_DIEM.length * TINH_THE.max}</span></h3>${sau ? `<p class="phu">Thêm ${sau[0] - n} điểm nữa lên bậc ${sau[1]}.</p>` : ''}
-    <div class="diem">${O_DIEM.map(([ten, moi], i) => { const d = h.diem[i]; return `<div><p>${ten} <small>+${d * moi}%</small><span class="cham" role="img" aria-label="${d} trên ${TINH_THE.max} điểm">${Array.from({ length: TINH_THE.max }, (_, j) => `<i${j < d ? ' class="co"' : ''}></i>`).join('')}</span></p>${S.tinhThe > 0 && d < TINH_THE.max ? `<button class="goi" data-act="diem:${h.id}/${i}" aria-label="Cộng 1 điểm ${ten}">+</button>` : ''}</div>`; }).join('')}</div>
-    ${dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe))}<p class="phu">${S.tinhThe > 0 ? 'Bấm + để dùng 1 tinh thể cộng 1 điểm. Đã cộng thì không lấy lại được.' : `Cho một thợ săn có từ ${TINH_THE.tu} điểm rời thị trấn thì nhận 1 tinh thể.`}</p>`;
+    <div class="diem">${O_DIEM.map(([ten, moi], i) => { const d = h.diem[i]; return `<div><p>${ten} <small>+${d * moi}%</small><span class="cham" role="img" aria-label="${d} trên ${TINH_THE.max} điểm">${Array.from({ length: TINH_THE.max }, (_, j) => `<i${j < d ? ' class="co"' : ''}></i>`).join('')}</span></p></div>`; }).join('')}</div>
+    ${dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe))}<p class="phu">${S.tinhThe > 0 ? 'Bấm + trước chỉ số ở trên để dùng 1 tinh thể cộng 1 điểm. Đã cộng thì không lấy lại được.' : `Cho một thợ săn có từ ${TINH_THE.tu} điểm rời thị trấn thì nhận 1 tinh thể.`}</p>`;
 }
 
 // Thẻ một người. Mỗi mục: [tên, icon trong odo.js]
@@ -49,9 +51,10 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
   const o = (k, ten, hinh, loai) => `<button class="odo ${loai} o-${k}" data-act="odo:${k}" aria-label="${ten}: trống">${hinhO(hinh)}</button>`;
   const ND = {
     chiso: () => `<div class="tsten"><p><b class="bacto">${bac}</b><br>Cấp ${h.cap} <span class="nghe">${NGHE[h.nghe].ten}</span></p><p class="dps">DPS<b>${so(dps(c))}</b></p></div>
-      <div class="haicot"><div>${NC.map(k => `<div class="nc"><button class="goi" data-act="goi:${h.id}/${k}" aria-label="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}>+</button><span class="thanh"><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></span></div>`).join('')}</div>
-      <div>${dong('ATK', so(c.atk))}${dong('DEF', so(c.def))}${dong('CRIT', phanTram(c.crit / 100))}${dong('Tốc đánh', giay(c.aspd))}${dong('Né tránh', phanTram(c.eva / 100))}</div></div>${khoiDiem(S, h)}`,
-    tinhcach: () => `${dong(t[0], t[3])}${dong('Sát thương chí mạng', '+' + phanTram(c.cdmg / 100))}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${NGUYEN_LIEU[id.split('.')[0]].ten}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
+      <div class="haicot ${S.tinhThe > 0 ? 'chat' : ''}"><div>${NC.map((k, i) => `<div class="nc">${cong(S, h, i)}<button class="thanh" data-act="goi:${h.id}/${k}" title="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></button></div>`).join('')}</div>
+      <div>${[so(c.atk), so(c.def), phanTram(c.crit / 100), phanTram(c.cdmg / 100), giay(c.aspd), phanTram(c.eva / 100)].map((v, j) => `<div class="nc">${cong(S, h, j + 4)}${dong(O_DIEM[j + 4][0], v)}</div>`).join('')}</div></div>
+      <p class="phu">Chạm vào thanh HP, No đủ, Tâm trạng hoặc Thể lực để gọi ${h.ten} đi hồi.</p>${khoiDiem(S, h)}`,
+    tinhcach: () => `${dong(t[0], t[3])}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${NGUYEN_LIEU[id.split('.')[0]].ten}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
     kynang: () => KY_NANG[h.nghe].map(([ten, loai, mota]) => `<div class="kn"><p><b>${ten}</b> <small>${loai}</small></p><p class="phu">${mota}</p></div>`).join('') + '<p class="phu">Chưa học. Học viện sẽ dạy kỹ năng ở đợt sau.</p>',
     thucung: () => '<p class="phu">Thú cưng sẽ thêm ở đợt sau.</p>',
     quanly: () => `${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` + (h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>`)
