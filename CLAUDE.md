@@ -34,7 +34,7 @@
 
 - `game/`: toàn bộ bản chạy, không cần build. `data/` số liệu, `logic/` luật chơi (hàm thuần, không đụng giao diện), `ui/` vẽ và bảng, `art/` hình.
 - `game/art/*`, `game/data/nguon.js` và `CREDITS.md` do công cụ tạo, **không sửa tay**: `python3 tools/art/cat-hinh.py` (công trình, icon), `node tools/art/ve-nen.mjs` (nền; chạy lại khi đổi chỗ công trình), `python3 tools/art/ghi-nguon.py` (ghi nguồn).
-- Công trình cũ vẽ lại bằng Gemini: lưu vào `thietke/` theo tên file trong bảng `VE_LAI` của `cat-hinh.py`, chạy `cat-hinh.py` là tự thay; đặt đèn đêm cho hình mới ở `DEN` trong `game/ui/bando.js`.
+- Hình công trình Gemini nằm ở `thietke/`; bảng `GEMINI` trong `cat-hinh.py` đặt cỡ, lật gương và chỗ khói. Đèn đêm được dò tự động. Thêm hoặc thay ảnh xong thì chạy `cat-hinh.py`, đổi cỡ hay vị trí thì chạy thêm `ve-nen.mjs`.
 - Icon Gemini: lưu `thietke/icon-app.png` và `thietke/icon-giaodien.png` (lưới 4 × 3, thứ tự ở `TEN_ICON` trong `cat-hinh.py`) rồi chạy `cat-hinh.py`. Chưa có thì game dùng icon tạm.
 - Đổi cấu trúc bản lưu: tăng `PHIEN_BAN` và thêm hàm vào `CHUYEN_DOI` trong `game/logic/luu.js`.
 - Kiểm tra: `npm test` (logic, dưới 1 giây) và `npm run test:man-hinh` (điện thoại, iPad ngang, iPad dọc; khoảng 10 giây). Chạy thử: `npm start`.

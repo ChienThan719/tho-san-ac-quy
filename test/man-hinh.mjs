@@ -21,7 +21,7 @@ async function may(ten, viewport) {
 
   await chup('1-ban-do');
   // bấm thẳng vào Tòa thị chính trên bản đồ
-  const [x, y] = await p.evaluate(() => TSAQ.raMan(1400, 610)); await p.mouse.click(x, y);
+  const [x, y] = await p.evaluate(() => TSAQ.raMan(1400, 635)); await p.mouse.click(x, y);
   assert.equal(await p.textContent('#tenbang'), 'Tòa thị chính'); await chup('2-toa-thi-chinh'); await tran('Tòa thị chính');
   await bam('dong');
   // kéo bản đồ không được mở bảng

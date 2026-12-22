@@ -26,22 +26,46 @@ def tach_nen(im):
     # khử ánh hồng còn sót: xanh dương không vượt quá màu lớn hơn trong hai màu kia
     du = np.minimum(c[..., 0], c[..., 2]) - c[..., 1]
     s = np.clip(du - 12, 0, 255)
-    c[..., 2] -= s
+    c[..., 2] -= s; c[..., 0] -= s * np.clip(1 - (c[..., 0] - c[..., 2] - s) / 60, 0, 1)   # khói xám thì khử cả đỏ, quầng lửa thì giữ đỏ
     al[al < .06] = 0
     return Image.fromarray(np.dstack([c, al * 255]).astype(np.uint8), 'RGBA')
 
-def moi(ten, rong):
-    im = tach_nen(Image.open(P('thietke', ten)))
-    im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
-    w = round(rong / K)
+def do_den(a):
+    """Tìm đèn lồng, cửa sổ sáng, lửa trong ảnh gốc. Trả về [x, y, bán kính, màu] theo điểm ảnh gốc."""
+    r, g, b, al = [a[..., i].astype(np.int32) for i in range(4)]
+    out = []
+    for mau, m in (('v', (r > 225) & (g > 140) & (b < 170) & (r - b > 80) & (al > 200)), ('x', (b > 185) & (g > 175) & (r < 150) & (al > 200)),
+                   ('d', (r > 215) & (g < 130) & (b < 120) & (al > 200))):
+        n = 32; h, w = m.shape[0] // n, m.shape[1] // n
+        o = m[:h * n, :w * n].reshape(h, n, w, n).sum((1, 3)); xong = np.zeros_like(o, bool)
+        for y, x in zip(*np.unravel_index(np.argsort(-o, axis=None), o.shape)):
+            if xong[y, x] or o[y, x] < 45: continue
+            y0, y1, x0, x1 = max(0, y - 1), min(h, y + 2), max(0, x - 1), min(w, x + 2)
+            v = np.where(xong[y0:y1, x0:x1], 0, o[y0:y1, x0:x1]); xong[y0:y1, x0:x1] = True
+            yy, xx = np.nonzero(m[y0 * n:y1 * n, x0 * n:x1 * n])
+            out.append([x0 * n + xx.mean(), y0 * n + yy.mean(), 60 + 2.2 * float(v.sum()) ** .5, mau])
+    return sorted(out, key=lambda e: -e[2])[:12]
+
+def moi(ten, rong, chan, lat=False, khoi=()):
+    """Công trình Gemini -> (ảnh, neo x, neo y, hiệu ứng). lat = lật gương. khoi = [x ống khói, y miệng ống, màu, trái, phải]
+    theo điểm ảnh gốc: xóa khói vẽ sẵn phía trên miệng ống, game tự vẽ khói bay."""
+    a = np.asarray(tach_nen(Image.open(P('thietke', ten + '.png')))).copy()
+    for x, y, _, t, p in khoi: a[:y, t:p, 3] = 0
+    if lat: a = a[:, ::-1].copy()
+    im = Image.fromarray(a, 'RGBA'); bb = im.getchannel('A').point(lambda v: 255 if v > 90 else 0).getbbox(); im = im.crop(bb)
+    w = round(rong / K); tl = w / im.width
     # thu nhỏ với alpha nhân sẵn để mép không viền
     p = np.asarray(im).astype(np.float32); p[..., :3] *= p[..., 3:] / 255
-    chs = [Image.fromarray(p[..., i]).resize((w, round(im.height * w / im.width)), Image.LANCZOS) for i in range(4)]
+    chs = [Image.fromarray(p[..., i]).resize((w, round(im.height * tl)), Image.LANCZOS) for i in range(4)]
     q = np.dstack([np.asarray(c) for c in chs]); al = np.clip(q[..., 3:], 0, 255)
     q[..., :3] = q[..., :3] * 255 / np.maximum(al, 1)
     al = np.where(al > 200, 255, np.where(al < 20, 0, al))
     q = np.clip(np.dstack([np.clip(q[..., :3], 0, 255) * 1.06, al]), 0, 255)
-    return Image.fromarray(q.astype(np.uint8), 'RGBA')
+    im = Image.fromarray(q.astype(np.uint8), 'RGBA'); ax, ay = im.width / 2, im.height * chan
+    X = lambda x: round(((x - bb[0]) * tl - ax) * K); Y = lambda y: round(((y - bb[1]) * tl - ay) * K)
+    e = {'sang': [[X(x), Y(y), round(r * tl * K), m] for x, y, r, m in do_den(a)]}
+    if khoi: e['khoi'] = [[X(1024 - x if lat else x), Y(y), m] for x, y, m, *_ in khoi]
+    return im, ax, ay, e
 
 def bang_tin():
     im = Image.new('RGBA', (150, 160)); d = ImageDraw.Draw(im); X, Y = 75, 150
@@ -66,45 +90,49 @@ for k, f in FX.items():
 t = cut('tworld'); H['tree'] = (t, .62, t.width / 2, t.height - 30 / .62)
 b = bang_tin(); H['board'] = (b, .9, 75, 150 - 10)
 b = thanh_dan(); H['altar'] = (b, 1.0, b.width / 2, b.height - 12)
-for k, f, r, chan in (('bank', 'nganhang.png', 225, .80), ('library', 'thuvien.png', 205, .84),
-                      ('spring', 'suoinuoc.png', 215, .74), ('stele', 'biada.png', 178, .82)):
-    im = moi(f, r); H[k] = (im, K, im.width / 2, im.height * chan)
-    g = np.asarray(im).astype(np.float32); y = g[..., :3] @ np.array([.3, .59, .11])
-    g = np.dstack([y * .62 + 14, y * .62 + 15, y * .66 + 22, g[..., 3]])
-    H[k + '_khoa'] = (Image.fromarray(np.clip(g, 0, 255).astype(np.uint8), 'RGBA'), K, im.width / 2, im.height * chan)
-# Công trình vẽ lại bằng Gemini: có file trong thietke/ thì thay hình cũ và bỏ khói lửa đặt theo hình cũ.
-# id: (file, rộng theo đơn vị bản đồ, vị trí chân tính từ trên xuống)
-VE_LAI = {'hall': ('toathichinh', 300, .84), 'tree': ('caythegioi', 230, .90), 'board': ('bangtin', 120, .90),
-          'food': ('quanan', 235, .82), 'tavern': ('quanruou', 235, .82), 'inn': ('nhatro', 240, .82), 'temple': ('dientho', 215, .84),
-          'altar': ('thanhdan', 150, .80), 'shop': ('tiemthuoc', 185, .82), 'eq': ('shoptrangbi', 200, .82), 'smith': ('loren', 215, .82),
-          'market': ('cho', 260, .80), 'aca': ('hocvien', 235, .84), 'train': ('tapluyen', 240, .78)}
-for k, (f, r, chan) in VE_LAI.items():
-    if os.path.exists(P('thietke', f + '.png')):
-        im = moi(f + '.png', r); H[k] = (im, K, im.width / 2, im.height * chan); FX.pop(k, None); print('vẽ lại', k)
-for i in range(5): f = cut(f'fire{i}'); H[f'lua{i}'] = (f, .85, f.width / 2, f.height)
+# Công trình Gemini: id: (file, rộng theo đơn vị bản đồ, vị trí chân tính từ trên, lật gương, khói).
+# Lật gương để cửa quay về phía quảng trường. Chưa có file thì giữ hình cũ.
+GEMINI = {
+    'hall': ('toathichinh', 290, .84), 'tree': ('caythegioi', 270, .84), 'board': ('bangtin', 150, .84),
+    'food': ('quanan', 245, .82, True, [(385, 163, 'g', 340, 560)]), 'tavern': ('quanruou', 245, .82, False, [(457, 143, 'g', 420, 620)]),
+    'inn': ('nhatro', 250, .82, True, [(342, 135, 'g', 318, 480), (733, 285, 'g', 705, 890)]),
+    'temple': ('dientho', 225, .84, True), 'altar': ('thanhdan', 185, .78),
+    'shop': ('tiemthuoc', 215, .82, True, [(420, 163, 'g', 385, 540), (507, 700, 'p', 0, 0)]),
+    'eq': ('shoptrangbi', 220, .82, False, [(427, 176, 'g', 395, 560)]), 'smith': ('loren', 225, .84, False, [(615, 116, 'd', 560, 860)]),
+    'market': ('cho', 245, .80), 'aca': ('hocvien', 215, .86), 'train': ('tapluyen', 235, .78, True),
+    'bank': ('nganhang', 225, .82, True), 'library': ('thuvien', 205, .86, True), 'spring': ('suoinuoc', 215, .76), 'stele': ('biada', 180, .84)}
+HU = {}
+for k, (f, *ts) in GEMINI.items():
+    if not os.path.exists(P('thietke', f + '.png')): print('chưa có', f + '.png'); continue
+    im, ax, ay, HU[k] = moi(f, *ts); H[k] = (im, K, ax, ay); FX.pop(k, None)
+    if k in ('bank', 'library', 'spring', 'stele'):
+        g = np.asarray(im).astype(np.float32); y = g[..., :3] @ np.array([.3, .59, .11])
+        g = np.dstack([y * .62 + 14, y * .62 + 15, y * .66 + 22, g[..., 3]])
+        H[k + '_khoa'] = (Image.fromarray(np.clip(g, 0, 255).astype(np.uint8), 'RGBA'), K, ax, ay)
+for i in range(5): f = cut(f'fire{i}'); f = f.crop((0, 4, f.width, f.height - 4)); H[f'lua{i}'] = (f, .85, f.width / 2, f.height)
 
 W, x, y, hh, out = 1500, 0, 0, 0, {}
-sheet = Image.new('RGBA', (W, 3000))
+sheet = Image.new('RGBA', (W, 4000))
 for n, (im, k, ax, ay) in sorted(H.items(), key=lambda e: -e[1][0].height):
     if x + im.width + 2 > W: x, y, hh = 0, y + hh + 2, 0
     sheet.paste(im, (x, y)); out[n] = [x, y, im.width, im.height, round(k, 4), round(ax, 1), round(ay, 1)]
     x += im.width + 2; hh = max(hh, im.height)
 sheet = sheet.crop((0, 0, W, y + hh))
 os.makedirs(P('game/art'), exist_ok=True)
-sheet.save(P('game/art/congtrinh.webp'), lossless=True, method=6)
+sheet.save(P('game/art/congtrinh.webp'), quality=93, alpha_quality=100, method=6)
 
 # hiệu ứng động: toạ độ tính từ chân công trình, theo đơn vị bản đồ
-hu = {}
+hu = dict(HU)
 for k, f in FX.items():
     o = {}
-    if 'glow' in f: o['sang'] = [[round((g[0] + g[2] / 2) * K), round((g[1] + g[3] / 2) * K + 24), round(max(g[2], g[3]) * K)] for g in f['glow']]
+    if 'glow' in f: o['sang'] = [[round((g[0] + g[2] / 2) * K), round((g[1] + g[3] / 2) * K + 24), round(max(g[2], g[3]) * K), 'v'] for g in f['glow']]
     if 'fire' in f: o['lua'] = [[round(a * K), round(-b * K + 26), c] for a, b, c in f['fire']]
     if 'smoke' in f: o['khoi'] = [[round(a * K), round(b * K + 24), c] for a, b, c in f['smoke']]
     if o: hu[k] = o
 with open(P('game/art/hinh.js'), 'w', encoding='utf8') as f:
     f.write('// Tạo tự động bởi tools/art/cat-hinh.py, đừng sửa tay.\n// tên: [x, y, rộng, cao, tỉ lệ, neo x, neo y]\nexport const HINH = {\n')
     f.write(',\n'.join(f'  {n}: {json.dumps(v)}' for n, v in sorted(out.items()))); f.write('\n};\n')
-    f.write('// hiệu ứng: sang (đèn đêm) [x, y, bán kính], lua [x, y, cỡ], khoi [x, y, màu]\nexport const HIEU_UNG = ' + json.dumps(hu) + ';\n')
+    f.write('// hiệu ứng: sang (đèn đêm) [x, y, bán kính, v = vàng, x = xanh, d = đỏ], lua [x, y, cỡ], khoi [x, y, màu]\nexport const HIEU_UNG = ' + json.dumps(hu) + ';\n')
 
 # ---- icon giao diện: một ảnh lưới 4 cột × 3 hàng trên nền hồng ----
 TEN_ICON = ['vang', 'da', 'ngay', 'dem', 'thosan', 'xaydung', 'kho', 'caidat', 'nguyenlieu', 'khoa', 'nangcap', 'thitran']

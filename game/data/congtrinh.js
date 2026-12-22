@@ -13,9 +13,9 @@ export const NHOM_CT = [
 ];
 
 export const CONG_TRINH = {
-  hall: { ten: 'Tòa thị chính', x: 1400, y: 640, nhom: 'chinh', coCap: true, capMax: 7,
+  hall: { ten: 'Tòa thị chính', x: 1400, y: 665, nhom: 'chinh', coCap: true, capMax: 7,
     ta: 'Trái tim của thị trấn. Mọi công trình khác không được vượt cấp Tòa thị chính. Lên cấp sẽ mở thêm công trình mới.' },
-  tree: { ten: 'Cây Thế Giới', x: 1400, y: 400, nhom: 'chinh', coCap: false,
+  tree: { ten: 'Cây Thế Giới', x: 1400, y: 375, nhom: 'chinh', coCap: false,
     ta: 'Cây cổ thụ che chở thị trấn. Dùng Danh vọng để nuôi các nhánh Kinh tế, Chiến đấu và Sinh hoạt.' },
   board: { ten: 'Bảng tin làng', x: 1545, y: 1290, nhom: 'chinh', coCap: false,
     ta: 'Dân làng dán yêu cầu ở đây. Giúp họ để nhận quà.' },
@@ -24,18 +24,18 @@ export const CONG_TRINH = {
     ta: 'Bán đồ ăn. Thợ săn đói sẽ tự tới đây để hồi No đủ.' },
   tavern: { ten: 'Quán rượu', x: 2060, y: 715, nhom: 'dichvu', coCap: true, capMax: 5,
     ta: 'Bán đồ uống. Thợ săn buồn chán sẽ tự tới đây để hồi Tâm trạng.' },
-  inn: { ten: 'Nhà trọ', x: 915, y: 945, nhom: 'dichvu', coCap: true, capMax: 5,
+  inn: { ten: 'Nhà trọ', x: 885, y: 975, nhom: 'dichvu', coCap: true, capMax: 5,
     ta: 'Chỗ ngủ ấm áp. Thợ săn mệt sẽ tự tới đây để hồi Thể lực.' },
   temple: { ten: 'Điện thờ', x: 1055, y: 560, nhom: 'dichvu', coCap: true, capMax: 5,
     ta: 'Nơi chữa thương. Thợ săn yếu máu sẽ tự tới đây để hồi HP.' },
   altar: { ten: 'Thánh đàn', x: 1255, y: 1290, nhom: 'dichvu', coCap: true, capMax: 5,
     ta: 'Gọi thợ săn đã gục trở lại. Cấp càng cao, hồi sinh càng nhanh và còn nhiều HP hơn.' },
-  shop: { ten: 'Tiệm thuốc', x: 1750, y: 845, nhom: 'dichvu', coCap: true, capMax: 5,
+  shop: { ten: 'Tiệm thuốc', x: 1715, y: 815, nhom: 'dichvu', coCap: true, capMax: 5,
     ta: 'Bán thuốc hồi máu, tốc độ, sức mạnh, phòng ngự và may mắn. Mỗi thợ săn mang tối đa 5 chai mỗi loại.' },
 
-  eq: { ten: 'Shop trang bị', x: 1050, y: 845, nhom: 'trangbi', coCap: true,
+  eq: { ten: 'Shop trang bị', x: 1085, y: 815, nhom: 'trangbi', coCap: true,
     ta: 'Thợ săn dùng vàng riêng để mua trang bị bạn bày bán.' },
-  smith: { ten: 'Lò rèn', x: 1925, y: 945, nhom: 'trangbi', coCap: true,
+  smith: { ten: 'Lò rèn', x: 1915, y: 975, nhom: 'trangbi', coCap: true,
     ta: 'Chế tạo và cường hóa trang bị.' },
   market: { ten: 'Chợ', x: 2320, y: 850, nhom: 'trangbi', coCap: true,
     ta: 'Mua bán nguyên liệu thợ săn mang về.' },
@@ -48,9 +48,9 @@ export const CONG_TRINH = {
     ta: 'Giữ của cho cả thị trấn. Giúp thợ săn kiếm được nhiều vàng và đá cường hóa hơn.' },
   library: { ten: 'Thư viện tri thức', x: 1670, y: 1125, nhom: 'moi', coCap: true, capMax: 3, moO: 2,
     ta: 'Kho sách cũ cứu được từ thời trước. Giúp thợ săn học nhanh hơn.' },
-  spring: { ten: 'Suối nước sinh mệnh', x: 685, y: 1000, nhom: 'moi', coCap: true, capMax: 3, moO: 3,
+  spring: { ten: 'Suối nước sinh mệnh', x: 640, y: 985, nhom: 'moi', coCap: true, capMax: 3, moO: 3,
     ta: 'Dòng nước phát sáng dưới lòng đất. Giúp thợ săn khỏe và dẻo dai hơn.' },
-  stele: { ten: 'Bia đá dũng cảm', x: 2130, y: 1000, nhom: 'moi', coCap: true, capMax: 3, moO: 4,
+  stele: { ten: 'Bia đá dũng cảm', x: 2160, y: 985, nhom: 'moi', coCap: true, capMax: 3, moO: 4,
     ta: 'Khắc tên những người đã ngã xuống. Giúp thợ săn nhanh và mạnh hơn.' },
 };
 

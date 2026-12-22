@@ -17,10 +17,11 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, vungChe }) {
   let W = 0, H = 0, dpr = 1, chon = null, bay = null, quan = { x: 0, y: 0 };
 
   // quầng sáng dựng sẵn, vẽ lại nhiều lần cho nhẹ
-  const quang = document.createElement('canvas'); quang.width = quang.height = 128;
-  { const q = quang.getContext('2d'), r = q.createRadialGradient(64, 64, 2, 64, 64, 64);
-    r.addColorStop(0, 'rgba(255,190,96,.95)'); r.addColorStop(.35, 'rgba(255,150,60,.38)'); r.addColorStop(1, 'rgba(255,120,40,0)');
-    q.fillStyle = r; q.fillRect(0, 0, 128, 128); }
+  const taoQuang = m => {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'), r = q.createRadialGradient(64, 64, 2, 64, 64, 64);
+    r.addColorStop(0, `rgba(${m[0]},.95)`); r.addColorStop(.35, `rgba(${m[1]},.38)`); r.addColorStop(1, `rgba(${m[2]},0)`); q.fillStyle = r; q.fillRect(0, 0, 128, 128); return c;
+  };
+  const quang = { v: taoQuang(['255,190,96', '255,150,60', '255,120,40']), x: taoQuang(['110,230,235', '40,170,190', '20,120,150']), d: taoQuang(['255,90,70', '220,40,30', '160,20,20']) };
 
   const phongMin = () => Math.max(.3, Math.min(W / 1500, H / 1000));
   const kep = () => {
@@ -54,18 +55,16 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, vungChe }) {
     }
   }
 
-  // đèn đêm: [x, y, bán kính] so với chân công trình; phần của hình Gemini đặt tay theo ảnh
-  const DEN = { bank: [[-47, -40, 34], [-3, -20, 34]], library: [[-51, -90, 46], [31, -90, 46], [-79, -88, 26], [82, -103, 26]], spring: [[0, -68, 72], [-77, -98, 28]], stele: [[0, -100, 70], [-66, -56, 34], [68, -56, 34]] };
   function dem(S, T, tinh) {
     const d = doToi(S.gio); if (d <= 0) return;
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = d; g.fillStyle = '#5a6396'; g.fillRect(-LE.x - 2000, -LE.y - 2000, NEN_RONG + 4000, NEN_CAO + 4000);
     g.globalCompositeOperation = 'lighter';
     for (const c of TT) {
       if (!daMo(S, c.id)) continue;
-      const e = HIEU_UNG[c.id] || {}, L = [...(e.sang || []), ...(e.lua || []).map(l => [l[0], l[1] - 14, 60 * l[2] + 30]), ...(DEN[c.id] || [])];
-      for (const [x, y, r] of L) { const n = tinh ? 1 : 1 + .08 * Math.sin(T * 7 + x) + .05 * Math.sin(T * 3.1 + y), R = r * 1.5 * n; g.globalAlpha = d * .62; g.drawImage(quang, c.x + x - R, c.y + y - R, R * 2, R * 2); }
+      const e = HIEU_UNG[c.id] || {}, L = [...(e.sang || []), ...(e.lua || []).map(l => [l[0], l[1] - 14, 60 * l[2] + 30, 'v'])];
+      for (const [x, y, r, mau] of L) { const n = tinh ? 1 : 1 + .08 * Math.sin(T * 7 + x) + .05 * Math.sin(T * 3.1 + y), R = r * 1.5 * n; g.globalAlpha = d * .62; g.drawImage(quang[mau], c.x + x - R, c.y + y - R, R * 2, R * 2); }
     }
-    for (const [x, y] of [[-178, -40], [178, -40], [-178, 70], [178, 70]]) { g.globalAlpha = d * .7; g.drawImage(quang, 1400 + x - 60, 840 + y - 92, 120, 120); }
+    for (const [x, y] of [[-178, -40], [178, -40], [-178, 70], [178, 70]]) { g.globalAlpha = d * .7; g.drawImage(quang.v, 1400 + x - 60, 840 + y - 92, 120, 120); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   }
 
