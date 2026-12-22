@@ -23,6 +23,14 @@ test('thế giới: số liệu khớp game cũ và solieu-moi.js', () => {
   assert.equal(M.CH.chinhMoiCap, .1); assert.equal(M.CH.phuToiDa, 1.5);
 });
 
+test('từ thế giới 10: máu, công, thủ, vàng cộng đều theo thế giới 9; tỉ lệ rơi theo thế giới', () => {
+  const M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return {TG_KHO,ROI_TG}')(); assert.deepEqual([D.TG_KHO, D.ROI_TG], [M.TG_KHO, M.ROI_TG]);
+  const ty = tg => [D.heHP, D.heCong, D.heVang].map(f => +(f({ tg }) / D.HE_TG[9]).toFixed(4)); assert.deepEqual([9, 10, 11, 50].map(ty), [[1, 1, 1], [2, 1.25, 1.1], [3, 1.5, 1.2], [42, 11.25, 5.1]]); assert.deepEqual([0, 5, 9, 10, 11, 50].map(tg => D.heRoi({ tg })), [.5, .75, .95, .96, .97, 1.36]); for (let tg = 0; tg < 9; tg++) assert.equal(D.heHP({ tg }), D.heCong({ tg }));
+  const R = rnd(3), S = doi(1, 100, R, 5); S.gio = 100; const con = tg => { S.tg = tg; const m = N.sinhQuai(S, R, { loai: 8, hang: 'thuong' }, 'nui'); return [m.mhp, m.atk, m.def]; }, a = con(9), b = con(11); [3, 1.5, 1.5].forEach((k, i) => assert.ok(Math.abs(b[i] / a[i] - k) < 1e-3, i + ' ' + b[i] / a[i]));
+  // cùng một con, thế giới 11 trả vàng ×1,2 so với thế giới 9
+  const h = S.thoSan[0]; h.r = { c: 'nui', st: 'san', x: 0, y: 0 }; const tra = tg => { S.tg = tg; h.no = 0; const v = h.vang; N.haQuai(S, { loai: 8, hang: 'thuong', khu: 'nui', x: 0, y: 0, st: { [h.id]: 1 } }, h, () => .99); return h.vang - v; }, v9 = tra(9); assert.ok(v9 > 0 && Math.abs(tra(11) / v9 - 1.2) < .001);
+});
+
 test('thức tỉnh: cấp 100 đủ vàng thì tự đi, về cấp 1, chỉ số gốc gấp đôi, giữ đồ, vượt thế giới thì 1% EXP', () => {
   const R = rnd(5), S = doi(1, 100, R), h = S.thoSan[0], c = T.chiSo(h); h.vang = 4900; chay(S, 120, R, () => h.r.st === 'san'); assert.equal(h.r.st, 'san');
   const v0 = S.vang; h.vang = 6000; h.no = 0; chay(S, 200, R, () => !!h.viec); assert.deepEqual([h.viec.o, h.r.dich, h.r.st], ['tree', 'tree', 'trong']); assert.ok(h.vang < 1100 + 90 && S.vang - v0 >= 5000); assert.match(T.trangThai(h), /Đang thức tỉnh, còn 10:00/);

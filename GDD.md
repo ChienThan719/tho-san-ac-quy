@@ -242,7 +242,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Nhóm dùng cho: kỹ năng Diệt Ma (Hiệp sĩ nghề 4), dòng phụ trang bị theo nhóm, Sổ tay quái vật chia theo nhóm.
 - **Sức quái khi chưa có trang bị (chốt ở Đợt 3):** dùng chỉ số gốc trong `ZONES`, chưa nhân `MBUF` và `FB`. Bàn lại khi có trang bị.
 - **Loại quái** (`MT`): Thường, Tinh anh và Thủ lĩnh. So với quái thường, Tinh anh có máu ×10, Thủ lĩnh máu ×100.
-- **Bậc thế giới:** đến bậc 50. Từ thế giới 5, mở thế giới kế cần Lõi của thế giới đang ở, rơi từ boss Hư Không; mỗi thế giới chỉ 1 Lõi, chỉ dùng để mở thế giới ngay sau. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
+- **Bậc thế giới:** đến bậc 50. Từ thế giới 5, mở thế giới kế cần Lõi của thế giới đang ở, rơi từ boss Hư Không; mỗi thế giới chỉ 1 Lõi, chỉ dùng để mở thế giới ngay sau. Hệ số chung của quái ở thế giới 0 → 9: 1 / 3 / 7,2 / 14,3 / 24 / 35,6 / 47,5 / 58,7 / 68,4 / 76,3. **Từ thế giới 10 (chốt 22/12/2026):** lấy thế giới 9 làm gốc, mỗi thế giới cộng thêm máu 100%, công và thủ 25%, vàng (kèm thuế, EXP) 10%, không nhân dồn; áp dụng cho cả boss, đệ, boss bí cảnh. **Tỉ lệ rơi đồ của quái (chốt 22/12/2026)** nhân vào tỉ lệ gốc: thế giới 0 là 50%, mỗi thế giới +5% (thế giới 9: 95%), từ thế giới 10 mỗi thế giới +1% (thế giới 50: 136%); thứ chắc chắn rơi thì nhân vào số lượng. Quà boss, rương bí cảnh, đá quý không đổi. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
 - **Ngày đêm** (`DAYL`): ban đêm quái ×1,2 và rơi đồ ×1,3.
   - **Đồng hồ (mới):** thanh trên hiện giờ trong game dạng 24 giờ. 6:00–18:00 là ngày (14 phút thật), 18:00–6:00 là đêm (6 phút thật).
 - **Thời tiết** (`WXD`):
@@ -417,7 +417,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Thử thách tuần** (`WKR`): 4 luật xoay vòng.
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
 - ✅ **Bí cảnh, boss thế giới Cự Thú Nuốt Trăng** (thay boss tuần của game cũ): từ thế giới 6, bản đồ riêng, máu 500 triệu × hệ số thế giới, giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.
-- ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài: quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
+- ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài (chưa nhân tỉ lệ rơi theo thế giới): quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
 - ✅ **Vũ khí bậc 6 thường** (chốt 22/12/2026, `mota/do-bac-6.md`): mỗi nghề một cây, 4 dòng chung và 1 dòng (Duy nhất) theo nghề. Rèn bằng 5 Huyết Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa; giá 1.968.300 vàng.
 - ◻ **Vũ khí đặc biệt** (Nguyệt Tinh Cự Thú): đã có số, trạng thái riêng chờ nghề 2 và nghề 3. **Giáp, trang sức bậc 6:** chưa có số.
 - ◻ **Hư Không:** một bản đồ riêng.

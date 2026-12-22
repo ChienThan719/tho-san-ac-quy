@@ -1254,7 +1254,7 @@ const TG={he:[1,3,7.2,14.3,24,35.6],can:[1,2,3,4,10],thucTinh:{vang:[5000,10000,
 // công là số cố định (có trừ phòng thủ), mỗi đòn làm đội đó mất khoảng 50% HP. Mọi số nhân hệ số thế giới. de: đệ ra mỗi khi boss mất 20% máu. rut, hoi: dưới rut thì về chữa, trên hoi thì đánh tiếp.
 const BOSS_HU={ten:'Kẻ Canh Cổng Hư Không',tuTheGioi:5,hp:4200000,atk:16630000,def:120,nhip:6,cho:60,danh:600,nghi:300,capTu:67,nguoi:2,rut:0.55,hoi:0.6,
  de:{ten:'Đệ Hư Không',moi:0.2,n:8,hp:27600,atk:750,def:96,nhip:1.5},loi:0.1};
-// Thế giới 6 → 50: mỗi thế giới có 1 Lõi duy nhất, chỉ mở được thế giới ngay sau. Hệ số nhân thêm max(0,1; 2 × 0,7^(n − 1)) như game cũ. Nguyên liệu tối đa bậc 5, thức tỉnh tối đa 5 lần.
+// Thế giới 6 → 50: mỗi thế giới có 1 Lõi duy nhất, chỉ mở được thế giới ngay sau. Hệ số thế giới 6 → 9 nhân thêm max(0,1; 2 × 0,7^(n − 1)) như game cũ, từ 10 theo TG_KHO. Nguyên liệu tối đa bậc 5, thức tỉnh tối đa 5 lần.
 const TG_SAU={toiDa:50,bacToiDa:5,saoToiDa:5,loiMoiLan:1};
 
 // Nấu món ở Quán ăn, Quán rượu, Nhà trọ, Điện thờ (người dùng chốt 22/12/2026, mô tả ở mota/nau-mon.md). Mỗi mẻ: nl nguyên liệu thường cùng bậc → phan phần, xong ngay, không giới hạn số phần; tự nấu khi còn dưới tuDuoi phần, chừa lại chuaLai nguyên liệu. Bậc 0 bán vô hạn.
@@ -1264,6 +1264,11 @@ const BEP_SO={nl:20,phan:10,tuDuoi:20,chuaLai:50};
 // phatTrien: đồ bậc 5, luôn thành công, mỗi lần chỉ số chính đang có ×1,3 (tc: tinh chất quái, hiem: nguyên liệu Bí cảnh); tiemAn: moc là số món mặc cùng dòng cho mức 1, 2, 3, tinh: Tinh chất hư không để tỉ lệ thành 100%.
 const NANG_DO={bac:{da:[1,2,4,6,10],tiLe:[0.9,0.7,0.5,0.35,0.2],them:0.05,vang:[2000,8000,30000,100000,300000]},than:{tuEn:20,tinhThe:5,tiLe:[0.5,0.4,0.3,0.2,0.1],daThan:5,them:0.05,vang:[1200,1800,2700,4050,6075],so:{wpn:[0.08,0.1,0.12,0.14,0.16],giap:[0.012,0.015,0.018,0.021,0.024],suc:[0.08,0.1,0.12,0.14,0.16]}},
  phatTrien:{tuBac:5,max:4,tc:[100,200,300,400],hiem:[1,2,3,4],nl:{wpn:'huyettinh',giap:'thachtinh',suc:'doctinh'},he:1.3,vang:[1e6,2e6,3e6,4e6]},tiemAn:{tuBac:5,da:2,tiLe:0.3,tinh:1,vang:500000,moc:[2,4,6]}};
+
+// Từ thế giới 10 (người dùng chốt 22/12/2026): thay mức nhân 1,1 mỗi thế giới. Lấy thế giới 9 làm gốc, mỗi thế giới cộng thêm: máu 100%, công và thủ 25%, vàng (kèm thuế, EXP) 10%. Áp dụng cho quái, boss, đệ, boss bí cảnh.
+const TG_KHO={tu:10,hp:1,cong:0.25,vang:0.1};
+// Tỉ lệ rơi đồ của quái nhân vào tỉ lệ gốc: thế giới 0 là 50%, mỗi thế giới +5% (thế giới 9: 95%), từ thế giới 10 mỗi thế giới +1% (thế giới 50: 136%). Quà boss, rương, đá quý không đổi.
+const ROI_TG={goc:0.5,moi:0.05,sau:0.01};
 
 // Vũ khí bậc 6 thường (người dùng chốt 22/12/2026, mô tả ở mota/do-bac-6.md). atk: món Thường ở +0, đã riêng từng nghề. chung: 4 dòng mọi nghề; rieng: dòng (Duy nhất) theo nghề, he là số lần DPS đòn thường.
 const VK6={atk:{war:163760,kni:186098,arc:148878,mag:171210,ass:171210},chung:{cdmg:[25,40],atk:[11,23],xuyen:[30,50],stQuai:[20,35]},

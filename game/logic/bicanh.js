@@ -2,7 +2,7 @@
 // S.bc (có lưu): { tuan, hp, mhp, ruong: số mốc đã nhận, st: {id: sát thương}, ten: {id: tên}, nghi: {id: giây}, tat: không tự vào }. null khi chưa tới thế giới 6.
 // S.r.bi (không lưu): { quai, bay, luot }. luot: { ids, w: giây chờ gom, t: giây còn lại, m: boss hoặc null, vong: vòng đỏ, vung: các vũng độc }. h.r.bc: đang trong đội.
 import { BI_CANH as B, TRANG_THAI, TG_BC, TUAN_DAU } from '../data/bicanh.js';
-import { heTG } from '../data/thegioi.js';
+import { heHP, heCong } from '../data/thegioi.js';
 import { NC } from '../data/thosan.js';
 import { chiSo, trongTran, quyetDinh, dps, noi } from './thosan.js';
 import { luc, trungDon, danhMotCon } from './san.js';
@@ -14,7 +14,7 @@ export const tuanCua = (ms, lech = new Date(ms).getTimezoneOffset()) => Math.flo
 export const trangThaiTuan = tuan => TRANG_THAI[((tuan - TUAN_DAU) % 4 + 4) % 4];
 export const tatNghi = (S, giay) => { if (S.bc) for (const k in S.bc.nghi) if ((S.bc.nghi[k] -= giay) <= 0) delete S.bc.nghi[k]; };
 export function tuanMoi(S, tuan) {
-  if (S.r?.bi?.luot) ketLuot(S); const mhp = Math.round(B.hp * (trangThaiTuan(tuan).mau || 1) * heTG(S));
+  if (S.r?.bi?.luot) ketLuot(S); const mhp = Math.round(B.hp * (trangThaiTuan(tuan).mau || 1) * heHP(S));
   return S.bc = { tuan, hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: S.bc?.nghi || {}, tat: !!S.bc?.tat };
 }
 export const vaoDuoc = (S, h) => duCap(S, h) && !h.chet && !h.goi && h.mua == null && !h.diBan && !h.r?.ve && !h.r?.nghi && !h.r?.bc && !S.bc.nghi[h.id];
@@ -56,7 +56,7 @@ export function buocBC(S, dt, R = Math.random, tuan = tuanCua(Date.now())) {
   const L = V.luot, T = trangThaiTuan(S.bc.tuan), ds = thanhVien(S), trong = ds.filter(h => h.r.st === 'bc' && !h.chet);
   if (!L.m) {   // chờ cả đội tới; hết giờ chờ thì ai có mặt đánh trước
     L.w -= dt; if (!ds.length || L.w <= 0 && !trong.length) return ketLuot(S, null, R); if (trong.length < ds.length && L.w > 0) return;
-    for (const h of ds) if (!trong.includes(h)) h.r.bc = false; L.ids = trong.map(h => h.id); const g = heTG(S);
+    for (const h of ds) if (!trong.includes(h)) h.r.bc = false; L.ids = trong.map(h => h.id); const g = heCong(S);
     L.m = { boss: true, bc: true, k: 'bc', ten: B.ten, id: 0, khu: 'bi', loai: -1, hang: 'boss', hp: S.bc.hp, mhp: S.bc.mhp, atk: B.atk * g, def: B.def * g, giam: T.giam || 1, x: B.bai.x, y: B.bai.y, mat: -1, t: 3, st: {}, bam: null, trung: 0, danh: 0, no: 0, buoc: 0, nguyen: 0 }; if (trong.length === B.doi) noi(trong[0], 'bcVao', R); return;
   }
   const m = L.m; for (const k of ['trung', 'danh', 'nguyen', 'no']) m[k] = Math.max(0, m[k] - dt); ghiMau(S, m, R);

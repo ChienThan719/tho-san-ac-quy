@@ -12,7 +12,7 @@ import { bangLoRen, bangShop } from './bangtrangbi.js';
 import { giaNL } from '../logic/kinhte.js';
 import { xetTG } from '../logic/thegioi.js';
 import { HU } from '../data/boss.js';
-import { heTG, bacTG, BAC_MAX } from '../data/thegioi.js';
+import { heHP, heCong, heVang, heRoi, bacTG, BAC_MAX, TG_KHO } from '../data/thegioi.js';
 import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
@@ -37,7 +37,7 @@ function hang(S, id) {
 }
 
 function khoiTG(S, hoi) {
-  const x = xetTG(S), dau = `<h3>Thế giới</h3>${dong('Đang ở', 'Thế giới ' + S.tg)}${dong('Sức quái, vàng, EXP', '×' + soLe(heTG(S)))}${dong('Nguyên liệu quái rơi', 'bậc ' + bacTG(S))}`; if (!x) return dau + '<p class="phu">Đây là thế giới cao nhất hiện có.</p>';
+  const x = xetTG(S), dau = `<h3>Thế giới</h3>${dong('Đang ở', 'Thế giới ' + S.tg)}${S.tg < TG_KHO.tu ? dong('Sức quái, vàng, EXP', '×' + soLe(heHP(S))) : dong('Máu quái', '×' + soLe(heHP(S))) + dong('Công và thủ của quái', '×' + soLe(heCong(S))) + dong('Vàng, EXP', '×' + soLe(heVang(S)))}${dong('Tỉ lệ rơi đồ', Math.round(heRoi(S) * 100) + '%')}${dong('Nguyên liệu quái rơi', 'bậc ' + bacTG(S))}`; if (!x) return dau + '<p class="phu">Đây là thế giới cao nhất hiện có.</p>';
   return dau + dong(x.loi ? `Lõi thế giới ${S.tg}` : `Người đã thức tỉnh ${x.n} lần`, `${x.co} / ${x.can}`, x.co < x.can ? 'thieu' : '') + (hoi && x.duoc ? `<p>Mở thế giới ${x.n}${x.loi ? ` sẽ dùng Lõi thế giới ${S.tg} và` : ' rồi thì'} không quay lại được. Quái mạnh hơn hẳn${x.n > BAC_MAX ? '' : ` và rơi nguyên liệu bậc ${x.n}`}.${x.ket ? ` ${x.ket} người trong thị trấn chưa thức tỉnh đủ sẽ không săn được, phải tới Khu tập luyện rồi thức tỉnh.` : ''}</p><div class="doi"><button class="nut" data-act="hoitg">Để sau</button><button class="nut chinh" data-act="motg">Mở luôn</button></div>`
     : `<button class="nut chinh" data-act="hoitg:co" ${x.duoc ? '' : 'disabled'}>Mở thế giới ${x.n}</button>${x.duoc ? '' : `<p class="phu">${x.boss ? 'Đợi xong trận boss đã.' : x.loi ? `Lõi thế giới ${S.tg} có ${phanTram(HU.thuong.loi)} cơ hội rơi khi hạ ${HU.ten}. Xem Núi Lửa để gọi boss này.` : 'Thợ săn cấp 100 đủ vàng sẽ tới Cây Thế Giới để thức tỉnh.'}</p>`}`);
 }

@@ -37,7 +37,7 @@ test('Thủ lĩnh: hạ 100 con cùng loại thì 30% ra, mỗi khu một con, r
   const R = rnd(6), S = banMoi(); let n = 0; for (let i = 0; i < 3000; i++) { S.demTL[2] = S.demTL[3] = 100; const m = N.sinhQuai(S, R, null, 'dam'); if (m.hang === 'thulinh') { n++; assert.deepEqual([m.mhp, m.atk], [185000, 780]); } S.r.dam.quai.length = 0; } assert.ok(Math.abs(n - 900) < 90, n);
   S.r.dam.quai = [{ hang: 'thulinh' }]; for (let i = 0; i < 100; i++) { S.demTL.fill(100); assert.notEqual(N.sinhQuai(S, R, null, 'dam').hang, 'thulinh'); }
   const D = doi(1, R), h = D.thoSan[0], m = N.sinhQuai(D, R, { loai: 4, hang: 'thulinh' }); m.st = { [h.id]: 1 }; h.tc = 0; h.vang = h.no = 0; h.tui = {}; N.haQuai(D, m, h, R);
-  assert.deepEqual([h.vang, D.thue, h.tui['sung.0'], h.tui['than.0'], h.tui['matlua.0'], D.dem[4], D.demTL[4]], [4500, 180, 10, 10, 5, 1, 1]); assert.ok(h.tui['cuong.0'] >= 3 && h.tui['cuong.0'] <= 5);
+  assert.deepEqual([h.vang, D.thue, h.tui['sung.0'], h.tui['than.0'], D.dem[4], D.demTL[4]], [4500, 180, 5, 5, 1, 1]); assert.ok([2, 3].includes(h.tui['matlua.0']) && h.tui['cuong.0'] >= 1 && h.tui['cuong.0'] <= 3);   // thế giới 0 rơi một nửa
 });
 
 test('hạ quái: chia theo sát thương, trừ nợ trước, lên cấp, thuế thu mỗi 60 giây', () => {
@@ -64,8 +64,8 @@ test('quái: Tinh anh sau 10 con cùng loại, tỉ lệ Biến dị, ban đêm 
 test('nguyên liệu: tỉ lệ rơi, bán ở Chợ, thị trấn hết vàng thì giữ lại', () => {
   const { MAT } = doc('solieu-cu.js', ['MAT']); assert.equal(MAT.flat().length, 6); assert.ok(Q.QUAI.slice(0, 6).every((_, i) => Object.values(Q.NGUYEN_LIEU).filter(v => v.quai === i).map(v => !!v.hiem).join() === 'false,false,true'));
   const R = rnd(4), S = doi(1, R), h = S.thoSan[0], m = { loai: 0, hang: 'thuong' }; S.gio = 100;
-  for (let i = 0; i < 20000; i++) N.roiDo(S, m, h, R); assert.ok(Math.abs(h.tui['long.0'] - 6000) < 250 && Math.abs(h.tui['mat.0'] - 1000) < 120, JSON.stringify(h.tui)); assert.equal(h.tui['da.0'], undefined);
-  h.tui = {}; N.roiDo(S, { loai: 1, hang: 'tinhanh' }, h, R); assert.ok(h.tui['da.0'] >= 3 && h.tui['da.0'] <= 5 && h.tui['khuyen.0'] >= 1);
+  for (let i = 0; i < 20000; i++) N.roiDo(S, m, h, R); assert.ok(Math.abs(h.tui['long.0'] - 3000) < 200 && Math.abs(h.tui['mat.0'] - 500) < 90, JSON.stringify(h.tui)); assert.equal(h.tui['da.0'], undefined);
+  h.tui = {}; N.roiDo(S, { loai: 1, hang: 'tinhanh' }, h, R); assert.ok(h.tui['da.0'] >= 1 && h.tui['da.0'] <= 3, 'thế giới 0 rơi một nửa');
   h.tui = { 'long.0': 10, 'mat.0': 1 }; S.kho = {}; h.vang = 0; S.vang = 32; assert.equal(banHang(S, h), 30); assert.deepEqual([S.vang, h.vang, h.tui, S.kho], [2, 30, { 'long.0': 4, 'mat.0': 1 }, { 'long.0': 6 }]); assert.equal(giaNL('mat.2'), 80);
 });
 
@@ -149,7 +149,7 @@ test('từ thế giới 6: ba loài mới ở mọi khu, rơi nguyên liệu b�
   S.tg = 6; S.r = null; for (const k of Q.DS_KHU) { const dem = [0, 0, 0]; for (let i = 0; i < 3000; i++) { const m = N.sinhQuai(S, R, null, k); assert.equal(m.khu, k); dem[m.loai - 6]++; S.r[k].quai.length = 0; } assert.ok(dem.every(n => Math.abs(n - 1000) < 120), dem.join()); }
   S.gio = 60; h.tui = {}; for (let i = 0; i < 20000; i++) N.roiDo(S, { loai: 8, hang: 'thuong', khu: 'rung' }, h, R);
   assert.deepEqual(Object.keys(h.tui).filter(k => k !== 'cuong.0').sort(), ['danong.5', 'loi.5', 'magiap.0', 'mahoa.0', 'matlua.5', 'sung.5', 'than.5', 'vay.5']);
-  for (const [k, n] of [['sung.5', 3000], ['vay.5', 3000], ['loi.5', 500], ['mahoa.0', 10000], ['magiap.0', 10000]]) assert.ok(Math.abs(h.tui[k] - n) < n * .12, k + ' ' + h.tui[k]);
-  h.tui = {}; N.roiDo(S, { loai: 6, hang: 'thulinh', khu: 'nui' }, h, R); assert.deepEqual([h.tui['cuongthu.0'], h.tui['thietbi.0'], h.tui['long.5'], h.tui['nga.5']], [10, 10, 5, 5]);
+  for (const [k, n] of [['sung.5', 2400], ['vay.5', 2400], ['loi.5', 400], ['mahoa.0', 8000], ['magiap.0', 8000]]) assert.ok(Math.abs(h.tui[k] - n) < n * .12, k + ' ' + h.tui[k]);
+  h.tui = {}; N.roiDo(S, { loai: 6, hang: 'thulinh', khu: 'nui' }, h, R); assert.deepEqual([h.tui['cuongthu.0'], h.tui['thietbi.0'], h.tui['long.5'], h.tui['nga.5']], [8, 8, 4, 4]);
   h.tui = { 'mahoa.0': 3 }; S.kho = {}; h.vang = 0; h.no = 0; S.vang = 1e4; assert.equal(banHang(S, h), 480); assert.equal(S.kho['mahoa.0'], 3);
 });

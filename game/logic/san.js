@@ -2,7 +2,7 @@
 import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI, TG_QUAI_MOI, QUAI_MOI, nhomQuai, TINH_CHAT, ROI_TC } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { ROI_DA, HIEU_LUC, tenVP } from '../data/trangbi.js';
-import { heTG, THUC_TINH } from '../data/thegioi.js';
+import { heHP, heCong, heVang, heRoi, THUC_TINH } from '../data/thegioi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
 import { chiSo, dpsThuong, canEXP, veLinhHon, noi } from './thosan.js';
@@ -30,9 +30,9 @@ export const tenQuai = m => m.ten ? m.ten : (m.hang === 'thuong' ? '' : HANG[m.h
 // --- quái ---
 export function sinhQuai(S, R = Math.random, ep, khu = ep ? khuCuaQuai(ep.loai) : 'rung') {
   const g = taiKhu(S, khu), K = KHU[khu], loai = ep?.loai ?? (S.tg >= TG_QUAI_MOI ? QUAI_MOI + Math.floor(R() * 3) : DS_KHU.indexOf(khu) * 2 + (R() < .5 ? 0 : 1)), con = k => g.quai.filter(m => m.hang === k).length; let hang = ep?.hang || 'thuong';
-  if (!ep) for (const [dem, L, k] of [[S.demTL, THU_LINH, 'thulinh'], [S.dem, TINH_ANH, 'tinhanh']]) if (hang === 'thuong' && dem[loai] >= L.moi) { dem[loai] = 0; if (R() < L.tiLe && con(k) < L.toiDa) hang = k; }
+  if (!ep) for (const [so, L, k] of [[S.demTL, THU_LINH, 'thulinh'], [S.dem, TINH_ANH, 'tinhanh']]) if (hang === 'thuong' && so[loai] >= L.moi) { so[loai] = 0; if (R() < L.tiLe && con(k) < L.toiDa) hang = k; }
   if (!ep && hang === 'thuong') { const x = R(); hang = x < TI_LE_BIEN_DI ? 'xanh' : x < 2 * TI_LE_BIEN_DI ? 'do' : 'thuong'; }
-  const H = HANG[hang], bac = heTG(S), n = (laDem(S.gio) ? DEM : 1) * bac, hp = Math.round(K.hp * H.hp * n), p = choSan(R, khu);
+  const H = HANG[hang], bac = heCong(S), dem = laDem(S.gio) ? DEM : 1, n = dem * bac, hp = Math.round(K.hp * H.hp * dem * heHP(S)), p = choSan(R, khu);
   const m = { id: S.r.id++, khu, loai, hang, hp, mhp: hp, atk: K.atk * H.atk * n, def: K.def * bac, x: p.x, y: p.y, mat: R() < .5 ? 1 : -1, t: 1, dao: 0, di: null, bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 };
   g.quai.push(m); if (hang !== 'thuong') S.r.tin.push(`${tenQuai(m)} xuất hiện ở ${K.ten}!`); return m;
 }
@@ -118,24 +118,25 @@ export function nhanEXP(S, h, x) {
 // Đúng khu của cấp mình thì nhiều EXP hơn, săn ở khu thấp hơn cấp thì ít đi.
 export const heSoEXP = (cap, khu) => { const d = DS_KHU.indexOf(khuTheoCap(cap)) - DS_KHU.indexOf(khu); return d > 0 ? EXP_QUA_CAP : d < 0 ? 1 : EXP_DUNG_KHU; };
 // Người ra đòn cuối nhặt nguyên liệu; ban đêm rơi nhiều hơn. Loài mới rơi cả 6 loại của khu cùng nhóm, mỗi loại một nửa.
+// q: hệ số rơi của thế giới. Thứ chắc chắn rơi thì q nhân vào số lượng, còn lại nhân vào tỉ lệ.
 export function roiDo(S, m, h, R) {
-  const them = laDem(S.gio) ? ROI.dem : 1, T = ROI[m.hang], moi = m.loai >= QUAI_MOI, nua = moi ? .5 : 1, nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
+  const q = heRoi(S), soLg = (p, n) => p >= 1 ? Math.floor(n * q + R()) : R() < p * q ? n : 0, them = (laDem(S.gio) ? ROI.dem : 1) * q, T = ROI[m.hang], moi = m.loai >= QUAI_MOI, nua = moi ? .5 : 1, nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
   for (const [k, v] of Object.entries(NGUYEN_LIEU)) {
     if (moi ? nhomQuai(v.quai) !== nhomQuai(m.loai) : v.quai !== m.loai) continue; let n = 0;
     if (nhieu) { const [a, b] = v.hiem ? T.hiem : T.thuong; n = Math.floor((a + Math.floor(R() * (b - a + 1))) * them * nua + (them * nua !== 1 ? R() : 0)); }
     else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) if (R() < (v.hiem ? ROI.hiem : ROI.thuong) * them * nua) n++;
     if (n) { const id = k + '.' + bacTG(S); h.tui[id] = (h.tui[id] || 0) + n; }
   }
-  if (moi) for (const t of TINH_CHAT[nhomQuai(m.loai)]) if (R() < ROI_TC[m.hang][0]) h.tui[t + '.0'] = (h.tui[t + '.0'] || 0) + ROI_TC[m.hang][1];
+  if (moi) for (const t of TINH_CHAT[nhomQuai(m.loai)]) { const n = soLg(...ROI_TC[m.hang]); if (n) h.tui[t + '.0'] = (h.tui[t + '.0'] || 0) + n; }
   // đá cường hóa vào túi để bán ở Chợ; Đá Ánh Sáng vào thẳng Kho
   const [pc, ps, tu, den] = ROI_DA[m.hang], khu = m.khu || khuCuaQuai(m.loai);
-  if (R() < pc) { const n = tu + Math.floor(R() * (den - tu + 1)); h.tui['cuong.0'] = (h.tui['cuong.0'] || 0) + n; bay(S, khu, m, 40, `+${n} đá cường hóa`, '#7fd4ff'); }
-  if (R() < ps) { S.kho['sang.0'] = (S.kho['sang.0'] || 0) + 1; S.nhip.nl['sang.0'] = (S.nhip.nl['sang.0'] || 0) + 1; luc(S).tin.push(`${h.ten} nhặt được Đá Ánh Sáng`); }
-  for (const [id, p] of ROI_NANG[m.hang]) if (R() < p) { S.kho[id] = (S.kho[id] || 0) + 1; S.nhip.nl[id] = (S.nhip.nl[id] || 0) + 1; if (id.startsWith('dathan')) luc(S).tin.push(`${h.ten} nhặt được ${tenVP(id)}`); else bay(S, khu, m, 58, '+1 ' + tenVP(id), '#d9b8ff'); }   // vật phẩm nâng đồ vào thẳng Kho
+  const nCuong = soLg(pc, tu + Math.floor(R() * (den - tu + 1))); if (nCuong) { const n = nCuong; h.tui['cuong.0'] = (h.tui['cuong.0'] || 0) + n; bay(S, khu, m, 40, `+${n} đá cường hóa`, '#7fd4ff'); }
+  if (R() < ps * q) { S.kho['sang.0'] = (S.kho['sang.0'] || 0) + 1; S.nhip.nl['sang.0'] = (S.nhip.nl['sang.0'] || 0) + 1; luc(S).tin.push(`${h.ten} nhặt được Đá Ánh Sáng`); }
+  for (const [id, p] of ROI_NANG[m.hang]) { const n = soLg(p, 1); if (!n) continue; S.kho[id] = (S.kho[id] || 0) + n; S.nhip.nl[id] = (S.nhip.nl[id] || 0) + n; if (id.startsWith('dathan')) luc(S).tin.push(`${h.ten} nhặt được ${tenVP(id)}`); else bay(S, khu, m, 58, `+${n} ${tenVP(id)}`, '#d9b8ff'); }   // vật phẩm nâng đồ vào thẳng Kho
 }
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {
-  const H = HANG[m.hang], K = KHU[m.khu], g = heTG(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g;
+  const H = HANG[m.hang], K = KHU[m.khu], g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g;
   for (const h of S.thoSan) {
     const q = (m.st[h.id] || 0) / tong; if (!q) continue;
     const v = nhanVang(S, h, K.vang * H.vang * g * q * (1 + (TINH_CACH[h.tc][2].gold || 0))); if (h.r?.c === m.khu && !h.chet) bay(S, m.khu, h.r, 34, '+' + v, '#e9b44c');
