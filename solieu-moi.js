@@ -1217,7 +1217,8 @@ const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần
 // Cường hóa +1 → +20: tốn đá cường hóa (số đá như ENS cũ) + vàng. Thưởng săn quái (tên cũ: thuế) của thị trấn vẫn giữ.
 // tiLe: giảm đều 100% → 50%. vang (Claude đề xuất): 100 × 1,25^(n−1) × 3^bậc trang bị.
 // Thất bại: mất đá + vàng; đồ đang từ +10 trở lên tụt 1 cấp, dưới +10 giữ cấp. Đá Ánh Sáng: 1 viên/lần, +10% tỉ lệ (cộng thẳng, tối đa 100%).
-const CH={max:20,thatBai:{matDaVaVang:true,tutCapTu:10,tutCap:1},daAnhSang:{congTiLe:0.10,moiLan:1,roi:{thuong:0.002,tinhAnh:0.03,thuLinh:0.20,bienDiXanh:0.10,boss:[1,3]},shop:{gia:5000,toiDaMoiNgay:10}},tiLe:n=>1-(n-1)*0.5/19,vang:(n,bac)=>Math.round(100*Math.pow(1.25,n-1)*Math.pow(3,bac))};
+// chinhMoiCap: số chính +10% số gốc mỗi cấp; dòng phụ tăng đều ở +5, +10, +15, +20, tối đa ×1,5 (người dùng chốt 22/12/2026).
+const CH={max:20,chinhMoiCap:0.10,phuToiDa:1.5,phuMoc:[5,10,15,20],thatBai:{matDaVaVang:true,tutCapTu:10,tutCap:1},daAnhSang:{congTiLe:0.10,moiLan:1,roi:{thuong:0.002,tinhAnh:0.03,thuLinh:0.20,bienDiXanh:0.10,boss:[1,3]},shop:{gia:5000,toiDaMoiNgay:10}},tiLe:n=>1-(n-1)*0.5/19,vang:(n,bac)=>Math.round(100*Math.pow(1.25,n-1)*Math.pow(3,bac))};
 const TTC4={
  bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:200},
                                      {k:'daCuongHoa',  n:'Tỉ lệ nhận thêm Đá cường hóa',     lv1:0.0515,moiLv:0.0015,maxLv:200},
@@ -1245,3 +1246,6 @@ const D3={quaiGoc:true,dichVuTraDu:true,nangCT:{vang:[1000,5000,25000,125000,625
 // Boss Núi Lửa rơi Tinh chất (người dùng duyệt 22/12/2026, mô tả ở mota/boss-nui-lua.md). cho, danh, nghi: giây chờ boss ra, đánh tối đa, chờ gọi lại.
 const BOSS_NUI={ten:'Quỷ Vương Nham Thạch',hp:800000,atk:1800,def:120,nhip:2,cho:60,danh:600,nghi:1800,capTu:67,nguoi:2,
  giam:{moi:15,bao:2,he:0.6},gian:{duoi:0.3,them:0.25},thuong:{tinh:1,vang:9000,xp:45000,cuong:10,da:20,sang:0.3}};
+
+// Bậc thế giới và thức tỉnh (Đợt 6b, người dùng duyệt 22/12/2026). he: hệ số máu, công, thủ, EXP, vàng, thưởng của quái ở thế giới 0 → 5.
+const TG={he:[1,3,7.2,14.3,24,35.6],can:[1,2,3,4,10],thucTinh:{vang:[5000,10000,15000,20000,25000],tg:600,crit:1,cdmg:5,eva:1,xpDu:0.01},tap:{vang:[2500,5000,7500,10000,12500],tg:300}};

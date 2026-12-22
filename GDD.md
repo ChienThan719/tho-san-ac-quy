@@ -360,7 +360,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     | 4 | ×0,9 | 27% → 40,5% |
     | 5 | ×1 | 30% → 45% |
     | 6 (vũ khí) | ×1 | 30% → 45% |
-- **Cường hóa:** đến +20, tốn đá cường hóa **và vàng** (vàng chảy về thị trấn). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá, tỉ lệ 100% → 5%).
+- **Cường hóa:** đến +20. Chỉ số chính +10% số gốc mỗi cấp (+20 là ×3); dòng phụ tăng đều ở +5, +10, +15, +20, tối đa ×1,5 (chốt 22/12/2026). Tốn đá cường hóa **và vàng** (vàng chảy về thị trấn). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá, tỉ lệ 100% → 5%).
   - **Tỉ lệ thành công:** giảm đều từ 100% (lên +1) xuống 50% (lên +20).
   - **Thất bại:** mất đá và vàng đã dùng. Đồ dưới +10 giữ nguyên cấp. Đồ đang **từ +10 trở lên** thì **tụt 1 cấp**.
   - **Đá Ánh Sáng** (vật phẩm mới): dùng 1 viên khi cường hóa để tỉ lệ thành công +10% (cộng thẳng, ví dụ 50% thành 60%), tối đa 100%. Nguồn:
@@ -465,7 +465,7 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thưởng săn quái, nâng công trình.
 4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
-6. **Đầm Lầy, Núi Lửa, bậc thế giới.** 6a (hai khu, Thủ lĩnh, đồ mới) đã làm 22/12/2026; 6b (thức tỉnh, bậc thế giới) chờ duyệt. Boss Kẻ Giữ Cửa. Mô tả: `mota/dot-6.md`.
+6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 5, đồ theo bậc.
 7. **Học viện:** kỹ năng, nghề 2.
-8. **Ngục Sâu.** Nghề 3, Bí Pháp.
+8. **Ngục Sâu.** Nghề 3, Bí Pháp. Sau đó tới boss Kẻ Giữ Cửa và thế giới 6 trở lên.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

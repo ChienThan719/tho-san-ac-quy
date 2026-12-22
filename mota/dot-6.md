@@ -1,4 +1,4 @@
-# Đợt 6: Đầm Lầy, Núi Lửa, bậc thế giới (6a đã làm, 6b chờ duyệt)
+# Đợt 6: Đầm Lầy, Núi Lửa, bậc thế giới (đã làm xong 22/12/2026)
 
 Mục tiêu: thợ săn lớn cấp thì sang khu mới, đánh quái mạnh hơn, rèn đồ mới. Đủ mạnh thì thức tỉnh và mở thế giới tiếp theo, từ đó có nguyên liệu bậc 1 để nâng Tòa thị chính và các công trình.
 
@@ -117,6 +117,8 @@ Dòng thứ 3 của vũ khí **[mới]**:
 
 ## 5. Thức tỉnh và bậc thế giới (6b)
 
+Người dùng duyệt 22/12/2026, đã làm. Boss Kẻ Giữ Cửa dời sang sau Đợt 8.
+
 **Thức tỉnh** [cũ]:
 
 - Thợ săn cấp 100, đủ vàng thì tự tới **Cây Thế Giới**. Thiếu vàng thì chờ, người chơi góp như góp mua đồ.
@@ -141,7 +143,14 @@ Dòng thứ 3 của vũ khí **[mới]**:
 - Từ W1 có nguyên liệu bậc 1, nên **nâng được Tòa thị chính** và công trình dịch vụ theo giá đã chốt. Công trình cấp n bán hàng bậc n; thợ săn mua bậc cao nhất đang bán mà đủ tiền, không đủ thì mua bậc thấp hơn [đề xuất].
 - **Thời gian tới W1:** một người cần khoảng 2.600 con quái để lên cấp 100, tức khoảng 20 giờ mở game nếu giữ nhịp săn đo ở Đợt 5. Đây là ước tính, làm xong 6a sẽ đo lại.
 
-**Chỗ cần để ý:** giá dịch vụ tăng ×3 mỗi bậc, còn vàng quái rơi chỉ tăng ×35,6 tới W5 (giá tăng ×243). Làm xong 6b mình chạy mô phỏng, nếu thợ săn nợ nhiều thì đưa số cho bạn chọn.
+**Luật bổ sung khi làm:**
+
+- Thiếu vàng luyện cấp thì đứng chờ trong thị trấn, không ghi nợ; người chơi góp ở Khu tập luyện. Người cấp 100 vẫn đi săn cho tới khi đủ vàng thức tỉnh.
+- Đồ bậc n cần số nguyên liệu × 1,5 / 2 / 3 / 4 / 6 (bậc 1 đến 5) [cũ], làm tròn lên. Tinh chất chỉ có một loại, mỗi vũ khí Núi Lửa vẫn cần 1.
+- Boss Núi Lửa cũng nhân hệ số thế giới; ai chưa thức tỉnh đủ thì không tham gia.
+- Không mở thế giới được khi đang gọi hoặc đánh boss. Vắng mặt thì thời gian thức tỉnh và luyện cấp vẫn trôi.
+
+**Mô phỏng (6 người, 2 giờ, vừa vào thế giới mới ở cấp 1):** mặc đồ bậc trước +5 thì không ai chết, không ai nợ ở W1, W2, W3, W5 (chưa thử W4). Không mặc đồ thì W1 đến W3 có 0 đến 3 người nợ, W5 có 5 đến 6 người nợ. Mặc đồ đúng bậc +5 thì W1 đến W5 không ai nợ, dù nhà cấp 0 hay cấp bằng thế giới.
 
 ## 6. Boss Kẻ Giữ Cửa
 

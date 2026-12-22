@@ -3,6 +3,7 @@ import { VANG_MAT, NGUYEN_LIEU } from '../data/quai.js';
 import { laVatPham } from './trangbi.js';
 import { trongTran } from './thosan.js';
 import { nhanEXP } from './san.js';
+import { quaViec } from './thegioi.js';
 
 export const nhipMoi = () => ({ t: 0, vang: 0, ha: 0, xp: {}, nl: {} });
 // Ghi lại thu nhập lúc đang chơi; quá 30 phút thì giảm nửa để số gần đây nặng hơn.
@@ -12,11 +13,11 @@ export function ghiNhip(S, dt, vangTruoc, haTruoc) {
 }
 // giay: số giây vắng mặt. Trả về bảng tóm tắt, hoặc null nếu chưa có gì để nhận.
 export function nhanVangMat(S, giay) {
-  if (giay > 0) S.bossCho = Math.max(0, S.bossCho - giay);   // boss vẫn hồi lúc vắng mặt
+  if (giay > 0) { S.bossCho = Math.max(0, S.bossCho - giay); quaViec(S, giay); }   // boss vẫn hồi, người đang thức tỉnh hoặc tập luyện vẫn tính giờ
   const n = S.nhip, el = Math.min(giay, VANG_MAT.toiDa); if (!(giay >= VANG_MAT.tu) || n.t < 60 || !trongTran(S).length) return null;
   const k = el / n.t, kq = { giay, vang: Math.max(0, Math.round(n.vang * k * VANG_MAT.vang)), ha: Math.round(n.ha * k * VANG_MAT.vang), nl: {}, cap: [] };
   S.vang += kq.vang; S.haQuai += kq.ha;
   for (const id in n.nl) { const sl = Math.floor(n.nl[id] * k * VANG_MAT.vang); if (sl > 0 && (NGUYEN_LIEU[id.split('.')[0]] || laVatPham(id.split('.')[0]))) { S.kho[id] = (S.kho[id] || 0) + sl; kq.nl[id] = sl; } }
-  for (const h of trongTran(S)) { const x = (n.xp[h.id] || 0) * k * VANG_MAT.exp, cu = h.cap; if (x > 0 && nhanEXP(S, h, x)) kq.cap.push([h.ten, cu, h.cap]); }
+  for (const h of trongTran(S)) { if (h.viec) continue; const x = (n.xp[h.id] || 0) * k * VANG_MAT.exp, cu = h.cap; if (x > 0 && nhanEXP(S, h, x)) kq.cap.push([h.ten, cu, h.cap]); }
   return kq;
 }

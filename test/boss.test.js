@@ -19,7 +19,7 @@ test('boss: số liệu khớp solieu-moi.js; cần đủ người đủ cấp m
 });
 
 test('boss: người đủ cấp bỏ săn, hồi đầy rồi kéo tới; người thấp cấp vẫn săn; khu Núi Lửa ngừng ra quái', () => {
-  const R = rnd(8), S = doi(3, 70, R); S.thoSan[2].cap = 5; S.vang = 1e6; chay(S, 60, R); S.thoSan[0].sat *= .5; const quai = () => S.r.nui.quai.length; B.goiBoss(S, R); const n = quai();
+  const R = rnd(8), S = doi(3, 70, R); S.thoSan[2].cap = 5; S.vang = 1e6; chay(S, 60, R); S.thoSan[0].sat *= .5; { const h = S.thoSan[1], c = T.chiSo(h); for (const k of NC) h[k] = c[k]; } const quai = () => S.r.nui.quai.length; B.goiBoss(S, R); const n = quai();
   assert.equal(S.thoSan[0].r.dich, 'food'); chay(S, 59, R); assert.equal(S.r.boss.m, null); assert.ok(quai() <= n); assert.ok(B.dangDanh(S).length >= 1); assert.equal(T.trangThai(B.dangDanh(S)[0]), 'Đang chờ boss xuất hiện');
   chay(S, 30, R, () => B.dangDanh(S).length === 2 && S.r.boss.m && S.r.boss.m.hp < BOSS.hp); assert.ok(S.r.boss.m.hp < BOSS.hp); assert.ok(S.thoSan[2].r.st !== 'boss'); assert.ok(S.r.tin.some(t => /đã xuất hiện/.test(t)));
 });

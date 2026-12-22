@@ -47,6 +47,7 @@ export const HE_SO_O = { pant: .75, glv: .75 }, HE_SO_NGHE = { war: 1, kni: 1.1,
 export const GIA_TB = { wpn: 900, arm: 750, pant: 750, glv: 750, nek: 600, ring: 600 };   // vàng, bậc 0 món Thường
 // Nguyên liệu: [thường 1, thường 2, hiếm] của loài trong LOAI
 export const CONG_THUC = { wpn: [12, 12, 4], arm: [12, 10, 3], pant: [10, 10, 3], glv: [10, 8, 2], nek: [10, 10, 3], ring: [10, 8, 2] };
+export const NHAN_CT = [1, 1.5, 2, 3, 4, 6];                          // số nguyên liệu theo bậc 0 → 5, dùng nguyên liệu cùng bậc, làm tròn lên
 export const NL_LOAI = { rung: [['long', 'nanh', 'mat'], ['da', 'nga', 'khuyen']], dam: [['vai', 'xuong', 'tim'], ['tro', 'xich', 'den']], nui: [['sung', 'than', 'matlua'], ['vay', 'danong', 'loi']] };
 // Chất lượng: [tên, hệ số chỉ số và giá, màu, % ra]
 export const CHAT = [['Rất kém', .75, '#8a9199', 10], ['Kém', .9, '#b9c0c7', 20], ['Thường', 1, '#3fae4f', 45], ['Hiếm', 1.1, '#5a9cf0', 20], ['Tuyệt phẩm', 1.25, '#c07aec', 5]];
@@ -80,8 +81,8 @@ export const VK_HOP = { rung: { '': 'nhanh' }, dam: { '': 'cong' }, nui: { '': '
 export const CH = { max: 20, tut: 10, sang: .1 };                      // từ +tut trở lên mà trượt thì tụt 1 cấp; sang: Đá Ánh Sáng cộng thẳng tỉ lệ
 export const DA_CH = [1, 1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 23, 26, 30, 35];
 export const tiLeCH = n => 1 - (n - 1) * .5 / 19, vangCH = (n, bac) => Math.round(100 * 1.25 ** (n - 1) * 3 ** bac);
-export const nhanChinh = en => 1 + .08 * Math.min(10, en) + .2 * Math.max(0, en - 10);
-export const nhanPhu = en => en >= 20 ? 1.8 : en >= 15 ? 1.65 : en >= 10 ? 1.5 : en >= 5 ? 1.2 : 1;
+export const nhanChinh = en => 1 + .1 * en;   // số chính: +10% số gốc mỗi cấp
+export const nhanPhu = en => 1 + .125 * Math.floor(en / 5);   // dòng phụ: tăng đều ở +5, +10, +15, +20, tối đa ×1,5
 export const GIA_CH = .15;                                             // giá bán lại +15% mỗi cấp
 // Vật phẩm nằm chung kho với nguyên liệu, ghi là 'cuong.0', 'sang.0'
 export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Rơi ra khi hạ Quỷ Vương Nham Thạch ở Núi Lửa.' } };

@@ -2,6 +2,7 @@
 import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { ROI_DA, HIEU_LUC } from '../data/trangbi.js';
+import { heTG, THUC_TINH } from '../data/thegioi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
 import { chiSo, canEXP, veLinhHon, noi } from './thosan.js';
@@ -29,8 +30,8 @@ export function sinhQuai(S, R = Math.random, ep, khu = ep ? khuCuaQuai(ep.loai) 
   const g = taiKhu(S, khu), K = KHU[khu], loai = ep?.loai ?? DS_KHU.indexOf(khu) * 2 + (R() < .5 ? 0 : 1), con = k => g.quai.filter(m => m.hang === k).length; let hang = ep?.hang || 'thuong';
   if (!ep) for (const [dem, L, k] of [[S.demTL, THU_LINH, 'thulinh'], [S.dem, TINH_ANH, 'tinhanh']]) if (hang === 'thuong' && dem[loai] >= L.moi) { dem[loai] = 0; if (R() < L.tiLe && con(k) < L.toiDa) hang = k; }
   if (!ep && hang === 'thuong') { const x = R(); hang = x < TI_LE_BIEN_DI ? 'xanh' : x < 2 * TI_LE_BIEN_DI ? 'do' : 'thuong'; }
-  const H = HANG[hang], n = laDem(S.gio) ? DEM : 1, hp = Math.round(K.hp * H.hp * n), p = choSan(R, khu);
-  const m = { id: S.r.id++, khu, loai, hang, hp, mhp: hp, atk: K.atk * H.atk * n, def: K.def, x: p.x, y: p.y, mat: R() < .5 ? 1 : -1, t: 1, dao: 0, di: null, bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 };
+  const H = HANG[hang], bac = heTG(S), n = (laDem(S.gio) ? DEM : 1) * bac, hp = Math.round(K.hp * H.hp * n), p = choSan(R, khu);
+  const m = { id: S.r.id++, khu, loai, hang, hp, mhp: hp, atk: K.atk * H.atk * n, def: K.def * bac, x: p.x, y: p.y, mat: R() < .5 ? 1 : -1, t: 1, dao: 0, di: null, bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 };
   g.quai.push(m); if (hang !== 'thuong') S.r.tin.push(`${tenQuai(m)} xuất hiện ở ${K.ten}!`); return m;
 }
 // Quái đánh trúng: né, giảm sát thương, rồi lá chắn đỡ trước HP.
@@ -89,7 +90,7 @@ export function danhMotCon(S, h, m, dt, R) {
   if (!gan) r.ban = { x: m.x, y: m.y - 22, t: .18 }; danhThuong(S, h, m, c, R);
 }
 export function nhanEXP(S, h, x) {
-  if (h.cap >= CAP_MAX) return 0; h.xp += x; S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; const cu = h.cap;
+  if (h.cap >= CAP_MAX) return 0; S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; h.xp += x * (h.sao > S.tg ? THUC_TINH.xpDu : 1); const cu = h.cap;   // nhip ghi EXP trước khi giảm, lúc nhận bù sẽ tự giảm
   while (h.cap < CAP_MAX && h.xp >= canEXP(h.cap)) { h.xp -= canEXP(h.cap); h.cap++; } if (h.cap >= CAP_MAX) h.xp = 0;
   if (h.cap > cu && h.r) { if (h.r.c !== 'tran') bay(S, h.r.c, h.r, 66, 'Lên cấp ' + h.cap, '#ffd45a', true); if (h.cap % 5 === 0) noi(h, 'cap', Math.random); }
   return h.cap - cu;
@@ -103,7 +104,7 @@ export function roiDo(S, m, h, R) {
     if (v.quai !== m.loai) continue; let n = 0;
     if (nhieu) { const [a, b] = v.hiem ? T.hiem : T.thuong; n = Math.floor((a + Math.floor(R() * (b - a + 1))) * them + (them > 1 ? R() : 0)); }
     else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) if (R() < (v.hiem ? ROI.hiem : ROI.thuong) * them) n++;
-    if (n) h.tui[k + '.0'] = (h.tui[k + '.0'] || 0) + n;
+    if (n) { const id = k + '.' + S.tg; h.tui[id] = (h.tui[id] || 0) + n; }
   }
   // đá cường hóa vào túi để bán ở Chợ; Đá Ánh Sáng vào thẳng Kho
   const [pc, ps, tu, den] = ROI_DA[m.hang], khu = khuCuaQuai(m.loai);
@@ -112,11 +113,11 @@ export function roiDo(S, m, h, R) {
 }
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {
-  const H = HANG[m.hang], K = KHU[m.khu], tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue;
+  const H = HANG[m.hang], K = KHU[m.khu], g = heTG(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g;
   for (const h of S.thoSan) {
     const q = (m.st[h.id] || 0) / tong; if (!q) continue;
-    const v = nhanVang(S, h, K.vang * H.vang * q * (1 + (TINH_CACH[h.tc][2].gold || 0))); if (h.r?.c === m.khu && !h.chet) bay(S, m.khu, h.r, 34, '+' + v, '#e9b44c');
-    nhanEXP(S, h, K.xp * H.xp * q * heSoEXP(h.cap, m.khu));
+    const v = nhanVang(S, h, K.vang * H.vang * g * q * (1 + (TINH_CACH[h.tc][2].gold || 0))); if (h.r?.c === m.khu && !h.chet) bay(S, m.khu, h.r, 34, '+' + v, '#e9b44c');
+    nhanEXP(S, h, K.xp * H.xp * g * q * heSoEXP(h.cap, m.khu));
   }
   if (m.hang === 'thulinh') luc(S).tin.push(`${ke.ten} hạ gục ${tenQuai(m)}!`);
   roiDo(S, m, ke, R); if (ke.r && !ke.chet && R() < .08) noi(ke, 'ha', R);

@@ -1,7 +1,7 @@
 // Trang bị: rèn, cộng chỉ số, mua, góp, cường hóa, phân rã. Không đụng giao diện.
 // Một món: { id, k: khu, o: ô, l: loại, n?: nghề (vũ khí), b: bậc, q: chất lượng, p: [số của từng dòng phụ], nh?: nhóm quái của dòng stNhom, en: cường hóa, khoa?, moi? }. Trong kho ở S.tb, đang mặc ở h.tb[ô].
 // h.mua: id món đã trả tiền, đang tới Shop lấy; món đó vẫn nằm trong S.tb.
-import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG, KHONG_TANG, NHOM_QUAI, VK_HOP, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM } from '../data/trangbi.js';
+import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG, KHONG_TANG, NHOM_QUAI, VK_HOP, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NHAN_CT, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM } from '../data/trangbi.js';
 import { tra, nhanVang } from './kinhte.js';
 import { soLe } from './dinhdang.js';
 
@@ -16,7 +16,7 @@ export const phu = (it, i = 0, en = it.en) => +(it.p[i] * (KHONG_TANG.includes(d
 // Chữ các dòng: của một món, và của một công thức chưa rèn (khoảng có thể ra)
 export const chuDong = it => dongCua(it).map(([d], i) => DONG[d](soLe(phu(it, i)), NHOM_QUAI[it.nh]));
 export const chuDongRen = it => dongCua(it).map(([d, a, b]) => DONG[d](a + '–' + b));
-export const giaTB = it => Math.round(+((loaiCua(it).gia || GIA_TB[it.o]) * KHU_TB[it.k].gia * CHAT[it.q][1] * (1 + GIA_CH * it.en)).toFixed(6));   // giá bậc 1 trở lên chưa chốt
+export const giaTB = it => Math.round(+((loaiCua(it).gia || GIA_TB[it.o]) * KHU_TB[it.k].gia * CHAT[it.q][1] * (1 + GIA_CH * it.en) * MOI_BAC ** it.b).toFixed(6));
 // Tổng cộng từ đồ đang mặc: c = cộng thẳng; p = tổng từng dòng phụ, phần trăm viết thành 0,05 (loiLuot là số lượt, dòng không có số là 1); n = sát thương thêm lên từng nhóm quái
 export function tongTB(h) {
   const T = { c: { atk: 0, def: 0, hp: 0 }, p: {}, n: [0, 0, 0] };
@@ -27,15 +27,16 @@ export function tongTB(h) {
 }
 
 // --- rèn ---
-export const canRen = (k, o, l) => { const L = LOAI[k][nhomCua(o)][l], t = o === 'wpn' && KHU_TB[k].themVK; return [...NL_LOAI[k][L.nl].map((x, i) => [x + '.0', (L.ct || CONG_THUC[o])[i]]), ...(t ? [[t[0] + '.0', t[1]]] : [])]; };
-export const renDuoc = (S, k, o, l) => Math.min(...canRen(k, o, l).map(([k, n]) => Math.floor((S.kho[k] || 0) / n)));
+// b: bậc. Tinh chất boss chỉ có một loại, bậc nào cũng cần như nhau.
+export const canRen = (k, o, l, b = 0) => { const L = LOAI[k][nhomCua(o)][l], t = o === 'wpn' && KHU_TB[k].themVK; return [...NL_LOAI[k][L.nl].map((x, i) => [x + '.' + b, Math.ceil((L.ct || CONG_THUC[o])[i] * NHAN_CT[b])]), ...(t ? [[t[0] + '.0', t[1]]] : [])]; };
+export const renDuoc = (S, k, o, l, b = 0) => Math.min(...canRen(k, o, l, b).map(([k, n]) => Math.floor((S.kho[k] || 0) / n)));
 const bot = (S, k, n) => { if (!(S.kho[k] -= n)) delete S.kho[k]; };
-export function ren(S, k, o, l, n, sl = 1, R = Math.random) {
-  if (!TEN_MON[k]?.[o]?.[l] || o === 'wpn' && !VU_KHI[n] || !Number.isInteger(sl) || sl < 1 || renDuoc(S, k, o, l) < sl) return [];
-  for (const [x, c] of canRen(k, o, l)) bot(S, x, c * sl);
+export function ren(S, k, o, l, n, sl = 1, R = Math.random, b = 0) {
+  if (!TEN_MON[k]?.[o]?.[l] || o === 'wpn' && !VU_KHI[n] || !Number.isInteger(sl) || sl < 1 || !(b in NHAN_CT) || renDuoc(S, k, o, l, b) < sl) return [];
+  for (const [x, c] of canRen(k, o, l, b)) bot(S, x, c * sl);
   return Array.from({ length: sl }, () => {
     let r = R() * 100, q = 0; while (q < CHAT.length - 1 && r >= CHAT[q][3]) r -= CHAT[q++][3];
-    const it = { id: S.idTb++, k, o, l, ...(o === 'wpn' ? { n } : {}), b: 0, q, p: [], en: 0, moi: true }; for (const [d, a, b] of dongCua(it)) { it.p.push(a + Math.floor(R() * (b - a + 1))); if (d === 'stNhom') it.nh = Math.floor(R() * NHOM_QUAI.length); }
+    const it = { id: S.idTb++, k, o, l, ...(o === 'wpn' ? { n } : {}), b, q, p: [], en: 0, moi: true }; for (const [d, a, z] of dongCua(it)) { it.p.push(a + Math.floor(R() * (z - a + 1))); if (d === 'stNhom') it.nh = Math.floor(R() * NHOM_QUAI.length); }
     S.tb.push(it); return it;
   });
 }
@@ -87,7 +88,7 @@ export function phanRa(S, ids) {
   const kq = { n: 0, nl: {} };
   for (const it of S.tb.filter(x => ids.includes(x.id) && raDuoc(S, x))) {
     const add = (k, n) => { if (n > 0) { S.kho[k] = (S.kho[k] || 0) + n; kq.nl[k] = (kq.nl[k] || 0) + n; } };
-    for (const [k, c] of canRen(it.k, it.o, it.l)) add(k, k === 'tinh.0' ? 0 : Math.max(1, Math.floor(c / 2))); add('cuong.0', Math.floor(DA_CH.slice(0, it.en).reduce((a, b) => a + b, 0) / 2));
+    for (const [k, c] of canRen(it.k, it.o, it.l, it.b)) add(k, k === 'tinh.0' ? 0 : Math.max(1, Math.floor(c / 2))); add('cuong.0', Math.floor(DA_CH.slice(0, it.en).reduce((a, b) => a + b, 0) / 2));
     S.tb = S.tb.filter(x => x !== it); kq.n++;
   } return kq;
 }

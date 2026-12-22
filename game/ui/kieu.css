@@ -76,7 +76,7 @@ textarea::placeholder { color: #948571 }
 .tsthe { position: relative; flex: 1; width: 100%; padding: 8px 9px 7px; background: linear-gradient(color-mix(in srgb, var(--bac) 30%, #16120f), #1b1714 62%); border: 1px solid color-mix(in srgb, var(--bac) 60%, #6d5d43); border-radius: 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .95em }
 .tsthe .cap { position: absolute; left: 8px; top: 6px; font-weight: 700 } .tsthe .o-khoa { position: absolute; right: 8px; top: 8px; width: 18px } .o-khoa svg { display: block; fill: var(--vang) }
 .banthan { width: 76px; height: 76px; background-size: 219% auto; background-position: 54% 3.5% } .tsthe small { font-size: 12px } .bac, #noidung .bacto { color: var(--bac); font-weight: 800 }
-.tsthe .tt { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center }
+.tsthe .tt { width: 100%; min-height: 2.5em; display: grid; place-content: center; text-align: center; text-wrap: balance }
 .bon { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 5px; width: 100%; margin: 6px 0 5px }
 [data-k] { display: block; height: 6px; border-radius: 3px; background: linear-gradient(var(--mau), var(--mau)) 0 / var(--w, 0%) 100% no-repeat var(--than) }
 /* thẻ một thợ săn: cửa sổ giữa màn hình */
@@ -150,3 +150,6 @@ input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; 
 .nguoimua { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid #3a2c1f } #noidung .nguoimua p { flex: 1 1 150px; margin: 0; line-height: 1.4 } .nguoimua .nut { flex: 1 1 170px; width: auto; margin: 0 } .nguoimua .mon { flex: 0 0 104px } .hop { color: #8fd694 } .tien b { color: var(--chu) }
 .nguoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin-bottom: 10px } .nguoi button { min-height: 44px; border: 1px solid var(--vien); border-radius: 4px; background: var(--go2); font-weight: 700; line-height: 1.2 } .nguoi small { display: block; font-size: 12px; font-weight: 500 } .nguoi [aria-pressed=true] { background: var(--vang); color: #24160a } .nguoi [aria-pressed=true] small { color: #24160a }
 .odo.coco { padding: 0; border: 2px solid var(--khu) } .odo.coco .htb { width: 100%; height: 100% } .odo.coco::after { content: ''; position: absolute; left: 3px; top: 3px; width: 8px; height: 8px; background: var(--q); border: 1px solid #0c0806 }
+
+/* thức tỉnh và bậc đồ */
+.sao { margin-left: 3px; color: #ffd45a; letter-spacing: -1px; font-size: .9em; white-space: nowrap } .khung u, .odo u { position: absolute; left: 3px; bottom: 0; font: 800 11px/1.2 Nunito, sans-serif; text-decoration: none; color: #e8dccb; text-shadow: 0 0 3px #000, 0 1px 2px #000 }

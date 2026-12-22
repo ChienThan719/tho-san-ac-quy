@@ -1,5 +1,7 @@
 // Boss Núi Lửa: gọi, chờ, đánh, thưởng. Trận đang đánh nằm ở S.r.boss (không lưu); S.bossCho (có lưu) là số giây còn phải chờ để gọi lại.
 import { BOSS } from '../data/boss.js';
+import { heTG } from '../data/thegioi.js';
+import { sanDuoc } from './thegioi.js';
 import { laKhu, HANG, CHAM, CHAY_QUAI } from '../data/quai.js';
 import { TINH_CACH } from '../data/thosan.js';
 import { trongTran, quyetDinh, noi } from './thosan.js';
@@ -7,9 +9,9 @@ import { luc, trungDon, danhMotCon, nhanEXP, heSoEXP } from './san.js';
 import { nhanVang } from './kinhte.js';
 
 const B = BOSS.bai, xa = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-export const duCap = h => h.o === 'tran' && !h.veCho && h.cap >= BOSS.capTu;
-export const nguoiBoss = S => trongTran(S).filter(duCap);
-export const thamGia = (S, h) => !!S.r?.boss && duCap(h);
+export const duCap = (S, h) => h.o === 'tran' && !h.veCho && h.cap >= BOSS.capTu && !h.viec && sanDuoc(S, h);
+export const nguoiBoss = S => trongTran(S).filter(h => duCap(S, h));
+export const thamGia = (S, h) => !!S.r?.boss && duCap(S, h);
 export const dangDanh = S => S.thoSan.filter(h => h.r?.st === 'boss');
 // mỗi người một chỗ đứng quanh bãi
 export const choBoss = h => { const a = h.id * 2.4; return { x: B.x + Math.cos(a) * B.rx * .62, y: B.y + Math.sin(a) * B.ry * .62 }; };
@@ -29,13 +31,14 @@ export function buocDanhBoss(S, h, dt, R) {
   const r = h.r, b = S.r.boss; r.t = Math.max(0, r.t - dt); if (!b.m) { r.mat = r.x < B.x ? 1 : -1; r.cho = true; return; }
   r.cho = false; if (!r.noi && R() < dt * .03) noi(h, 'bossDanh', R); danhMotCon(S, h, b.m, dt, R);
 }
-function raBoss(b) {
+// Boss mạnh lên và thưởng nhiều vàng, EXP hơn theo thế giới, như quái thường.
+function raBoss(b, g) {
   Object.assign(b, { st: 'danh', t: BOSS.danh, giam: BOSS.giam.moi });
-  b.m = { boss: true, id: 0, khu: BOSS.khu, loai: -1, hang: 'boss', hp: BOSS.hp, mhp: BOSS.hp, atk: BOSS.atk, def: BOSS.def, x: B.x, y: B.y, mat: -1, t: BOSS.nhip, st: {}, bam: null, trung: 0, danh: 0, buoc: 0, nguyen: 0, bao: 0 };
+  b.m = { boss: true, id: 0, khu: BOSS.khu, loai: -1, hang: 'boss', hp: Math.round(BOSS.hp * g), mhp: Math.round(BOSS.hp * g), goc: BOSS.atk * g, atk: BOSS.atk * g, def: BOSS.def * g, x: B.x, y: B.y, mat: -1, t: BOSS.nhip, st: {}, bam: null, trung: 0, danh: 0, buoc: 0, nguyen: 0, bao: 0 };
 }
 function buocCon(S, b, dt, R) {
   const m = b.m, G = BOSS.giam, ds = dangDanh(S).filter(h => !h.chet), gian = m.hp < m.mhp * BOSS.gian.duoi; m.t -= dt; for (const k of ['trung', 'danh', 'nguyen']) m[k] = Math.max(0, m[k] - dt);
-  if (gian && !m.gian) S.r.tin.push(`${BOSS.ten} nổi giận!`); m.gian = gian; m.atk = BOSS.atk * (gian ? 1 + BOSS.gian.them : 1);
+  if (gian && !m.gian) S.r.tin.push(`${BOSS.ten} nổi giận!`); m.gian = gian; m.atk = m.goc * (gian ? 1 + BOSS.gian.them : 1);
   if (m.bao > 0) {   // đang giơ búa, vòng đỏ đã hiện
     if ((m.bao -= dt) > 0) return; m.bao = 0; m.danh = .6; m.no = .45; m.t = BOSS.nhip;
     for (const h of ds) if (Math.hypot(h.r.x - m.x, (h.r.y - m.y) * 2) <= G.tam) trungDon(S, { ...m, atk: m.atk * G.he }, h, R); return;
@@ -55,14 +58,14 @@ function ket(S, thang, R) {
   S.r.boss = null; S.bossCho = BOSS.nghi;
 }
 export function thangBoss(S, m, ke, R = Math.random) {
-  if (S.r.boss?.m !== m) return; const T = BOSS.thuong, tong = Object.values(m.st).reduce((a, b) => a + b, 0), them = (k, n) => { S.kho[k] = (S.kho[k] || 0) + n; }; ke.ha++;
-  for (const h of S.thoSan) { const q = (m.st[h.id] || 0) / tong; if (!q) continue; nhanVang(S, h, T.vang * q * (1 + (TINH_CACH[h.tc][2].gold || 0))); nhanEXP(S, h, T.xp * q * heSoEXP(h.cap, BOSS.khu)); }
+  if (S.r.boss?.m !== m) return; const T = BOSS.thuong, g = heTG(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0), them = (k, n) => { S.kho[k] = (S.kho[k] || 0) + n; }; ke.ha++;
+  for (const h of S.thoSan) { const q = (m.st[h.id] || 0) / tong; if (!q) continue; nhanVang(S, h, T.vang * g * q * (1 + (TINH_CACH[h.tc][2].gold || 0))); nhanEXP(S, h, T.xp * g * q * heSoEXP(h.cap, BOSS.khu)); }
   const sang = R() < T.sang; them('tinh.0', T.tinh); them('cuong.0', T.cuong); if (sang) them('sang.0', 1); S.da += T.da; ket(S, true, R);
   S.r.tin.push(`Hạ được ${BOSS.ten}! Nhận ${T.tinh} Tinh chất, ${T.cuong} đá cường hóa, ${T.da} đá quý` + (sang ? ', 1 Đá Ánh Sáng' : ''));
 }
 export function buocBoss(S, dt, R = Math.random) {
   if (S.bossCho > 0) S.bossCho = Math.max(0, S.bossCho - dt); const b = S.r?.boss; if (!b) return;
-  b.t -= dt; if (b.st === 'cho') { if (b.t <= 0) { raBoss(b); S.r.tin.push(`${BOSS.ten} đã xuất hiện!`); } return; }
+  b.t -= dt; if (b.st === 'cho') { if (b.t <= 0) { raBoss(b, heTG(S)); S.r.tin.push(`${BOSS.ten} đã xuất hiện!`); } return; }
   if (b.t <= 0) { S.r.tin.push(`Hết giờ, ${BOSS.ten} đã bỏ đi`); return ket(S, false, R); }
   buocCon(S, b, dt, R);
 }

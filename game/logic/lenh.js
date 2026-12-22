@@ -8,6 +8,7 @@ import { coHang, nhanVang } from './kinhte.js';
 import { dangBay } from './trangbi.js';
 import { KHU, laKhu } from '../data/quai.js';
 import { khuCua } from './san.js';
+import { sanDuoc } from './thegioi.js';
 import { so } from './dinhdang.js';
 
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
@@ -70,6 +71,7 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   }
   if (ten === 'khu') {
     if (p !== 'tu' && !laKhu(p)) return { ok: false, linh: 'Khu này chưa có ạ.' };
+    if (!sanDuoc(S, h)) return { ok: false, tiec: true, linh: `${n} chưa thức tỉnh đủ cho thế giới này, chưa đi săn được ạ.` };
     if (p === 'tu') delete h.khu; else h.khu = p;
     if (r?.st === 'di' && laKhu(r.dich) && r.dich !== khuCua(h)) quyetDinh(S, h, R);   // đang trên đường tới khu khác thì đổi hướng; đang săn thì tự rời khu
     return { ok: true, linh: p === 'tu' ? `Dạ, ${n} sẽ tự chọn khu săn hợp cấp.` : `Dạ, từ giờ ${n} săn ở ${KHU[p].ten}.` + (h.cap < KHU[p].capTu ? ` Nhưng ${n} mới cấp ${h.cap}, chỗ đó hợp từ cấp ${KHU[p].capTu}, nguy hiểm lắm ạ.` : '') };

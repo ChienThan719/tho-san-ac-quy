@@ -1,0 +1,37 @@
+// Thức tỉnh ở Cây Thế Giới, luyện cấp ở Khu tập luyện, mở thế giới mới. Không đụng giao diện.
+// h.viec: { o: 'tree' | 'train', t: giây còn lại }, đã trả tiền và đang ở trong đó; có lưu, lúc vắng mặt vẫn trôi.
+import { TG_MAX, CAN_TG, THUC_TINH, TAP } from '../data/thegioi.js';
+import { CAP_MAX, NC } from '../data/thosan.js';
+import { laKhu, DS_KHU } from '../data/quai.js';
+import { chiSo, quyetDinh, noi } from './thosan.js';
+import { luc } from './san.js';
+import { nhipMoi } from './vangmat.js';
+
+export const sanDuoc = (S, h) => h.sao >= S.tg;
+// Việc người này cần làm để mạnh thêm một bậc: thức tỉnh khi đủ cấp, hoặc luyện cấp khi không săn được ở thế giới này. null nếu không cần.
+export function viecTG(S, h) {
+  if (h.cap >= CAP_MAX) return h.sao < TG_MAX ? { o: 'tree', gia: THUC_TINH.vang[h.sao], tg: THUC_TINH.tg * (h.sao + 1) } : null;
+  return sanDuoc(S, h) ? null : { o: 'train', gia: Math.round(TAP.vang[h.sao] * (CAP_MAX - h.cap) / CAP_MAX), tg: TAP.tg * (h.sao + 1) };
+}
+export const duViec = (S, h) => { const v = viecTG(S, h); return !!v && h.vang >= v.gia; };
+export function xongViec(S, h, R = Math.random) {
+  const { o } = h.viec, cu = chiSo(h), k = NC.map(x => h[x] / cu[x]); delete h.viec; h.xp = 0;
+  if (o === 'tree') { h.sao++; h.cap = 1; } else h.cap = CAP_MAX;
+  const c = chiSo(h); NC.forEach((x, i) => { h[x] = o === 'tree' ? c[x] : c[x] * k[i]; });
+  if (o === 'tree') noi(h, 'thucTinh', R); luc(S).tin.push(o === 'tree' ? `${h.ten} đã thức tỉnh lần ${h.sao}!` : `${h.ten} đã luyện tới cấp ${CAP_MAX}`);
+}
+export function quaViec(S, giay) {   // lúc vắng mặt
+  for (const h of S.thoSan) if (h.viec) { h.viec.t -= giay; if (h.r) h.r.t = Math.max(.1, h.viec.t); if (h.viec.t <= 0) { xongViec(S, h); if (h.r) Object.assign(h.r, { st: 'ranh', t: .3 }); } }
+}
+
+// Điều kiện mở thế giới kế tiếp; null nếu đã ở bậc cao nhất. co: người đủ điều kiện (cả Phòng chờ), ket: người trong thị trấn sẽ chưa săn được
+export function xetTG(S) {
+  if (S.tg >= TG_MAX) return null; const n = S.tg + 1, can = CAN_TG[S.tg], co = S.thoSan.filter(h => h.sao >= n).length, boss = !!S.r?.boss;
+  return { n, can, co, boss, ket: S.thoSan.filter(h => h.o === 'tran' && h.sao < n).length, duoc: co >= can && !boss };
+}
+export function moTG(S, R = Math.random) {
+  if (!xetTG(S)?.duoc) return false; S.tg++; S.nhip = nhipMoi(); const L = luc(S);   // thu nhập ở thế giới cũ không còn đúng
+  for (const k of DS_KHU) Object.assign(L[k], { quai: [], bay: [], sinh: 0 });
+  for (const h of S.thoSan) { const r = h.r; if (!r || h.chet || h.o !== 'tran') continue; if (sanDuoc(S, h)) noi(h, 'theGioi', R); else if (r.st === 'san' || r.st === 'di' && laKhu(r.dich)) quyetDinh(S, h, R); }
+  return true;
+}
