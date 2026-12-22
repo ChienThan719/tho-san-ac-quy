@@ -106,6 +106,12 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Giấy phép:** CC-BY-SA 3.0 / OGA-BY 3.0 / GPL 3.0 (tùy từng lớp)
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
+## Biểu tượng kỹ năng: Painterly Spell Icons
+
+- **Tác giả:** J. W. Bjerk (eleazzaar), www.jwbjerk.com/art
+- **Giấy phép:** CC-BY 3.0
+- **Nguồn:** opengameart.org/content/painterly-spell-icons-part-1
+
 ## Font Baloo 2 và Nunito
 
 - **Tác giả:** Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)

@@ -2,9 +2,10 @@
 import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, KY_NANG, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI, PHONG_CHO } from '../data/thosan.js';
 import { chiSo, dps, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, phutGiay, phanTram } from '../logic/dinhdang.js';
-import { icon, hinhNL, hinhMon } from './icon.js';
+import { icon, hinhNL, hinhMon, hinhKN } from './icon.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
 import { VAT_PHAM, O_TB, nhomCua, CHAT, MAU_KHU } from '../data/trangbi.js';
+import { moTaKN } from '../logic/kynang.js';
 import { tenMon } from '../logic/trangbi.js';
 import { hinhO } from './odo.js';
 
@@ -58,7 +59,7 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
       <div>${[so(c.atk), so(c.def), phanTram(c.crit / 100), phanTram(c.cdmg / 100), giay(c.aspd), phanTram(c.eva / 100)].map((v, j) => `<div class="nc">${cong(S, h, j + 4)}${dong(O_DIEM[j + 4][0], v)}</div>`).join('')}</div></div>
       <p class="phu">Chạm vào thanh HP, No đủ, Tâm trạng hoặc Thể lực để gọi ${h.ten} đi hồi.</p>${khoiDiem(S, h)}`,
     tinhcach: () => `${dong(t[0], t[3])}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${(NGUYEN_LIEU[id.split('.')[0]] || VAT_PHAM[id.split('.')[0]]).ten}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
-    kynang: () => KY_NANG[h.nghe].map(([ten, loai, mota]) => `<div class="kn"><p><b>${ten}</b> <small>${loai}</small></p><p class="phu">${mota}</p></div>`).join('') + '<p class="phu">Chưa học. Học viện sẽ dạy kỹ năng ở đợt sau.</p>',
+    kynang: () => KY_NANG[h.nghe].map((k, i) => `<div class="kn">${hinhKN(h.nghe, i)}<div><p><b>${k[0]}</b> <small>${k[1]} · chưa&nbsp;học</small></p><p class="phu">${moTaKN(k)}</p></div></div>`).join('') + '<p class="phu">Số đang hiện là của cấp 1. Học viện sẽ dạy kỹ năng ở đợt sau.</p>',
     thucung: () => '<p class="phu">Thú cưng sẽ thêm ở đợt sau.</p>',
     quanly: () => `${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` + (h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>`)
       : `<button class="nut chinh" data-act="vaotran:${h.id}" ${day ? 'disabled' : ''}>Đưa vào thị trấn</button>${day ? '<p class="phu">Thị trấn đã đủ người. Nâng Tòa thị chính để có thêm chỗ.</p>' : ''}`}

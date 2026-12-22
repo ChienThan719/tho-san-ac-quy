@@ -1,6 +1,7 @@
 // Test luật thợ săn: tạo người, nhu cầu, đi lại, chỗ ở, bản lưu.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { moTaKN } from '../game/logic/kynang.js';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import * as D from '../game/data/thosan.js';
@@ -17,6 +18,9 @@ const chay = (S, giay, R, moi = () => {}, buoc = .1) => { for (let t = 0; t < gi
 test('số liệu thợ săn khớp game cũ và số mới', () => {
   const C = doc('solieu-cu.js', ['BASE', 'CLS', 'TRAITS', 'TIERS', 'NAMES', 'SKN', 'HCK', 'HNF', 'NEEDB', 'SLOTS']), { TS: M, SK } = doc('solieu-moi.js', ['TS', 'SK']);
   assert.deepEqual(Object.entries(D.O_DO), C.SLOTS); for (const k in SK) assert.deepEqual(D.KY_NANG[k].map(x => x.slice(0, 2)), SK[k].map(x => [x.n, x.loai]));
+  // mô tả kỹ năng: chỉ có số của đúng cấp đang xem, khớp SK ở cấp 1 và cấp tối đa
+  for (const k in SK) SK[k].forEach((x, i) => { const y = D.KY_NANG[k][i]; assert.equal(y[2], x.lv); for (const [c, n] of [[1, 0], [x.lv, 1]]) { const m = moTaKN(y, c); assert.doesNotMatch(m, /[→{}|]|NaN/); if (Array.isArray(x.cd)) assert.ok(m.startsWith(`Hồi ${String(x.cd[n]).replace('.', ',')} giây`), m); } });
+  assert.equal(moTaKN(D.KY_NANG.kni[0], 10), 'Hồi 5,7 giây. Đánh diện rộng 1.600% ATK.'); assert.match(moTaKN(D.KY_NANG.arc[1], 3), /^Hồi 14,1 giây\. Né tránh \+26% /);
   assert.deepEqual([1, 2, 40].map(T.canEXP), [10, 32, 5291]);
   assert.deepEqual(D.GOC, C.BASE); assert.deepEqual(D.TINH_CACH, C.TRAITS); assert.deepEqual(D.TEN, C.NAMES); assert.deepEqual(D.DA, C.SKN); assert.deepEqual(D.TOC, C.HCK);
   assert.deepEqual(D.BAC.map(b => b.slice(0, 2)), C.TIERS.map(b => b.slice(0, 2)));

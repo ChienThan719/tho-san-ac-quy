@@ -5,14 +5,14 @@ import { NGUYEN_LIEU, QUAI } from '../data/quai.js';
 import { NGHE } from '../data/thosan.js';
 import * as T from '../logic/trangbi.js';
 import { trongTran } from '../logic/thosan.js';
-import { so, phanTram } from '../logic/dinhdang.js';
+import { so, soLe, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon } from './icon.js';
 import { hinhO } from './odo.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`, vang = n => `${icon('vang')} ${so(n)}`;
 const nhom = (ten, act, ds, dang) => `<div class="chon rong" role="group" aria-label="${ten}">${ds.map(([k, t]) => `<button data-act="${act}:${k}" aria-pressed="${dang === k}">${t}</button>`).join('')}</div>`;
 const DS_NHOM = Object.entries(NHOM_TB).map(([k, v]) => [k, v[0]]);
-const cs = it => TEN_CS[T.loaiCua(it).cs] + ' +' + so(T.chinh(it)), chuPhu = it => `+${so(T.phu(it))}% ${it.o && T.loaiCua(it).phu === 'aspd' ? 'tốc đánh' : 'tổng ' + TEN_CS[T.loaiCua(it).phu]}`;
+const cs = it => TEN_CS[T.loaiCua(it).cs] + ' +' + so(T.chinh(it)), chuPhu = it => `+${soLe(T.phu(it))}% ${it.o && T.loaiCua(it).phu === 'aspd' ? 'tốc đánh' : 'tổng ' + TEN_CS[T.loaiCua(it).phu]}`;
 const chat = it => `<span class="chat${it.q}" style="color:${CHAT[it.q][2]}">${CHAT[it.q][0]}</span>`;
 export const oMon = (it, act, lop = '', duoi = cs(it)) => `<button class="o mon ${lop}" data-act="${act}" style="--q:${CHAT[it.q][2]};--khu:${MAU_KHU}"><span class="khung">${hinhMon(it)}${it.en ? `<em>+${it.en}</em>` : ''}</span><b>${T.tenMon({ ...it, en: 0 })}</b><small>${duoi}</small>${it.khoa ? `<i class="okhoa">${hinhO('khoa')}</i>` : it.moi ? '<i class="moi" aria-label="mới"></i>' : ''}</button>`;
 const dauMon = it => `<div class="daumon"><span class="khung to" style="--q:${CHAT[it.q ?? 2][2]};--khu:${MAU_KHU}">${hinhMon(it)}${it.en ? `<em>+${it.en}</em>` : ''}</span></div>`;
@@ -48,7 +48,7 @@ function khoiCuong(S, U) {
   t += `<div class="luoi">${mon.map(x => oMon(x, 'cho:' + x.o, x === it ? 'dangchon' : '')).join('')}</div>`;
   const c = T.canCH(it, U.sang); if (!c) return t + `<p class="nhan">${T.tenMon(it)} đã đạt mức cao nhất</p>`;
   const a = `${h.id}/${it.o}`, tut = it.en >= CH.tut;
-  return t + `<div data-h="${h.id}"><h3>${T.tenMon(it)} → +${it.en + 1}</h3>${dong(TEN_CS[T.loaiCua(it).cs], `${so(T.chinh(it))} → ${so(T.chinh(it, it.en + 1))}`)}${T.phu(it, it.en + 1) > T.phu(it) ? dong('Dòng phụ', `${so(T.phu(it))}% → ${so(T.phu(it, it.en + 1))}%`) : ''}
+  return t + `<div data-h="${h.id}"><h3>${T.tenMon(it)} → +${it.en + 1}</h3>${dong(TEN_CS[T.loaiCua(it).cs], `${so(T.chinh(it))} → ${so(T.chinh(it, it.en + 1))}`)}${T.phu(it, it.en + 1) > T.phu(it) ? dong('Dòng phụ', `${soLe(T.phu(it))}% → ${soLe(T.phu(it, it.en + 1))}%`) : ''}
     ${dong('Tỉ lệ thành công', phanTram(Math.round(c.tiLe * 1000) / 1000))}${dong(hinhNL('cuong.0') + ' Đá cường hóa', `${so(c.da)} / ${so(S.kho['cuong.0'] || 0)}`, (S.kho['cuong.0'] || 0) < c.da ? 'thieu' : '')}${dong('Giá, ' + h.ten + ' trả', vang(c.vang))}
     <div class="dong"><span>${hinhNL('sang.0')} Dùng Đá Ánh Sáng<small>Tỉ lệ +10%, đang có ${so(S.kho['sang.0'] || 0)}</small></span><button class="gat" role="switch" data-act="sang" aria-checked="${!!U.sang}" aria-label="Dùng Đá Ánh Sáng"><i></i></button></div>
     <p class="phu">${tuiTien(h)}. Trượt thì mất đá và vàng${tut ? ', món này tụt 1 cấp' : ', món giữ nguyên cấp'}.</p>${nutTra(S, h, c.vang, 'cuong:' + a, 'Cường hóa', T.chanCH(S, h, it, U.sang))}</div>`;

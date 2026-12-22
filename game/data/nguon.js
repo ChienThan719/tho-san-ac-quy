@@ -103,6 +103,12 @@ export const NGUON = [
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
+  "ten": "Biểu tượng kỹ năng: Painterly Spell Icons",
+  "tg": "J. W. Bjerk (eleazzaar), www.jwbjerk.com/art",
+  "gp": "CC-BY 3.0",
+  "link": "opengameart.org/content/painterly-spell-icons-part-1"
+ },
+ {
   "ten": "Font Baloo 2 và Nunito",
   "tg": "Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)",
   "gp": "SIL Open Font License 1.1",
