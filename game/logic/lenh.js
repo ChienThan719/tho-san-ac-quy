@@ -1,0 +1,75 @@
+// Thanh lệnh của Linh: các nút theo nhóm và việc mỗi lệnh làm. Không đụng giao diện.
+// Lệnh viết dạng 'tên' hoặc 'tên/tham số' (vd 'song/sat', 'gop/1000').
+import { LINH, DAP_VUI, DAP_MET, DAP_NHAN, DAP_TIEC, QUYEN_GOP } from '../data/linh.js';
+import { NHU_CAU, PHONG_CHO } from '../data/thosan.js';
+import { CONG_TRINH } from '../data/congtrinh.js';
+import { chiSo, goi, vePhong, choDi, quyetDinh } from './thosan.js';
+import { coHang, nhanVang } from './kinhte.js';
+import { so } from './dinhdang.js';
+
+const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
+export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
+// Nút chưa có trong game mới: lý do hiện khi bấm.
+const CHUA = { mua: 'có ở đợt Trang bị', ren: 'có ở đợt Trang bị', thuoc: 'Tiệm thuốc chưa bán thuốc', dam: 'có ở đợt khu săn mới', nui: 'có ở đợt khu săn mới', nguc: 'Ngục Sâu chưa mở', kn: 'có ở đợt Học viện', bp: 'Bí Pháp chưa mở' };
+const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
+
+// Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
+export const dangMet = h => { const c = chiSo(h); return h.mood < c.mood * .3 || h.sta < c.sta * .2 || h.sat < c.sat * .2; };
+export const cauLinh = (nhom, R = Math.random) => chon(R, LINH[nhom] || LINH.chao);
+export const cauDap = (h, kq, R = Math.random) => chon(R, kq === 'tiec' ? DAP_TIEC : dangMet(h) ? DAP_MET : kq === 'nhan' ? DAP_NHAN : DAP_VUI);
+
+// Các nút của một nhóm; nhom rỗng là hàng 5 nhóm. hoi: đang hỏi lại trước khi cho rời đi.
+export function nutCua(S, h, nhom, hoi) {
+  const B = (v, ten, o = {}) => ({ v, ten, lk: CHUA[v.split('/')[0]], ...o }), lui = B('nhom/', 'Quay lại', { lui: true });
+  switch (nhom) {
+    case 'do': return [lui, B('ban', 'Bán nguyên liệu'), B('mua', 'Mua đồ'), B('ren', 'Rèn đồ'), B('thuoc', 'Thuốc')];
+    case 'di': return [lui, B('khu/tu', 'Tự động', { chon: !h.khu }), B('khu/rung', 'Rừng Sương', { chon: h.khu === 'rung' }), B('dam', 'Đầm Lầy'), B('nui', 'Núi Lửa'), B('nguc', 'Ngục Sâu'), B('ve', 'Về thị trấn')];
+    case 'hoc': return [lui, B('kn', 'Kỹ năng'), B('bp', 'Bí Pháp'), B('tc', 'Tính cách')];
+    case 'song': return [lui, ...SONG.map(([k, t]) => B('song/' + k, t))];
+    case 'quan': return [lui, ...QUYEN_GOP.map(v => B('gop/' + v, 'Góp ' + so(v), { tat: S.vang < v })), ...(h.no > 0 ? [B('xoano', 'Xóa nợ ' + so(h.no))] : []),
+      B('vephong', 'Về Phòng chờ'), B(hoi ? 'chodi/co' : 'chodi', hoi ? 'Bấm lần nữa' : 'Cho rời thị trấn', { lk: h.khoa ? h.ten + ' đang được khóa' : undefined, nguy: true })];
+    default: return Object.entries(NHOM).map(([k, t]) => B('nhom/' + k, t, { nhom: k }));
+  }
+}
+
+// Làm một lệnh. Trả về { ok, linh: câu Linh nói, mo?: 'the' | 'dong', hoi?: true }.
+export function lamLenh(S, h, lenh, R = Math.random) {
+  const [ten, p] = lenh.split('/'), n = h.ten;
+  if (CHUA[ten]) return { ok: false, tiec: true, linh: 'Ơ... mục này chưa mở ạ: ' + CHUA[ten] + '.' };
+  if (ten === 'tc') return { ok: true, mo: 'the', linh: 'Dạ, em mở thẻ của ' + n + ' nhé.' };
+  if (ten === 'gop') {
+    const v = +p; if (!QUYEN_GOP.includes(v)) return { ok: false, linh: 'Mức góp không đúng ạ.' };
+    if (S.vang < v) return { ok: false, linh: 'Kho vàng thị trấn không đủ rồi ạ.' };
+    const no = h.no || 0; S.vang -= v; nhanVang(S, h, v);
+    return { ok: true, linh: `Em đã ghi sổ: góp ${so(v)} vàng cho ${n}.` + (no ? ` Trong đó ${so(Math.min(no, v))} vàng trả nợ, quay về thị trấn.` : '') };
+  }
+  if (ten === 'xoano') { if (!(h.no > 0)) return { ok: false, linh: n + ' không còn nợ ạ.' }; const no = h.no; h.no = 0; return { ok: true, linh: `Em đã xóa nợ ${so(no)} vàng cho ${n}.` }; }
+  if (ten === 'chodi') {
+    if (h.khoa) return { ok: false, tiec: true, linh: n + ' đang được khóa, không cho rời đi được ạ.' };
+    if (p !== 'co') return { ok: true, hoi: true, linh: 'Hội trưởng chắc chưa? Bấm lần nữa để ' + n + ' rời thị trấn nhé.' };
+    return choDi(S, h) ? { ok: true, mo: 'dong', linh: n + ' đã rời thị trấn.' } : { ok: false, linh: 'Chưa cho đi được ạ.' };
+  }
+  if (h.o !== 'tran') return { ok: false, mo: 'dong', linh: n + ' không ở trong thị trấn ạ.' };
+  if (h.veCho) return { ok: false, linh: n + ' đang về Phòng chờ, chưa nhận lệnh được ạ.' };
+  if (ten === 'vephong') return vePhong(S, h, R) ? { ok: true, linh: 'Dạ, ' + n + ' sẽ về Phòng chờ nghỉ ngơi.' } : { ok: false, linh: `Phòng chờ đã đủ ${PHONG_CHO} người rồi ạ.` };
+  if (h.chet) return { ok: false, linh: n + ' đang chờ hồi sinh, chưa nhận lệnh được ạ.' };
+  const r = h.r, ban = r?.st === 'trong', luc = ban ? ' sau khi xong việc đang làm' : ' ngay', doiNgay = () => { if (r && (r.st === 'di' || r.st === 'ranh' && r.nghi)) quyetDinh(S, h, R); };
+  if (ten === 'song') {
+    if (!NHU_CAU[p]) return { ok: false, linh: 'Lệnh không đúng ạ.' };
+    const t = goi(h, p, R); return h.goi === p ? { ok: true, linh: `Dạ, ${n} sẽ tới ${CONG_TRINH[NHU_CAU[p].o].ten}${luc}.` } : { ok: false, linh: t + ' ạ.' };
+  }
+  if (ten === 'ban') {
+    if (!coHang(h)) return { ok: false, linh: `Túi của ${n} trống trơn, chưa có gì để bán ạ.` };
+    h.diBan = true; doiNgay(); return { ok: true, linh: `Dạ, ${n} sẽ mang đồ ra ${CONG_TRINH.market.ten}${luc}.` };
+  }
+  if (ten === 'khu') {
+    if (p === 'tu') { delete h.khu; return { ok: true, linh: `Dạ, ${n} sẽ tự chọn khu săn hợp cấp.` }; }
+    if (p === 'rung') { h.khu = 'rung'; return { ok: true, linh: `Dạ, từ giờ ${n} săn ở Rừng Sương.` }; }
+    return { ok: false, linh: 'Khu này chưa có ạ.' };
+  }
+  if (ten === 've') {
+    if (!r || !(r.c === 'rung' || r.dich === 'rung')) return { ok: false, linh: n + ' đang ở trong thị trấn rồi ạ.' };
+    r.ve = true; if (r.st === 'di') quyetDinh(S, h, R); return { ok: true, linh: 'Dạ, ' + n + ' đang về thị trấn.' };
+  }
+  return { ok: false, linh: 'Em chưa hiểu lệnh này ạ.' };
+}

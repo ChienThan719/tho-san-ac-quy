@@ -109,7 +109,7 @@ export const NGUON = [
   "link": "fonts.google.com"
  },
  {
-  "ten": "18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 2 quái Rừng Sương, 6 nguyên liệu, icon ứng dụng và 12 icon giao diện",
+  "ten": "18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 2 quái Rừng Sương, 6 nguyên liệu, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh",
   "tg": "Chủ dự án tạo bằng Google Gemini cho game này",
   "gp": "dùng riêng cho game này, phi thương mại",
   "link": "thietke/"

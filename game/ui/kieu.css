@@ -116,3 +116,21 @@ textarea::placeholder { color: #948571 }
 }
 .tinh * { transition: none !important }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+/* Thanh lệnh của Linh */
+#lenh { position: fixed; z-index: 2; left: 50%; bottom: calc(var(--duoi) + 8px); transform: translateX(-50%); width: min(560px, 100% - 16px); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 10px; background: var(--than); border: 2px solid #b39a6c; border-radius: 6px; box-shadow: 0 0 0 2px #0c0806, 0 10px 30px #000a }
+#lenh p { margin: 0 } #lenh b { color: var(--vang) }
+#lenh .linh { display: flex; gap: 8px; align-items: flex-start; font-size: .9em } #lenh .linh p { padding: 6px 9px; background: var(--chu); color: #24160a; border-radius: 8px; line-height: 1.35 } #lenh .linh b { display: block; color: #7a4d12 }
+.anhlinh { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 2px solid #b39a6c; background: #3b4a4a url(../art/linh.webp) center / cover }
+#lenh .dap { font-size: .9em } #lenh .dap small { color: var(--mo) } #lenh .noi { font-style: italic; color: var(--chu) }
+.nutlenh { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px }
+.nutlenh button { position: relative; flex: 1 1 auto; min-height: 42px; padding: 4px 10px; border: 1px solid var(--vien); border-radius: 7px; background: var(--go2); font-weight: 700; font-size: .9em; overflow: hidden }
+.nutlenh button.nhom { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; padding: 4px 2px; font-size: .8em }
+.nutlenh .icn { width: 36px; height: 36px; background: url(../art/linh-nhom.webp) 0 0 / 500% 100% no-repeat }
+.nutlenh .dang { border-color: var(--vang); color: var(--vang) } .nutlenh .nguy { color: #ffb3a4 } .nutlenh .lui { flex: 0 0 auto; color: var(--mo) }
+.nutlenh button:disabled { opacity: .45 }
+.nutlenh .cheo { color: var(--mo) } .nutlenh .cheo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), #d9604a calc(50% - 1.5px), #d9604a calc(50% + 1.5px), transparent calc(50% + 1.5px)), linear-gradient(to top left, transparent calc(50% - 1.5px), #d9604a calc(50% - 1.5px), #d9604a calc(50% + 1.5px), transparent calc(50% + 1.5px)); opacity: .8; pointer-events: none }
+.chanlenh { grid-column: 1 / -1; display: flex; gap: 6px } .chanlenh .nut { flex: 1; min-height: 38px; margin: 0 }
+.cobang #lenh { display: none }
+@media (max-width: 480px) { #lenh { grid-template-columns: 1fr; padding: 8px } .anhlinh { width: 46px; height: 46px } }
+.colenh:not(.cobang) #bao { bottom: calc(var(--duoi) + var(--lenh, 0px) + 22px) }

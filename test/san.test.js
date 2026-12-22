@@ -81,3 +81,34 @@ test('một giờ chơi: lên cấp, thị trấn có tiền, không ai kẹt, q
     assert.ok(ds.every(h => h.cap >= 8), ds.map(h => h.cap).join()); assert.ok(S.vang > 500 + 500 * n);
   }
 });
+
+test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán, về thị trấn, góp, xóa nợ, cho đi', async () => {
+  const D = await import('../game/data/linh.js'), Lh = await import('../game/logic/lenh.js'), { NGUYEN_LIEU } = Q;
+  const C = doc('solieu-cu.js', ['LNL', 'RHV', 'RHT', 'RHO', 'RHN']);
+  assert.deepEqual([D.LINH.chao, D.LINH.do, D.LINH.di, D.LINH.hoc, D.LINH.song, D.LINH.quan, D.DAP_VUI, D.DAP_MET, D.DAP_NHAN, D.DAP_TIEC], [C.LNL[''], C.LNL.it, C.LNL.mv, C.LNL.le, C.LNL.li, C.LNL.mg, C.RHV, C.RHT, C.RHO, C.RHN]);
+  const R = rnd(11), S = doi(1, R), h = S.thoSan[0];
+  // nút chưa có: không làm gì, thợ săn đáp câu tiếc
+  for (const v of ['mua', 'ren', 'thuoc', 'dam', 'nui', 'nguc', 'kn', 'bp']) { const k = Lh.lamLenh(S, h, v, R); assert.equal(k.ok, false); assert.ok(k.tiec); }
+  assert.ok(Lh.nutCua(S, h, 'do').find(b => b.v === 'mua').lk); assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'ban').lk);
+  assert.ok(D.DAP_TIEC.includes(Lh.cauDap(h, 'tiec', R))); h.mood = 0; assert.ok(D.DAP_MET.includes(Lh.cauDap(h, 'nhan', R))); h.mood = T.chiSo(h).mood;
+  // sinh hoạt: đầy thì từ chối, thiếu thì đi
+  assert.equal(Lh.lamLenh(S, h, 'song/sat', R).ok, false); h.sat = 10; assert.equal(Lh.lamLenh(S, h, 'song/sat', R).ok, true); assert.equal(h.goi, 'sat');
+  let i = 0; while (h.goi && i++ < 3000) T.buocTran(S, .1, R); assert.ok(!h.goi && h.sat > 10);
+  // ra rừng rồi gọi về thị trấn: về tới nơi nghỉ, không quay lại rừng ngay
+  i = 0; while (h.r.st !== 'san' && i++ < 3000) T.buocTran(S, .1, R); assert.equal(h.r.c, 'rung');
+  assert.equal(Lh.lamLenh(S, h, 've', R).ok, true); i = 0; while (!h.r.nghi && i++ < 3000) T.buocTran(S, .1, R);
+  assert.equal(h.r.c, 'tran'); assert.equal(T.trangThai(h), 'Đang nghỉ ở thị trấn'); assert.equal(Lh.lamLenh(S, h, 've', R).ok, false);
+  // bán nguyên liệu theo lệnh
+  const nl = Object.keys(NGUYEN_LIEU)[0] + '.0'; h.tui = {}; assert.equal(Lh.lamLenh(S, h, 'ban', R).ok, false);
+  h.tui = { [nl]: 3 }; S.vang = 1e5; assert.equal(Lh.lamLenh(S, h, 'ban', R).ok, true); i = 0; while (!S.kho[nl] && i++ < 3000) T.buocTran(S, .1, R); assert.equal(S.kho[nl], 3); assert.ok(!h.diBan);
+  // khu săn được lưu
+  Lh.lamLenh(S, h, 'khu/rung', R); assert.equal(T.docThoSan(JSON.parse(JSON.stringify(h))).khu, 'rung'); Lh.lamLenh(S, h, 'khu/tu', R); assert.equal(h.khu, undefined);
+  // quyên góp: phần trả nợ quay về thị trấn; xóa nợ; thiếu vàng thì nút mờ
+  S.vang = 5000; h.no = 300; const v0 = h.vang; assert.equal(Lh.lamLenh(S, h, 'gop/1000', R).ok, true); assert.deepEqual([S.vang, h.no, h.vang - v0], [4300, 0, 700]);
+  assert.equal(Lh.lamLenh(S, h, 'gop/10000', R).ok, false); assert.ok(Lh.nutCua(S, h, 'quan').find(b => b.v === 'gop/10000').tat);
+  assert.ok(!Lh.nutCua(S, h, 'quan').some(b => b.v === 'xoano')); h.no = 450; assert.ok(Lh.nutCua(S, h, 'quan').some(b => b.v === 'xoano'));
+  assert.equal(Lh.lamLenh(S, h, 'xoano', R).ok, true); assert.deepEqual([h.no, S.vang], [0, 4300]);
+  // cho rời thị trấn: hỏi lại, khóa thì không được
+  h.khoa = true; assert.equal(Lh.lamLenh(S, h, 'chodi/co', R).ok, false); h.khoa = false;
+  assert.ok(Lh.lamLenh(S, h, 'chodi', R).hoi); assert.equal(S.thoSan.length, 1); assert.equal(Lh.lamLenh(S, h, 'chodi/co', R).mo, 'dong'); assert.equal(S.thoSan.length, 0);
+});

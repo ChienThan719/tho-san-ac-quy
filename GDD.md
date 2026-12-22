@@ -433,7 +433,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Bảng và thẻ:** dạng lưới, ô vừa với 3 cột trên điện thoại. Nút cao ít nhất 34px, chữ ít nhất 10,5px.
 - **Thẻ thợ săn:** 5 tab gồm Thông tin, Kỹ năng, Trang bị, Bí Pháp, Quản lý.
 - ⭐ **Thanh lệnh của Linh:** thư ký Linh, giọng vui.
-  - Bấm 📍 trên một thợ săn để mở. Có 5 nhóm: Đồ đạc, Đi đến, Học, Sinh hoạt, Quản lý.
+  - Game mới (Đợt 4): chạm thợ săn trên bản đồ để mở. Có 5 nhóm: Đồ đạc, Đi đến, Học, Sinh hoạt, Quản lý. Quản lý có thêm nút **Xóa nợ**.
   - Thợ săn trả lời theo tâm trạng (`LNL`, `RHV`, `RHT`, `RHO`, `RHN`).
   - Mục chưa mở bị gạch chéo đỏ.
 - **Kế hoạch giao diện mới:**
@@ -445,7 +445,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 ## 9. Tài nguyên dùng lại được
 
 - **Hình có giấy phép:** danh sách nguồn và giấy phép từng bộ ở `CREDITS-cu.md`. Gồm LPC, OpenGameArt, Jungle Ruins, pixelfx (MIT), font Baloo 2 và Nunito (OFL).
-- **Ảnh Linh và 5 icon nhóm:** người chơi tạo bằng Gemini. File gốc lưu trên máy ở `thietke/thuki.png` và `thietke/5icon.png`.
+- **Ảnh Linh và 5 icon nhóm:** người chơi tạo bằng Gemini. File gốc ở `thietke/linh.png` và `thietke/linh-5icon.png` (game cũ: `thuki.png`, `5icon.png`); cắt bằng `node tools/art/cat-linh.mjs`.
 - **Lời thoại:** người chơi soạn bằng ChatGPT, nằm trong `solieu-cu.js` (`LNL`, `RHV`…).
 - **File hình của game cũ:** `sprites.js`, `bgart.js`, `gear.js`, `fxart.js`, `skills.js`, `pets.js`. Chép sang được nếu vẫn dùng.
 
@@ -456,8 +456,9 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 1. ✅ **Khung (xong 21/12/2026):** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
 2. ✅ **Thợ săn đi lại (xong 22/12/2026):** triệu hồi, nhu cầu và 4 công trình dịch vụ, thẻ thợ săn. Chi tiết ở `mota/dot-2.md`. Tạm thời dịch vụ miễn phí và thợ săn đấu bù nhìn ở Khu tập luyện; Đợt 3 đã bỏ cả hai.
 3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
-4. **Trang bị:** Shop, Lò rèn (chế tạo, cường hóa), Kho.
-5. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.
-6. **Học viện:** kỹ năng, nghề 2. Thanh lệnh của Linh.
-7. **Ngục Sâu.** Nghề 3, Bí Pháp.
-8. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.
+4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
+5. **Trang bị:** Shop, Lò rèn (chế tạo, cường hóa), Kho.
+6. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.
+7. **Học viện:** kỹ năng, nghề 2.
+8. **Ngục Sâu.** Nghề 3, Bí Pháp.
+9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

@@ -33,7 +33,7 @@ Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
 - Rừng Sương là cảnh riêng, nối với cổng trái của thị trấn. Thợ săn đi bộ ra cổng rồi hiện ra trong rừng.
 - Nút chuyển cảnh **Thị trấn / Rừng Sương** ở góc trên. Vuốt và phóng to như thị trấn.
 - Hai cảnh cùng chạy dù đang xem cảnh nào.
-- Thợ săn cấp nào cũng săn ở đây trong Đợt 3. Đầm Lầy và Núi Lửa ở Đợt 5.
+- Thợ săn cấp nào cũng săn ở đây trong Đợt 3. Đầm Lầy và Núi Lửa ở Đợt 6.
 
 ## 2. Quái
 
@@ -49,7 +49,7 @@ Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
 - Cứ hạ 10 con cùng loại thì có 50% ra một Tinh anh, tối đa 2 con cùng lúc [cũ].
 - Mỗi loại Biến dị có tỉ lệ 1/200 [mới]. Biến dị Xanh rơi nguyên liệu ×5.
 - Ban đêm quái mạnh hơn ×1,2 và rơi đồ ×1,3 [cũ].
-- **Thủ lĩnh để sang Đợt 4** [đề xuất]: máu ×100, công ×6, thợ săn chưa có đồ thì khó hạ nổi.
+- **Thủ lĩnh để sang đợt sau** [đề xuất]: máu ×100, công ×6, thợ săn chưa có đồ thì khó hạ nổi.
 
 ## 3. Thợ săn đi săn
 

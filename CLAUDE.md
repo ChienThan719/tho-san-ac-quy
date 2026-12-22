@@ -41,6 +41,7 @@
 - Đổi cấu trúc bản lưu: tăng `PHIEN_BAN` và thêm hàm vào `CHUYEN_DOI` trong `game/logic/luu.js`.
 - Rừng Sương: số liệu ở `data/quai.js`, luật ở `logic/san.js`, tiền ở `logic/kinhte.js`. Quái và chữ bay nằm ở `S.r` (không lưu); `h.r.c` là cảnh thợ săn đang đứng (`tran` hoặc `rung`). Nền: `node tools/art/ve-rung.mjs`. Hình quái và icon nguyên liệu Gemini: thay `thietke/rungsuong.png`, `thietke/icon-nguyenlieu.png` rồi chạy `node tools/art/cat-quai.mjs`; chỗ chân đứng ở `CHAN` trong `ui/bando.js`.
 - Nguyên liệu ghi là `tên.bậc` (`long.0`): túi ở `h.tui`, kho ở `S.kho`. Thu nhập gần đây ở `S.nhip`, `logic/vangmat.js` dùng để tính thưởng khi vắng mặt.
+- Thanh lệnh của Linh: nút và việc từng lệnh ở `logic/lenh.js` (`nutCua`, `lamLenh`, hàm thuần), lời thoại `data/linh.js`, giao diện `ui/thanhlenh.js` và `#lenh`. Trạng thái thanh là `L` trong `ui/chinh.js`; chỉ dựng lại khi mở nhóm hoặc sau một lệnh. Lệnh để lại dấu trên người: `h.diBan` (đi bán), `h.r.ve`/`h.r.nghi` (về thị trấn rồi nghỉ), `h.khu` (khu săn, có lưu). Ảnh Linh và 5 icon nhóm: `node tools/art/cat-linh.mjs`.
 - Kiểm tra: `npm test` (logic, dưới 1 giây) và `npm run test:man-hinh` (điện thoại, iPad ngang, iPad dọc; khoảng 10 giây). Chạy thử: `npm start`.
 
 ## Nơi đăng
