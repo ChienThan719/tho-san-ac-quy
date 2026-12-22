@@ -142,7 +142,7 @@ textarea::placeholder { color: #948571 }
 .khung em, .odo em { position: absolute; right: 2px; bottom: 0; font: 800 12px/1.2 Nunito, sans-serif; color: #ffe08a; text-shadow: 0 0 3px #000, 0 1px 2px #000 } .khung.to .htb { width: 76px; height: 76px }
 .mon { position: relative } .mon.thieunl .khung { opacity: .55 } .mon.dangchon { border-color: var(--vang); box-shadow: inset 0 0 0 1px var(--vang) } .mon.khongchon { opacity: .4 }
 .mon .moi { position: absolute; right: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #e0523c } .okhoa { position: absolute; right: 5px; top: 5px; width: 16px } .okhoa svg { display: block; fill: var(--vang) }
-.nl.vp { background: none; padding: 7px } .nl.vp svg { display: block; width: 100%; fill: #63b6f0 } .nl.vp.sang svg { fill: #ffe08a } .dong .nl { width: 34px; height: 34px; vertical-align: middle } .dong .nl.vp { padding: 4px }
+.nl.vp { background: url(../art/icon-da.webp) 0 0 / 200% 100% no-repeat } .nl.sang { background-position: 100% 0 } .dong .nl { width: 34px; height: 34px; vertical-align: middle }
 .thetb { display: flex; gap: 14px; align-items: center; margin-bottom: 10px } .thetb p { margin: 0 0 2px !important } #noidung .thetb h3 { margin: 0; color: var(--chu) } .daumon { flex: none } .daumon .khung { margin: 0 }
 .dongphu { padding: 10px 12px; background: #211d1a; border: 1px solid #3f372e; color: #8fd694; font-weight: 700 } .dongphu .chinh { color: var(--chu) } .dongphu .phu { font-weight: 500 } #noidung .dongphu p:last-child { margin: 0 }
 input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; accent-color: var(--vang) } #slchu { color: var(--vang) } .nut.ngan { width: auto; flex: none; margin: 0 }

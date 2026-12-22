@@ -8,7 +8,7 @@ import { tra, buocThue, banHang, coHang } from './kinhte.js';
 import { ghiNhip } from './vangmat.js';
 import { NGHI_TRAN } from '../data/linh.js';
 import { BAN_TG, NGUYEN_LIEU } from '../data/quai.js';
-import { tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.js';
+import { dangBay, tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.js';
 import { MUA_TG } from '../data/trangbi.js';
 import { CONG_RUNG, choSan, buocSan, buocRung } from './san.js';
 
@@ -88,7 +88,8 @@ export function quyetDinh(S, h, R = Math.random) {
   const c = chiSo(h), k = h.goi || NC.find(k => h[k] < c[k] * NGUONG);
   if (k && !h.goi && coHang(h) && !h.r.ban1) return di(h, 'market');   // về thị trấn thì ghé Chợ bán nguyên liệu trước
   if (k) { noi(h, k, R); return di(h, NHU_CAU[k].o); }
-  if (R() < .4) noi(h, 'san', R);
+  // đang nợ mà Shop có món cho ô còn trống: đôi khi than, để người chơi biết mà góp
+  if (h.no > 0 && dangBay(S, h).some(it => !h.tb[it.o]) && R() < .4) noi(h, 'themDo', R); else if (R() < .4) noi(h, 'san', R);
   di(h, 'rung', choSan(R));
 }
 export function veLinhHon(S, h, R, ai) {
@@ -114,7 +115,7 @@ export function buocThoSan(S, dt, R = Math.random) {
       if ((r.t -= dt) <= 0) {
         if (r.dich === 'altar') { h.chet = false; h.hp = c.hp * r.hoi; noi(h, 'song', R); }
         if (r.dich === 'market') banHang(S, h);
-        if (r.dich === 'eq') { const it = nhanMon(S, h, chiSo); if (it) S.r?.tin.push(`${h.ten} đã mặc ${tenMon(it)}`); }
+        if (r.dich === 'eq') { const it = nhanMon(S, h, chiSo); if (it) noi(h, 'doMoi', R); if (it) S.r?.tin.push(`${h.ten} đã mặc ${tenMon(it)}`); }
         if (h.goi === k) delete h.goi; r.st = 'ranh'; r.t = .3;
       }
     } else if (r.st === 'san') {

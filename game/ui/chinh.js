@@ -15,7 +15,7 @@ import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
-import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo } from '../logic/thosan.js';
+import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo, noi } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangVangMat } from './bang.js';
 import { lamLenh, cauLinh, cauDap } from '../logic/lenh.js';
 import { trangThai } from '../logic/thosan.js';
@@ -127,7 +127,7 @@ const LENH = {
   ren: id => { const [o, l, n] = id.split('/'), k = TB.ren(S, o, l, n, U.sl); if (!k.length) return; U.sl = 1; U.ra = k.map(i => i.id); luu(); veBang(true); const it = k.reduce((a, b) => b.q > a.q ? b : a); bao(k.length === 1 ? `Rèn xong ${TB.tenMon(it)}: ${CHAT[it.q][0]}, dòng phụ ${it.p}%` : `Rèn xong ${k.length} món, tốt nhất là ${CHAT[it.q][0]}`); },
   mua: v => { const [hid, id] = v.split('/'), h = tim(S, hid), it = timMon(S, id)?.it; if (TB.datMua(S, h, it)) { luu(); veBang(true); bao(`${h.ten} đã mua ${TB.tenMon(it)}, đang tới Shop lấy`); } else veBang(true); },
   gopmua: v => { const [hid, id] = v.split('/'), h = tim(S, hid), it = timMon(S, id)?.it; if (it && !TB.chanMua(S, h, it) && TB.gopDu(S, h, TB.giaTB(it))) { thanhTren(); LENH.mua(v); } else veBang(true); },
-  cuong: v => { const [hid, o] = v.split('/'), h = tim(S, hid), it = h?.tb[o], k = it && TB.cuongHoa(S, h, it, U.sang, chiSo); if (k) { if (!S.kho['sang.0']) U.sang = false; luu(); thanhTren(); bao(k.duoc ? `Thành công! ${TB.tenMon(it)}` : k.sau < k.truoc ? `Trượt, tụt xuống +${k.sau}` : 'Trượt, món giữ nguyên cấp'); } veBang(true); },
+  cuong: v => { const [hid, o] = v.split('/'), h = tim(S, hid), it = h?.tb[o], k = it && TB.cuongHoa(S, h, it, U.sang, chiSo); if (k) { if (!S.kho['sang.0']) U.sang = false; luu(); thanhTren(); noi(h, k.duoc ? 'chDuoc' : 'chTruot', Math.random); const cau = h.r?.noi ? ` ${h.ten}: “${h.r.noi.chu}”` : ''; bao((k.duoc ? `Thành công! ${TB.tenMon(it)}.` : k.sau < k.truoc ? `Trượt, tụt xuống +${k.sau}.` : 'Trượt, món giữ nguyên cấp.') + cau); } veBang(true); },
   gopcuong: v => { const [hid, o] = v.split('/'), h = tim(S, hid), it = h?.tb[o]; if (it && !TB.chanCH(S, h, it, U.sang) && TB.gopDu(S, h, TB.canCH(it, U.sang).vang)) LENH.cuong(v); else veBang(true); },
   thao: v => { const [hid, o] = v.split('/'), h = tim(S, hid); if (TB.thao(S, h, o, chiSo)) { luu(); LENH.ve(); bao('Đã tháo về Kho'); } },
   muasang: () => { if (TB.muaSang(S, homNay())) { luu(); thanhTren(); bao('Đã mua 1 Đá Ánh Sáng'); } veBang(true); },

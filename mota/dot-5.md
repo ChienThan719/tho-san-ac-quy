@@ -158,7 +158,7 @@ Tổng số cái và giá giữ như game cũ [cũ]. Loại nào rèn từ quái
 
 ## 8. Hình và chữ (làm song song)
 
-Chưa có hình thì tạm dùng icon CC0 của game cũ, nên không phải chờ.
+Đã có đủ hình và lời thoại, đã đưa vào game 22/12/2026. Câu lệnh giữ lại để vẽ lại khi cần.
 
 **Gemini, `thietke/icon-trangbi.png`:**
 

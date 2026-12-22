@@ -1,15 +1,27 @@
-// Icon trang bị → game/art/icon-trangbi.webp, lưới 4 × 3 ô 96 × 96: kiếm, cung, trượng, khiên, thương, mũ, áo giáp, quần, găng, dây chuyền, nhẫn, đai.
-// Có thietke/icon-trangbi.png (Gemini, nền hồng #FF00FF) thì dùng; chưa có thì dùng goc/icon-trangbi.png, icon trích từ game cũ. Chạy: node tools/art/cat-trangbi.mjs
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+// Cắt hình Gemini (nền hồng #FF00FF), ô 96 × 96. Chạy: node tools/art/cat-trangbi.mjs
+// thietke/icon-trangbi.png (4 × 3: kiếm, cung, trượng, khiên, thương, mũ, áo giáp, quần, găng, dây chuyền, nhẫn, đai) → game/art/icon-trangbi.webp
+// thietke/icon-da.png (2 × 1: đá cường hóa, Đá Ánh Sáng) → game/art/icon-da.webp
+import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '../playwright.mjs';
-const goc = new URL('../../', import.meta.url), moi = new URL('thietke/icon-trangbi.png', goc), co = existsSync(moi), src = 'data:image/png;base64,' + readFileSync(co ? moi : new URL('tools/art/goc/icon-trangbi.png', goc)).toString('base64');
+const goc = new URL('../../', import.meta.url), doc = t => 'data:image/png;base64,' + readFileSync(new URL('thietke/' + t + '.png', goc)).toString('base64');
+// dùng chung hàm tách nền và thu nhỏ với cat-hinh.mjs
 const ma = readFileSync(new URL('./cat-hinh.mjs', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), i = ma.indexOf('  const K = .85'), j = ma.indexOf('  // Tìm đèn lồng');
 const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { console.error(e); process.exit(1); });
 const kq = await p.evaluate(`(async () => {${ma.slice(i, j)}
-  const im = new Image(), N = 96, c = vai(4 * N, 3 * N), g = c.getContext('2d');
-  im.src = ${JSON.stringify(src)}; await im.decode();
-  if (${co}) { const a = tachNen(await nap(im.src)), w = Math.floor(a.w / 4), h = Math.floor(a.h / 3); for (let i = 0; i < 12; i++) { let o = cat(a, i % 4 * w, Math.floor(i / 4) * h, w, h); o = cat(o, ...vien(o, 60)); const t = (N - 8) / Math.max(o.w, o.h); o = thuNho(o, Math.round(o.w * t), Math.round(o.h * t)); g.putImageData(new ImageData(o.d, o.w, o.h), i % 4 * N + (N - o.w >> 1), Math.floor(i / 4) * N + (N - o.h >> 1)); } }
-  else { g.imageSmoothingEnabled = false; const w = im.width / 4; for (let i = 0; i < 12; i++) g.drawImage(im, i % 4 * w, Math.floor(i / 4) * w, w, w, i % 4 * N + 14, Math.floor(i / 4) * N + 14, 68, 68); }
-  return c.toDataURL('image/webp', .95);
+  // Quầng sáng quanh Đá Ánh Sáng lẫn màu nền hồng: tô lại thành nền, từ mép nửa phải vào tới viền nâu của viên đá.
+  const boQuang = async src => {
+    const im = new Image(); im.src = src; await im.decode(); const w = im.width, h = im.height, c = vai(w, h), g = c.getContext('2d'); g.drawImage(im, 0, 0); const o = g.getImageData(0, 0, w, h), d = o.data, qua = new Uint8Array(w * h), hang = [];
+    const xet = (x, y) => { const p = (y * w + x) * 4; if (x < w / 2 || y < 0 || x >= w || y >= h || qua[y * w + x]) return; qua[y * w + x] = 1; if ((d[p] + d[p + 2]) / 2 - d[p + 1] < 18 && d[p] < 235) return; d[p] = d[p + 2] = 255; d[p + 1] = 0; hang.push([x, y]); };
+    for (let y = 0; y < h; y++) xet(w - 1, y); while (hang.length) { const [x, y] = hang.pop(); xet(x + 1, y); xet(x - 1, y); xet(x, y + 1); xet(x, y - 1); }
+    g.putImageData(o, 0, 0); return c.toDataURL('image/png');
+  };
+  const luoi = async (src, cot, hang) => {
+    const N = 96, a = tachNen(await nap(src)), c = vai(cot * N, hang * N), g = c.getContext('2d'), w = Math.floor(a.w / cot), h = Math.floor(a.h / hang);
+    for (let i = 0; i < cot * hang; i++) {
+      let o = cat(a, i % cot * w, Math.floor(i / cot) * h, w, h); o = cat(o, ...vien(o, 60)); const t = (N - 8) / Math.max(o.w, o.h);
+      o = thuNho(o, Math.round(o.w * t), Math.round(o.h * t)); g.putImageData(new ImageData(o.d, o.w, o.h), i % cot * N + (N - o.w >> 1), Math.floor(i / cot) * N + (N - o.h >> 1));
+    } return c.toDataURL('image/webp', .95);
+  };
+  return { 'icon-trangbi.webp': await luoi(${JSON.stringify(doc('icon-trangbi'))}, 4, 3), 'icon-da.webp': await luoi(await boQuang(${JSON.stringify(doc('icon-da'))}), 2, 1) };
 })()`);
-const d = Buffer.from(kq.split(',')[1], 'base64'); writeFileSync(new URL('game/art/icon-trangbi.webp', goc), d); console.log('icon-trangbi.webp', d.length >> 10, 'KB', co ? '(Gemini)' : '(icon cũ)'); await b.close();
+for (const t in kq) { const d = Buffer.from(kq[t].split(',')[1], 'base64'); writeFileSync(new URL('game/art/' + t, goc), d); console.log(t, d.length >> 10, 'KB'); } await b.close();
