@@ -1208,5 +1208,7 @@ const VANG_VE_THI_TRAN=1;
 
 // Thợ săn (Đợt 2, người dùng đã chốt).
 // sucChua: số người trong thị trấn = dau + moiCap × cấp Tòa thị chính.
-// buNhin: chỉ dùng tạm tới khi có Rừng Sương. Mỗi nhip giây bù nhìn đánh trả: tâm trạng, % HP; mỗi đòn thợ săn đánh: no đủ.
-const TS={sucChua:{dau:4,moiCap:2},buNhin:{nhip:2.5,mood:1,hp:.01,sat:1},dichVuMienPhiToiKhiCoRungSuong:true};
+const TS={sucChua:{dau:4,moiCap:2}};
+// Đợt 3 (người dùng đã chốt): quái Rừng Sương dùng chỉ số gốc trong ZONES, chưa nhân MBUF và FB của game cũ; mỗi lượt dịch vụ trả đủ giá.
+// Nâng công trình khác (dịch vụ, Thánh đàn…): nửa giá vàng Tòa thị chính + 50 nguyên liệu thường cùng bậc. Tòa thị chính chưa nâng ở thế giới đầu (chờ nguyên liệu bậc 1).
+const D3={quaiGoc:true,dichVuTraDu:true,nangCT:{vang:[1000,5000,25000,125000,625000],nguyenLieu:{loai:'thường',sl:50,bac:[1,2,3,4,5]}}};

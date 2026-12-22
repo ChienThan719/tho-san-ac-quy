@@ -7,7 +7,7 @@ import { icon } from './icon.js';
 import { khoiTrieuHoi, khoiPhucVu } from './bangthosan.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
-const vang = n => `${icon('vang')} ${so(n)}`;
+const vang = n => `${icon('vang')} ${typeof n === 'number' ? so(n) : n}`;
 
 function hang(S, id) {
   const h = hangDangBan(S, id); if (!h) return '';
@@ -15,15 +15,15 @@ function hang(S, id) {
   if (h.hoi) t = dong('Hồi ' + h.hoi, `${so(h.luong)} trong ${DICH_VU_TG} giây`);
   else if (id === 'altar') t = dong('Sống lại với', phanTram(h.hp) + ' HP') + dong('Thời gian hồi sinh', h.tg + ' giây');
   else t = dong('Thuốc đang bán', '5 loại, bậc ' + h.bac);
-  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${t}${dong('Giá mỗi lần', vang(h.gia))}${h.hoi ? khoiPhucVu(id) : ''}`;
+  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${t}${dong('Giá mỗi lần', vang(h.gia))}${h.hoi || id === 'altar' ? khoiPhucVu(id) : ''}`;
 }
 
 function bangTTC(S) {
   const c = capTTC(S), g = giaNangTTC(S);
   const mo = Object.entries(CONG_TRINH).filter(([, v]) => v.moO)
     .map(([id, v]) => dong(v.ten, daMo(S, id) ? 'Đã mở' : `${icon('khoa')} cấp ${v.moO}`, daMo(S, id) ? '' : 'khoa')).join('');
-  return `<h3>Mở khóa công trình</h3>${mo}` + (g ? `<h3>Cần để lên cấp ${c + 1}</h3>${dong('Vàng', vang(g.vang))}${dong(`Nguyên liệu ${g.nguyenLieu.loai} bậc ${g.nguyenLieu.bac}`, so(g.nguyenLieu.sl))}
-    <p class="phu">Nút nâng cấp sẽ có ở Đợt 3, khi thợ săn bắt đầu mang vàng về.</p>` : '');
+  return `<h3>Thuế săn quái</h3>${dong('Đang cộng dồn', vang('<span data-song="thue"></span>'))}${dong('Thu sau', '<span data-song="thuet"></span>')}<h3>Mở khóa công trình</h3>${mo}` + (g ? `<h3>Cần để lên cấp ${c + 1}</h3>${dong('Vàng', vang(g.vang))}${dong(`Nguyên liệu ${g.nguyenLieu.loai} bậc ${g.nguyenLieu.bac}`, so(g.nguyenLieu.sl))}
+    <p class="phu">Nguyên liệu bậc 1 chỉ có ở thế giới sau, nên bây giờ chưa nâng được.</p>` : '');
 }
 
 function bangChiSo(S, id) {

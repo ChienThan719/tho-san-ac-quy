@@ -85,6 +85,9 @@ export const GIA_TTC = {
     { loai: 'hiếm hơn', bac: 5, sl: 20 }],
 };
 
+// Giá nâng công trình khác, cấp 1 → 5: nửa giá vàng Tòa thị chính và 50 nguyên liệu cùng bậc.
+export const GIA_CT = { vang: [1000, 5000, 25000, 125000, 625000], nguyenLieu: [1, 2, 3, 4, 5].map(bac => ({ loai: 'thường', bac, sl: 50 })) };
+
 // Hàng bán theo bậc 0 → 5 (bậc n cần công trình cấp n).
 export const GIA_DICH_VU = [90, 270, 810, 2430, 7290, 21870];
 export const DICH_VU = {

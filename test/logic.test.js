@@ -10,12 +10,13 @@ import * as T from '../game/logic/thitran.js';
 import { laDem, conLai, doToi } from '../game/logic/thoigian.js';
 import { so, soGon, phanTram, phutGiay } from '../game/logic/dinhdang.js';
 
-const M = JSON.parse(vm.runInNewContext(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';JSON.stringify({DV,DVGIA,TTC,TTC4})'));
+const M = JSON.parse(vm.runInNewContext(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';JSON.stringify({DV,DVGIA,TTC,TTC4,D3})'));
 
 test('số liệu trong game khớp solieu-moi.js', () => {
   assert.deepEqual(D.GIA_DICH_VU, M.DVGIA);
   for (const k in D.DICH_VU) { assert.deepEqual(D.DICH_VU[k].luong, M.DV[k].luong); assert.equal(M.DV[k].tg, D.DICH_VU_TG); }
   assert.deepEqual(D.THANH_DAN, { hp: M.DV.altar.hoiSinhHP, tg: M.DV.altar.tgHoiSinh });
+  assert.deepEqual(D.GIA_CT, { vang: M.D3.nangCT.vang, nguyenLieu: M.D3.nangCT.nguyenLieu.bac.map(bac => ({ loai: 'thường', bac, sl: 50 })) });
   assert.deepEqual(D.GIA_TTC, M.TTC.giaNang);
   assert.equal(D.CONG_TRINH.hall.capMax, M.TTC.maxCap);
   for (const cap in M.TTC.moCongTrinh) assert.equal(D.CONG_TRINH[M.TTC.moCongTrinh[cap]].moO, +cap);

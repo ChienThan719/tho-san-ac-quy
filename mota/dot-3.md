@@ -1,29 +1,30 @@
-# Đợt 3: Rừng Sương (chờ duyệt)
+# Đợt 3: Rừng Sương (đã duyệt; phần 3a xong)
 
 Mục tiêu: thợ săn tự ra Rừng Sương đánh quái, mang vàng, EXP và nguyên liệu về. Thị trấn thu thuế, bán dịch vụ có giá và nâng cấp được công trình.
 
-Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm lại, **[đề xuất]** Claude đề xuất, chờ duyệt.
+Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm lại, **[đề xuất]** Claude đề xuất, người dùng đã duyệt.
 
-## 0. Bốn chỗ cần chốt
+## 0. Người dùng đã chốt
 
-| | Vấn đề | Đề xuất |
+| | Chuyện | Chốt |
 |---|---|---|
-| A | Tòa thị chính cấp 1 cần 100 nguyên liệu **bậc 1**, mà Rừng Sương ở thế giới đầu chỉ rơi **bậc 0**. Các công trình khác không được vượt cấp Tòa thị chính, nên sẽ không nâng được gì cho tới Đợt 5. | Lùi 1 bậc cho cấp 1–5: cấp 1 cần bậc 0, cấp 2 cần bậc 1… cấp 5 cần bậc 4. Cấp 6 và 7 giữ nguyên. |
-| B | Giá 90 vàng mỗi lượt [mới] cao so với 30 vàng mỗi con quái [cũ]. Đi săn một mình thì lỗ. | Trả theo phần thật sự hồi: 90 vàng là giá trọn gói bậc 0 (140 No đủ, hoặc 9.216 HP). Hồi nửa gói thì trả 45 vàng. |
-| C | Quái game cũ đã được tăng thêm (máu ×1,82, công ×2,99) vì thợ săn có trang bị và kỹ năng. Đợt 3 chưa có hai thứ đó. | Dùng chỉ số gốc. Khi có trang bị (Đợt 4) thì bàn lại hệ số tăng. |
-| D | Chưa có giá nâng cấp cho các công trình khác. | Bằng một nửa giá vàng của Tòa thị chính cùng cấp, không cần nguyên liệu (mục 6). |
+| A | Tòa thị chính cấp 1 cần nguyên liệu bậc 1, thế giới đầu chỉ rơi bậc 0 | Giữ nguyên bảng giá. Lúc đầu **chưa cần nâng Tòa thị chính**, đợi thế giới sau. |
+| B | Giá dịch vụ | **Trả đủ 90 vàng mỗi lượt.** |
+| C | Sức quái | **Chỉ số gốc**, chưa nhân hệ số tăng của game cũ. |
+| D | Giá nâng công trình khác | **Nửa giá vàng Tòa thị chính + 50 nguyên liệu** thường cùng bậc. |
 
-Ước tính trên giấy cho mỗi con quái thường hạ được, thợ săn cấp 1 chưa có đồ (thu gồm 30 vàng và khoảng 4 vàng nguyên liệu):
+Vì công trình khác không được vượt cấp Tòa thị chính, trong Đợt 3 chưa công trình nào lên cấp được.
 
-| Cách tính | 1 người | 2 người | 4 người |
+Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
+
+| | 1 người | 2 người | 4 người |
 |---|---|---|---|
-| Thu | 34 | 34 | 34 |
-| Chi, chỉ số gốc, trả theo phần **(đề xuất)** | 18 | 13 | 13 |
-| Chi, chỉ số gốc, trả đủ 90 mỗi lượt | 40 | 29 | 26 |
-| Chi, quái đã tăng như game cũ, trả theo phần | 48 | 31 | 24 |
-| Chi, quái đã tăng như game cũ, trả đủ 90 mỗi lượt | 113 | 71 | 52 |
-
-Với cách đề xuất, 4 người hạ khoảng 280 con mỗi giờ nên Tòa thị chính cấp 1 cần khoảng 40 phút. Số này sẽ đo lại bằng mô phỏng trước khi đăng.
+| Quái hạ mỗi giờ | 70 | 118 | 252 |
+| Cấp sau 2 giờ | 22 | 21 | 22 |
+| Nợ mỗi người, trả đủ 90 (đang dùng) | 1.893 | 3.123 | 2.560 |
+| Nợ mỗi người, nếu trả theo phần hồi | 56 | 146 | 53 |
+| Thị trấn thu mỗi giờ, trả đủ 90 (đang dùng) | 2.939 | 5.185 | 11.255 |
+| Thị trấn thu mỗi giờ, nếu trả theo phần hồi | 2.376 | 4.572 | 9.219 |
 
 ## 1. Bản đồ
 
@@ -81,17 +82,14 @@ Với cách đề xuất, 4 người hạ khoảng 280 con mỗi giờ nên Tòa
 
 ## 6. Nâng công trình
 
-Tòa thị chính [mới], với nguyên liệu lùi 1 bậc theo mục 0A:
-
 | Cấp | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Vàng | 2.000 | 10.000 | 50.000 | 250.000 | 1.250.000 |
-| Nguyên liệu thường | 100 bậc 0 | 100 bậc 1 | 100 bậc 2 | 100 bậc 3 | 100 bậc 4 |
-| Công trình khác, vàng [đề xuất] | 1.000 | 5.000 | 25.000 | 125.000 | 625.000 |
+| Tòa thị chính, vàng [mới] | 2.000 | 10.000 | 50.000 | 250.000 | 1.250.000 |
+| Tòa thị chính, nguyên liệu thường | 100 bậc 1 | 100 bậc 2 | 100 bậc 3 | 100 bậc 4 | 100 bậc 5 |
+| Công trình khác, vàng [chốt] | 1.000 | 5.000 | 25.000 | 125.000 | 625.000 |
+| Công trình khác, nguyên liệu thường | 50 bậc 1 | 50 bậc 2 | 50 bậc 3 | 50 bậc 4 | 50 bậc 5 |
 
-- Trong Đợt 3 chỉ lên được **Tòa thị chính cấp 1**, vì nguyên liệu bậc 1 phải đợi thế giới sau (Đợt 5).
-- Lên cấp 1 thì: thị trấn chứa 6 người, mở **Ngân hàng**, các công trình khác nâng được lên cấp 1.
-- Ngân hàng: vàng thợ săn nhận +5,15%, mỗi lv +0,15%. Giá lv n = 1.000 × 1,03^(n − 1) [mới]. Số lv không phụ thuộc cấp Tòa thị chính.
+- Đợt 3 làm sẵn luật và nút nâng, nhưng nút còn khóa vì chưa có nguyên liệu bậc 1.
 - 4 công trình dịch vụ và Thánh đàn dùng bảng bậc hàng [mới]. Thợ săn chọn bậc rẻ nhất đủ hồi đầy.
 - Shop trang bị, Lò rèn, Tiệm thuốc, Học viện: chưa nâng được, chờ đợt của chúng. Chợ cũng chưa cần nâng.
 - Nâng xong ngay, không phải chờ [đề xuất].
@@ -132,4 +130,4 @@ Chưa có thì Claude vẽ tạm. Lưu vào `thietke/`.
 - Test logic: sát thương, chia thưởng, rơi đồ, lên cấp, thuế, ghi nợ, điều kiện nâng cấp, vắng mặt, chuyển bản lưu.
 - Mô phỏng 1 giờ chơi với 1, 2 và 4 người để chắc thợ săn không nợ mãi.
 - Test màn hình: điện thoại, iPad ngang, iPad dọc, dùng thao tác chạm.
-- Chia làm 2 lần đăng: **3a** rừng, quái, vàng, EXP; **3b** Chợ, Kho, nâng công trình, vắng mặt.
+- Chia làm 2 lần đăng: **3a** (xong 22/12/2026) rừng, quái, vàng, EXP, thuế, nợ, Thánh đàn; **3b** nguyên liệu, Chợ, Kho, nút nâng công trình, vắng mặt.

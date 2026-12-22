@@ -34,7 +34,7 @@ export function hinhNguoi(h) { const o = xong.get(khoaCua(h)); if (!o) sanSang(h
 export function khung(h) {
   const r = h.r; if (!r) return [0, 0];
   if (r.danh > 0) return [Math.max(0, Math.min(NGHE[h.nghe].khung - 1, Math.floor((1 - r.danh / .6) * NGHE[h.nghe].khung))), 1];
-  return r.st === 'di' ? [1 + Math.floor(r.buoc) % 8, 0] : [0, 0];
+  return r.st === 'di' || r.chay > 0 ? [1 + Math.floor(r.buoc) % 8, 0] : [0, 0];
 }
 // Vẽ người vào canvas của thẻ: 'mat' = nửa người trên, 'than' = cả người.
 export async function veNguoi(c, h, kieu) {

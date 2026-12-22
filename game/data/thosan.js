@@ -1,11 +1,11 @@
 // Số liệu thợ săn. Lấy từ solieu-cu.js; số mới ở khối TS trong solieu-moi.js (test/thosan.test.js kiểm tra).
 
 export const NGHE = {
-  war: { ten: 'Chiến binh', b: { hp: .1, def: .1 }, khung: 6 },
-  arc: { ten: 'Cung thủ', b: { aspd: .2 }, khung: 13 },
-  mag: { ten: 'Pháp sư', b: { atk: .1 }, khung: 7 },
-  kni: { ten: 'Hiệp sĩ', b: { def: .2 }, khung: 6 },
-  ass: { ten: 'Sát thủ', b: { crit: 5 }, khung: 8 },
+  war: { ten: 'Chiến binh', b: { hp: .1, def: .1 }, tam: 25, khung: 6 },
+  arc: { ten: 'Cung thủ', b: { aspd: .2 }, tam: 120, khung: 13 },
+  mag: { ten: 'Pháp sư', b: { atk: .1 }, tam: 95, khung: 7 },
+  kni: { ten: 'Hiệp sĩ', b: { def: .2 }, tam: 25, khung: 6 },
+  ass: { ten: 'Sát thủ', b: { crit: 5 }, tam: 25, khung: 8 },
 };
 // Bậc theo tổng điểm: [điểm từ, tên, màu]
 export const BAC = [[0, 'Bình thường', '#a3aab1'], [5, 'Hiếm', '#5cc96a'], [10, 'Siêu việt', '#5da2f5'], [15, 'Anh hùng', '#c08af0'], [20, 'Huyền thoại', '#f0a04b'], [25, 'Tối thượng', '#f0696c']];
@@ -46,7 +46,7 @@ export const NC = Object.keys(NHU_CAU);
 export const NGUONG = .35;                        // dưới mức này thì tự đi
 export const TOC_DI = 60, DI_THI_TRAN = 1.55;     // đơn vị bản đồ mỗi giây; trong thị trấn đi nhanh hơn
 export const HAO_THE_LUC = .5, HET_THE_LUC = .75; // mỗi giây đi bộ; tốc độ còn lại khi hết thể lực
-export const VANG_DAU = 100;
+export const VANG_DAU = 100, CAP_MAX = 100;
 // điểm chỉ số: [xác suất, ít nhất, nhiều nhất]; mỗi chỉ số tối đa 3 điểm
 export const DIEM = [[.5, 0, 6], [.3, 7, 12], [.15, 13, 18], [.05, 19, 24]];
 
@@ -54,17 +54,17 @@ export const TRIEU_HOI = { 1: 10, 10: 90 };       // số người: giá đá qu
 export const TU_DEN = 600, PHONG_CHO = 50;        // giây; số chỗ
 export const SUC_CHUA = { dau: 4, moiCap: 2 };    // người trong thị trấn = dau + moiCap × cấp Tòa thị chính
 
-// Chỉ trong Đợt 2: đấu với bù nhìn phép và dịch vụ miễn phí. Bỏ khi có Rừng Sương.
-export const BU_NHIN = { nhip: 2.5, mood: 1, hp: .01, sat: 1 };
-export const MIEN_PHI = true;
-
 // Lời bong bóng, soạn bằng ChatGPT (thietke/loi-bong-bong.txt). Bỏ câu Ít ra nó không đánh trả vì bù nhìn đang đánh trả.
 export const LOI = {
   hp: ['Ái da, đau quá đi mất!', 'Phải đi băng bó thôi.', 'Vết thương này hơi sâu...', 'Máu chảy rồi, chữa thôi!', 'Cần thuốc trước khi gục mất.', 'Đánh nhau đến rách cả áo!', 'Cho tôi xin ít thuốc nào.', 'Thế này thì săn sao nổi.', 'Đi chữa cái thân tàn này thôi.', 'Đau thế này chịu hết nổi rồi!'],
   sat: ['Bụng réo còn to hơn quái!', 'Đói lả rồi, đi ăn thôi.', 'Kiếm gì bỏ bụng đã.', 'Có món gì nóng không?', 'Cho tôi miếng bánh nào!', 'Đánh quái chẳng no được đâu.', 'Ăn xong mới có sức!', 'Ngửi thấy mùi súp rồi!', 'Đói thế này sao vung kiếm?', 'Thịt nguội cũng được!'],
   mood: ['Chán quá, làm chén thôi.', 'Quán rượu còn mở chứ?', 'Uống chút cho đời vui.', 'Hôm nay buồn quá đi mất.', 'Cho tôi ly gì cay cay.', 'Ra quán nghe chuyện thiên hạ.', 'Nhấp chút rượu cho ấm lòng.', 'Không có chuyện vui à?', 'Chán đến mọc rêu mất!', 'Đi tìm bạn rượu thôi.'],
   sta: ['Chân tôi sắp đình công.', 'Về nằm một lát thôi.', 'Mắt díp cả rồi...', 'Ngủ chút lấy sức đã.', 'Mai săn tiếp cũng chưa muộn.', 'Cho tôi cái giường nào.', 'Đầu gối kêu như cửa cũ.', 'Hôm nay đủ cực rồi.', 'Tôi cần chợp mắt một chút.', 'Đừng gọi tôi dậy sớm nhé!'],
-  train: ['Đập bù nhìn cho tỉnh người!', 'Bao cát kia, tới lượt ngươi!', 'Tập chút kẻo tay rỉ sét.', 'Đứng yên nhé, hình nộm!', 'Cho nó biết tay nào!', 'Khởi động rồi mới đánh.', 'Luyện thêm vài đường kiếm.', 'Bù nhìn không biết né à?', 'Đánh mãi vẫn không rên.'],
+  // bốn nhóm dưới là lời tạm, chờ thietke/loi-san-quai.txt
+  san: ['Vào rừng thôi!', 'Hôm nay săn cho đã tay.', 'Sương dày quá, đi sát nhau.', 'Sói đâu, ra đây!'],
+  cap: ['Tôi mạnh lên rồi!', 'Thấy tay mình khỏe hẳn.', 'Lên một bậc nữa!'],
+  song: ['Tôi vừa mơ thấy bà tôi.', 'Vẫn còn sống à? May quá.', 'Lần sau tôi sẽ né.'],
+  no: ['Cho tôi ghi sổ nhé.', 'Săn xong tôi trả liền.', 'Túi rỗng rồi, nợ tạm vậy.'],
   den: ['Cuối cùng cũng tới nơi!', 'Chỗ này trông còn sống đấy.', 'Hy vọng có giường với súp.', 'Đường vào đúng là ác mộng.', 'Thị trấn này có vẻ ổn.', 'Người đâu, tôi mới tới!', 'May quá, còn có tường thành.', 'Cho hỏi quán trọ ở đâu?', 'Đến nơi rồi, nghỉ thôi!', 'Ở đây có việc săn không?'],
   cho: ['Về phòng chờ thôi.', 'Để tôi ngồi đây một lát.', 'Có việc thì gọi nhé.', 'Tôi đợi lệnh tiếp theo.', 'Cuối cùng cũng được ngồi.', 'Chỗ này yên tĩnh ghê.', 'Đừng để tôi chờ lâu nhé.', 'Tôi nghỉ chân ở đây.', 'Khi nào đi thì gọi tôi.', 'Ngồi đợi cũng là việc mà.'],
 };

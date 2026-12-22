@@ -46,7 +46,7 @@ function thanhTren() {
 const NOI_DUNG = {
   xaydung: () => bangXayDung(S), caidat: () => bangCaiDat(S, tam),
   thosan: () => bangThoSan(S, { muc }),
-  kho: () => bangSapCo('Kho', 'Nguyên liệu và trang bị sẽ nằm ở đây khi thợ săn bắt đầu đi săn.'),
+  kho: () => bangSapCo('Kho', 'Nguyên liệu thợ săn mang về sẽ nằm ở đây, trong lần cập nhật tới.'),
 };
 let muc = 'tran', anhCT; // ảnh công trình cho các ô trong tab Xây dựng
 function veO() {
@@ -83,7 +83,8 @@ function caiDat() { document.documentElement.dataset.chu = S.caiDat.chu; documen
 
 // --- mọi nút đi qua đây, theo data-act ---
 const LENH = {
-  tab: t => moBang(t === 'thitran' || t === mo ? null : t),
+  tab: t => { if (t === 'thitran' && !mo) bando.sangCanh('tran'); moBang(t === 'thitran' || t === mo ? null : t); },
+  canh: c => { if (mo) moBang(null); bando.theo(null); bando.sangCanh(c); },
   dong: v => { if (v !== 'man' || performance.now() - lucMo > 400) moBang(null); },
   ve: () => moBang(mo.startsWith('ts') ? 'thosan' : 'xaydung'),
   ct: id => moBang('ct:' + id, true),
@@ -119,23 +120,24 @@ async function chay() {
   for (const e of document.querySelectorAll('[data-ic]')) e.innerHTML = icon(e.dataset.ic);
   thanhTren();
   anhCT = new Image(); anhCT.src = 'art/congtrinh.webp';
-  bando = await taoBanDo($('bando'), { layS: () => S, vungChe, bamNguoi: id => moBang('ts:' + id, true), bamCongTrinh: id => id ? moBang('ct:' + id, true) : mo && moBang(null) });
+  bando = await taoBanDo($('bando'), { layS: () => S, vungChe, doiCanh: c => { for (const b of document.querySelectorAll('#canh button')) b.setAttribute('aria-pressed', String(b.dataset.act === 'canh:' + c)); }, bamNguoi: id => moBang('ts:' + id, true), bamCongTrinh: id => id ? moBang('ct:' + id, true) : mo && moBang(null) });
   await Promise.all([anhCT.decode(), document.fonts.load('700 14px Nunito', 'Tòa thị chính')]);
   veBang(); document.body.classList.add('xong');
   let truoc = performance.now(), dem = 0, song = 0, dau = '';
   // danh sách chỉ vẽ lại khi có người đến, đi hoặc đổi chỗ
-  const dauVan = () => S.thoSan.map(h => h.id + h.o + (h.veCho ? 'v' : '')).join();
+  const dauVan = () => S.thoSan.map(h => h.id + h.o + h.cap + (h.veCho ? 'v' : '')).join();
   const vong = nay => {
     const dt = Math.min(1, (nay - truoc) / 1000); truoc = nay;
     S.gio = (S.gio + dt) % NGAY; dem += dt;
     if (dem >= 10) { dem = 0; luu(); }
     const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ')); }
+    for (const t of S.r?.tin.splice(0) || []) bao(t);
     if ((song += dt) >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else capNhatSong(S, $('noidung')); }
     thanhTren(); bando.ve(nay / 1000); requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);
   addEventListener('pagehide', luu); document.addEventListener('visibilitychange', () => { if (document.hidden) luu(); });
   // cho test màn hình
-  window.TSAQ = { get S() { return S; }, raMan: bando.raMan, tua: giay => { for (let t = 0; t < giay; t += .1) buocTran(S, .1); } };
+  window.TSAQ = { get S() { return S; }, raMan: bando.raMan, get canh() { return bando.canh; }, tua: giay => { for (let t = 0; t < giay; t += .1) buocTran(S, .1); } };
 }
 chay().catch(e => { console.error(e); $('tai').innerHTML = '<p>Game chưa tải được. Kiểm tra mạng rồi mở lại trang.</p>'; });

@@ -36,7 +36,7 @@ async function may(ten, viewport) {
   // thợ săn: chưa có ai, triệu hồi 10 người, 4 người vào thị trấn
   await bam('tab:thosan'); assert.match(await p.textContent('#noidung'), /Chưa có thợ săn/); await bam('ct:hall');
   await bam('trieuhoi:10'); assert.equal(await p.textContent('#da'), '160'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 10); await tran('Triệu hồi');
-  await p.evaluate(() => TSAQ.tua(25)); await bam('tab:thosan'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 4); await chup('5-tho-san'); await tran('Thợ săn');
+  await p.evaluate(() => TSAQ.tua(8)); await bam('tab:thosan'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 4); await chup('5-tho-san'); await tran('Thợ săn');
   await bam('muc:cho'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 6); await p.locator('[data-act^="ts:"]').first().click(); await bam('thets:quanly'); assert.ok(await p.locator('[data-act^="vaotran:"]').isDisabled());
   await bam('ve'); await bam('muc:tran'); await p.locator('[data-act^="ts:"]').first().click(); await p.waitForFunction(() => { const c = document.querySelector('.dai canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v); }); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
   await p.evaluate(() => { document.documentElement.dataset.chu = 2; }); await tran('Một thợ săn, chữ lớn'); await p.evaluate(() => { document.documentElement.dataset.chu = 1; });
@@ -47,13 +47,19 @@ async function may(ten, viewport) {
   const [hx, hy] = await p.evaluate(id => { const r = TSAQ.S.thoSan.find(h => h.id === id).r; return TSAQ.raMan(r.x, r.y - 16); }, id); await p.touchscreen.tap(hx, hy); await p.waitForTimeout(500); assert.ok(await p.evaluate(() => document.body.classList.contains('thets')), 'chạm vào thợ săn phải mở thẻ'); assert.match(await p.textContent('#noidung'), /DPS/);
   await p.evaluate(id => { for (let i = 0; i < 400 && TSAQ.S.thoSan.find(h => h.id === id).r.st !== 'trong'; i++) TSAQ.tua(.2); }, id); await bam('dong:the'); await bam('tab:xaydung'); await bam('ct:food');
   assert.notEqual(await p.textContent('[data-song="trong:food"]'), 'Chưa có ai'); await chup('5d-quan-an'); await tran('Quán ăn có khách');
-  await bam('ve'); await bam('tab:thosan'); await bam('tab:thosan'); await p.evaluate(() => TSAQ.tua(60)); await p.evaluate(() => { const c = TSAQ.S.thoSan.length; if (c !== 10) throw Error('mất người'); }); await chup('5e-tap');
+  await bam('ve'); await bam('tab:thosan'); await bam('tab:thosan'); await p.evaluate(() => TSAQ.tua(60)); await p.evaluate(() => { const c = TSAQ.S.thoSan.length; if (c !== 10) throw Error('mất người'); }); 
+  // Rừng Sương: chuyển cảnh, thợ săn đang đánh, chạm vào người trong rừng thì mở thẻ
+  await bam('canh:rung'); await p.evaluate(() => { for (let i = 0; i < 600 && !(TSAQ.S.thoSan.filter(h => h.r?.st === 'san').length >= 2 && TSAQ.S.haQuai >= 4); i++) TSAQ.tua(.5); }); await chup('8-rung'); assert.equal(await p.evaluate(() => TSAQ.canh), 'rung');
+  const [rx, ry, rid] = await p.evaluate(() => { const v = TSAQ.S.thoSan.filter(h => h.r?.st === 'san').map(h => [...TSAQ.raMan(h.r.x, h.r.y - 16), h.id]); return v.find(([x, y]) => x > 10 && x < innerWidth - 10 && y > 110 && y < innerHeight - 90) || []; });
+  if (rid) { await p.touchscreen.tap(rx, ry); await p.waitForTimeout(400); assert.ok(await p.evaluate(() => document.body.classList.contains('thets')), 'chạm người trong rừng'); assert.match(await p.textContent('.exp'), /EXP/); await chup('8b-the'); await tran('Thẻ khi đi săn'); await bam('dong:the'); }
+  await p.evaluate(() => { TSAQ.S.gio = 1000; }); await chup('8c-rung-dem'); await bam('canh:tran'); assert.equal(await p.evaluate(() => TSAQ.canh), 'tran');
+  const vang0 = await p.evaluate(() => TSAQ.S.vang); assert.ok(vang0 > 500, 'thị trấn có thu ' + vang0);
   // cài đặt, sao lưu rồi khôi phục
   await bam('tab:caidat'); await bam('chu:2'); await chup('6-cai-dat'); await tran('Cài đặt chữ lớn');
-  await bam('saoluu'); const ma = await p.inputValue('#ma');
+  await p.evaluate(() => { TSAQ.S.vang = 777; }); await bam('saoluu'); const ma = await p.inputValue('#ma');
   await p.evaluate(() => { TSAQ.S.vang = 1; TSAQ.S.gio = 1000; });
   await p.fill('#nhapma', 'sai'); await bam('khoiphuc'); assert.match(await p.textContent('.loi'), /không phải/);
-  await p.fill('#nhapma', ma); await bam('khoiphuc'); assert.equal(await p.evaluate(() => TSAQ.S.vang), 500);
+  await p.fill('#nhapma', ma); await bam('khoiphuc'); assert.ok(await p.evaluate(() => TSAQ.S.vang >= 777 && TSAQ.S.thoSan.length === 10));
   // tải lại vẫn còn cài đặt
   await p.reload(); await p.waitForSelector('body.xong'); assert.equal(await p.evaluate(() => TSAQ.S.caiDat.chu), 2); assert.equal(await p.evaluate(() => TSAQ.S.thoSan.length), 10);
   await bam('tab:caidat'); await bam('xoa'); await bam('xoa:co'); assert.equal(await p.evaluate(() => TSAQ.S.caiDat.chu), 1);

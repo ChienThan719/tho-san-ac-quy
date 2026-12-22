@@ -1,5 +1,5 @@
 // Bảng về thợ săn: danh sách, trang một người, khối triệu hồi. Thanh và chữ thay đổi liên tục do capNhatSong ghi, không vẽ lại bảng.
-import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, KY_NANG, TRIEU_HOI, PHONG_CHO, MIEN_PHI } from '../data/thosan.js';
+import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, KY_NANG, CAP_MAX, TRIEU_HOI, PHONG_CHO } from '../data/thosan.js';
 import { chiSo, dps, canEXP, bacCua, tongDiem, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, phutGiay, phanTram } from '../logic/dinhdang.js';
 import { icon } from './icon.js';
@@ -35,14 +35,14 @@ export function khoiTrieuHoi(S, moi) {
 const THE = { chiso: ['Chỉ số', 'giay'], tinhcach: ['Tính cách', 'cuon'], kynang: ['Kỹ năng', 'sach'], thucung: ['Thú cưng', 'pet'], quanly: ['Quản lý', 'tui'] };
 const HINH_PHU = { pet1: 'pet', pet2: 'pet', vkdep: 'wpn', trangphuc: 'ao', phukien: 'sao', khiendep: 'khien' };
 export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
-  const c = chiSo(h), [, bac, mau] = BAC[bacCua(h)], t = TINH_CACH[h.tc], tran = h.o === 'tran', day = trongTran(S).length >= sucChua(S), can = canEXP(h.cap);
+  const c = chiSo(h), [, bac, mau] = BAC[bacCua(h)], t = TINH_CACH[h.tc], tran = h.o === 'tran', day = trongTran(S).length >= sucChua(S);
   const giay = v => (Math.round(v * 100) / 100).toString().replace('.', ',') + 's';
   const o = (k, ten, hinh, loai) => `<button class="odo ${loai} o-${k}" data-act="odo:${k}" aria-label="${ten}: trống">${hinhO(hinh)}</button>`;
   const ND = {
     chiso: () => `<div class="tsten"><p><b class="bacto">${bac}</b><br>Cấp ${h.cap} <span class="nghe">${NGHE[h.nghe].ten}</span></p><p class="dps">DPS<b>${so(dps(c))}</b></p></div>
       <div class="haicot"><div>${NC.map(k => `<div class="nc"><button class="goi" data-act="goi:${h.id}/${k}" aria-label="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}>+</button><span class="thanh"><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></span></div>`).join('')}</div>
       <div>${dong('ATK', so(c.atk))}${dong('DEF', so(c.def))}${dong('CRIT', phanTram(c.crit / 100))}${dong('Tốc đánh', giay(c.aspd))}${dong('Né tránh', phanTram(c.eva / 100))}</div></div>`,
-    tinhcach: () => `${dong(t[0], t[3])}${dong('Sát thương chí mạng', '+' + phanTram(c.cdmg / 100))}${dong('Tốc chạy', so(c.spd))}`,
+    tinhcach: () => `${dong(t[0], t[3])}${dong('Sát thương chí mạng', '+' + phanTram(c.cdmg / 100))}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}`,
     kynang: () => KY_NANG[h.nghe].map(([ten, loai, mota]) => `<div class="kn"><p><b>${ten}</b> <small>${loai}</small></p><p class="phu">${mota}</p></div>`).join('') + '<p class="phu">Chưa học. Học viện sẽ dạy kỹ năng ở đợt sau.</p>',
     thucung: () => '<p class="phu">Thú cưng sẽ thêm ở đợt sau.</p>',
     quanly: () => `${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` + (h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>`)
@@ -50,14 +50,15 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
       ${h.khoa ? '<p class="phu">Đang khóa. Bấm ổ khóa ở góc trên để mở khóa trước khi cho rời thị trấn.</p>' : hoi ? `<p>${h.ten} sẽ rời đi và không quay lại. Bạn chắc chứ?</p><div class="doi"><button class="nut" data-act="chodi:${h.id}/khong">Giữ lại</button><button class="nut nguy" data-act="chodi:${h.id}/co">Cho đi</button></div>` : `<button class="nut nguy" data-act="chodi:${h.id}/hoi">Cho rời thị trấn</button>`}`,
   };
   return { ten: bac + ' ' + h.ten, html: `<div class="tsk" data-h="${h.id}" style="--bac:${mau}">
-    <div class="tshang"><span class="phu" data-tt></span><span class="vi">${icon('vang')} <b>${so(h.vang)}</b></span></div>
+    <div class="tshang"><span class="phu" data-tt></span><span class="vi">${icon('vang')} <b data-ts="vang"></b></span></div>
+    <p class="no" data-ts="no" hidden></p>
     <div class="dai"><canvas data-nguoi="${h.id}" data-kieu="than" width="260" height="270" role="img" aria-label="${NGHE[h.nghe].ten}"></canvas>${Object.entries(O_DO).map(([k, ten]) => o(k, ten, k, '')).join('')}${Object.entries(O_PHU).map(([k, ten]) => o(k, ten, HINH_PHU[k], 'ophu')).join('')}</div>
-    <div class="exp"><i style="width:${Math.min(100, (h.xp || 0) / can * 100)}%"></i><b>EXP ${so(h.xp || 0)}/${so(can)}</b></div>
+    <div class="exp"><i data-ts="thanhxp"></i><b data-ts="xp"></b></div>
     <div class="nam" role="group" aria-label="Mục">${Object.entries(THE).map(([k, [ten, hinh]]) => `<button data-act="thets:${k}" aria-pressed="${the === k}" aria-label="${ten}">${hinhO(hinh)}</button>`).join('')}</div>
     <div class="tsnd">${the === 'chiso' ? '' : `<h3>${THE[the][0]}</h3>`}${ND[the]()}</div>
     <div class="chan"><button class="nut dongdo" data-act="dong:the">Đóng</button></div></div>` };
 }
-export const khoiPhucVu = id => `${MIEN_PHI ? '<p class="phu">Khai trương: miễn phí tới khi mở Rừng Sương.</p>' : ''}<h3>Đang ở trong</h3><p data-song="trong:${id}"></p>`;
+export const khoiPhucVu = id => `<h3>Đang ở trong</h3><p data-song="trong:${id}"></p>`;
 
 // Ghi số liệu đang chạy vào bảng đang mở; chỉ đụng DOM khi giá trị đổi.
 const chu = (e, t) => { if (e.textContent !== t) e.textContent = t; };
@@ -66,7 +67,9 @@ export function capNhatSong(S, goc) {
     const h = tim(S, o.dataset.h); if (!h) continue; const c = chiSo(h);
     for (const i of o.querySelectorAll('[data-k]')) { const w = Math.round(h[i.dataset.k] / c[i.dataset.k] * 100) + '%'; if (i.dataset.w !== w) { i.dataset.w = w; i.style.setProperty('--w', w); } }
     for (const i of o.querySelectorAll('[data-so]')) chu(i, `${so(Math.ceil(h[i.dataset.so]))} / ${so(c[i.dataset.so])}`);
+    const G = { vang: () => so(h.vang), ha: () => so(h.ha), no: () => h.no ? `Đang nợ thị trấn ${so(h.no)} vàng` : '', xp: () => h.cap >= CAP_MAX ? 'Cấp tối đa' : `EXP ${so(Math.floor(h.xp))}/${so(canEXP(h.cap))}` };
+    for (const i of o.querySelectorAll('[data-ts]')) { const k = i.dataset.ts; if (k === 'thanhxp') i.style.width = Math.floor(Math.min(1, h.xp / canEXP(h.cap)) * 100) + '%'; else { chu(i, G[k]()); if (k === 'no') i.hidden = !h.no; } }
     for (const i of o.querySelectorAll('[data-tt]')) chu(i, trangThai(h));
   }
-  for (const o of goc.querySelectorAll('[data-song]')) { const [l, id] = o.dataset.song.split(':'); chu(o, l === 'den' ? phutGiay(Math.ceil(S.den)) : dangTrong(S, id).map(h => h.ten).join(', ') || 'Chưa có ai'); }
+  for (const o of goc.querySelectorAll('[data-song]')) { const [l, id] = o.dataset.song.split(':'); chu(o, l === 'den' ? phutGiay(Math.ceil(S.den)) : l === 'thue' ? so(Math.round(S.thue)) : l === 'thuet' ? Math.ceil(S.thueT) + ' giây' : dangTrong(S, id).map(h => h.ten).join(', ') || 'Chưa có ai'); }
 }

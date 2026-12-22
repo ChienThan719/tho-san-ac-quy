@@ -236,6 +236,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Tinh anh, Thủ lĩnh, Biến dị Xanh/Đỏ thuộc cùng nhóm với quái gốc. Ngục Sâu có lẫn cả 3 nhóm.
   - **Ngoài nhóm:** boss (Kẻ Giữ Cửa, boss tuần, Chúa Ngục) và quái sự kiện theo mùa. Các hiệu ứng "+% sát thương lên nhóm" không áp dụng lên chúng.
   - Nhóm dùng cho: kỹ năng Diệt Ma (Hiệp sĩ nghề 4), dòng phụ trang bị theo nhóm, Sổ tay quái vật chia theo nhóm.
+- **Sức quái khi chưa có trang bị (chốt ở Đợt 3):** dùng chỉ số gốc trong `ZONES`, chưa nhân `MBUF` và `FB`. Bàn lại khi có trang bị.
 - **Loại quái** (`MT`): Thường, Tinh anh và Thủ lĩnh. So với quái thường, Tinh anh có máu ×10, Thủ lĩnh máu ×100.
 - **Bậc thế giới:** đến bậc 50. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
 - **Ngày đêm** (`DAYL`): ban đêm quái ×1,2 và rơi đồ ×1,3.
@@ -296,6 +297,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
       |---|---|---|---|---|---|---|---|
       | Vàng | 2.000 | 10.000 | 50.000 | 250.000 | 1.250.000 | 6.250.000 | 31.250.000 |
       | Nguyên liệu | 100 thường bậc 1 | 100 thường bậc 2 | 100 thường bậc 3 | 100 thường bậc 4 | 100 thường bậc 5 | 50 hiếm bậc 5 | 20 hiếm hơn bậc 5 |
+    - **Chốt khi làm Đợt 3:** ở thế giới đầu chưa nâng Tòa thị chính, vì nguyên liệu bậc 1 chỉ có từ thế giới sau.
+  - **Giá nâng các công trình khác (cấp 1–5):** nửa giá vàng của Tòa thị chính cùng cấp (1.000 / 5.000 / 25.000 / 125.000 / 625.000) + 50 nguyên liệu thường cùng bậc.
   - **Mở công trình mới:**
 
     | Cấp Tòa thị chính | Mở |
@@ -446,8 +449,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đợt trước khi làm.
 
 1. ✅ **Khung (xong 21/12/2026):** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
-2. ✅ **Thợ săn đi lại (xong 22/12/2026):** triệu hồi, nhu cầu và 4 công trình dịch vụ, thẻ thợ săn. Chi tiết ở `mota/dot-2.md`. Tạm thời dịch vụ miễn phí và thợ săn đấu bù nhìn ở Khu tập luyện; Đợt 3 bỏ cả hai.
-3. **Săn quái:** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
+2. ✅ **Thợ săn đi lại (xong 22/12/2026):** triệu hồi, nhu cầu và 4 công trình dịch vụ, thẻ thợ săn. Chi tiết ở `mota/dot-2.md`. Tạm thời dịch vụ miễn phí và thợ săn đấu bù nhìn ở Khu tập luyện; Đợt 3 đã bỏ cả hai.
+3. **Săn quái (phần 3a xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
 4. **Trang bị:** Shop, Lò rèn (chế tạo, cường hóa), Kho.
 5. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.
 6. **Học viện:** kỹ năng, nghề 2. Thanh lệnh của Linh.
