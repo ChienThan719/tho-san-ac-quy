@@ -106,19 +106,13 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Giấy phép:** CC-BY-SA 3.0 / OGA-BY 3.0 / GPL 3.0 (tùy từng lớp)
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Biểu tượng kỹ năng: Painterly Spell Icons
-
-- **Tác giả:** J. W. Bjerk (eleazzaar), www.jwbjerk.com/art
-- **Giấy phép:** CC-BY 3.0
-- **Nguồn:** opengameart.org/content/painterly-spell-icons-part-1
-
 ## Font Baloo 2 và Nunito
 
 - **Tác giả:** Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)
 - **Giấy phép:** SIL Open Font License 1.1
 - **Nguồn:** fonts.google.com
 
-## 18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 2 quái Rừng Sương, 6 nguyên liệu, 12 icon trang bị, 2 viên đá, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh
+## 18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 2 quái Rừng Sương, 6 nguyên liệu, 12 icon trang bị, 2 viên đá, 15 icon kỹ năng, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh
 
 - **Tác giả:** Chủ dự án tạo bằng Google Gemini cho game này
 - **Giấy phép:** dùng riêng cho game này, phi thương mại

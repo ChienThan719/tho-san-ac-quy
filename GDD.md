@@ -463,7 +463,7 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thưởng săn quái, nâng công trình.
 4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
-6. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.
+6. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa. Bản mô tả chờ duyệt: `mota/dot-6.md`.
 7. **Học viện:** kỹ năng, nghề 2.
 8. **Ngục Sâu.** Nghề 3, Bí Pháp.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

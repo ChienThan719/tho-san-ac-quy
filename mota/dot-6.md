@@ -1,0 +1,159 @@
+# Đợt 6: Đầm Lầy, Núi Lửa, bậc thế giới (chờ duyệt)
+
+Mục tiêu: thợ săn lớn cấp thì sang khu mới, đánh quái mạnh hơn, rèn đồ mới. Đủ mạnh thì thức tỉnh và mở thế giới tiếp theo, từ đó có nguyên liệu bậc 1 để nâng Tòa thị chính và các công trình.
+
+Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm lại, **[đề xuất]** Claude đề xuất, chờ người dùng duyệt.
+
+## 0. Cần người dùng quyết
+
+| | Chuyện | Đề xuất |
+|---|---|---|
+| A | Cách mở thế giới mới | Giữ như game cũ: thợ săn cấp 100 **thức tỉnh** ở Cây Thế Giới, đủ số người thì mở (mục 5). `GDD.md` chưa ghi phần thức tỉnh nên cần chốt. |
+| B | Boss Kẻ Giữ Cửa | **Dời sang sau Đợt 8.** Theo luật cũ boss chỉ gọi được từ W5, tức là cần 10 người thức tỉnh 5 lần. Làm bây giờ thì rất lâu nữa mới gặp (mục 6). |
+| C | Đồ của hai khu mới | Bảng ở mục 4. Hệ số khu ×1,5 và ×3 là của game cũ, dòng phụ là đề xuất. |
+
+Chia làm 2 lần: **6a** hai khu, Thủ lĩnh, đồ mới; **6b** thức tỉnh, thế giới W1–W5, nâng công trình.
+
+## 1. Bản đồ
+
+- **Đầm Lầy** ở dưới thị trấn, **Núi Lửa** ở bên phải, mỗi nơi một cảnh rộng bằng Rừng Sương. Thợ săn đi bộ ra cổng của khu đó.
+- Nút chuyển cảnh ở góc trên có 4 mục: Thị trấn, Rừng Sương, Đầm Lầy, Núi Lửa. Cảnh nào cũng chạy dù không xem.
+- Cây khô, đá, xương, vũng dung nham chỉ đặt quanh viền, giữa bãi săn để trống [mới].
+- Thợ săn tự chọn khu theo cấp: 1–33 Rừng Sương, 34–66 Đầm Lầy, 67–100 Núi Lửa [mới].
+- Nút **Đi săn** của Linh mở thêm Đầm Lầy và Núi Lửa. Khu cao hơn cấp thì Linh nhắc là nguy hiểm, vẫn cho đi [cũ].
+
+## 2. Quái
+
+| Quái thường | Máu | Công | Thủ | EXP | Vàng | Thưởng săn quái |
+|---|---|---|---|---|---|---|
+| Rừng Sương: Sói Nhân, Trư Nhân (đã có) | 1.400 | 48 | 50 | 75 | 30 | 6 |
+| Đầm Lầy: Thây Ma Đầm Lầy, Bóng Ma [cũ] | 1.850 | 130 | 65 | 210 | 60 | 12 |
+| Núi Lửa: Quỷ Lửa, Quỷ Dung Nham [cũ] | 2.300 | 250 | 80 | 450 | 90 | 18 |
+
+- Vẫn dùng chỉ số gốc như đã chốt ở Đợt 3. Tinh anh, Biến dị, số quái, ban đêm giống Rừng Sương.
+- EXP [cũ]: đúng khu ×1,25; săn ở khu thấp hơn cấp ×0,75; săn ở khu cao hơn cấp ×1.
+- **Thủ lĩnh**, có ở cả 3 khu [cũ]: máu ×100, công ×6, EXP ×50, vàng ×50, thưởng săn quái ×10, to gấp đôi. Hạ 100 con cùng loại thì có 30% ra một con, mỗi khu một con cùng lúc. Có 20% rơi Đá Ánh Sáng [mới].
+
+Ước tính bằng công thức trong code, một người đánh một con, trung bình 5 nghề:
+
+| Thợ săn (đồ Rừng Sương bậc 0) | Đầm Lầy: hạ một con / chịu được | Núi Lửa: hạ một con / chịu được |
+|---|---|---|
+| Cấp 34, không đồ | 17 giây / 150 giây | 21 giây / 78 giây |
+| Cấp 34, đồ +5 | 6 giây / 255 giây | 7 giây / 133 giây |
+| Cấp 67, đồ +10 | 4 giây / 357 giây | 6 giây / 185 giây |
+
+Có đồ thì đúng cấp là săn được, nên không cần tăng sức quái ở W0.
+
+## 3. Nguyên liệu
+
+Tỉ lệ rơi và giá bán ở Chợ như Rừng Sương [cũ]. Tên là [đề xuất].
+
+| Quái | Thường | Hiếm |
+|---|---|---|
+| Thây Ma Đầm Lầy | Vải liệm rách, Xương mục | Tim khô |
+| Bóng Ma | Tro hồn, Mảnh xích gỉ | Đèn hồn |
+| Quỷ Lửa | Sừng cháy, Than quỷ | Mắt lửa |
+| Quỷ Dung Nham | Vảy dung nham, Đá nóng chảy | Lõi dung nham |
+
+## 4. Trang bị hai khu mới
+
+Game cũ cho đồ khu 2 gấp 1,5 và khu 3 gấp 3 đồ khu 1, cả chỉ số lẫn giá [cũ]. Áp vào số Rừng Sương của bạn thì ra bảng này. Bậc sau vẫn gấp 3 bậc trước [mới], quần và găng 75% áo giáp, hệ số nghề giữ nguyên. **Dòng phụ là đề xuất, bạn sửa thoải mái.**
+
+| Món, bậc 0 | Rừng Sương (đã có) | Đầm Lầy, màu xanh lam | Núi Lửa, màu đỏ cam |
+|---|---|---|---|
+| Áo giáp loại công, DEF | 87 | 131 | 261 |
+| Dòng phụ | ATK +1–5% | Tốc đánh +1–5% | Sát thương chí mạng +1–5% |
+| Áo giáp loại thủ, DEF | 105 | 158 | 315 |
+| Dòng phụ | DEF +1–5% | HP +1–5% | Né tránh +1–5% |
+| Dây chuyền, Nhẫn, HP | 800 | 1.200 | 2.400 |
+| Dòng phụ | như giáp | như giáp | như giáp |
+| Vũ khí loại nhanh, ATK | 276 | 414 | 828 |
+| Dòng phụ | Tốc đánh +1–5% | Tốc đánh +1–5% | Tốc đánh +1–5% |
+| Vũ khí loại công, ATK | 192 | 288 | 576 |
+| Dòng phụ | ATK +1–5% | ATK +1–5% | ATK +1–5% |
+| Giá vũ khí nhanh / công | 900 / 600 | 1.350 / 900 | 2.700 / 1.800 |
+| Giá giáp / trang sức | 750 / 600 | 1.125 / 900 | 2.250 / 1.800 |
+
+- Đủ 6 loại giáp như bạn đã chốt: mỗi khu 2 loại.
+- Số nguyên liệu mỗi món như Rừng Sương, dùng nguyên liệu của khu đó [đề xuất].
+- Đồ Núi Lửa bậc 0 bằng đúng đồ Rừng Sương bậc 1.
+- **Bậc 1 trở lên** (6b): giá ×3 mỗi bậc [đề xuất]; nguyên liệu cùng bậc, số lượng ×1,5 / ×2 / ×3 / ×4 / ×6 cho bậc 1 → 5 [cũ].
+- **Dòng ngẫu nhiên:** đồ Đầm Lầy và Núi Lửa từ bậc 1 có thêm 1 dòng sát thương lên một nhóm quái (18–27% ở bậc 1) [mới]; lúc rèn hiện "????????????". Mỗi món 1 dòng là [đề xuất].
+
+## 5. Thức tỉnh và bậc thế giới (6b)
+
+**Thức tỉnh** [cũ]:
+
+- Thợ săn cấp 100, đủ vàng thì tự tới **Cây Thế Giới**. Thiếu vàng thì chờ, người chơi góp như góp mua đồ.
+- Xong thì về cấp 1, chỉ số gốc tăng thêm một lần gốc (thức tỉnh 1 lần ×2, 5 lần ×6), CRIT +1, sát thương chí mạng +5, né tránh +1. Đồ đang mặc giữ nguyên.
+- Người đã thức tỉnh đủ cho thế giới hiện tại chỉ còn nhận 1% EXP, nên phải mở thế giới mới thì mới lên cấp tiếp.
+
+| Lần thức tỉnh | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Vàng [cũ] | 5.000 | 10.000 | 15.000 | 20.000 | 25.000 |
+| Thời gian [cũ] | 10 phút | 20 phút | 30 phút | 40 phút | 50 phút |
+
+**Mở thế giới**, nút ở Tòa thị chính, người chơi tự bấm [cũ]:
+
+| | W0 | W1 | W2 | W3 | W4 | W5 |
+|---|---|---|---|---|---|---|
+| Cần (tính cả người ở Phòng chờ) | – | 1 người, 1 lần | 2 người, 2 lần | 3 người, 3 lần | 4 người, 4 lần | 10 người, 5 lần |
+| Máu, công, thủ, EXP, vàng, thưởng của quái | ×1 | ×3 | ×7,2 | ×14,3 | ×24 | ×35,6 |
+| Bậc nguyên liệu rơi ra | 0 | 1 | 2 | 3 | 4 | 5 |
+
+- Mở rồi thì **không quay lại** thế giới trước [cũ]. Trước khi mở, bảng xác nhận ghi rõ điều này và số người sẽ không săn được.
+- Ở thế giới Wn, ai chưa thức tỉnh n lần thì **không đi săn được** [cũ]. Họ tới **Khu tập luyện** để lên thẳng cấp 100 rồi đi thức tỉnh. Giá tập: 2.500 vàng cho lần đầu, mỗi lần sau thêm 2.500, giảm theo cấp đang có; mất 5 phút × (số lần đã thức tỉnh + 1).
+- Từ W1 có nguyên liệu bậc 1, nên **nâng được Tòa thị chính** và công trình dịch vụ theo giá đã chốt. Công trình cấp n bán hàng bậc n; thợ săn mua bậc cao nhất đang bán mà đủ tiền, không đủ thì mua bậc thấp hơn [đề xuất].
+- **Thời gian tới W1:** một người cần khoảng 2.600 con quái để lên cấp 100, tức khoảng 20 giờ mở game nếu giữ nhịp săn đo ở Đợt 5. Đây là ước tính, làm xong 6a sẽ đo lại.
+
+**Chỗ cần để ý:** giá dịch vụ tăng ×3 mỗi bậc, còn vàng quái rơi chỉ tăng ×35,6 tới W5 (giá tăng ×243). Làm xong 6b mình chạy mô phỏng, nếu thợ săn nợ nhiều thì đưa số cho bạn chọn.
+
+## 6. Boss Kẻ Giữ Cửa
+
+Theo game cũ [cũ], nếu làm:
+
+- Gọi được từ **W5**. Gọi xong thợ săn về chuẩn bị 60 giây, cứ 5 giây gom thêm người. Đánh tối đa 10 phút, nghỉ 5 phút mới gọi lại được.
+- Máu 2.760.000 × hệ số thế giới, công 15.000 × hệ số. Dưới nửa máu thì gọi đệ tử, phút cuối nổi giận.
+- Có 10% rơi Lõi thế giới để mở W6 trở lên. Ngoài ra rơi Đá Nâng Cấp, Bùa bảo hộ, Nước Mắt Hư Không, Đá Ánh Sáng; ba thứ đầu chưa dùng được vì hệ thống của chúng chưa làm.
+
+Vì vậy mình đề xuất dời boss sang sau Đợt 8. Nếu bạn muốn gặp boss sớm, cách khác là mỗi lần mở thế giới phải hạ một Kẻ Giữ Cửa bản yếu hơn; khi đó mình sẽ đề xuất bảng máu và công riêng.
+
+## 7. Màn hình
+
+- **Bản đồ:** thanh chọn cảnh 4 mục, vừa màn 390px.
+- **Lò rèn và Kho:** thêm lọc theo khu; khung món theo màu khu.
+- **Thẻ thợ săn:** số sao thức tỉnh cạnh tên.
+- **Tòa thị chính:** ô "Thế giới" hiện bậc đang ở, điều kiện mở và nút Mở.
+- Mô tả chỉ hiện số của cấp hiện tại, theo quy tắc chung.
+
+## 8. Chưa làm ở đợt này
+
+- Boss và W6 trở lên, Hư Không; Thuộc tính bộ (để cùng Ngục Sâu, lúc đó đủ cả Mũ và Đai).
+- Mũ và Đai, Tiệm thuốc, thời tiết.
+
+## 9. Hình và chữ (làm song song)
+
+**Gemini, `thietke/damlay.png`:**
+
+> Vẽ pixel art cho một game idle quản lý thị trấn trung cổ hậu tận thế, tự sáng tác, không giống nhân vật của game hay phim nào. Một ảnh 1024 × 1024 chia lưới 2 cột × 2 hàng, mỗi ô một con quái đứng trọn người, cả đầu và chân, nhìn nghiêng, mặt quay sang phải. Hàng 1: Thây Ma Đầm Lầy, xác sống da xanh rêu, quấn vải liệm rách, bám bùn và rong; ô trái đang đứng lảo đảo, ô phải đang vồ tới. Hàng 2: Bóng Ma, hồn ma xám xanh mặc áo choàng rách, tay quấn xích gỉ, vạt áo chạm đất; ô trái đang đứng, ô phải đang quất xích. Hai ô cùng hàng phải là cùng một con, cùng kích thước, chân ngang nhau. Màu tối, hơi u ám, viền đậm, ánh sáng từ trên trái, không dùng màu hồng hay tím trên quái. Nền trơn một màu hồng cánh sen #FF00FF, không bóng đổ, không quầng sáng, không chữ, không khung.
+
+**Gemini, `thietke/nuilua.png`:**
+
+> Vẽ pixel art cho một game idle quản lý thị trấn trung cổ hậu tận thế, tự sáng tác, không giống nhân vật của game hay phim nào. Một ảnh 1024 × 1024 chia lưới 2 cột × 2 hàng, mỗi ô một con quái đứng trọn người, cả đầu và chân, nhìn nghiêng, mặt quay sang phải. Hàng 1: Quỷ Lửa, quỷ gầy da đỏ sẫm, sừng cong, móng dài, vai và đầu có lửa nhỏ; ô trái đang đứng, ô phải đang cào. Hàng 2: Quỷ Dung Nham, quỷ to lớn thân bằng đá đen nứt, khe nứt chảy dung nham cam, nắm đấm lớn; ô trái đang đứng, ô phải đang đấm xuống. Hai ô cùng hàng phải là cùng một con, cùng kích thước, bàn chân ngang nhau. Màu tối, viền đậm, ánh sáng từ trên trái, không dùng màu hồng hay tím trên quái. Nền trơn một màu hồng cánh sen #FF00FF, không bóng đổ, không quầng sáng lan ra nền, không chữ, không khung.
+
+**Gemini, `thietke/icon-nguyenlieu2.png`:**
+
+> Vẽ 12 icon vật phẩm pixel art cho một game idle trung cổ hậu tận thế, tự sáng tác, không giống game nào. Một ảnh 1536 × 1024 chia lưới đều 6 cột × 2 hàng, mỗi ô một món nằm giữa, chừa lề, cùng cỡ. Hàng 1: mảnh vải liệm rách; khúc xương mục; trái tim khô quắt; nắm tro xám xanh; mảnh xích gỉ; chiếc đèn lồng nhỏ có đốm sáng xanh. Hàng 2: chiếc sừng quỷ cháy sém; cục than đỏ hồng; con mắt rực lửa; chiếc vảy đá đen viền cam; hòn đá nóng chảy; lõi dung nham tròn phát sáng cam. Viền đậm, ánh sáng từ trên trái, không dùng màu hồng hay tím trên món đồ. Nền trơn một màu hồng cánh sen #FF00FF, không chữ, không khung, không bóng đổ, không kẻ vạch chia ô.
+
+**ChatGPT, `thietke/loi-khu-moi.txt`:**
+
+> Viết lời thoại bong bóng cho thợ săn trong một game idle pixel trung cổ hậu tận thế, tự sáng tác, không giống game nào. Giọng đời thường, hơi hài, tiếng Việt, mỗi câu tối đa 28 ký tự, không emoji, không nhắc tên loại vũ khí cụ thể. Viết 5 nhóm, mỗi nhóm 10 câu, đánh số 1–10: (1) lên đường vào Đầm Lầy có xác sống và hồn ma; (2) lên đường vào Núi Lửa có quỷ; (3) gặp quái Thủ lĩnh khổng lồ; (4) vừa thức tỉnh, mạnh lên nhưng phải luyện lại từ đầu; (5) thế giới mới vừa mở, quái mạnh hơn. Chỉ trả về tên nhóm và danh sách đánh số.
+
+Hình chưa có thì tạm đổi màu quái Rừng Sương để làm trước.
+
+## 10. Phần kỹ thuật và kiểm tra
+
+- `data/quai.js` đổi từ một khu thành danh sách khu; `logic/san.js` nhận khu làm tham số. Nền: `ve-rung.mjs` vẽ cả 3 khu.
+- Đồ thêm mã khu. Bản lưu tăng một phiên bản, đồ cũ tự nhận là đồ Rừng Sương.
+- Test logic: số liệu 3 khu khớp game cũ, chọn khu theo cấp, EXP theo khu, Thủ lĩnh, đồ theo khu và bậc, thức tỉnh, điều kiện mở thế giới, chuyển bản lưu. Test màn hình: điện thoại, iPad ngang, iPad dọc.
+- Cuối mỗi phần chạy mô phỏng để đo nhịp lên cấp, nợ và tiền thị trấn.
