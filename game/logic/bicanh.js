@@ -4,7 +4,7 @@
 import { BI_CANH as B, TRANG_THAI, TG_BC, TUAN_DAU } from '../data/bicanh.js';
 import { heTG } from '../data/thegioi.js';
 import { NC } from '../data/thosan.js';
-import { chiSo, trongTran, quyetDinh, dps } from './thosan.js';
+import { chiSo, trongTran, quyetDinh, dps, noi } from './thosan.js';
 import { luc, trungDon, danhMotCon } from './san.js';
 import { duCap } from './boss.js';
 import { tenVP } from '../data/trangbi.js';
@@ -30,7 +30,9 @@ export function lapDoi(S, R) {
 export const choBC = h => { const a = h.id * 2.4; return { x: B.bai.x + Math.cos(a) * B.bai.rx * .6, y: B.bai.y + 40 + Math.sin(a) * B.bai.ry * .7 }; };
 // Người trong đội cần hồi gì trước khi vào; undefined là đủ
 export const canHoi = h => { const c = chiSo(h); return NC.filter(k => h[k] < c[k] * .9).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0]; };
-export function buocDanhBC(S, h, dt, R) { const r = h.r, m = S.r.bi.luot.m; r.t = Math.max(0, r.t - dt); r.cho = !m; if (!m) { r.mat = r.x < B.bai.x ? 1 : -1; return; } danhMotCon(S, h, m, dt, R); }
+export function buocDanhBC(S, h, dt, R) { const r = h.r, m = S.r.bi.luot.m; 
+  r.t = Math.max(0, r.t - dt); r.cho = !m; if (!m) { r.mat = r.x < B.bai.x ? 1 : -1; if (!r.noi && R() < dt * .06) noi(h, 'bcCho', R); return; }
+  if (!r.noi && R() < dt * .03) noi(h, 'bcDanh', R); danhMotCon(S, h, m, dt, R); }
 
 function moRuong(S, n, R) {
   const T = trangThaiTuan(S.bc.tuan), Q = B.qua, ng = ([a, b]) => a + Math.floor(R() * (b - a + 1)), them = (k, v) => { S.kho[k] = (S.kho[k] || 0) + v; }; let nl = 0, da = 0;
@@ -55,15 +57,15 @@ export function buocBC(S, dt, R = Math.random, tuan = tuanCua(Date.now())) {
   if (!L.m) {   // chờ cả đội tới; hết giờ chờ thì ai có mặt đánh trước
     L.w -= dt; if (!ds.length || L.w <= 0 && !trong.length) return ketLuot(S, null, R); if (trong.length < ds.length && L.w > 0) return;
     for (const h of ds) if (!trong.includes(h)) h.r.bc = false; L.ids = trong.map(h => h.id); const g = heTG(S);
-    L.m = { boss: true, bc: true, k: 'bc', ten: B.ten, id: 0, khu: 'bi', loai: -1, hang: 'boss', hp: S.bc.hp, mhp: S.bc.mhp, atk: B.atk * g, def: B.def * g, giam: T.giam || 1, x: B.bai.x, y: B.bai.y, mat: -1, t: 3, st: {}, bam: null, trung: 0, danh: 0, no: 0, buoc: 0, nguyen: 0 }; return;
+    L.m = { boss: true, bc: true, k: 'bc', ten: B.ten, id: 0, khu: 'bi', loai: -1, hang: 'boss', hp: S.bc.hp, mhp: S.bc.mhp, atk: B.atk * g, def: B.def * g, giam: T.giam || 1, x: B.bai.x, y: B.bai.y, mat: -1, t: 3, st: {}, bam: null, trung: 0, danh: 0, no: 0, buoc: 0, nguyen: 0 }; if (trong.length === B.doi) noi(trong[0], 'bcVao', R); return;
   }
   const m = L.m; for (const k of ['trung', 'danh', 'nguyen', 'no']) m[k] = Math.max(0, m[k] - dt); ghiMau(S, m, R);
-  if (m.hp <= 0) return ketLuot(S, null, R); const pt = Math.round(S.bc.hp / S.bc.mhp * 1000) / 10 + '%';
-  if (!trong.length) return ketLuot(S, `Cả đội gục trước ${B.ten}, boss còn ${pt.replace('.', ',')} máu`, R); if ((L.t -= dt) <= 0) return ketLuot(S, `Hết 3 phút, đội rời bí cảnh. Boss còn ${pt.replace('.', ',')} máu`, R);
+  if (m.hp <= 0) { ketLuot(S, null, R); for (const h of trong) noi(h, 'bcHa', R); return; } const pt = Math.round(S.bc.hp / S.bc.mhp * 1000) / 10 + '%';
+  if (!trong.length) return ketLuot(S, `Cả đội gục trước ${B.ten}, boss còn ${pt.replace('.', ',')} máu`, R); if ((L.t -= dt) <= 0) { ketLuot(S, `Hết 3 phút, đội rời bí cảnh. Boss còn ${pt.replace('.', ',')} máu`, R); for (const h of trong) if (R() < .5) noi(h, trong.length === L.ids.length && R() < .2 ? 'bcNguyen' : 'bcHet', R); return; }
   const trungVung = (v, he) => { for (const h of trong) if (!h.chet && Math.hypot(h.r.x - v.x, (h.r.y - v.y) / .6) <= B.tam) trungDon(S, { ...m, atk: m.atk * he }, h, R); };
   for (const v of L.vung) { v.t -= dt; if ((v.nhip -= dt) <= 0) { v.nhip += 1; trungVung(v, T.doc.he); } } L.vung = L.vung.filter(v => v.t > 0);
   if (L.vong) { if ((L.vong.t -= dt) <= 0) { const v = L.vong; L.vong = null; m.danh = .6; m.no = .45; m.noTai = { x: v.x, y: v.y }; trungVung(v, 1); if (T.doc) L.vung.push({ x: v.x, y: v.y, t: T.doc.tg, nhip: 1 }); } }
-  else if ((m.t -= dt) <= 0) { m.t = (T.nhip || B.nhip) - B.bao; const h = trong[Math.floor(R() * trong.length)]; m.mat = h.r.x > m.x ? 1 : -1; L.vong = { x: h.r.x, y: h.r.y, t: B.bao }; }
+  else if ((m.t -= dt) <= 0) { m.t = (T.nhip || B.nhip) - B.bao; const h = trong[Math.floor(R() * trong.length)]; m.mat = h.r.x > m.x ? 1 : -1; L.vong = { x: h.r.x, y: h.r.y, t: B.bao }; if (R() < .4) noi(h, 'bcNe', R); }
 }
 export const hangTuan = S => Object.entries(S.bc.st).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, v]) => [S.bc.ten[id] || 'Người cũ', v]);
 export function docBC(x) {

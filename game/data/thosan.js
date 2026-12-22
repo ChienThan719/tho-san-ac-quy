@@ -94,4 +94,12 @@ export const LOI = {
   chDuoc: ['Ha! Thành công rồi!', 'Đúng là tiền nào của nấy!', 'Mạnh lên thấy rõ luôn!', 'Hôm nay vận may tốt ghê!', 'Cuối cùng cũng đáng công chờ!', 'Thợ rèn hôm nay có tâm đấy!', 'Lần này làm ăn được rồi!', 'Càng nhìn càng thấy ưng!', 'Thế này mới đáng đồng tiền!', 'Lần sau nâng tiếp mới được!'],
   chTruot: ['Ơ kìa, sao lại hỏng?', 'Tiền của ta bay đâu rồi?', 'Thợ rèn, ông giải thích xem!', 'Đau ví hơn đau người nữa!', 'Chắc hôm nay không hợp vía.', 'Thôi, coi như học phí vậy.', 'Lại phải kiếm tiền từ đầu...', 'Ta đã tin ông mà!', 'Cái vận đen này dai thật.', 'Lần sau nhất định phải được!'],
   themDo: ['Thích đấy, nhưng hết tiền rồi.', 'Chủ tiệm cho ghi nợ nhé?', 'Ví ta đang khóc thầm đây.', 'Món này để tháng sau vậy.', 'Nợ cũ còn chưa trả xong...', 'Nhìn thôi chứ chưa mua nổi.', 'Có giảm giá cho con nợ không?', 'Ta chỉ xem thôi, đừng lo!', 'Bao giờ mới trả hết nợ đây?', 'Kiếm thêm rồi quay lại nhé!'],
+  // Bí cảnh (thietke/loi-bicanh.txt): chờ, vừa đủ người, đang đánh, sắp trúng vòng đỏ, hết giờ, hết giờ mà không ai gục, hạ gục
+  bcCho: ['Mọi người đâu rồi, boss sắp ngủ à?', 'Đủ bốn người mới dám vào nhé!', 'Ai đến muộn nhớ bao bữa ăn đấy!', 'Ta đứng đây ngắm trăng hơi lâu rồi.', 'Đừng bảo có người đi lạc nữa nhé!', 'Mau lên, con thú kia đang ngáp kìa!', 'Đội hình đủ chưa? Ta hơi rén rồi.'],
+  bcVao: ['Đông đủ rồi thì vào làm thịt nó thôi!'],
+  bcDanh: ['Nó to thế này đánh đến bao giờ?', 'Cứ nhắm vào chỗ yếu mà đánh!', 'Đừng đứng gần cái miệng của nó!', 'Ta đánh nó, nó đánh cả đội!', 'Có ai thấy nó bị trầy da chưa?', 'Giữ sức đi, trận này còn dài!', 'Nó gầm lớn thật, đau cả tai!', 'Đánh tiếp đi, đừng cho nó nghỉ!'],
+  bcNe: ['Né ra! Nó sắp vung tay rồi!', 'Ái chà, cái bóng kia là gì thế?', 'Chạy đi! Đừng đứng ngắm nữa!', 'Cứu ta! Chân ta mắc kẹt rồi!', 'Cú này mà trúng thì khỏi ăn!', 'Tránh đường! Ta không muốn chết!', 'Nó nhắm vào ta! Sao lại là ta?', 'Ai đó kéo ta ra với!'],
+  bcHet: ['Hết giờ rồi! Rút thôi mọi người!', 'Chưa hạ được nó, tiếc thật đấy!', 'Lần sau ta sẽ quay lại!', 'Chạy nhanh, cổng sắp đóng rồi!', 'Công sức hôm nay coi như tập luyện.', 'Đừng ngoái lại, cứ chạy đi!', 'Về thôi, ta đói lắm rồi!'],
+  bcNguyen: ['Ít ra cả đội vẫn còn nguyên mạng!'],
+  bcHa: ['Nó ngã rồi! Ta thắng rồi!', 'Cuối cùng cũng chịu nằm yên!', 'Bốn người hợp sức đúng là khác!', 'Trận này đáng để kể cả tháng!', 'Ai kiểm tra chiến lợi phẩm đi!', 'Ta còn tưởng phải đánh đến sáng!', 'Cự thú cũng có ngày hết ngông!', 'Về thôi, hôm nay ta bao một bữa!'],
 };

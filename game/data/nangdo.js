@@ -21,4 +21,4 @@ export const HIEU_TA = { mien: 1, tracAn: .5, tamLinh: { hp: .25, cho: 4 } };
 const THUONG = [.003, .002, .0015, .001, .0005].map((p, i) => ['dathan.' + i, p]);
 export const ROI_NANG = { thuong: THUONG, xanh: THUONG, do: THUONG, tinhanh: [['nangcap.0', .05], ['tthe.0', .2]], thulinh: [['nangcap.0', .3], ['tthe.0', 1], ['bong.0', .2]] };
 // Mỗi lần hạ boss: [vật phẩm, số lượng, tỉ lệ]
-export const ROI_BOSS = { nui: [['nangcap.0', 2, 1], ['tthe.0', 3, 1], ['bong.0', 1, 1]], hu: [['nangcap.0', 2, 1], ['tthe.0', 3, 1], ['bong.0', 1, 1], ['hyvong.0', 1, 1], ['hukhong.0', 1, .3]] };
+export const ROI_BOSS = { nui: [['nangcap.0', 2, 1], ['tthe.0', 3, 1], ['bong.0', 1, 1]], hu: [['nangcap.0', 2, 1], ['tthe.0', 3, 1], ['bong.0', 1, 1], ['hyvong.0', 3, 1], ['hukhong.0', 1, .3]] };

@@ -26,10 +26,10 @@ const VE = [...TT, ...VAT.map(([id, x, y, lat]) => ({ id, x, y, lat, vat: true }
 const taiAnh = src => new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => loi(new Error('Không tải được hình ' + src)); i.src = src; });
 
 export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, doiCanh }) {
-  const [hinh, hinhQuai, hinhBoss, hinhHu, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/boss.webp', 'art/boss-hu.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
+  const [hinh, hinhQuai, hinhMoi, hinhBoss, hinhHu, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/quai-moi.webp', 'art/boss.webp', 'art/boss-hu.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
   const g = canvas.getContext('2d', { alpha: false });
-  const cam = { x: GIUA.x, y: 800, z: 1 }; let canh = 'tran', bi = false, nenBi = null;   // bi: đang xem bí cảnh, một bản đồ riêng; nền chỉ tải khi vào lần đầu
-  const vaoBi = c => { if ((c === 'bi') === bi) return false; bi = c === 'bi'; if (bi && !nenBi) { nenBi = new Image(); nenBi.src = 'art/nen-bi.webp'; } return true; };
+  const cam = { x: GIUA.x, y: 800, z: 1 }; let canh = 'tran', bi = false, nenBi = null, anhThu = null;   // bi: đang xem bí cảnh, một bản đồ riêng; nền và hình boss chỉ tải khi vào lần đầu
+  const vaoBi = c => { if ((c === 'bi') === bi) return false; bi = c === 'bi'; if (bi && !nenBi) { nenBi = new Image(); nenBi.src = 'art/nen-bi.webp'; anhThu = new Image(); anhThu.src = 'art/boss-thu.webp'; } return true; };
   let W = 0, H = 0, dpr = 1, chon = null, theo = null, bay = null, quan = { x: 0, y: 0 };
 
   // quầng sáng dựng sẵn, vẽ lại nhiều lần cho nhẹ
@@ -84,15 +84,15 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.save(); if (h.chet) g.globalAlpha = tinh ? .5 : .45 + .12 * Math.sin(T * 3); g.translate(r.x, r.y - (h.chet ? 8 : 0)); g.scale(r.mat * KN, KN); g.imageSmoothingEnabled = false; g.drawImage(o, i * 64, j * 64, 64, 64, -32, -61, 64, 64); g.restore();
   }
   // --- quái --- CQ: đơn vị bản đồ cho mỗi điểm ảnh; CHAN: chỗ chân đứng trong từng ô
-  const CQ = .42, CHAN = [[[90, 182], [84, 182]], [[88, 184], [84, 184]], [[80, 182], [76, 181]], [[88, 184], [86, 184]], [[90, 184], [82, 184]], [[89, 185], [80, 185]], ...Array(3).fill([[92, 184], [88, 184]])];
+  const CQ = .42, CHAN = [[[90, 182], [84, 182]], [[88, 184], [84, 184]], [[80, 182], [76, 181]], [[88, 184], [86, 184]], [[90, 184], [82, 184]], [[89, 185], [80, 185]]];
   const nhuom = (hang, n, mau) => { const c = document.createElement('canvas'); c.width = 384; c.height = 192 * n; const x = c.getContext('2d'), v = () => x.drawImage(hinhQuai, 0, hang * 192, 384, c.height, 0, 0, 384, c.height); v(); x.globalCompositeOperation = 'color'; x.globalAlpha = .7; x.fillStyle = mau; x.fillRect(0, 0, 384, c.height); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; v(); return c; };
-  // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím. Loài 6–8: có thietke/quai-moi thì nằm ở hàng 6–8 của quai.webp, chưa có thì nhuộm tạm loài cũ
-  const hinhDe = nhuom(4, 2, '#6b4a9e'), quaiTam = hinhQuai.height > 1152 ? null : [[0, '#e08a2c'], [2, '#cfd8e6'], [4, '#4a5a86']].map(([h, m]) => nhuom(h, 1, m));
+  // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím. Loài 6–8 ở quai-moi.webp, ô 312 × 192, chân ở (130, 186)
+  const hinhDe = nhuom(4, 2, '#6b4a9e');
   function veQuai(m, T, tinh) {
     const H = HANG[m.hang], k = .95 * H.to, nhun = tinh || !m.buoc ? 0 : Math.abs(Math.sin(m.buoc)) * 2.5, cot = m.danh > 0 ? 1 : 0, lao = m.danh > .25 ? 5 : 0;
     if (H.mau) { g.globalAlpha = .5; g.fillStyle = H.mau; g.beginPath(); g.ellipse(m.x, m.y, 24 * H.to, 10 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = H.mau; g.lineWidth = 2; g.stroke(); }
     g.fillStyle = '#0006'; g.beginPath(); g.ellipse(m.x, m.y, 17 * H.to, 6 * H.to, 0, 0, 7); g.fill();
-    const doi = !m.de && m.loai > 5 && quaiTam, [ax, ay] = CHAN[doi ? [0, 2, 4][m.loai - 6] : m.loai][cot], ve = () => g.drawImage(m.de ? hinhDe : doi ? doi[m.loai - 6] : hinhQuai, cot * 192, (m.de ? m.loai - 4 : doi ? 0 : m.loai) * 192, 192, 192, -ax * CQ, -ay * CQ, 192 * CQ, 192 * CQ);
+    const moi = m.loai > 5, w = moi ? 312 : 192, [ax, ay] = moi ? [130, 186] : CHAN[m.loai][cot], ve = () => g.drawImage(m.de ? hinhDe : moi ? hinhMoi : hinhQuai, cot * w, (m.de ? m.loai - 4 : moi ? m.loai - 6 : m.loai) * 192, w, 192, -ax * CQ, -ay * CQ, w * CQ, 192 * CQ);
     g.save(); g.translate(m.x + m.mat * lao, m.y - nhun); g.scale(m.mat * k, k); g.imageSmoothingEnabled = true; ve();
     if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .6; ve(); } g.restore();
   }
@@ -112,9 +112,9 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     const ve = () => g.drawImage(m.k === 'hu' ? hinhHu : hinhBoss, cot * 400, 0, 400, 400, -(m.k === 'hu' ? [170, 138][cot] : 160) * CB, -(m.k === 'hu' ? 386 : 378) * CB, 400 * CB, 400 * CB);
     g.save(); g.translate(m.x, m.y + nhun); g.scale(m.mat, 1); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .25; ve(); } g.restore();
   }
-  // --- Cự Thú Nuốt Trăng (bí cảnh) --- tạm dùng hình boss Hư Không nhuộm màu theo trạng thái, chờ thietke/boss-thegioi
+  // --- Cự Thú Nuốt Trăng (bí cảnh) --- boss-thu.webp, 2 ô 600 × 600 (đứng, đập), phủ màu theo trạng thái
   const mauThu = {};
-  const hinhThu = mau => mauThu[mau] ||= (() => { const c = document.createElement('canvas'); c.width = 800; c.height = 400; const x = c.getContext('2d'); x.drawImage(hinhHu, 0, 0); x.globalCompositeOperation = 'color'; x.globalAlpha = .75; x.fillStyle = mau; x.fillRect(0, 0, 800, 400); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(hinhHu, 0, 0); return c; })();
+  const hinhThu = mau => mauThu[mau] ||= (() => { const c = document.createElement('canvas'); c.width = 1200; c.height = 600; const x = c.getContext('2d'); x.drawImage(anhThu, 0, 0); x.globalCompositeOperation = 'color'; x.globalAlpha = .5; x.fillStyle = mau; x.fillRect(0, 0, 1200, 600); x.globalCompositeOperation = 'multiply'; x.globalAlpha = .6; x.fillRect(0, 0, 1200, 600); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(anhThu, 0, 0); return c; })();
   const bau = (v, k, mau, mo, vien) => { g.fillStyle = mau; g.globalAlpha = mo; g.beginPath(); g.ellipse(v.x, v.y, BI_CANH.tam * k, BI_CANH.tam * .6 * k, 0, 0, 7); g.fill(); g.globalAlpha = 1; if (vien) { g.strokeStyle = vien; g.lineWidth = 3; g.stroke(); } };
   function veVung(L, T, tinh) {
     for (const v of L.vung) bau(v, 1, '#5fc23a', .28 * Math.min(1, v.t) + (tinh ? 0 : .05 * Math.sin(T * 6)), '#8fe06a80');
@@ -122,8 +122,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     if (L.m.no > 0 && L.m.noTai) { const k = 1 - L.m.no / .45; g.globalAlpha = 1 - k; g.strokeStyle = '#ffd0a0'; g.lineWidth = 8 * (1 - k) + 1; g.beginPath(); g.ellipse(L.m.noTai.x, L.m.noTai.y, BI_CANH.tam * (.4 + .6 * k), BI_CANH.tam * .6 * (.4 + .6 * k), 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
   }
   function veCuThu(S, m, T, tinh) {
-    const cot = m.danh > 0 ? 1 : 0, k = .74, tho = tinh ? 1 : 1 + .012 * Math.sin(T * 2), h = hinhThu(trangThaiTuan(S.bc.tuan).mauSac), ve = () => g.drawImage(h, cot * 400, 0, 400, 400, -[170, 138][cot] * k, -386 * k, 400 * k, 400 * k);
-    g.fillStyle = '#0008'; g.beginPath(); g.ellipse(m.x, m.y - 4, 92, 30, 0, 0, 7); g.fill(); g.save(); g.translate(m.x, m.y); g.scale(m.mat, tho); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .2; ve(); } g.restore();
+    if (!anhThu?.naturalWidth) return; const cot = m.danh > 0 ? 1 : 0, k = .62, tho = tinh ? 1 : 1 + .012 * Math.sin(T * 2), h = hinhThu(trangThaiTuan(S.bc.tuan).mauSac), ve = () => g.drawImage(h, cot * 600, 0, 600, 600, -[310, 298][cot] * k, -528 * k, 600 * k, 600 * k);
+    g.fillStyle = '#0008'; g.beginPath(); g.ellipse(m.x, m.y - 6, 140, 34, 0, 0, 7); g.fill(); g.save(); g.translate(m.x, m.y); g.scale(m.mat, tho); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .2; ve(); } g.restore();
   }
   function mauBoss(S, m) {
     const [px, py] = raMan(m.x, m.y - (m.bc ? 292 : 236), m.khu), w = Math.max(90, 170 * cam.z), co = 13 + S.caiDat.chu * 1.5; if (px < -120 || px > W + 120 || py < -20 || py > H + 20) return;
