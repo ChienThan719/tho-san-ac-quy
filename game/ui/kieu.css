@@ -28,26 +28,27 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 #duoi .ic { font-size: 23px }
 #duoi button[aria-current=true] { color: var(--chu); border-color: var(--vang); background: var(--go2) }
 
-#bang { position: fixed; z-index: 2; left: 0; right: 0; bottom: var(--duoi); height: min(56dvh, 520px); display: flex; flex-direction: column; background: var(--go); border-top: 2px solid var(--vien); border-radius: 14px 14px 0 0; transform: translateY(105%); visibility: hidden; transition: transform .22s ease-out, visibility 0s .22s }
+#bang { --go: #16120f; --go2: #211b16; --vien: #4b4034; position: fixed; z-index: 2; left: 0; right: 0; bottom: var(--duoi); height: min(56dvh, 520px); display: flex; flex-direction: column; background: var(--go); border: 2px solid #b39a6c; border-width: 2px 0 0; box-shadow: 0 -2px 0 #0c0806, 0 -10px 30px #0009; transform: translateY(105%); visibility: hidden; transition: transform .22s ease-out, visibility 0s .22s }
+#bang::after { content: ''; position: absolute; inset: 2px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(0 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(90 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 100% 0; background-size: 28px 28px; background-repeat: no-repeat }
 .cobang #bang { transform: none; visibility: visible; transition-delay: 0s }
-.daubang { display: flex; align-items: center; gap: 8px; padding: 10px 10px 8px 16px; border-bottom: 1px solid var(--vien) }
-.daubang h2 { flex: 1; font-size: 1.4em }
-#ve { margin-left: -8px } .vuong { width: 44px; height: 44px; border-radius: 8px; background: var(--go2); font-size: 20px; line-height: 1 }
-#noidung { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 24px; -webkit-overflow-scrolling: touch }
+.daubang { display: flex; align-items: center; gap: 8px; padding: 10px 16px 8px; border-bottom: 1px solid #6d5d43 }
+.daubang h2 { flex: 1; text-align: center; font-size: 1.35em } #ve[hidden] { display: block !important; visibility: hidden }
+.vuong { width: 44px; height: 44px; border-radius: 4px; border: 1px solid #4b4034; background: #211b16; font-size: 20px; line-height: 1 }
+#noidung { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 12px max(16px, 50% - 360px) 24px; -webkit-overflow-scrolling: touch } #noidung:has(> .luoi, > .tsluoi) { padding-inline: max(16px, 50% - 540px) }
 #noidung p { margin: 0 0 10px } #noidung h3 { font-size: 1.1em; margin: 20px 0 6px; color: var(--vang) } #noidung > h3:first-child { margin-top: 2px }
 .phu, small { color: var(--mo); font-size: .88em } .dong small { display: block; line-height: 1.35 }
 #noidung .nhan { display: inline-block; padding: 3px 12px; border-radius: 6px; background: var(--vang); color: #24160a; font-weight: 800 }
 #noidung .nhan.khoa { background: var(--go2); color: var(--chu) }
 .dong { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid #3a2c1f }
 .dong > b { text-align: right; flex: none; max-width: 58% } .dong.khoa { color: var(--mo) }
-.luoi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
-.o { padding: 8px 4px 9px; background: var(--go2); border-radius: 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .88em }
+.luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 8px }
+.o { padding: 8px 4px 9px; background: var(--go2); border: 1px solid #6d5d43; border-radius: 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .88em }
 .o canvas { width: 72px; height: 60px; margin-bottom: 5px } .o small { font-size: 12px; margin-top: 2px } .o.khoa b { color: var(--mo) }
 .sapco { text-align: center; padding: 26px 10px } .sapco .ic { font-size: 52px } #noidung .sapco h3 { font-size: 1.4em; margin: 10px 0 4px }
-.nut { display: block; width: 100%; min-height: 44px; margin: 8px 0; padding: 8px 14px; border-radius: 9px; background: var(--go2); border: 1px solid var(--vien); font-weight: 700 }
+.nut { display: block; width: 100%; min-height: 44px; margin: 8px 0; padding: 8px 14px; border-radius: 4px; background: var(--go2); border: 1px solid var(--vien); font-weight: 700 }
 .nut.chinh { background: var(--vang); border-color: var(--vang); color: #24160a } .nut.nguy { color: #ffb3a4; border-color: #7c3a2d }
 .doi { display: flex; gap: 8px }
-.chon { display: flex; flex: none; border-radius: 9px; background: var(--than); padding: 3px } .chon button { min-height: 38px; padding: 0 11px; border-radius: 7px; font-weight: 700; font-size: 14px }
+.chon { display: flex; flex: none; border-radius: 4px; border: 1px solid var(--vien); background: var(--than); padding: 3px } .chon button { min-height: 38px; padding: 0 11px; border-radius: 3px; font-weight: 700; font-size: 14px }
 .chon [aria-pressed=true] { background: var(--vang); color: #24160a }
 .gat { flex: none; width: 60px; height: 44px; padding: 7px 2px } .gat i { display: block; height: 30px; border-radius: 15px; background: var(--than); border: 1px solid var(--vien); position: relative }
 .gat i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--mo); transition: transform .15s }
@@ -61,17 +62,18 @@ textarea::placeholder { color: #948571 }
 /* thợ săn */
 .nut:disabled { opacity: .5; cursor: default }
 .chon.rong { width: 100%; margin-bottom: 12px } .chon.rong button { flex: 1 }
-.tsluoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 }
-.tsthe { padding: 8px 6px; background: var(--go2); border-radius: 10px; border-top: 3px solid var(--bac); display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .92em }
+.tsluoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 }
+.tsthe { position: relative; padding: 8px 9px 7px; background: linear-gradient(color-mix(in srgb, var(--bac) 30%, #16120f), #1b1714 62%); border: 1px solid color-mix(in srgb, var(--bac) 60%, #6d5d43); border-radius: 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .95em }
+.tsthe .cap { position: absolute; left: 8px; top: 6px; font-weight: 700 } .tsthe .o-khoa { position: absolute; right: 8px; top: 8px; width: 18px } .o-khoa svg { display: block; fill: var(--vang) }
 .banthan { width: 76px; height: 76px; background-size: 219% auto; background-position: 54% 3.5% } .tsthe small { font-size: 12px } .bac, #noidung .bacto { color: var(--bac); font-weight: 800 }
-.tsthe .tt { min-height: 2.5em; text-align: center }
+.tsthe .tt { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center }
 .bon { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 5px; width: 100%; margin: 6px 0 5px }
 [data-k] { display: block; height: 6px; border-radius: 3px; background: linear-gradient(var(--mau), var(--mau)) 0 / var(--w, 0%) 100% no-repeat var(--than) }
 /* thẻ một thợ săn: cửa sổ giữa màn hình */
 #man { display: none; position: fixed; z-index: 1; inset: 0; background: #0c0806c4 } .thets #man { display: block }
-.thets #bang { --go: #16120f; inset: 0 0 var(--duoi); margin: auto; width: min(440px, 100% - 16px); height: fit-content; max-height: calc(100dvh - var(--duoi) - 16px - env(safe-area-inset-top)); padding: 0; border: 2px solid #b39a6c; border-radius: 3px; box-shadow: 0 0 0 2px #0c0806, 0 12px 40px #000; transform: none; transition: none }
-.thets #bang::after { content: ''; position: absolute; inset: 2px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(0 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(90 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 100% 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(180 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 100% 100%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(270 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 0 100%; background-size: 28px 28px; background-repeat: no-repeat }
-.thets .daubang { padding: 10px 16px 8px; border-color: #6d5d43 } .thets .daubang h2 { text-align: center; font-size: 1.35em } .thets .daubang [data-act=dong] { display: none } .thets .vuong { border: 1px solid #4b4034; background: #211b16; border-radius: 4px } .thets #ve { margin: 0 }
+.thets #bang { inset: 0 0 var(--duoi); margin: auto; width: min(440px, 100% - 16px); height: fit-content; max-height: calc(100dvh - var(--duoi) - 16px - env(safe-area-inset-top)); border-width: 2px; border-radius: 3px; box-shadow: 0 0 0 2px #0c0806, 0 12px 40px #000; transform: none; transition: none }
+.thets #bang::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(0 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(90 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 100% 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(180 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 100% 100%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath transform='rotate(270 7 7)' fill='%23b39a6c' d='M0 0h14v1H1v13H0zM3 3h7v1H4v6H3zM5 5h2v2H5z'/%3E%3C/svg%3E") 0 100%; background-size: 28px 28px; background-repeat: no-repeat }
+.thets .daubang [data-act=dong] { display: none }
 .thets #noidung { padding: 10px 16px 0 }
 .tshang { display: flex; align-items: center; justify-content: space-between; gap: 8px } .tshang .vi { display: flex; align-items: center; justify-content: space-between; min-width: 36%; height: 32px; padding: 0 10px; border-radius: 4px; background: #211d1a; border: 2px solid #5b5145; font-variant-numeric: tabular-nums } .tshang .ic { vertical-align: 0 }
 .dai { position: relative; aspect-ratio: 709 / 415; margin: 8px 0 10px; background: radial-gradient(closest-side, color-mix(in srgb, var(--bac) 38%, transparent), transparent 80%) }
@@ -98,9 +100,8 @@ textarea::placeholder { color: #948571 }
 #tai h1 { font-size: clamp(34px, 9vw, 56px); color: var(--vang) } #tai p { color: var(--mo) } .xong #tai { opacity: 0; visibility: hidden }
 
 @media (min-width: 760px) {
-  #bang { left: auto; top: 0; height: auto; width: 392px; border: 0; border-left: 2px solid var(--vien); border-radius: 0; padding-top: env(safe-area-inset-top); transform: translateX(105%) }
+  #bang { height: min(52dvh, 480px) }
   #duoi button { font-size: 13.5px }
-  .tsluoi { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
 .tinh * { transition: none !important }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }

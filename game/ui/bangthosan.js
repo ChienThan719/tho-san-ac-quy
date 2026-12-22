@@ -10,7 +10,7 @@ const xep = ds => [...ds].sort((a, b) => tongDiem(b) - tongDiem(a) || a.id - b.i
 const chanDung = h => `art/chandung/${h.nghe}_${h.gt}.webp`;
 const the = h => {
   const [, bac, mau] = BAC[bacCua(h)];
-  return `<button class="tsthe" data-act="ts:${h.id}" data-h="${h.id}" style="--bac:${mau}"><span class="banthan" style="background-image:url(${chanDung(h)})"></span>
+  return `<button class="tsthe" data-act="ts:${h.id}" data-h="${h.id}" style="--bac:${mau}"><small class="cap">Cấp ${h.cap}</small>${h.khoa ? `<span class="o-khoa">${hinhO('khoa')}</span>` : ''}<span class="banthan" style="background-image:url(${chanDung(h)})"></span>
     <b>${h.ten}</b><small class="bac">${bac}</small><small>${NGHE[h.nghe].ten}</small><span class="bon">${NC.map(k => `<i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i>`).join('')}</span><small class="tt" data-tt></small></button>`;
 };
 const luoi = ds => `<div class="tsluoi">${xep(ds).map(the).join('')}</div>`;

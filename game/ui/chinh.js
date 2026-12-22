@@ -61,6 +61,8 @@ function veBang(giuCuon) {
   const b = $('bang'), n = $('noidung'), y = n.scrollTop, [loai, id] = (mo || '').split(':');
   document.body.classList.toggle('cobang', !!mo); b.inert = !mo;
   for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', ts: 'thosan' }[loai] || loai) : 'thitran')));
+  // đóng thẻ thì tắt ngay, không để bảng trượt xuống với nội dung thẻ
+  if (!mo && document.body.classList.contains('thets')) { b.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = ''; })); }
   document.body.classList.toggle('thets', loai === 'ts');
   if (!mo) return;
   if (loai === 'ts' && !tim(S, id)) return moBang('thosan');
@@ -74,7 +76,7 @@ function moBang(ten, bay) {
   const doi = ten !== mo; mo = ten; const [loai, id] = (ten || '').split(':');
   bando.chon(loai === 'ct' ? id : null, bay); bando.theo(loai === 'ts' ? +id : null, bay); veBang(!doi);
 }
-const vungChe = () => !mo || mo.startsWith('ts:') ? { phai: 0, duoi: 0 } : innerWidth >= 760 ? { phai: $('bang').offsetWidth, duoi: 0 } : { phai: 0, duoi: $('bang').offsetHeight };
+const vungChe = () => !mo || mo.startsWith('ts:') ? { phai: 0, duoi: 0 } : { phai: 0, duoi: $('bang').offsetHeight };
 
 function caiDat() { document.documentElement.dataset.chu = S.caiDat.chu; document.documentElement.classList.toggle('tinh', S.caiDat.giamHieuUng); }
 
