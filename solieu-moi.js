@@ -1254,5 +1254,5 @@ const TG={he:[1,3,7.2,14.3,24,35.6],can:[1,2,3,4,10],thucTinh:{vang:[5000,10000,
 // công là số cố định (có trừ phòng thủ), mỗi đòn làm đội đó mất khoảng 50% HP. Mọi số nhân hệ số thế giới. de: đệ ra mỗi khi boss mất 20% máu. rut, hoi: dưới rut thì về chữa, trên hoi thì đánh tiếp.
 const BOSS_HU={ten:'Kẻ Canh Cổng Hư Không',tuTheGioi:5,hp:4200000,atk:16630000,def:120,nhip:6,cho:60,danh:600,nghi:300,capTu:67,nguoi:2,rut:0.55,hoi:0.6,
  de:{ten:'Đệ Hư Không',moi:0.2,n:8,hp:27600,atk:750,def:96,nhip:1.5},loi:0.1};
-// Thế giới 6 → 50: mỗi thế giới tốn 1 Lõi. Hệ số nhân thêm max(0,1; 2 × 0,7^(n − 1)) như game cũ. Nguyên liệu tối đa bậc 5, thức tỉnh tối đa 5 lần.
+// Thế giới 6 → 50: mỗi thế giới có 1 Lõi duy nhất, chỉ mở được thế giới ngay sau. Hệ số nhân thêm max(0,1; 2 × 0,7^(n − 1)) như game cũ. Nguyên liệu tối đa bậc 5, thức tỉnh tối đa 5 lần.
 const TG_SAU={toiDa:50,bacToiDa:5,saoToiDa:5,loiMoiLan:1};

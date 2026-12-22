@@ -24,13 +24,13 @@ export function quaViec(S, giay) {   // lúc vắng mặt
   for (const h of S.thoSan) if (h.viec) { h.viec.t -= giay; if (h.r) h.r.t = Math.max(.1, h.viec.t); if (h.viec.t <= 0) { xongViec(S, h); if (h.r) Object.assign(h.r, { st: 'ranh', t: .3 }); } }
 }
 
-// Điều kiện mở thế giới kế tiếp; null nếu đã ở bậc cao nhất. loi: cần Lõi thế giới (từ thế giới 6), khi đó can, co là số Lõi; còn không thì co: người đủ điều kiện (cả Phòng chờ), ket: người trong thị trấn sẽ chưa săn được
+// Điều kiện mở thế giới kế tiếp; null nếu đã ở bậc cao nhất. loi: cần Lõi thế giới (từ thế giới 6), khi đó can, co là số Lõi. S.loi: đang giữ Lõi của thế giới nào, 0 là chưa có; Lõi của thế giới n chỉ mở được thế giới n + 1; còn không thì co: người đủ điều kiện (cả Phòng chờ), ket: người trong thị trấn sẽ chưa săn được
 export function xetTG(S) {
-  if (S.tg >= TG_MAX) return null; const n = S.tg + 1, loi = n > CAN_TG.length, can = loi ? 1 : CAN_TG[S.tg], co = loi ? S.kho['loitg.0'] || 0 : S.thoSan.filter(h => h.sao >= n).length, boss = !!S.r?.boss;
+  if (S.tg >= TG_MAX) return null; const n = S.tg + 1, loi = n > CAN_TG.length, can = loi ? 1 : CAN_TG[S.tg], co = loi ? +(S.loi === S.tg) : S.thoSan.filter(h => h.sao >= n).length, boss = !!S.r?.boss;
   return { n, loi, can, co, boss, ket: S.thoSan.filter(h => h.o === 'tran' && h.sao < Math.min(SAO_MAX, n)).length, duoc: co >= can && !boss };
 }
 export function moTG(S, R = Math.random) {
-  const x = xetTG(S); if (!x?.duoc) return false; if (x.loi && !--S.kho['loitg.0']) delete S.kho['loitg.0']; S.tg++; S.nhip = nhipMoi(); const L = luc(S);   // thu nhập ở thế giới cũ không còn đúng
+  const x = xetTG(S); if (!x?.duoc) return false; S.loi = 0; S.tg++; S.nhip = nhipMoi(); const L = luc(S);   // thu nhập ở thế giới cũ không còn đúng
   for (const k of DS_KHU) Object.assign(L[k], { quai: [], bay: [], sinh: 0 });
   for (const h of S.thoSan) { const r = h.r; if (!r || h.chet || h.o !== 'tran') continue; if (sanDuoc(S, h)) noi(h, 'theGioi', R); else if (r.st === 'san' || r.st === 'di' && laKhu(r.dich)) quyetDinh(S, h, R); }
   return true;

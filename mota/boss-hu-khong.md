@@ -5,7 +5,7 @@ Số trong game ở `game/data/boss.js` (`HU`), luật ở `game/logic/boss.js` 
 ## Lõi thế giới
 
 - Mở thế giới 1 đến 5: như cũ, cần người đã thức tỉnh.
-- Từ thế giới 5 trở đi, mỗi lần mở thế giới kế tốn **1 Lõi thế giới**, rơi từ boss Hư Không với tỉ lệ 10% [cũ]. Tối đa thế giới 50 [cũ].
+- Từ thế giới 5 trở đi, mở thế giới kế cần **Lõi của thế giới đang ở**, rơi từ boss Hư Không với tỉ lệ 10% [cũ]. Mỗi thế giới chỉ có 1 Lõi và nó chỉ mở được thế giới ngay sau: Lõi thế giới 5 mở thế giới 6. Có Lõi rồi thì boss ở thế giới đó không rơi thêm (người dùng chốt 22/12/2026). Tối đa thế giới 50 [cũ].
 - Hệ số quái từ thế giới 6 theo công thức cũ: thế giới 6 ×47,5; 8 ×68,4; 10 ×83,9. Nguyên liệu giữ bậc 5, thức tỉnh tối đa 5 lần.
 - Mở thế giới thì quái ở mọi khu làm mới hết.
 

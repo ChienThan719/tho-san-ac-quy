@@ -105,7 +105,7 @@ function khoNL(S, U, nl) {
   const chiTiet = () => `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', `${QUAI[v.quai]} ở ${KHU[khuCuaQuai(v.quai)].ten}`)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}${dong('Dùng để rèn', v.quai === 0 ? 'Đồ loại Công, vũ khí loại Tốc đánh' : v.quai === 1 ? 'Đồ loại Thủ, vũ khí loại Công' : `Đồ ${KHU[khuCuaQuai(v.quai)].ten} loại ${v.quai % 2 ? 'Thủ' : 'Công'}`)}`;
   return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
 }
-const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + Object.entries(VAT_PHAM).map(([k, v]) => `<div class="dong"><span>${hinhNL(k + '.0')} ${v.ten}<small>${v.ta}</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('');
+const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).map(([k, v]) => `<div class="dong"><span>${hinhNL(k + '.0')} ${v.ten}<small>${v.ta}</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('');
 
 // Chữ thay đổi liên tục: số vàng cần góp, nguyên liệu theo số lượng đang chọn.
 export function capNhatTB(S, U, goc) {

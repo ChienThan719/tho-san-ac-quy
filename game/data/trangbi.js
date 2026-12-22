@@ -85,6 +85,6 @@ export const nhanChinh = en => 1 + .1 * en;   // số chính: +10% số gốc m�
 export const nhanPhu = en => 1 + .125 * Math.floor(en / 5);   // dòng phụ: tăng đều ở +5, +10, +15, +20, tối đa ×1,5
 export const GIA_CH = .15;                                             // giá bán lại +15% mỗi cấp
 // Vật phẩm nằm chung kho với nguyên liệu, ghi là 'cuong.0', 'sang.0'
-export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, loitg: { ten: 'Lõi thế giới', gia: 0, ta: 'Rơi từ boss Hư Không. Cần 1 viên để mở thế giới kế tiếp ở Tòa thị chính.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Rơi ra khi hạ Quỷ Vương Nham Thạch ở Núi Lửa.' } };
+export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Rơi ra khi hạ Quỷ Vương Nham Thạch ở Núi Lửa.' } };
 export const ROI_DA = { thuong: [.01, .002, 1, 1], do: [.01, .002, 1, 1], xanh: [.01, .1, 1, 1], tinhanh: [.25, .03, 1, 2], thulinh: [1, .2, 3, 5] };   // [tỉ lệ đá cường hóa, tỉ lệ đá ánh sáng, số đá cường hóa ít nhất, nhiều nhất]
 export const SHOP_SANG = { gia: 5000, moiNgay: 10 }, MUA_TG = 1.5;     // giây đứng mua ở Shop

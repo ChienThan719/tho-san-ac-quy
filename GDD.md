@@ -242,7 +242,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Nhóm dùng cho: kỹ năng Diệt Ma (Hiệp sĩ nghề 4), dòng phụ trang bị theo nhóm, Sổ tay quái vật chia theo nhóm.
 - **Sức quái khi chưa có trang bị (chốt ở Đợt 3):** dùng chỉ số gốc trong `ZONES`, chưa nhân `MBUF` và `FB`. Bàn lại khi có trang bị.
 - **Loại quái** (`MT`): Thường, Tinh anh và Thủ lĩnh. So với quái thường, Tinh anh có máu ×10, Thủ lĩnh máu ×100.
-- **Bậc thế giới:** đến bậc 50. Từ thế giới 5, mở thế giới kế cần 1 Lõi thế giới rơi từ boss Hư Không. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
+- **Bậc thế giới:** đến bậc 50. Từ thế giới 5, mở thế giới kế cần Lõi của thế giới đang ở, rơi từ boss Hư Không; mỗi thế giới chỉ 1 Lõi, chỉ dùng để mở thế giới ngay sau. Hệ số tăng dạng lũy thừa 3, tăng chậm dần: W2 ×3, W31 ≈ 564, W51 ≈ 3800. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
 - **Ngày đêm** (`DAYL`): ban đêm quái ×1,2 và rơi đồ ×1,3.
   - **Đồng hồ (mới):** thanh trên hiện giờ trong game dạng 24 giờ. 6:00–18:00 là ngày (14 phút thật), 18:00–6:00 là đêm (6 phút thật).
 - **Thời tiết** (`WXD`):

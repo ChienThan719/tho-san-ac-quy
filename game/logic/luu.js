@@ -12,7 +12,7 @@ import { TG_MAX } from '../data/thegioi.js';
 // thue: thuế đang cộng dồn, thueT: giây tới lần thu; dem, demTL: số quái đã hạ từng loại từ lần xét Tinh anh, Thủ lĩnh trước
 const TIEN = { thue: 0, thueT: THU_THUE, dem: [0, 0], haQuai: 0 };
 const demMoi = d => QUAI.map((_, i) => Math.floor(soDuong(d?.[i], 0))), monCu = it => it && typeof it === 'object' ? { ...it, k: 'rung', p: [it.p] } : it;
-export const PHIEN_BAN = 10;
+export const PHIEN_BAN = 11;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -25,6 +25,7 @@ export const CHUYEN_DOI = {
   7: S => ({ ...S, bossCho: 0 }),   // boss Núi Lửa
   8: S => ({ ...S, tg: 0 }),   // bậc thế giới, thức tỉnh
   9: S => ({ ...S, huCho: 0, huHa: 0 }),   // boss Hư Không
+  10: S => ({ ...S, loi: S.kho?.['loitg.0'] > 0 && S.tg >= 5 ? S.tg : 0 }),   // mỗi thế giới một Lõi riêng, không còn nằm trong kho
 };
 
 export const banMoi = () => ({
@@ -34,6 +35,7 @@ export const banMoi = () => ({
   ct: Object.fromEntries(Object.keys(CONG_TRINH).filter(k => CONG_TRINH[k].coCap).map(k => [k, 0])),
   ...TIEN, dem: demMoi(), demTL: demMoi(), kho: {}, nhip: nhipMoi(),   // kho nguyên liệu, thu nhập gần đây
   tg: 0,        // thế giới đang ở, 0 → 50
+  loi: 0,       // đang giữ Lõi của thế giới nào, 0 là chưa có
   bossCho: 0, huCho: 0, huHa: 0,   // giây còn chờ để gọi boss Núi Lửa, boss Hư Không; số lần đã hạ boss Hư Không
   tb: [], idTb: 1, sang: { ngay: '', n: 0 },   // trang bị trong kho, số thứ tự món, số Đá Ánh Sáng đã mua hôm nay
   thoSan: [], idMoi: 1, den: TU_DEN,   // thợ săn, số thứ tự kế tiếp, giây tới khi có người tự đến
@@ -67,7 +69,7 @@ export function docLuu(chuoi) {
   const sang = { ngay: String(S.sang?.ngay || '').slice(0, 10), n: Math.floor(soDuong(S.sang?.n, 0)) };
   delete S.r; const n = S.nhip || {}, so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Number.isFinite(v) && v > 0));
   const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl) };
-  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), tb, idTb, sang, thoSan, idMoi, den, kho: docKho(S.kho), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho: docKho(S.kho), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng } };
 }
 
