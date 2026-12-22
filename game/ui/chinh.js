@@ -18,8 +18,8 @@ import { nang } from '../logic/thitran.js';
 import { nau } from '../logic/bep.js';
 import { nangDo, chonTA, xetNang } from '../logic/nangdo.js';
 import { bangBiCanh, capNhatBC, chuLuot, phanMau } from './bangbicanh.js';
-import { trangThaiTuan } from '../logic/bicanh.js';
-import { BI_CANH, TG_BC } from '../data/bicanh.js';
+import { trangThaiBC, tenBC, boBC } from '../logic/bicanh.js';
+import { TG_BC, TG_DT, CANH_BC } from '../data/bicanh.js';
 import { DONG_TA, LA_MA } from '../data/nangdo.js';
 import { BEP } from '../data/bep.js';
 import { viecTG, duViec, moTG } from '../logic/thegioi.js';
@@ -68,7 +68,7 @@ function thanhTren() {
 const NOI_DUNG = {
   xaydung: () => bangXayDung(S), caidat: () => bangCaiDat(S, tam),
   thosan: () => bangThoSan(S, { muc }),
-  kho: () => bangKho(S, U, tam.nl), vangmat: () => bangVangMat(S, vm), bicanh: () => bangBiCanh(S),
+  kho: () => bangKho(S, U, tam.nl), vangmat: () => bangVangMat(S, vm), bicanh: () => bangBiCanh(S, 'bi'), dietthe: () => bangBiCanh(S, 'dt'),
 };
 // trạng thái giao diện trang bị, xem đầu bangtrangbi.js; lui: các bảng để nút Đóng của thẻ con quay về
 const U = { lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [] }; let lui = [], dauHtml = '';
@@ -126,9 +126,10 @@ function songLenh() {   // mỗi 0,3 giây: người rời đi thì đóng, ch�
 // --- ô boss dưới thanh trên: hiện khi xem Núi Lửa hoặc đang có trận; chỉ dựng lại khi đổi trạng thái, còn lại chỉ ghi chữ ---
 let dauB = ''; const phut = t => `${Math.floor(Math.ceil(t) / 60)}:${String(Math.ceil(t) % 60).padStart(2, '0')}`;
 function veBoss() {
-  if (bando.canh === 'bi' && S.bc) {
-    const e = $('boss'), T = trangThaiTuan(S.bc.tuan), k = 'bi' + T.ten; if (dauB !== k) { dauB = k; e.hidden = false; e.innerHTML = `<div class="b-bc"><span class="chu"><b>${BI_CANH.ten} · ${T.ten}</b><span class="mau"><i style="background:${T.mauSac}"></i></span><small></small></span><button data-act="bicanh">Chi tiết</button></div>`; }
-    const t = e.querySelector('small'), chu = `Còn ${phanMau(S.bc)} máu · ${chuLuot(S)}`; if (t.textContent !== chu) t.textContent = chu; e.querySelector('i').style.width = S.bc.hp / S.bc.mhp * 100 + '%'; return;
+  const bc = bando.canh, W = CANH_BC.includes(bc) && boBC(S, bc);
+  if (W) {
+    const e = $('boss'), T = trangThaiBC(S, bc), k = bc + T.ten; if (dauB !== k) { dauB = k; e.hidden = false; e.innerHTML = `<div class="b-bc ${bc}"><span class="chu"><b>${tenBC(bc)}${bc === 'bi' ? ' · ' + T.ten : ''}</b><span class="mau"><i style="background:${T.mauSac}"></i></span><small></small></span><button data-act="${bc === 'dt' ? 'dietthe' : 'bicanh'}">Chi tiết</button></div>`; }
+    const t = e.querySelector('small'), chu = `Còn ${phanMau(W)} máu · ${chuLuot(S, bc)}`; if (t.textContent !== chu) t.textContent = chu; e.querySelector('i').style.width = W.hp / W.mhp * 100 + '%'; return;
   }
   const e = $('boss'), b = S.r?.boss, xem = bando.canh === 'nui', ds = (b ? [b.k] : xem ? goiDuoc(S) : []).map(k => ({ k, chan: chanGoi(S, k), kieu: b ? b.st : choLai(S, k) > 0 ? 'nghi' : 'goi' })), d = ds.map(o => o.k + o.kieu + (o.kieu === 'goi' && !!o.chan)).join();
   if (d !== dauB) { dauB = d; e.hidden = !d; e.innerHTML = ds.map(({ k, chan, kieu }) => `<div class="b-${k}"><span class="chu"><b>${BO[k].ten}</b>${kieu === 'danh' ? '<span class="mau"><i></i></span>' : ''}<small></small></span>${kieu === 'goi' ? `<button data-act="goiboss:${k}" ${chan ? 'disabled' : ''}>Gọi boss</button>` : b ? '<button data-act="xemboss">Tới xem</button>' : ''}</div>`).join(''); }
@@ -150,7 +151,7 @@ const LENH = {
   tab: t => { if (t === 'thitran' && !mo) bando.sangCanh('tran'); moBang(t === 'thitran' || t === mo ? null : t); },
   canh: c => { L = null; if (mo) moBang(null); bando.theo(null); veLenh(); bando.sangCanh(c); veBoss(); },
   goiboss: k => { if (goiBoss(S, Math.random, k)) { luu(); veBoss(); xemBoss(); bao(`Đã gọi ${BO[k].ten}, mọi người đang kéo tới`); } }, xemboss: () => xemBoss(),
-  bicanh: () => moBang('bicanh'), tatbc: () => { S.bc.tat = !S.bc.tat; luu(); veBang(true); },
+  bicanh: () => moBang('bicanh'), dietthe: () => moBang('dietthe'), tatbc: k => { const W = boBC(S, k); W.tat = !W.tat; luu(); veBang(true); },
   dong: v => { if (v !== 'man' || performance.now() - lucMo > 400) moBang(null); },
   ve: () => moBang(THE_CON.includes(mo.split(':')[0]) ? lui.pop() || null : mo.startsWith('ts') ? 'thosan' : 'xaydung'),
   // trang bị
@@ -233,7 +234,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && mo) moBang
 async function chay() {
   S = nap(); U.bac = bacTG(S); caiDat();
   for (const e of document.querySelectorAll('[data-ic]')) e.innerHTML = icon(e.dataset.ic);
-  thanhTren(); $('nutbi').hidden = S.tg < TG_BC;
+  const nutBC = () => { for (const [id, tu] of [['nutbi', TG_BC], ['nutdt', TG_DT]]) if ($(id).hidden !== S.tg < tu) $(id).hidden = S.tg < tu; }; thanhTren(); nutBC();
   anhCT = new Image(); anhCT.src = 'art/congtrinh.webp';
   bando = await taoBanDo($('bando'), { layS: () => S, vungChe, doiCanh: c => { for (const b of document.querySelectorAll('#canh button')) b.setAttribute('aria-pressed', String(b.dataset.act === 'canh:' + c)); }, bamNguoi: id => moLenh(id), bamCongTrinh: id => id ? moBang('ct:' + id, true) : mo ? moBang(null) : L && dongLenh() });
   await Promise.all([anhCT.decode(), document.fonts.load('700 14px Nunito', 'Tòa thị chính')]);
@@ -248,8 +249,8 @@ async function chay() {
     const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ')); }
     for (const t of S.r?.tin.splice(0) || []) bao(t);
     if ((song += dt) >= .3 && !mo) { song = 0; songLenh(); veBoss(); }
-    if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); capNhatBC(S, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || mo === 'ct:tree' || mo === 'ct:train' || mo === 'bicanh' || l === 'ct' && BEP[id] || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }
-    thanhTren(); if ($('nutbi').hidden !== S.tg < TG_BC) $('nutbi').hidden = S.tg < TG_BC; bando.ve(nay / 1000); requestAnimationFrame(vong);
+    if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); capNhatBC(S, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || mo === 'ct:tree' || mo === 'ct:train' || mo === 'bicanh' || mo === 'dietthe' || l === 'ct' && BEP[id] || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }
+    thanhTren(); nutBC(); bando.ve(nay / 1000); requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);
   addEventListener('pagehide', luu); document.addEventListener('visibilitychange', () => { if (document.hidden) luu(); else xetVangMat(); });

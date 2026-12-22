@@ -1,6 +1,6 @@
-# Đồ bậc 6
+# Đồ bậc 6, 7, 8
 
-Vũ khí thường (mục 1) đã làm. Vũ khí đặc biệt (mục 2) có số, chưa làm. Giáp và trang sức (mục 3) đã làm.
+Bậc 6 (mục 1 và 3) đã làm. Bậc 7 (mục 2 và 4) là vũ khí đặc biệt và bộ giáp, trang sức đặc biệt. Bậc 8 (mục 5) là vũ khí Diệt Thế từ boss thế giới. Bậc do người dùng chốt 22/12/2026.
 
 ## 1. Vũ khí thường (đã làm)
 
@@ -29,7 +29,7 @@ Dòng (Duy nhất) không tăng theo cường hóa và không cộng dồn, áp 
 
 **Sức mạnh** (đo trong game, thế giới 6, cấp 100, đồ khác Núi Lửa bậc 5 +20, vũ khí +20 dòng giữa khoảng, so với vũ khí Núi Lửa bậc 5 +20 tốt nhất, đánh một mục tiêu; boss / quái): Chiến binh ×2,6 / 3,2; Hiệp sĩ ×3,9 / 4,9; Cung thủ ×1,8 / 2,1; Pháp sư ×3 / 3,5; Sát thủ ×4,9 / 6,2.
 
-## 2. Vũ khí đặc biệt (Nguyệt Thực)
+## 2. Vũ khí bậc 7: vũ khí đặc biệt (Nguyệt Thực), chưa làm
 
 Số người dùng đưa 22/12/2026. Mỗi cây có 5 dòng giống nhau ở mọi nghề, không có dòng riêng của cây bậc 6 thường.
 
@@ -68,7 +68,19 @@ Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là
 | Đổi chất lượng | 70 | Ra đều 1 trong 5 mức. Kém hơn thì được giữ mức cũ |
 | Quay lại % các dòng | 70, mỗi dòng khóa thêm 50% | Dòng khóa giữ nguyên số, dòng khác lấy luôn số mới |
 
-## 4. Còn chờ
+## 4. Giáp và trang sức bậc 7: bộ đặc biệt, chưa làm
 
-- Vũ khí đặc biệt: nguyên liệu, giá, tên và hiệu ứng của trạng thái.
+Chưa có số chính, dòng và nguyên liệu, chờ người dùng.
+
+## 5. Vũ khí bậc 8: Diệt Thế, chưa làm
+
+Phong cách diệt thế (gỗ cháy, than đỏ, nứt vỡ). ATK bằng 1,5 lần vũ khí bậc 7. Rèn bằng 10 Nhựa Diệt Thế rơi từ boss thế giới (`mota/boss-the-gioi.md`). Dòng phụ chờ người dùng.
+
+| | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
+|---|---|---|---|---|---|
+| ATK | 359.640 | 431.568 | 323.676 | 395.604 | 395.604 |
+
+## 6. Còn chờ
+
+- Vũ khí bậc 7: nguyên liệu, giá, tên và hiệu ứng của trạng thái.
 - Đổi nguyên liệu Cự Thú.

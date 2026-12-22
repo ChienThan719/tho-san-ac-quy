@@ -16,7 +16,8 @@ import { THUC_TINH, SAO_MAX, TAP } from '../data/thegioi.js';
 import { sanDuoc, viecTG, duViec, xongViec } from './thegioi.js';
 import { phutGiay } from './dinhdang.js';
 import { choSan, buocSan, buocKhu, khuCua } from './san.js';
-import { buocBC, buocDanhBC, canHoi, choBC } from './bicanh.js';
+import { buocBC, buocDanhBC, canHoi, choBC, tenBC } from './bicanh.js';
+import { CANH_BC } from '../data/bicanh.js';
 import { thamGia, choBoss, buocBoss, buocDanhBoss } from './boss.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -86,7 +87,7 @@ export function noi(h, k, R) { if (h.r) h.r.noi = { chu: chon(R, NGHE[h.nghe].ta
 // Đường đi qua các mảnh bản đồ: tới điểm có 'sang' thì tính tọa độ theo mảnh kia (vẫn đứng đúng chỗ đó). dich 'boss' nằm trong Núi Lửa.
 const qua = (p, tu, den) => ({ ...p, sang: { c: den, ...doiCho(p, tu, den) } }), veManh = (p, c) => ({ x: p.x - VI_TRI[c].x, y: p.y - VI_TRI[c].y });
 export function di(h, dich, toi) {
-  const r = h.r; if (r.c === 'bi') Object.assign(r, cua('tree'), { c: 'tran' });   // rời bí cảnh thì ra ở Cây Thế Giới
+  const r = h.r; if (CANH_BC.includes(r.c)) Object.assign(r, cua('tree'), { c: 'tran' });   // rời bí cảnh thì ra ở Cây Thế Giới
   const khu = dich === 'boss' ? BOSS.khu : laKhu(dich) && dich; r.st = 'di'; r.dich = dich; r.mt = null; toi ||= khu ? null : cua(dich);
   const lx = (h.id * 37 % 5 - 2) * 7, ly = (h.id * 53 % 7 - 3) * 4, lech = d => d.map((p, i) => i < d.length - 1 ? { ...p, x: p.x + lx, y: p.y + ly } : p);   // mỗi người đi lệch một chút
   if (r.c === khu) { r.d = [toi]; return; }
@@ -101,7 +102,7 @@ export function quyetDinh(S, h, R = Math.random) {
   if (h.veCho) return di(h, 'hall');
   if (h.mua != null) return di(h, 'eq');   // lệnh Mua đồ
   if (h.r.ve) return di(h, 'hall');   // lệnh Về thị trấn
-  if (h.r.bc) { if (S.r.bi.luot && !S.r.bi.luot.m) { const k = canHoi(h); return di(h, k ? NHU_CAU[k].o : 'bicanh', k ? null : cua('tree')); } h.r.bc = false; }   // trong đội bí cảnh: hồi đầy rồi vào; boss đã ra thì thôi
+  if (h.r.bc) { const L = S.r[h.r.bc].luot; if (L && !L.m) { const k = canHoi(h); return di(h, k ? NHU_CAU[k].o : 'bicanh', k ? null : cua('tree')); } h.r.bc = false; }   // trong đội bí cảnh: hồi đầy rồi vào; boss đã ra thì thôi
   if (thamGia(S, h) && !h.goi) {   // boss được gọi: hồi đầy 4 thanh rồi tới; boss đã ra thì chỉ về chữa khi dưới ngưỡng
     const c = chiSo(h), k = NC.filter(k => h[k] < c[k] * (S.r.boss.m ? k === 'hp' && BO[S.r.boss.k].hoi || NGUONG : .9)).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0]; delete h.diBan;
     if (k) return di(h, NHU_CAU[k].o); return di(h, 'boss', choBoss(h));
@@ -164,7 +165,7 @@ export const bacMua = (S, h, id) => { let b = Math.min(5, capCT(S, id)); while (
 function toiNoi(S, h, R) {
   const r = h.r, cap = bacMua(S, h, r.dich);
   if (r.dich === 'boss') { if (!thamGia(S, h)) return quyetDinh(S, h, R); r.st = 'boss'; r.t = .3; r.ban1 = false; return; }
-  if (r.dich === 'bicanh') { if (!r.bc || !S.r.bi.luot || S.r.bi.luot.m) return quyetDinh(S, h, R); Object.assign(r, choBC(h), { c: 'bi', st: 'bc', t: .3, cho: true, ban1: false }); return; }
+  if (r.dich === 'bicanh') { const L = r.bc && S.r[r.bc].luot; if (!L || L.m) return quyetDinh(S, h, R); Object.assign(r, choBC(h, r.bc), { c: r.bc, st: 'bc', t: .3, cho: true, ban1: false }); return; }
   if (laKhu(r.dich)) { r.st = 'san'; r.t = .3; r.ban1 = false; return; }
   if (r.dich === 'market') { r.st = 'trong'; r.tg = r.t = BAN_TG; r.ban1 = true; delete h.diBan; return; }
   if (r.dich === 'eq') { r.st = 'trong'; r.tg = r.t = MUA_TG; return; }
@@ -193,7 +194,7 @@ export function trangThai(h) {
   if (r?.doi) return h.cap >= CAP_MAX ? 'Đang chờ đủ vàng để thức tỉnh' : 'Đang chờ đủ vàng để luyện cấp';
   if (!r || r.st === 'ranh') return 'Đang nghĩ xem làm gì';
   if (r.st === 'boss') return r.cho ? 'Đang chờ boss xuất hiện' : 'Đang đánh ' + r.boss;
-  if (r.st === 'bc') return r.cho ? 'Đang chờ đồng đội trong bí cảnh' : 'Đang đánh Cự Thú Nuốt Trăng';
+  if (r.st === 'bc') return r.cho ? 'Đang chờ đồng đội trong bí cảnh' : 'Đang đánh ' + tenBC(r.bc);
   if (r.st === 'di' && r.dich === 'bicanh') return 'Đang vào bí cảnh';
   if (r.st === 'di' && r.dich === 'boss') return 'Đang kéo tới chỗ boss';
   if (r.st === 'di') return r.dich === 'hall' ? (h.veCho ? 'Đang về Phòng chờ' : 'Đang về thị trấn') : laKhu(r.dich) ? 'Đang tới ' + KHU[r.dich].ten : 'Đang tới ' + CONG_TRINH[r.dich].ten;

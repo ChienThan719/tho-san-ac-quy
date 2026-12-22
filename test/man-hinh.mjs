@@ -139,7 +139,15 @@ async function may(ten, viewport) {
   await p.evaluate(() => { const b = TSAQ.S.r.boss; b.giam = 0; b.m.t = 9; b.de = []; }); await p.waitForTimeout(700); await p.screenshot({ path: `${anh}${ten}-12c-song.png` });
   await p.evaluate(() => { const S = TSAQ.S; S.r.boss.t = .1; TSAQ.tua(1); S.loi = 5; S.huHa = 1; }); await p.waitForTimeout(300); assert.equal(await p.locator('#boss > div').count(), 1);
   await bam('tab:xaydung'); await bam('ct:hall'); assert.match(await p.textContent('#noidung'), /Lõi thế giới 5/); await bam('ve'); await bam('dong'); await bam('tab:kho'); await bam('kho:vp'); assert.match(await p.textContent('#noidung'), /mở thế giới 6/); await chup('12e-kho-loi'); await tran('Kho có Lõi'); await bam('dong'); await bam('tab:xaydung'); await bam('ct:hall'); await bam('hoitg:co'); await chup('12d-lo-loi'); await tran('Dùng Lõi'); await bam('motg'); assert.equal(await p.evaluate(() => TSAQ.S.tg), 6); assert.match(await p.textContent('#noidung'), /cơ hội rơi khi hạ/); await tran('Thế giới 6');
-  await bam('ve'); await bam('dong'); await p.evaluate(() => { TSAQ.S.tg = 0; });
+  await bam('ve'); await bam('dong');
+  // hai bí cảnh riêng ở thế giới 10: boss tuần và Cổ Thụ Diệt Thế, mỗi cái một nút, một bản đồ, một bảng
+  await p.evaluate(() => { const S = TSAQ.S; S.tg = 10; S.r.boss = S.r.bi.luot = null; for (const h of S.thoSan) { if (h.r) h.r.bc = false; h.sao = 5; h.cap = 100; h.chet = false; } }); await p.waitForSelector('#nutdt:not([hidden])');
+  await p.evaluate(() => { const S = TSAQ.S; for (let i = 0; i < 400 && !S.r.dt.luot?.m; i++) { for (const h of S.thoSan) h.hp = h.sat = h.mood = h.sta = 1e9; TSAQ.tua(.5); } const L = S.r.dt.luot; L.m.atk = 0; L.m.hp *= .62; TSAQ.tua(3); L.m.t = 0; TSAQ.tua(.4); for (const h of S.thoSan) h.hp = 1e9; });
+  await bam('canh:dt'); await p.waitForTimeout(700); assert.equal(await p.evaluate(() => TSAQ.canh), 'dt'); assert.match(await p.textContent('#boss'), /Cổ Thụ Diệt Thế.*Còn 6[12]/s); await chup('13-diet-the'); await tran('Bí cảnh Diệt Thế');
+  await p.evaluate(() => { const L = TSAQ.S.r.dt.luot; if (L.vong) L.vong.t = .05; else L.m.t = 0; TSAQ.tua(.1); }); await p.screenshot({ path: `${anh}${ten}-13b-re-troi.png` });
+  await bam('dietthe'); assert.match(await p.textContent('#noidung'), /30% ra 1/); await chup('13c-bang-diet-the'); await tran('Bảng Diệt Thế'); await bam('tatbc:dt'); assert.equal(await p.evaluate(() => TSAQ.S.dt.tat), true); await bam('dong');
+  await bam('canh:bi'); await p.waitForTimeout(500); assert.match(await p.textContent('#boss'), /Cự Thú Nuốt Trăng/); await chup('13d-boss-tuan'); await bam('bicanh'); await tran('Bảng boss tuần'); await bam('dong'); await bam('canh:tran');
+  await p.evaluate(() => { TSAQ.S.tg = 0; });
   // cài đặt, sao lưu rồi khôi phục
   await bam('tab:caidat'); await bam('chu:2'); await chup('6-cai-dat'); await tran('Cài đặt chữ lớn');
   await p.evaluate(() => { TSAQ.S.vang = 777; }); await bam('saoluu'); const ma = await p.inputValue('#ma');

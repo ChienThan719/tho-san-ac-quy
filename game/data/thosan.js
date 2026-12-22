@@ -94,6 +94,11 @@ export const LOI = {
   chDuoc: ['Ha! Thành công rồi!', 'Đúng là tiền nào của nấy!', 'Mạnh lên thấy rõ luôn!', 'Hôm nay vận may tốt ghê!', 'Cuối cùng cũng đáng công chờ!', 'Thợ rèn hôm nay có tâm đấy!', 'Lần này làm ăn được rồi!', 'Càng nhìn càng thấy ưng!', 'Thế này mới đáng đồng tiền!', 'Lần sau nâng tiếp mới được!'],
   chTruot: ['Ơ kìa, sao lại hỏng?', 'Tiền của ta bay đâu rồi?', 'Thợ rèn, ông giải thích xem!', 'Đau ví hơn đau người nữa!', 'Chắc hôm nay không hợp vía.', 'Thôi, coi như học phí vậy.', 'Lại phải kiếm tiền từ đầu...', 'Ta đã tin ông mà!', 'Cái vận đen này dai thật.', 'Lần sau nhất định phải được!'],
   themDo: ['Thích đấy, nhưng hết tiền rồi.', 'Chủ tiệm cho ghi nợ nhé?', 'Ví ta đang khóc thầm đây.', 'Món này để tháng sau vậy.', 'Nợ cũ còn chưa trả xong...', 'Nhìn thôi chứ chưa mua nổi.', 'Có giảm giá cho con nợ không?', 'Ta chỉ xem thôi, đừng lo!', 'Bao giờ mới trả hết nợ đây?', 'Kiếm thêm rồi quay lại nhé!'],
+  // Bí cảnh Diệt Thế, cùng thứ tự với bc* ở dưới
+  dtCho: ['Cái cây kia vừa thở à?', 'Đông thế này chắc hạ được nó.', 'Đất dưới chân ta đang động đậy!', 'Ai đốt cây ở đây mà khét thế?'],
+  dtVao: ['Chặt nó đi, trước khi nó nuốt cả thế giới!'], dtDanh: ['Vỏ nó cứng hơn cả đá!', 'Chém vào chỗ đang cháy ấy!', 'Cây gì mà biết gầm thế này?', 'Đứng tản ra, đừng chụm lại!'],
+  dtNe: ['Rễ! Rễ trồi lên kìa!', 'Nhảy ra khỏi chỗ đó mau!', 'Nó tóm lấy chân ta rồi!'], dtHet: ['Rút thôi, mai lại tới đốn tiếp!', 'Nó sứt được một mảng to rồi!', 'Khói cay mắt quá, về thôi!'], dtNguyen: ['Mười người vào, mười người ra!'],
+  dtHa: ['Cây đổ rồi! Tránh ra!', 'Thế giới còn nguyên, ta thì mỏi tay.', 'Ai mang cưa theo không?'],
   // Bí cảnh (thietke/loi-bicanh.txt): chờ, vừa đủ người, đang đánh, sắp trúng vòng đỏ, hết giờ, hết giờ mà không ai gục, hạ gục
   bcCho: ['Mọi người đâu rồi, boss sắp ngủ à?', 'Đủ bốn người mới dám vào nhé!', 'Ai đến muộn nhớ bao bữa ăn đấy!', 'Ta đứng đây ngắm trăng hơi lâu rồi.', 'Đừng bảo có người đi lạc nữa nhé!', 'Mau lên, con thú kia đang ngáp kìa!', 'Đội hình đủ chưa? Ta hơi rén rồi.'],
   bcVao: ['Đông đủ rồi thì vào làm thịt nó thôi!'],

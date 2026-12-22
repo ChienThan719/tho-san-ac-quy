@@ -1288,5 +1288,12 @@ const DOI={tuBac:6,dong:40,chat:70,phanTram:70,khoa:0.5};
 const BI_CANH={hp:500e6,atk:9e6,def:120,doi:4,danh:180,nghi:1800,nhip:6,bao:1.5,tam:130,ruong:10,haRuong:5,haDa:100,qua:{nl:[3,5],da:[5,10],tthe:1,nangcap:1},
  trangThai:[{ten:'Trăng Máu',nl:'huyettinh',nhip:4.5},{ten:'Trăng Đá',nl:'thachtinh',giam:0.5},{ten:'Trăng Độc',nl:'doctinh',doc:{tg:3,he:0.15}},{ten:'Nguyệt Thực',nl:'nguyettinh',mau:1.5,nhip:4.5,giam:0.5,doc:{tg:3,he:0.15}}]};
 
+// Boss thế giới Cổ Thụ Diệt Thế (người dùng duyệt 22/12/2026, mota/boss-the-gioi.md). atk là số TẠM: người dùng dặn đo và chốt sau khi có nghề 2, 3, 4. hoi: giây chờ sống lại; vong: số vòng đỏ mỗi lần; haNL: Nhựa chắc chắn khi hạ gục; tiLe: tỉ lệ mỗi rương có Nhựa.
+const DIET_THE={hp:2.5e9,atk:9e6,def:120,doi:10,danh:300,nghi:1800,hoi:86400,nhip:6,bao:1.5,tam:130,vong:3,ruong:10,haRuong:0,haDa:100,haNL:2,qua:{nl:[1,1],tiLe:0.3,da:[5,10],tthe:1,nangcap:1}};
+
+// Bậc đồ (người dùng chốt 22/12/2026): bậc 7 là vũ khí đặc biệt và bộ giáp, trang sức đặc biệt; bậc 8 là vũ khí Diệt Thế từ boss thế giới. Chưa làm vào game.
+const VK7={atk:{war:239760,kni:287712,arc:215784,mag:263736,ass:263736},dong:{cdmg:[50,80],atk:[15,28],xuyen:[35,55],stQuai:[25,40],trangThai:[15,25]}};
+const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},nl:{nhua:10}};   // dòng phụ theo phong cách diệt thế, chờ người dùng chốt
+
 // Đá Hy Vọng rơi mỗi lần hạ boss Hư Không (người dùng chốt 22/12/2026)
 const HY_VONG_HU=3;

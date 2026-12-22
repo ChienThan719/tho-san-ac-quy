@@ -8,6 +8,7 @@ import { nhanVang } from './kinhte.js';
 import { chiSo, dpsThuong, hao, canEXP, veLinhHon, noi } from './thosan.js';
 import { thangBoss } from './boss.js';
 import { BOSS } from '../data/boss.js';
+import { CANH_BC } from '../data/bicanh.js';
 import { bacTG } from '../data/thegioi.js';
 import { ROI_NANG, HIEU_TA } from '../data/nangdo.js';
 
@@ -17,7 +18,7 @@ const vaoBai = (p, khu) => { const TAM = KHU[khu].bai, k = Math.hypot((p.x - TAM
 export function choSan(R, khu) { const TAM = KHU[khu].bai, a = R() * 6.283, k = Math.sqrt(R()); return { x: TAM.x + Math.cos(a) * BAI.rx * k, y: TAM.y + Math.sin(a) * BAI.ry * k }; }
 
 // S.r: id quái kế tiếp, tin chờ báo, trận boss (logic/boss.js), và mỗi khu { quai, sinh, bay }
-export const luc = S => S.r ||= { id: 1, tin: [], boss: null, bi: { quai: [], bay: [], luot: null }, ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
+export const luc = S => S.r ||= { id: 1, tin: [], boss: null, bi: { quai: [], bay: [], luot: null }, dt: { quai: [], bay: [], luot: null }, ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
 export const taiKhu = (S, k) => luc(S)[k];
 export const khuCua = h => h.khu || khuTheoCap(h.cap);   // khu được giao, không thì tự chọn theo cấp
 export const dangSan = (S, k) => S.thoSan.filter(h => h.r?.st === 'san' && (!k || h.r.c === k));
@@ -74,7 +75,7 @@ function chieu(S, h, m, c, he, mau) {
   matMau(S, h, m, c, satThuong(dpsThuong(c) * he, defCon(m, c)) * nhanMT(h, m, c) * giam, '', mau, true);
 }
 // Mọi con còn sống quanh điểm p, kể cả boss và đệ
-const quanh = (S, k, p) => [...taiKhu(S, k).quai, ...(k === BOSS.khu && S.r.boss ? [S.r.boss.m, ...S.r.boss.de] : k === 'bi' ? [S.r.bi.luot?.m] : [])].filter(m => m && m.hp > 0 && Math.hypot(m.x - p.x, (m.y - p.y) / .6) <= HIEU_LUC.tam);
+const quanh = (S, k, p) => [...taiKhu(S, k).quai, ...(k === BOSS.khu && S.r.boss ? [S.r.boss.m, ...S.r.boss.de] : CANH_BC.includes(k) ? [S.r[k].luot?.m] : [])].filter(m => m && m.hp > 0 && Math.hypot(m.x - p.x, (m.y - p.y) / .6) <= HIEU_LUC.tam);
 function danhLan(S, h, k, p, c, he, mau) { const ds = quanh(S, k, p), b = taiKhu(S, k).bay; for (const m of ds) chieu(S, h, m, c, he, mau); b.push({ x: p.x, y: p.y, vong: HIEU_LUC.tam, mau, chu: '', t: 0 }); return ds; }
 const haGuc = (S, ds, h, R) => { for (const m of new Set(ds)) if (m.hp <= 0 && !m.de) (m.boss ? thangBoss : haQuai)(S, m, h, R); };
 // Đòn đánh thường: có dòng đòn kép thì trúng 2 lần, mỗi lần 100% sát thương (kỹ năng không tính).

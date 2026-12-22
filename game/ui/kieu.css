@@ -139,7 +139,7 @@ textarea::placeholder { color: #948571 }
 
 /* trang bị */
 .htb { display: block; width: 52px; height: 52px; background: url(../art/icon-trangbi.webp) 0 0 / 400% 300% no-repeat }
-.htb.vk6 { background-image: url(../art/icon-vukhi6.webp); background-size: 500% 100% }
+.htb.vk6 { background-image: url(../art/icon-vukhi6.webp); background-size: 500% 100% } .htb.g6 { background-image: url(../art/icon-giap6.webp) }
 .khung { position: relative; display: block; padding: 2px; margin-bottom: 5px; background: var(--than); border: 2px solid var(--khu); border-radius: 4px } .khung::after { content: ''; position: absolute; left: 3px; top: 3px; width: 9px; height: 9px; background: var(--q); border: 1px solid #0c0806 }
 .khung em, .odo em { position: absolute; right: 2px; bottom: 0; font: 800 12px/1.2 Nunito, sans-serif; color: #ffe08a; text-shadow: 0 0 3px #000, 0 1px 2px #000 } .khung.to .htb { width: 76px; height: 76px }
 .mon { position: relative } .mon.thieunl .khung { opacity: .55 } .mon.dangchon { border-color: var(--vang); box-shadow: inset 0 0 0 1px var(--vang) } .mon.khongchon { opacity: .4 }
@@ -163,9 +163,9 @@ input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; 
 /* vật phẩm nâng đồ: art/icon-nangdo.webp, 3 × 2 */
 .nl:is(.nangcap, .bong, .tthe, .dathan, .hyvong, .hukhong) { background: url(../art/icon-nangdo.webp) 0 0 / 300% 200% no-repeat } .nl.bong { background-position: 50% 0 } .nl.tthe { background-position: 100% 0 } .nl.dathan { background-position: 0 100% } .nl.hyvong { background-position: 50% 100% } .nl.hukhong { background-position: 100% 100% }
 /* bí cảnh */
-#canh { flex-wrap: wrap } #boss .b-bc { border-color: #6a5fb0 } #boss .b-bc b { color: #d5cfff }
+#canh { flex-wrap: wrap } #boss .b-bc { border-color: #6a5fb0 } #boss .b-bc b { color: #d5cfff } #boss .b-bc.dt { border-color: #a0442a } #boss .b-bc.dt b { color: #ffb59a }
 .maubc { height: 14px; margin: 10px 0 4px; background: #0c0806; border: 1px solid var(--vien); border-radius: 7px; overflow: hidden } .maubc i { display: block; height: 100%; background: var(--m) }
 .ruongbc { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 10px 0 } .ruongbc span { padding: 7px 0; text-align: center; font-size: 12px; font-weight: 700; border: 1px solid var(--vien); border-radius: 4px } .ruongbc .co { background: var(--vang); color: #24160a } @media (max-width: 480px) { .ruongbc { grid-template-columns: repeat(5, 1fr) } }
-.nl:is(.huyettinh, .thachtinh, .doctinh, .nguyettinh) { background: url(../art/icon-cuthu.webp) 0 0 / 200% 200% no-repeat } .nl.thachtinh { background-position: 100% 0 } .nl.doctinh { background-position: 0 100% } .nl.nguyettinh { background-position: 100% 100% }
+.nl:is(.huyettinh, .thachtinh, .doctinh, .nguyettinh) { background: url(../art/icon-cuthu.webp) 0 0 / 200% 200% no-repeat } .nl.thachtinh { background-position: 100% 0 } .nl.doctinh { background-position: 0 100% } .nl.nguyettinh { background-position: 100% 100% } .nl.nhua { background: url(../art/icon-nhua.webp) 0 0 / 100% 100% no-repeat }
 /* tinh chất quái: art/icon-tcquai.webp, 3 × 2 */
 .nl:is(.cuongthu, .thietbi, .oanhon, .tukhi, .mahoa, .magiap) { background: url(../art/icon-tcquai.webp) 0 0 / 300% 200% no-repeat } .nl.thietbi { background-position: 50% 0 } .nl.oanhon { background-position: 100% 0 } .nl.tukhi { background-position: 0 100% } .nl.mahoa { background-position: 50% 100% } .nl.magiap { background-position: 100% 100% }

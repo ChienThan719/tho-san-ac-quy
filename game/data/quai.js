@@ -3,7 +3,7 @@
 // Tọa độ trong luật chơi tính theo từng mảnh; VI_TRI là chỗ đặt góc mảnh trên bản đồ lớn, doiCho đổi điểm từ mảnh này sang mảnh kia.
 // nhom: tên nhóm quái, cong: chỗ vào khu, trùng với chỗ ra khỏi thị trấn (CONG_SAN trong logic/duong.js); bai: giữa bãi săn, đặt gần cổng để quãng đường đi săn như trước khi ghép bản đồ.
 export const CO_KHU = { w: 2800, h: 1680 }, THE_GIOI = { w: 5600, h: 3360 };
-export const VI_TRI = { tran: { x: 1400, y: 0 }, rung: { x: 0, y: 840 }, nui: { x: 2800, y: 840 }, dam: { x: 1400, y: 1680 }, bi: { x: 1400, y: 6000 } };   // bi: bí cảnh, nằm tách hẳn khỏi bản đồ lớn
+export const VI_TRI = { tran: { x: 1400, y: 0 }, rung: { x: 0, y: 840 }, nui: { x: 2800, y: 840 }, dam: { x: 1400, y: 1680 }, bi: { x: 1400, y: 6000 }, dt: { x: 6000, y: 6000 } };   // bi, dt: hai bí cảnh, nằm tách hẳn khỏi bản đồ lớn
 export const doiCho = (p, tu, den) => ({ x: p.x + VI_TRI[tu].x - VI_TRI[den].x, y: p.y + VI_TRI[tu].y - VI_TRI[den].y });
 export const KHU = {
   rung: { ten: 'Rừng Sương', capTu: 1, capDen: 33, hp: 1400, atk: 48, def: 50, xp: 75, vang: 30, thue: 6, nhom: 'Thú nhân', cong: { x: 2040, y: 456 }, bai: { x: 1480, y: 792 } },

@@ -1,6 +1,6 @@
 // Bí cảnh và boss tuần Cự Thú Nuốt Trăng. Số người dùng chốt 22/12/2026 (BI_CANH trong solieu-moi.js, mô tả ở mota/bi-canh.md).
 // Máu giữ nguyên cả tuần, thứ Hai đổi trạng thái và hồi đầy. Đội tối đa 4 người, mỗi lượt 3 phút, xong thì từng người nghỉ 30 phút.
-export const TG_BC = 6, CANH_BC = 'bi';
+export const TG_BC = 6, TG_DT = 10, CANH_BC = ['dt', 'bi'];   // hai bí cảnh, mỗi cái một bản đồ riêng: boss thế giới (dt, được lập đội trước) và boss tuần (bi)
 export const BI_CANH = {
   ten: 'Cự Thú Nuốt Trăng', hp: 5e8, atk: 9e6, def: 120,   // nhân hệ số thế giới lúc bắt đầu tuần (máu) và lúc vào đánh (công, thủ)
   doi: 4, danh: 180, gom: 240, nghi: 1800,          // người mỗi đội; giây: mỗi lượt, chờ cả đội tới, nghỉ sau lượt
@@ -9,6 +9,16 @@ export const BI_CANH = {
   qua: { nl: [3, 5], da: [5, 10], tthe: 1, nangcap: 1 },   // trong mỗi rương
   bai: { x: 1400, y: 300, rx: 300, ry: 125 },
 };
+// Boss thế giới (người dùng duyệt 22/12/2026, mota/boss-the-gioi.md; DIET_THE trong solieu-moi.js). Máu không hồi theo tuần; hạ xong chờ 'hoi' giây thì sống lại.
+export const DIET_THE = {
+  ten: 'Cổ Thụ Diệt Thế', hp: 2.5e9, atk: 9e6, def: 120,   // atk là số tạm, đo và chốt sau khi có nghề 2, 3, 4
+  doi: 10, danh: 300, gom: 120, nghi: 1800, hoi: 86400,
+  nhip: 6, bao: 1.5, tam: 130, vong: 3,             // vong: số vòng đỏ mỗi lần rễ trồi lên, dưới chân từng ấy người
+  ruong: 10, haRuong: 0, haDa: 100, haNL: 2,        // haNL: Nhựa Diệt Thế chắc chắn có khi hạ gục
+  qua: { nl: [1, 1], tiLe: .3, da: [5, 10], tthe: 1, nangcap: 1 },   // tiLe: tỉ lệ mỗi rương có Nhựa
+  bai: { x: 1400, y: 800, rx: 420, ry: 200 },
+};
+export const TT_DT = { ten: 'Rễ Trồi', mauSac: '#e0603a', nl: 'nhua', ta: 'Cứ 6 giây, rễ trồi lên dưới chân 3 người cùng lúc.' };
 // Bốn trạng thái, mỗi tuần một cái theo thứ tự. mau: máu ×; nhip: giây giữa hai cú đập; giam: đòn không chí mạng còn chừng này; doc: vũng độc { tg giây, he: phần sát thương cú đập mỗi giây }
 const DOC = { tg: 3, he: .15 };
 export const TRANG_THAI = [

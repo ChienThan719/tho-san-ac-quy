@@ -91,3 +91,21 @@ test('bí cảnh: tuần và trạng thái, đội 4 người, giữ máu, rươ
   } finally { D.BI_CANH.atk = goc; }
   assert.equal(docLuu(JSON.stringify({ ...JSON.parse(chuoiLuu(S)), bc: { tuan: 'x' } })).bc, null);
 });
+
+test('bí cảnh Diệt Thế: từ thế giới 10, đội 10 người, bản đồ riêng, máu giữ qua tuần, Nhựa, 24 giờ mọc lại, bản lưu', async () => {
+  const C = await import('../game/logic/bicanh.js'), { DIET_THE } = await import('../game/data/bicanh.js'), { heHP } = await import('../game/data/thegioi.js'), M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return DIET_THE')();
+  for (const k in M) assert.deepEqual(DIET_THE[k], M[k], k);
+  const R = rnd(31), S = doi(12, 100, R), dau = () => { for (const h of S.thoSan) { const c = T.chiSo(h); for (const k of NC) h[k] = c[k]; } }; S.ct.hall = 10; for (const h of S.thoSan) { h.o = 'tran'; h.sao = 5; h.vang = 1e6; } dau();
+  S.tg = 9; chay(S, 2, R); assert.equal(S.dt, null); S.r.bi.luot = null; for (const h of S.thoSan) h.r.bc = false; S.tg = 10; const goc = DIET_THE.atk; DIET_THE.atk = 0;
+  try {
+    chay(S, 200, R, () => S.r.dt.luot?.m); const L = S.r.dt.luot; assert.deepEqual([L.ids.length, S.dt.mhp, S.r.bi.luot], [10, Math.round(2.5e9 * heHP(S)), null]); chay(S, .3, R); assert.ok(C.dangTrongBC(S, 'dt').every(h => h.r.c === 'dt' && T.trangThai(h) === 'Đang đánh Cổ Thụ Diệt Thế'));
+    chay(S, 6, R, () => L.vong); assert.equal(L.vong.ds.length, 3); C.buocBC(S, .1, R, C.tuanCua(Date.now()) + 1); const con = S.dt.hp; assert.ok(con < S.dt.mhp && S.r.dt.luot);   // sang tuần mới máu vẫn giữ
+    L.m.hp = S.dt.mhp * .5; const da = S.da; chay(S, .3, R); assert.equal(S.dt.ruong, 5); assert.ok(S.da - da >= 25 && S.da - da <= 50); assert.ok((S.kho['nhua.0'] || 0) <= 5);
+    // hạ gục: chắc chắn thêm 2 Nhựa, chờ 24 giờ, vắng mặt vẫn tính giờ
+    const nhua = S.kho['nhua.0'] || 0; L.m.hp = 1; chay(S, 20, R, () => S.dt.hp <= 0); chay(S, .5, R); assert.deepEqual([S.dt.ruong, S.dt.ha, S.r.dt.luot, Object.keys(S.dt.nghi).length], [10, 1, null, 10]); const them = S.kho['nhua.0'] - nhua; assert.ok(them >= 2 && them <= 7, them); assert.ok(S.dt.cho > 86390); assert.ok(S.thoSan.every(h => h.r.c !== 'dt'));
+    const m = docLuu(chuoiLuu(S)); assert.deepEqual([m.dt.hp, m.dt.cho, m.dt.ha, m.dt.nghi], [0, S.dt.cho, 1, S.dt.nghi]); chay(S, 5, R); assert.equal(S.dt.hp, 0); nhanVangMat(S, 86400); chay(S, .2, R); assert.deepEqual([S.dt.hp, S.dt.ruong, S.dt.ha], [S.dt.mhp, 0, 1]);
+    // boss thế giới còn đủ người thì boss tuần nhường; tắt đi thì boss tuần được lập đội
+    S.dt.nghi = {}; S.bc.nghi = {}; dau(); assert.equal(C.lapDoi(S, R, 'bi'), false); S.dt.tat = true; S.r.dt.luot = null; for (const h of S.thoSan) h.r.bc = false; chay(S, 30, R, () => S.r.bi.luot); assert.ok(S.r.bi.luot); assert.equal(S.r.dt.luot, null);
+  } finally { DIET_THE.atk = goc; }
+  assert.equal(docLuu(JSON.stringify({ ...JSON.parse(chuoiLuu(S)), dt: { mhp: 'x' } })).dt, null);
+});
