@@ -10,7 +10,7 @@ Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm
 |---|---|---|
 | A | Cách mở thế giới mới | Giữ như game cũ: thợ săn cấp 100 **thức tỉnh** ở Cây Thế Giới, đủ số người thì mở (mục 5). `GDD.md` chưa ghi phần thức tỉnh nên cần chốt. |
 | B | Boss Kẻ Giữ Cửa | **Dời sang sau Đợt 8.** Theo luật cũ boss chỉ gọi được từ W5, tức là cần 10 người thức tỉnh 5 lần. Làm bây giờ thì rất lâu nữa mới gặp (mục 6). |
-| C | Đồ của hai khu mới | Đầm Lầy: **đã chốt** 22/12/2026, mục 4. Núi Lửa: **đã chốt**, còn dòng thứ 3 của vũ khí. |
+| C | Đồ của hai khu mới | Đầm Lầy: **đã chốt** 22/12/2026, mục 4. Núi Lửa: **đã chốt**. |
 
 Chia làm 2 lần: **6a** hai khu, Thủ lĩnh, đồ mới; **6b** thức tỉnh, thế giới W1–W5, nâng công trình.
 
@@ -89,7 +89,21 @@ Số chính và dòng phụ do người dùng chốt 22/12/2026 **[mới]**. Gi�
 |---|---|---|
 | Giáp | ATK +5–12%, CRIT +3–7%, hút máu 8–20% | DEF +5–12%, HP +5–12%, 8–20% tỉ lệ giảm 25% sát thương phải chịu |
 | Trang sức | ATK +5–12%, CRIT +3–7%, hút máu 4–10% | DEF +5–12%, HP +5–12%, 4–10% tỉ lệ giảm 25% sát thương phải chịu |
-| Vũ khí | CRIT +3–7%, tốc đánh +5–12%, dòng thứ 3 chờ người dùng ghi | Tốc đánh +5–12%, ATK +5–12%, dòng thứ 3 chờ người dùng ghi |
+| Vũ khí | CRIT +3–7%, tốc đánh +5–12%, thêm dòng theo nghề | Tốc đánh +5–12%, ATK +5–12%, thêm dòng theo nghề |
+
+Dòng thứ 3 của vũ khí **[mới]**:
+
+| Nghề | Loại công | Loại thủ |
+|---|---|---|
+| Chiến binh | (Duy nhất) 3–8% gây sát thương ×3 | (Duy nhất) Mọi sát thương đều chí mạng, sát thương chí mạng tối đa 180% |
+| Hiệp sĩ | (Duy nhất) Khi tấn công có 10–20% tạo lá chắn bằng 5% HP | (Duy nhất) Ánh sáng thần đánh thêm 1 đòn gây 50% sát thương |
+| Cung thủ | ATK +15–30% | (Duy nhất) Mọi đòn tấn công đều là đòn kép |
+| Pháp sư | (Duy nhất) Khi tấn công có 10–20% nguyền rủa, quái nhận thêm 5% sát thương | (Duy nhất) Lôi tiễn thêm 1–2 lượt phóng, sát thương +5–15% |
+| Sát thủ | (Duy nhất) 3–8% gây sát thương ×3 | (Duy nhất) 7–14% vào cuồng nộ, tốc đánh +10% |
+
+- Dòng của Ánh sáng thần và Lôi tiễn chỉ có tác dụng từ Đợt 7, khi thợ săn học được kỹ năng.
+- Người dùng không ghi thời gian [đề xuất]: lá chắn 7 giây, nguyền rủa 5 giây, cuồng nộ 10 giây; kích hoạt lại thì tính lại từ đầu, không cộng dồn.
+- Đòn kép: đòn thứ hai mạnh bao nhiêu còn chờ người dùng chốt.
 
 - Giá bậc 0: vũ khí 2.700, giáp 2.250, trang sức 1.800 [cũ, bằng 3 lần Rừng Sương].
 
