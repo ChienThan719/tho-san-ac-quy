@@ -1,4 +1,4 @@
-// Bí cảnh và boss thế giới Cự Thú Nuốt Trăng. Số người dùng chốt 22/12/2026 (BI_CANH trong solieu-moi.js, mô tả ở mota/bi-canh.md).
+// Bí cảnh và boss tuần Cự Thú Nuốt Trăng. Số người dùng chốt 22/12/2026 (BI_CANH trong solieu-moi.js, mô tả ở mota/bi-canh.md).
 // Máu giữ nguyên cả tuần, thứ Hai đổi trạng thái và hồi đầy. Đội tối đa 4 người, mỗi lượt 3 phút, xong thì từng người nghỉ 30 phút.
 export const TG_BC = 6, CANH_BC = 'bi';
 export const BI_CANH = {

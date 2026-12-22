@@ -1275,7 +1275,13 @@ const VK6={atk:{war:163760,kni:186098,arc:148878,mag:171210,ass:171210},chung:{c
  rieng:{war:{x3:[15,30]},kni:{auraDoc:[15,25]},arc:{muaDoc:[25,35]},mag:{lanNguyen:[5,15]},ass:{nanhDoc:[15,25]}},he:{auraDoc:4,muaDoc:4,lanNguyen:8,nanhDoc:10},aura:{tg:7,nhip:2,def:1},
  nl:{huyettinh:5,cuongthu:300,oanhon:300,mahoa:300},gia:1968300};
 
-// Bí cảnh, boss thế giới Cự Thú Nuốt Trăng (người dùng chốt máu, rương, 4 trạng thái 22/12/2026; công đo để đội đồ Núi Lửa +20 trụ khoảng 3 phút; mô tả ở mota/bi-canh.md)
+// Giáp và trang sức bậc 6 (người dùng chốt số chính và kho dòng 22/12/2026, chưa làm; số dòng mỗi món, đổi dòng, giá còn chờ, xem mota/do-bac-6.md).
+// Số chính là món Thường ở +0. Dòng phụ quay ngẫu nhiên từ kho, đơn vị %, lấy từ SB game cũ, riêng atk, def, hp đổi thành 17–30.
+const TB6={giap:{cs:'def',arm:75925,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:768711},
+ chung:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],ls:[10,20],eva:[10,15],dr:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],boss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
+ riengGiap:{rgn:[10,20],thn:[20,40],bdr:[10,20]},riengTrangSuc:{xp:[10,20]},choHocVien:{cdr:[5,10],skd:[20,35]}};
+
+// Bí cảnh, boss tuần Cự Thú Nuốt Trăng (người dùng chốt máu, rương, 4 trạng thái 22/12/2026; công đo để đội đồ Núi Lửa +20 trụ khoảng 3 phút; mô tả ở mota/bi-canh.md)
 const BI_CANH={hp:500e6,atk:9e6,def:120,doi:4,danh:180,nghi:1800,nhip:6,bao:1.5,tam:130,ruong:10,haRuong:5,haDa:100,qua:{nl:[3,5],da:[5,10],tthe:1,nangcap:1},
  trangThai:[{ten:'Trăng Máu',nl:'huyettinh',nhip:4.5},{ten:'Trăng Đá',nl:'thachtinh',giam:0.5},{ten:'Trăng Độc',nl:'doctinh',doc:{tg:3,he:0.15}},{ten:'Nguyệt Thực',nl:'nguyettinh',mau:1.5,nhip:4.5,giam:0.5,doc:{tg:3,he:0.15}}]};
 

@@ -1,4 +1,4 @@
-# Bí cảnh: Cự Thú Nuốt Trăng (boss thế giới)
+# Bí cảnh: Cự Thú Nuốt Trăng (boss tuần)
 
 Người dùng chốt 22/12/2026. Bí cảnh là bản đồ riêng, mở từ thế giới 6, có nút cạnh các nút khu. Số: `data/bicanh.js`, luật: `logic/bicanh.js`, bảng: `ui/bangbicanh.js`.
 

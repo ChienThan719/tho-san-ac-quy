@@ -1,6 +1,6 @@
 # Đồ bậc 6
 
-Vũ khí thường (mục 1) đã làm. Vũ khí đặc biệt (mục 2) có số, chưa làm. Giáp và trang sức chưa có số.
+Vũ khí thường (mục 1) đã làm. Vũ khí đặc biệt (mục 2) có số, chưa làm. Giáp và trang sức (mục 3) đã có số chính và kho dòng, chưa làm.
 
 ## 1. Vũ khí thường (đã làm)
 
@@ -41,8 +41,28 @@ Dòng: CRIT DMG +50–80%; tổng ATK +15–28%; (Duy nhất) bỏ qua 35–55% 
 
 Hiệu ứng của trạng thái gắn với nghề 2 và nghề 3 nên chờ Đợt 7 và Đợt 8. Tên và hiệu ứng chưa chốt.
 
-## 3. Còn chờ
+## 3. Giáp và trang sức (chưa làm)
 
-- Giáp, trang sức: người dùng viết tiếp.
+**Đã chốt 22/12/2026.** Số chính là món Thường ở +0: áo giáp 75.925 DEF, găng và quần 75% (56.944), nhẫn và dây chuyền 768.711 HP mỗi món. Dòng phụ quay ngẫu nhiên từ kho dưới đây (%):
+
+| Nhóm | Dòng |
+|---|---|
+| Cả giáp và trang sức | ATK, DEF, HP 17–30 · tốc đánh 10–20 · CRIT 10–15 · CRIT DMG 30–35 · hút máu 10–20 · né tránh 10–15 · tỉ lệ giảm 25% sát thương 15–20 · tốc chạy 10–20 · giảm hao tâm trạng, no đủ, thể lực 10–20 · sát thương lên boss 30–45 · sát thương lên Thú nhân, Xác sống, Ác quỷ 30–45 (ba dòng riêng) · vàng nhận thêm 10–20 |
+| Chỉ giáp | Hồi HP mỗi 10 giây 10–20 · phản sát thương 20–40 · giảm sát thương từ boss 10–20 |
+| Chỉ trang sức | Kinh nghiệm nhận thêm 10–20 |
+| Chờ Học viện (trang sức) | Giảm hồi chiêu 5–10 · sát thương kỹ năng 20–35 |
+
+**Đề xuất, chờ người dùng duyệt:**
+
+- Mỗi món 5 dòng, không trùng nhau trong một món.
+- Sát thương lên boss và lên từng loại quái là (Duy nhất): nhiều món cùng dòng thì chỉ tính món cao nhất, không tăng theo cường hóa.
+- Đổi 1 dòng thành dòng ngẫu nhiên khác trong kho: 40 đá quý (giá game cũ cho đồ bậc 5).
+- Nguyên liệu: giáp 5 Thạch Tinh Cự Thú, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp; trang sức 5 Độc Tinh Cự Thú và 150 mỗi loại trong 6 tinh chất quái.
+- Giá món Thường: giáp 1.640.250, trang sức 1.312.200 vàng.
+
+**Ước tính** (cấp 100, vũ khí bậc 6, tất cả +20, dòng giữa khoảng, so với bộ Núi Lửa bậc 5 +20 tốt nhất): dòng ngẫu nhiên thì sát thương ×1,2–1,8 và chịu đòn ×1,5. Cả 5 món đủ dòng tấn công thì sát thương lên boss ×22–32 nếu dòng boss cộng dồn, ×8–12 nếu là (Duy nhất).
+
+## 4. Còn chờ
+
 - Vũ khí đặc biệt: nguyên liệu, giá, tên và hiệu ứng của trạng thái.
 - Đổi nguyên liệu Cự Thú.

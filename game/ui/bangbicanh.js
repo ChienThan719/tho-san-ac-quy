@@ -17,7 +17,7 @@ export function chuLuot(S) {
 export function bangBiCanh(S) {
   const W = S.bc; if (!W) return { ten: 'Bí cảnh', html: '<p>Bí cảnh mở khi thị trấn tới thế giới 6.</p>' };
   const T = trangThaiTuan(W.tuan), sau = trangThaiTuan(W.tuan + 1), Q = B.qua, doi = thanhVien(S), top = hangTuan(S), du = trongTran(S).filter(h => duCap(S, h)).length, nghi = trongTran(S).filter(h => W.nghi[h.id] > 0).length;
-  return { ten: 'Bí cảnh', html: `<h3 style="color:${T.mauSac}">${B.ten} · ${T.ten}</h3><p>${T.ta}</p>
+  return { ten: 'Bí cảnh', html: `<h3 style="color:${T.mauSac}">Boss tuần: ${B.ten} · ${T.ten}</h3><p>${T.ta}</p>
     <div class="maubc" style="--m:${T.mauSac}"><i data-bc="thanh"></i></div>${dong('Máu còn lại', `<span data-bc="mau"></span>`)}
     <div class="ruongbc" aria-label="Đã nhận ${W.ruong} trên ${B.ruong} rương">${Array.from({ length: B.ruong }, (_, i) => `<span class="${i < W.ruong ? 'co' : ''}">${i < W.ruong ? '✓' : (i + 1) * 100 / B.ruong + '%'}</span>`).join('')}</div>
     <p class="phu">Boss mất thêm mỗi ${100 / B.ruong}% máu thì được 1 rương. Máu giữ nguyên tới thứ Hai.</p>
