@@ -1,7 +1,7 @@
 // Luật của thợ săn: tạo người, chỉ số, nhu cầu, đi lại. Không đụng giao diện.
 // h.r là trạng thái lúc chạy (vị trí, đường đi, đang làm gì), không ghi vào bản lưu.
 import { CONG_TRINH, DICH_VU, DICH_VU_TG, GIA_DICH_VU, THANH_DAN } from '../data/congtrinh.js';
-import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI } from '../data/thosan.js';
+import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TINH_THE, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI } from '../data/thosan.js';
 import { capCT, capTTC } from './thitran.js';
 import { duongDi, cua, CONG, CONG_SAN } from './duong.js';
 import { tra, buocThue, banHang, coHang } from './kinhte.js';
@@ -49,8 +49,10 @@ export function trieuHoi(S, n, R = Math.random) {
 }
 export function vaoTran(S, h, R = Math.random) { if (h.o === 'tran' || trongTran(S).length >= sucChua(S)) return false; h.o = 'tran'; h.r = moiR(cua('hall')); noi(h, 'den', R); return true; }
 export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= PHONG_CHO) return false; h.veCho = true; delete h.goi; if (h.r && h.r.st !== 'trong' && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }
+export const nhanTinhThe = h => tongDiem(h) >= TINH_THE.tu;   // người này rời đi thì được 1 Tinh thể cộng điểm
+export function congDiem(S, h, i) { if (!(S.tinhThe > 0) || !(h.diem[i] < TINH_THE.max)) return false; S.tinhThe--; h.diem[i]++; return true; }
 // người đã khóa (h.khoa) thì không cho rời đi được
-export const choDi = (S, h) => { if (h.khoa) return false; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
+export const choDi = (S, h) => { if (h.khoa) return false; if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
 
 // Gọi đi làm việc k (hp, sat, mood, sta). Trả về câu trả lời, hoặc null nếu người này không gọi được.
 export function goi(h, k, R = Math.random) {
@@ -142,7 +144,7 @@ const duong = x => Number.isFinite(x) && x > 0 ? x : 0;
 export const docKho = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, n]) => { const [t, b] = k.split('.'); return Object.hasOwn(NGUYEN_LIEU, t) && /^[0-5]$/.test(b) && Number.isInteger(n) && n > 0; }));
 // Kiểm tra dữ liệu người khi đọc bản lưu; hỏng thì bỏ người đó.
 export function docThoSan(h) {
-  if (!h || !Number.isInteger(h.id) || !Object.hasOwn(NGHE, h.nghe) || !TINH_CACH[h.tc] || !Array.isArray(h.diem) || h.diem.length !== 10 || !h.diem.every(d => Number.isInteger(d) && d >= 0 && d <= 3)) return null;
+  if (!h || !Number.isInteger(h.id) || !Object.hasOwn(NGHE, h.nghe) || !TINH_CACH[h.tc] || !Array.isArray(h.diem) || h.diem.length !== 10 || !h.diem.every(d => Number.isInteger(d) && d >= 0 && d <= TINH_THE.max)) return null;
   const o = { id: h.id, ten: TEN.includes(h.ten) ? h.ten : TEN[0], gt: h.gt === 'female' ? 'female' : 'male', nghe: h.nghe, tc: h.tc, diem: h.diem, cap: Number.isInteger(h.cap) ? kep(h.cap, 1, CAP_MAX) : 1, xp: duong(h.xp),
     vang: duong(h.vang), no: Math.floor(duong(h.no)), ha: Math.floor(duong(h.ha)), da: DA.includes(h.da) ? h.da : DA[0], toc: TOC.includes(h.toc) ? h.toc : TOC[0], o: h.o === 'cho' ? 'cho' : 'tran' };
   if (h.khoa === true) o.khoa = true; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;

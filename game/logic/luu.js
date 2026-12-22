@@ -8,18 +8,19 @@ import { nhipMoi } from './vangmat.js';
 
 // thue: thuế đang cộng dồn, thueT: giây tới lần thu; dem: số quái đã hạ từng loại từ lần xét Tinh anh trước
 const TIEN = { thue: 0, thueT: THU_THUE, dem: [0, 0], haQuai: 0 };
-export const PHIEN_BAN = 4;
+export const PHIEN_BAN = 5;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
   1: S => ({ ...S, thoSan: [], idMoi: 1, den: TU_DEN }),   // Đợt 2: có thợ săn
   2: S => ({ ...S, ...TIEN }),   // Đợt 3a: đi săn, thuế
   3: S => ({ ...S, kho: {}, nhip: nhipMoi() }),   // Đợt 3b: nguyên liệu, vắng mặt
+  4: S => ({ ...S, tinhThe: 0 }),   // Tinh thể cộng điểm
 };
 
 export const banMoi = () => ({
   v: PHIEN_BAN,
-  vang: 500, da: 250,            // như game cũ
+  vang: 500, da: 250, tinhThe: 0,   // như game cũ
   gio: 60,                       // giây trong chu kỳ ngày đêm; bắt đầu lúc trời đã sáng
   ct: Object.fromEntries(Object.keys(CONG_TRINH).filter(k => CONG_TRINH[k].coCap).map(k => [k, 0])),
   ...TIEN, dem: [0, 0], kho: {}, nhip: nhipMoi(),   // kho nguyên liệu, thu nhập gần đây
@@ -51,7 +52,7 @@ export function docLuu(chuoi) {
   const idMoi = Math.max(1, ...thoSan.map(h => h.id + 1), Number.isInteger(S.idMoi) ? S.idMoi : 1), den = Math.min(TU_DEN, soDuong(S.den, TU_DEN));
   delete S.r; const n = S.nhip || {}, so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Number.isFinite(v) && v > 0));
   const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl) };
-  return { ...M, ...S, thoSan, idMoi, den, kho: docKho(S.kho), nhip, lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), dem: [0, 1].map(i => Math.floor(soDuong(S.dem?.[i], 0))), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  return { ...M, ...S, thoSan, idMoi, den, kho: docKho(S.kho), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), dem: [0, 1].map(i => Math.floor(soDuong(S.dem?.[i], 0))), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng } };
 }
 

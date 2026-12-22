@@ -37,7 +37,7 @@ function bangCho() {
 }
 export function bangKho(S, { nl } = {}) {
   const ds = Object.keys(NGUYEN_LIEU).map(k => k + '.0'), v = nl && NGUYEN_LIEU[nl.split('.')[0]];
-  return { ten: 'Kho', html: `<div class="luoi">${ds.map(id => { const x = NGUYEN_LIEU[id.split('.')[0]]; return `<button class="o ${x.hiem ? 'hiem' : ''}" data-act="nl:${id}" aria-pressed="${id === nl}">${hinhNL(id)}<b>${x.ten}</b><small>${so(S.kho[id] || 0)}</small></button>`; }).join('')}</div>
+  return { ten: 'Kho', html: `${dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe))}<div class="luoi">${ds.map(id => { const x = NGUYEN_LIEU[id.split('.')[0]]; return `<button class="o ${x.hiem ? 'hiem' : ''}" data-act="nl:${id}" aria-pressed="${id === nl}">${hinhNL(id)}<b>${x.ten}</b><small>${so(S.kho[id] || 0)}</small></button>`; }).join('')}</div>
     ${v ? `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', QUAI[v.quai] + ' ở ' + RUNG.ten)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}` : '<p class="phu">Chạm vào một món để xem rơi từ quái nào. Nguyên liệu sẽ dùng để chế trang bị ở Đợt 4.</p>'}` };
 }
 export function bangVangMat(S, kq) {

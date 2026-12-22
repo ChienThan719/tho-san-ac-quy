@@ -25,6 +25,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .thieu b { color: #ffb3a4 }
 #canh { pointer-events: auto; border-radius: 8px; padding: 2px } #canh button { min-height: 36px; border-radius: 6px }
 #noidung .no { margin: -4px 0 0; color: #ffb3a4; font-size: .88em }
+#noidung .tsnd .dtde { display: flex; justify-content: space-between; margin-top: 20px } .tinhthe { color: #7fd6f5 }
+.diem { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 8px 0 } .diem > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; border-bottom: 1px solid #ffffff1c } .diem p { margin: 0 } .diem small { color: var(--mo) }
+.cham { display: flex; gap: 5px; margin-top: 5px } .cham i { width: 13px; height: 7px; border-radius: 2px; background: #ffffff22 } .cham .co { background: var(--bac) }
 #moiphut { color: var(--mo); font-size: .78em } #moiphut:empty { display: none }
 #dongho { min-width: 2.7em; text-align: center }
 

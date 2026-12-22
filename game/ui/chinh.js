@@ -7,12 +7,12 @@ import { taoBanDo } from './bando.js';
 import { icon } from './icon.js';
 import { veNguoi } from './nguoi.js';
 import { hinhO } from './odo.js';
-import { O_DO, O_PHU } from '../data/thosan.js';
+import { O_DO, O_PHU, O_DIEM } from '../data/thosan.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
-import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi } from '../logic/thosan.js';
+import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangKho, bangVangMat } from './bang.js';
 
 const $ = id => document.getElementById(id);
@@ -104,9 +104,10 @@ const LENH = {
   nang: id => { if (nang(S, id)) { luu(); thanhTren(); veBang(true); bao(`${CONG_TRINH[id].ten} đã lên cấp ${S.ct[id]}`); } },
   xem: id => { moBang(null); bando.theo(+id, true); },
   goi: v => { const [id, k] = v.split('/'), t = goi(tim(S, id), k); if (t) bao(t); },
+  diem: v => { const [id, i] = v.split('/'), h = tim(S, id); if (congDiem(S, h, +i)) { luu(); veBang(true); bao(`${h.ten} +1 điểm ${O_DIEM[i][0]}`); } },
   vephong: id => { const h = tim(S, id); if (vePhong(S, h)) { luu(); veBang(true); } else bao('Phòng chờ đã đầy'); },
   vaotran: id => { const h = tim(S, id); if (vaoTran(S, h)) { luu(); veBang(true); bao(h.ten + ' đã vào thị trấn'); } },
-  chodi: v => { const [id, t] = v.split('/'), h = tim(S, id); if (t === 'co' && choDi(S, h)) { luu(); moBang('thosan'); bao(h.ten + ' đã rời thị trấn'); } else { tam = { the: 'quanly', hoi: t === 'hoi' }; veBang(true); } },
+  chodi: v => { const [id, t] = v.split('/'), h = tim(S, id); if (t === 'co' && choDi(S, h)) { luu(); moBang('thosan'); bao(h.ten + ' đã rời thị trấn' + (nhanTinhThe(h) ? ', nhận 1 Tinh thể cộng điểm' : '')); } else { tam = { the: 'quanly', hoi: t === 'hoi' }; veBang(true); } },
   chu: i => { S.caiDat.chu = +i; caiDat(); luu(); veBang(true); },
   hieuung: () => { S.caiDat.giamHieuUng = !S.caiDat.giamHieuUng; caiDat(); luu(); veBang(true); },
   saoluu: () => { tam = { ma: taoMa(S) }; veBang(true); },

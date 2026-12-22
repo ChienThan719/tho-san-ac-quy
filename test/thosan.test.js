@@ -54,9 +54,17 @@ test('nhu cầu: tự đi khi dưới 35%, đúng thứ tự, phục vụ 10 gi�
 });
 
 test('bản lưu: từ phiên bản 1, bỏ trạng thái chạy, bỏ dữ liệu hỏng', () => {
-  const cu = docLuu('{"v":1,"vang":700,"da":250,"ct":{"hall":2},"caiDat":{}}'); assert.deepEqual([cu.v, cu.vang, cu.thoSan, cu.idMoi, cu.den], [4, 700, [], 1, 600]);
+  const cu = docLuu('{"v":1,"vang":700,"da":250,"ct":{"hall":2},"caiDat":{}}'); assert.deepEqual([cu.v, cu.vang, cu.thoSan, cu.idMoi, cu.den], [5, 700, [], 1, 600]);
   const S = banMoi(); T.trieuHoi(S, 1, rnd()); assert.ok(S.thoSan[0].r); const L = docMa(taoMa(S)); assert.equal(L.thoSan[0].r, undefined); assert.equal(chuoiLuu(L), chuoiLuu(S));
   const x = JSON.parse(chuoiLuu(S)); x.thoSan[0].ten = '<img>'; x.thoSan[0].hp = -9; x.thoSan[0].khoa = true; x.thoSan.push({ id: 5 }, null, { ...x.thoSan[0] }); x.idMoi = 0;
   const y = docLuu(JSON.stringify(x)); assert.equal(y.thoSan.length, 1); assert.equal(y.thoSan[0].ten, 'An'); assert.equal(y.thoSan[0].hp, 1); assert.ok(y.idMoi > y.thoSan[0].id);
   assert.equal(y.thoSan[0].khoa, true); assert.equal(T.choDi(y, y.thoSan[0]), false); assert.equal(y.thoSan.length, 1); y.thoSan[0].khoa = false; T.choDi(y, y.thoSan[0]); assert.equal(y.thoSan.length, 0);
+});
+
+test('Tinh thể cộng điểm: nhận khi người từ 20 điểm rời đi, cộng tối đa 4, lên bậc Tối thượng, lưu được', () => {
+  const S = banMoi(); S.da = 1e4; T.trieuHoi(S, 1); T.trieuHoi(S, 1); T.trieuHoi(S, 1); const [a, b, c] = S.thoSan;
+  a.diem = [2, 2, 2, 2, 2, 2, 2, 2, 2, 1]; T.choDi(S, a); assert.equal(S.tinhThe, 0); assert.equal(T.congDiem(S, b, 0), false);
+  b.diem = Array(10).fill(2); b.khoa = true; assert.equal(T.choDi(S, b), false); assert.equal(S.tinhThe, 0); b.khoa = false; T.choDi(S, b); assert.equal(S.tinhThe, 1);
+  c.diem = [3, 3, 3, 3, 3, 3, 3, 3, 0, 0]; const hp = T.chiSo(c).hp; assert.ok(T.congDiem(S, c, 0)); assert.deepEqual([c.diem[0], S.tinhThe, T.bacCua(c)], [4, 0, 5]); assert.ok(T.chiSo(c).hp > hp);
+  S.tinhThe = 2; assert.equal(T.congDiem(S, c, 0), false); assert.equal(T.congDiem(S, c, 10), false); const L = docLuu(chuoiLuu(S)); assert.deepEqual([L.tinhThe, L.thoSan[0].diem[0]], [2, 4]);
 });

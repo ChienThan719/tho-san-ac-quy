@@ -35,6 +35,10 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   Thợ săn tự đi tới công trình khi nhu cầu thấp.
 - **Tính cách** (`TRAITS`): mỗi người có 1 tính cách. Đổi được bằng thuốc tính cách.
 - **Bậc phẩm chất** (`TIERS`): Bình thường, Hiếm, Siêu việt, Anh hùng, Huyền thoại, Tối thượng. Cấp tối đa và triệu hồi theo bậc. Có tự đến mỗi 10 phút và Phòng chờ (50 chỗ).
+- **Điểm chỉ số (xong 22/12/2026, số như game cũ):** lúc mới đến, thợ săn được chia ngẫu nhiên 0–24 điểm vào 10 chỉ số, tối đa 3 điểm mỗi chỉ số.
+  - Mỗi điểm: HP, No đủ, Tâm trạng, Thể lực, ATK, DEF, Tốc đánh +10%; CRIT, Né tránh +1%; Sát thương chí mạng +5%.
+  - Tổng điểm quyết định bậc: 0 Bình thường, 5 Hiếm, 10 Siêu việt, 15 Anh hùng, 20 Huyền thoại, 25 Tối thượng.
+  - **Tinh thể cộng điểm:** cho người từ 20 điểm trở lên rời đi thì nhận 1 viên. Mỗi viên cộng 1 điểm vào chỉ số tự chọn, tối đa 4 điểm mỗi chỉ số (40 điểm mỗi người). Nguồn khác của game cũ, làm khi tới hệ thống đó: rương nhiệm vụ ngày (2 viên), khách ghé (1–2 viên), mã quà.
 - **Sức chứa thị trấn (mới):** 4 + 2 × cấp Tòa thị chính, tức 4 người lúc đầu và 18 người ở cấp 7.
 - **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng Ấn ký ở Học viện. Có Lệnh Hoàn Nghề để đổi.
   Mỗi hướng có 1 kỹ năng riêng. Các số ghi dạng cấp thấp nhất → cấp cao nhất. Số liệu dạng bảng ở `solieu-moi.js`. Bảng dưới là **bản mới**; tên hướng giữ như game cũ, tác dụng đổi theo bộ kỹ năng mới (có nhắc tới Ánh sáng thần, Chém vòng cung).
