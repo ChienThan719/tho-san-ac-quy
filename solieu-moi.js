@@ -1152,12 +1152,13 @@ const ZNHOM=[ // theo thứ tự khu: Rừng Sương, Đầm Lầy, Núi Lửa
 const SUBNHOM={nhom:['thu','xac','quy'],tuBac:1,oTrangBi:'mọi ô',bac5:[0.30,0.45],heSo:{1:0.6,2:0.7,3:0.8,4:0.9,5:1,6:1}};
 
 // Trang bị chia theo loại (thay MAIN cũ). chinh: chỉ số chính bậc 0, mỗi bậc sau ×3 (bậc 0 → 5), rồi nhân hệ số ô hoặc hệ số nghề và hệ số chất lượng (QL cũ).
+// gia, congThuc: giá và nguyên liệu bậc 0 riêng của loại đó (thường 1, thường 2, hiếm); không ghi thì theo giá cũ.
 // phu: dòng phụ cố định, giống nhau ở mọi bậc, % trên tổng chỉ số. Giáp có tất cả 6 loại, vũ khí 2 loại mỗi khu; khu sau người dùng ghi bảng.
 const TBLOAI={moiBac:3,
  rung:{mau:'xanh lá',
   giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},cong:{chinh:87,phu:{atk:[0.01,0.05]}},thu:{chinh:105,phu:{def:[0.01,0.05]}}},
   trangSuc:{chiSo:'hp',heSoO:{nek:1,ring:1,belt:1},cong:{chinh:800,phu:{atk:[0.01,0.05]}},thu:{chinh:800,phu:{def:[0.01,0.05]}}},
-  vuKhi:{chiSo:'atk',heSoNghe:{war:1,kni:1.1,mag:1,arc:1.1,ass:0.8},nhanh:{chinh:276,phu:{aspd:[0.01,0.05]}},cong:{chinh:192,phu:{atk:[0.01,0.05]}}}}};
+  vuKhi:{chiSo:'atk',heSoNghe:{war:1,kni:1.1,mag:1,arc:1.1,ass:0.8},nhanh:{chinh:276,phu:{aspd:[0.01,0.05]}},cong:{chinh:192,phu:{atk:[0.01,0.05]},gia:600,congThuc:[8,8,2]}}}};
 
 // Công trình dịch vụ bán theo bậc 0–5 (ứng với thế giới W0–W5). Công trình phải đạt cấp n mới bán bậc n (ban đầu cấp 0).
 // Mảng 6 phần tử = bậc 0 → 5.
@@ -1193,7 +1194,7 @@ const TTC4GIA=lv=>Math.round(1000*Math.pow(1.03,lv-1));
 const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',anKy:'mở và tăng cấp nghề 2',
  daThucTinh:'mở nghề 3',coThu:'nâng cấp nghề 3',coThuToanNang:'thay Cổ Thư của bất kỳ nghề nào',
  chiaTheoNhanhNghe3:['daThucTinh','coThu']}; // mỗi thứ có 15 loại theo 15 nhánh nghề 3 (xem SK3)
-// Cường hóa +1 → +20: tốn đá cường hóa (số đá như ENS cũ) + vàng. Thuế thị trấn vẫn giữ.
+// Cường hóa +1 → +20: tốn đá cường hóa (số đá như ENS cũ) + vàng. Thưởng săn quái (tên cũ: thuế) của thị trấn vẫn giữ.
 // tiLe: giảm đều 100% → 50%. vang (Claude đề xuất): 100 × 1,25^(n−1) × 3^bậc trang bị.
 // Thất bại: mất đá + vàng; đồ đang từ +10 trở lên tụt 1 cấp, dưới +10 giữ cấp. Đá Ánh Sáng: 1 viên/lần, +10% tỉ lệ (cộng thẳng, tối đa 100%).
 const CH={max:20,thatBai:{matDaVaVang:true,tutCapTu:10,tutCap:1},daAnhSang:{congTiLe:0.10,moiLan:1,roi:{thuong:0.002,tinhAnh:0.03,thuLinh:0.20,bienDiXanh:0.10,boss:[1,3]},shop:{gia:5000,toiDaMoiNgay:10}},tiLe:n=>1-(n-1)*0.5/19,vang:(n,bac)=>Math.round(100*Math.pow(1.25,n-1)*Math.pow(3,bac))};

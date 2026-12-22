@@ -1,6 +1,6 @@
 # Đợt 3: Rừng Sương (xong 22/12/2026)
 
-Mục tiêu: thợ săn tự ra Rừng Sương đánh quái, mang vàng, EXP và nguyên liệu về. Thị trấn thu thuế, bán dịch vụ có giá và nâng cấp được công trình.
+Mục tiêu: thợ săn tự ra Rừng Sương đánh quái, mang vàng, EXP và nguyên liệu về. Thị trấn nhận thưởng săn quái, bán dịch vụ có giá và nâng cấp được công trình.
 
 Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm lại, **[đề xuất]** Claude đề xuất, người dùng đã duyệt.
 
@@ -37,7 +37,7 @@ Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
 
 ## 2. Quái
 
-| | Máu | Công | Thủ | EXP | Vàng | Thuế thị trấn |
+| | Máu | Công | Thủ | EXP | Vàng | Thưởng săn quái (về thị trấn) |
 |---|---|---|---|---|---|---|
 | Sói Nhân, Trư Nhân (thường) | 1.400 [cũ] | 48 [cũ] | 50 [cũ] | 75 [cũ] | 30 [cũ] | 6 [cũ] |
 | Tinh anh [cũ] | ×10 | ×2,5 | ×1 | ×10 | ×10 | ×3 |
@@ -79,7 +79,7 @@ Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
 
 - Bỏ "Khai trương: miễn phí". Thợ săn trả bằng vàng riêng, đủ 100% về thị trấn [mới].
 - Thiếu tiền thì vẫn được phục vụ và ghi nợ thêm 10%, trừ dần vào vàng săn được [cũ]. Nhờ vậy không ai bị kẹt.
-- Thuế cộng dồn khi hạ quái, thu về mỗi 60 giây [cũ].
+- Thưởng săn quái (tên cũ: thuế) cộng dồn khi hạ quái, không trừ vàng thợ săn, về thị trấn mỗi 60 giây [cũ].
 - Quyên góp cho thợ săn để sang đợt sau.
 
 ## 6. Nâng công trình

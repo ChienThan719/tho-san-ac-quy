@@ -67,7 +67,7 @@ Mỗi nghề có 2 loại ở mỗi khu. Rừng Sương: **loại nhanh** có d�
 | Sát thủ, loại công | 154 | 461 | 1.382 | 4.147 | 12.442 | 37.325 |
 
 - Vũ khí theo nghề [cũ]: Chiến binh Kiếm, Cung thủ Cung, Pháp sư Trượng, Hiệp sĩ Khiên, Sát thủ Thương.
-- Loại nhanh hơn loại công 84 ATK ở bậc 0, trong khi hai dòng phụ gần ngang nhau, nên loại nhanh luôn tốt hơn. Đề xuất cho loại công rẻ hơn (600 vàng, 8/8/2 nguyên liệu) **chưa được chốt**, nên đang để cùng giá.
+- Loại nhanh hơn loại công 84 ATK ở bậc 0, trong khi hai dòng phụ gần ngang nhau, nên loại nhanh luôn tốt hơn. Vì vậy loại công rẻ hơn, làm đồ dùng tạm: 600 vàng, 8/8/2 nguyên liệu **[mới]**.
 - **Mũ và Đai chưa rèn được** [cũ]: chờ boss và Ngục Sâu, hai ô này để trống.
 
 ### Nguyên liệu và giá
@@ -77,7 +77,7 @@ Tổng số cái và giá giữ như game cũ [cũ]. Loại nào rèn từ quái
 | Món | Giá mua | Lông sói / Da trư nhân | Nanh sói / Ngà trư nhân | Mắt sói đêm / Khuyên mũi cổ |
 |---|---|---|---|---|
 | Vũ khí loại nhanh | 900 | 12 | 12 | 4 |
-| Vũ khí loại công | 900 | 12 | 12 | 4 |
+| Vũ khí loại công [mới] | 600 | 8 | 8 | 2 |
 | Áo giáp | 750 | 12 | 10 | 3 |
 | Quần | 750 | 10 | 10 | 3 |
 | Găng tay | 750 | 10 | 8 | 2 |

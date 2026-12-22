@@ -9,7 +9,7 @@ export const tenMon = it => (it.en ? `+${it.en} ` : '') + (it.o === 'wpn' ? VU_K
 const goc = it => Math.round(+(loaiCua(it).so * MOI_BAC ** it.b * (HE_SO_O[it.o] || 1) * (it.o === 'wpn' ? HE_SO_NGHE[it.n] : 1) * CHAT[it.q][1]).toFixed(6));
 export const chinh = (it, en = it.en) => Math.round(+(goc(it) * nhanChinh(en)).toFixed(6));
 export const phu = (it, en = it.en) => +(it.p * nhanPhu(en)).toFixed(2);
-export const giaTB = it => Math.round(+(GIA_TB[it.o] * CHAT[it.q][1] * (1 + GIA_CH * it.en)).toFixed(6));   // giá bậc 1 trở lên chưa chốt
+export const giaTB = it => Math.round(+((loaiCua(it).gia || GIA_TB[it.o]) * CHAT[it.q][1] * (1 + GIA_CH * it.en)).toFixed(6));   // giá bậc 1 trở lên chưa chốt
 // Tổng cộng từ đồ đang mặc: c = cộng thẳng, p = % trên tổng
 export function tongTB(h) {
   const T = { c: { atk: 0, def: 0, hp: 0 }, p: { atk: 0, def: 0, aspd: 0 } };
@@ -17,7 +17,7 @@ export function tongTB(h) {
 }
 
 // --- rèn ---
-export const canRen = (o, l) => NL_LOAI[LOAI[nhomCua(o)][l].nl].map((k, i) => [k + '.0', CONG_THUC[o][i]]);
+export const canRen = (o, l) => NL_LOAI[LOAI[nhomCua(o)][l].nl].map((k, i) => [k + '.0', (LOAI[nhomCua(o)][l].ct || CONG_THUC[o])[i]]);
 export const renDuoc = (S, o, l) => Math.min(...canRen(o, l).map(([k, n]) => Math.floor((S.kho[k] || 0) / n)));
 const bot = (S, k, n) => { if (!(S.kho[k] -= n)) delete S.kho[k]; };
 export function ren(S, o, l, n, sl = 1, R = Math.random) {

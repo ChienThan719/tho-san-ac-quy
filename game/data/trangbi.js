@@ -4,9 +4,9 @@ export const O_TB = { wpn: 'Vũ khí', arm: 'Áo giáp', pant: 'Quần', glv: 'G
 export const NHOM_TB = { wpn: ['Vũ khí', ['wpn']], giap: ['Giáp', ['arm', 'pant', 'glv']], suc: ['Trang sức', ['nek', 'ring']] };
 export const nhomCua = o => Object.keys(NHOM_TB).find(k => NHOM_TB[k][1].includes(o));
 export const TEN_CS = { atk: 'ATK', def: 'DEF', hp: 'HP', aspd: 'tốc đánh' };
-// Loại đồ Rừng Sương theo nhóm. cs: chỉ số chính, so: giá trị bậc 0 món Thường (mỗi bậc ×3), phu: dòng phụ cố định, nl: loài cho nguyên liệu (0 sói, 1 heo)
+// Loại đồ Rừng Sương theo nhóm. cs: chỉ số chính, so: giá trị bậc 0 món Thường (mỗi bậc ×3), phu: dòng phụ cố định, nl: loài cho nguyên liệu (0 sói, 1 heo), gia và ct: giá và công thức riêng nếu khác GIA_TB, CONG_THUC
 export const LOAI = {
-  wpn: { nhanh: { ten: 'Tốc đánh', cs: 'atk', so: 276, phu: 'aspd', nl: 0 }, cong: { ten: 'Công', cs: 'atk', so: 192, phu: 'atk', nl: 1 } },
+  wpn: { nhanh: { ten: 'Tốc đánh', cs: 'atk', so: 276, phu: 'aspd', nl: 0 }, cong: { ten: 'Công', cs: 'atk', so: 192, phu: 'atk', nl: 1, gia: 600, ct: [8, 8, 2] } },
   giap: { cong: { ten: 'Công', cs: 'def', so: 87, phu: 'atk', nl: 0 }, thu: { ten: 'Thủ', cs: 'def', so: 105, phu: 'def', nl: 1 } },
   suc: { cong: { ten: 'Công', cs: 'hp', so: 800, phu: 'atk', nl: 0 }, thu: { ten: 'Thủ', cs: 'hp', so: 800, phu: 'def', nl: 1 } },
 };

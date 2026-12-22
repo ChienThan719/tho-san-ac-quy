@@ -18,6 +18,7 @@ test('trang bị: số liệu khớp solieu-moi.js và solieu-cu.js', () => {
   const { TBLOAI: M, CH } = doc('solieu-moi.js', ['TBLOAI', 'CH']), { QL, ENS } = doc('solieu-cu.js', ['QL', 'ENS']), r = M.rung;
   assert.equal(D.MOI_BAC, M.moiBac); assert.deepEqual(D.HE_SO_NGHE, { ...r.vuKhi.heSoNghe }); assert.deepEqual([D.HE_SO_O.pant, D.HE_SO_O.glv], [r.giap.heSoO.pant, r.giap.heSoO.glv]);
   for (const [n, k] of [['wpn', 'vuKhi'], ['giap', 'giap'], ['suc', 'trangSuc']]) for (const l in D.LOAI[n]) { const a = D.LOAI[n][l], b = r[k][l]; assert.deepEqual([a.cs, a.so, a.phu, D.PHU.map(v => v / 100)], [r[k].chiSo, b.chinh, Object.keys(b.phu)[0], [...Object.values(b.phu)[0]]], n + l); }
+  const vc = r.vuKhi.cong; assert.equal(B.giaTB(mon('wpn', 'cong')), vc.gia); assert.deepEqual(B.canRen('wpn', 'cong').map(c => c[1]), [...vc.congThuc]); assert.equal(B.giaTB(mon('wpn', 'nhanh')), 900);
   assert.equal(D.CH.max, CH.max); assert.deepEqual(D.DA_CH, [...ENS]); for (const n of [1, 7, 20]) assert.ok(Math.abs(D.tiLeCH(n) - CH.tiLe(n)) < 1e-9); assert.equal(D.CHAT.reduce((a, c) => a + c[3], 0), 100); assert.equal(D.CHAT.length, QL.length);
   assert.deepEqual(Object.keys(D.ROI_DA).sort(), Object.keys(HANG).sort());
   assert.deepEqual([0, 1, 4].map(b => B.chinh(mon('arm', 'thu', { b }))), [105, 315, 8505]); assert.deepEqual([B.chinh(mon('pant', 'cong')), B.chinh(mon('glv', 'thu')), B.chinh(mon('ring', 'cong')), B.chinh(mon('wpn', 'nhanh', { n: 'ass' })), B.chinh(mon('wpn', 'cong', { n: 'kni' }))], [65, 79, 800, 221, 211]);

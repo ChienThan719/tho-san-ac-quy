@@ -25,7 +25,7 @@ function hang(S, id) {
 function bangTTC(S) {
     const mo = Object.entries(CONG_TRINH).filter(([, v]) => v.moO)
     .map(([id, v]) => dong(v.ten, daMo(S, id) ? 'Đã mở' : `${icon('khoa')} cấp ${v.moO}`, daMo(S, id) ? '' : 'khoa')).join('');
-  return `<h3>Thuế săn quái</h3>${dong('Đang cộng dồn', vang('<span data-song="thue"></span>'))}${dong('Thu sau', '<span data-song="thuet"></span>')}<h3>Mở khóa công trình</h3>${mo}`;
+  return `<h3>Thưởng săn quái</h3>${dong('Đang cộng dồn', vang('<span data-song="thue"></span>'))}${dong('Nhận sau', '<span data-song="thuet"></span>')}<h3>Mở khóa công trình</h3>${mo}`;
 }
 
 function khoiNang(S, id) {

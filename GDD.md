@@ -15,7 +15,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Ngôn ngữ:** tiếng Việt. Số viết theo kiểu Việt Nam: "1,5" và "1.000".
 - **Vòng chơi chính:**
   1. Thợ săn săn quái và nhận vàng, kinh nghiệm, nguyên liệu.
-  2. Thợ săn tiêu vàng ở công trình (ăn, nghỉ, mua đồ). Thị trấn thu thuế.
+  2. Thợ săn tiêu vàng ở công trình (ăn, nghỉ, mua đồ). Thị trấn nhận thưởng săn quái.
   3. Người chơi nâng công trình, rèn đồ, mở khu mới.
   4. Thợ săn mạnh hơn, săn được quái khó hơn, rồi lên bậc thế giới.
 
@@ -331,7 +331,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | 🪨 Bia đá dũng cảm | c3 | Sát thương chí mạng +% | 5,15% | +0,15% | 300 | 50% |
 
   - **Giá nâng mỗi lv:** trả bằng vàng, giá lv n = 1.000 × 1,03^(n − 1) (Claude đề xuất). Ví dụ: lv1 1.000; lv50 ≈ 4.256; lv100 ≈ 18.659; lv150 ≈ 81.799; lv200 ≈ 358.598; lv300 ≈ 6,9 triệu. Tổng để nâng 1 chỉ số lên lv200 ≈ 12,3 triệu; lên lv300 ≈ 237 triệu.
-- **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. **Mọi khoản vàng thợ săn tiêu** (dịch vụ ở công trình, mua đồ, mua thuốc, cường hóa, rèn đồ…) **đều chảy về vàng thị trấn, đủ 100%.** Ngoài ra thị trấn vẫn thu thuế như cũ. Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
+- **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. **Mọi khoản vàng thợ săn tiêu** (dịch vụ ở công trình, mua đồ, mua thuốc, cường hóa, rèn đồ…) **đều chảy về vàng thị trấn, đủ 100%.** Ngoài ra thị trấn nhận **thưởng săn quái** khi quái bị hạ (tên cũ: thuế; không trừ vàng thợ săn). Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
 - **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
 - **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.
 - ◻ **Tái thiết tường** (`WRN`, `WRZ`…): 6 đoạn, mỗi đoạn chặn 5% quái công thành.
@@ -346,7 +346,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - **Trang bị chia theo loại (chốt 22/12/2026):** bảng đủ ở `mota/dot-5.md` mục 2, số ở `solieu-moi.js` (`TBLOAI`). Mỗi bậc ×3, bậc 0 → 5. Đồ Rừng Sương màu xanh lá, 1 dòng phụ cố định +1–5% ở mọi bậc. Vẫn quay chất lượng.
     - **Giáp** có 6 loại, Rừng Sương có 2: loại công (DEF 87, dòng ATK), loại thủ (DEF 105, dòng DEF). Mũ bằng áo giáp; quần và găng tay bằng 75%.
     - **Trang sức** chia công/thủ như giáp, HP 800.
-    - **Vũ khí** mỗi nghề 2 loại ở mỗi khu. Rừng Sương: ATK 276 dòng tốc đánh, ATK 192 dòng ATK. Hệ số nghề: Chiến binh 1, Hiệp sĩ 1,1, Pháp sư 1, Cung thủ 1,1, Sát thủ 0,8.
+    - **Vũ khí** mỗi nghề 2 loại ở mỗi khu. Rừng Sương: ATK 276 dòng tốc đánh, ATK 192 dòng ATK, rẻ hơn (600 vàng, nguyên liệu 8/8/2). Hệ số nghề: Chiến binh 1, Hiệp sĩ 1,1, Pháp sư 1, Cung thủ 1,1, Sát thủ 0,8.
     - Khi rèn: dòng cố định hiện đầy đủ, dòng ngẫu nhiên hiện "????????????" đủ số dòng.
   - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1** (trừ đồ Rừng Sương). Giá trị roll theo bậc (hệ số 0,5 + 0,1 × bậc, tối đa ×1, giống cách tính dòng phụ của game cũ):
 
@@ -460,7 +460,7 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 
 1. ✅ **Khung (xong 21/12/2026):** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
 2. ✅ **Thợ săn đi lại (xong 22/12/2026):** triệu hồi, nhu cầu và 4 công trình dịch vụ, thẻ thợ săn. Chi tiết ở `mota/dot-2.md`. Tạm thời dịch vụ miễn phí và thợ săn đấu bù nhìn ở Khu tập luyện; Đợt 3 đã bỏ cả hai.
-3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
+3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thưởng săn quái, nâng công trình.
 4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
 6. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.
