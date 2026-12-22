@@ -398,16 +398,15 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     | +18 | 55,3% | 4.441 |
     | +19 | 52,6% | 5.551 |
     | +20 | 50% | 6.939 |
-- **Cường hóa Thần:** 5 cấp, tốn Đá Thần (`THN`, `THG`…).
-- **Nâng sao** (`UPC`, `UPR`): Đá Nâng Cấp, Đá Bóng Tối.
+- **Tăng bậc, cường hóa Thần, phát triển trang bị, tiềm ẩn** (đã làm, chốt 22/12/2026): số ở `mota/nang-trang-bi.md` và `NANG_DO` trong `solieu-moi.js`. "Nâng sao" của game cũ chính là tăng bậc.
 - **Vật phẩm nâng cấp mới:**
-  - **Tinh thể cường hóa:** dùng cùng Đá Thần để Cường hóa Thần.
+  - **Tinh thể cường hóa:** mỗi lần cường hóa Thần tốn 5; thêm 5 Đá Thần đúng bậc thì tỉ lệ +5%.
   - **Ấn Ký:** dùng để mở và tăng cấp nghề 2.
   - **Đá Thức Tỉnh:** dùng để mở nghề 3.
   - **Cổ Thư:** dùng để nâng cấp nghề 3.
   - Đá Thức Tỉnh và Cổ Thư **chia theo 15 nhánh nghề 3** (15 loại mỗi thứ, ví dụ Đá Thức Tỉnh Chiến Tướng, Cổ Thư Long Kỵ); loại của nhánh nào chỉ dùng cho nhánh đó.
   - **Cổ Thư Toàn Năng:** dùng thay Cổ Thư của bất kỳ nghề nào.
-- **Tiềm ẩn và Nghi thức** (`RITE`): Nước Mắt Hư Không, Đá Hy Vọng, thuộc tính bộ (`SETS`).
+- **Tiềm ẩn:** đã làm (xem trên). Thuộc tính bộ (`SETS`): chưa làm.
 - **Vũ khí bậc 6:** cần 4 Lõi Boss. Có 20 dòng độc nhất, kèm Sổ tay vũ khí.
 - **Kho:** lọc, sắp xếp, khóa đồ, chọn nhiều để phân rã, đánh dấu đồ mới.
 - **Thanh toán:** Lò rèn trả bằng vàng của thợ săn đang mặc đồ.

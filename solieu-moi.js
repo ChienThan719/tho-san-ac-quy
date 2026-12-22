@@ -1259,3 +1259,8 @@ const TG_SAU={toiDa:50,bacToiDa:5,saoToiDa:5,loiMoiLan:1};
 
 // Nấu món ở Quán ăn, Quán rượu, Nhà trọ, Điện thờ (người dùng chốt 22/12/2026, mô tả ở mota/nau-mon.md). Mỗi mẻ: nl nguyên liệu thường cùng bậc → phan phần, xong ngay, không giới hạn số phần; tự nấu khi còn dưới tuDuoi phần, chừa lại chuaLai nguyên liệu. Bậc 0 bán vô hạn.
 const BEP_SO={nl:20,phan:10,tuDuoi:20,chuaLai:50};
+
+// Nâng trang bị (người dùng chốt 22/12/2026, mô tả ở mota/nang-trang-bi.md). bac: số Đá Nâng Cấp và tỉ lệ từ bậc 0 → 5; than: Thần I → V, mỗi lần tinhThe Tinh thể cường hóa, thêm 5 Đá Thần đúng bậc thì tỉ lệ +5%;
+// phatTrien: đồ bậc 5, luôn thành công, mỗi lần chỉ số chính đang có ×1,3 (nguyên liệu và số lượng tạm thời); tiemAn: moc là số món mặc cùng dòng cho mức 1, 2, 3, tinh: Tinh chất hư không để tỉ lệ thành 100%.
+const NANG_DO={bac:{da:[1,2,4,6,10],tiLe:[0.9,0.7,0.5,0.35,0.2],them:0.05},than:{tuEn:20,tinhThe:5,tiLe:[0.5,0.4,0.3,0.2,0.1],daThan:5,them:0.05,so:{wpn:[0.08,0.1,0.12,0.14,0.16],giap:[0.012,0.015,0.018,0.021,0.024],suc:[0.08,0.1,0.12,0.14,0.16]}},
+ phatTrien:{tuBac:5,max:4,nl:'tinh.0',sl:10,he:1.3},tiemAn:{tuBac:5,da:2,tiLe:0.3,tinh:1,moc:[2,4,6]}};

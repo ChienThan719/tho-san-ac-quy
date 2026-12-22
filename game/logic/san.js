@@ -1,7 +1,7 @@
 // Ba khu săn: quái, đánh nhau, phần thưởng. Quái nằm trong S.r nên không vào bản lưu.
 import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
-import { ROI_DA, HIEU_LUC } from '../data/trangbi.js';
+import { ROI_DA, HIEU_LUC, tenVP } from '../data/trangbi.js';
 import { heTG, THUC_TINH } from '../data/thegioi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
@@ -9,6 +9,7 @@ import { chiSo, canEXP, veLinhHon, noi } from './thosan.js';
 import { thangBoss } from './boss.js';
 import { BOSS } from '../data/boss.js';
 import { bacTG } from '../data/thegioi.js';
+import { ROI_NANG, HIEU_TA } from '../data/nangdo.js';
 
 const BAI = { rx: 620, ry: 320 };   // bãi săn hình bầu dục quanh KHU[khu].bai
 export const trongBai = (p, khu) => Math.hypot((p.x - KHU[khu].bai.x) / BAI.rx, (p.y - KHU[khu].bai.y) / BAI.ry) <= 1.001;
@@ -38,7 +39,8 @@ export function sinhQuai(S, R = Math.random, ep, khu = ep ? khuCuaQuai(ep.loai) 
 // Quái đánh trúng: né, giảm sát thương, rồi lá chắn đỡ trước HP.
 export function trungDon(S, m, h, R) {
   const c = chiSo(h), t = TINH_CACH[h.tc][2], r = h.r; if (R() * 100 < c.eva) return bay(S, m.khu, r, 50, 'Né', '#bfe3ff');
-  let d = satThuong(m.atk, c.def) * (1 + (t.taken || 0)); if (c.db.giamST && R() < c.db.giamST) d *= 1 - HIEU_LUC.giamST;
+  if (!(r.mien > 0) && c.db.hySinh && R() < c.db.hySinh) r.mien = HIEU_TA.mien; if (r.mien > 0) return bay(S, m.khu, r, 50, 'Miễn nhiễm', '#ffe9a8');
+  let d = satThuong(m.atk, c.def) * (1 + (t.taken || 0)) * (1 - (c.db.giamThan || 0)) * (1 - (c.db.danhDu || 0)); if (c.db.giamST && R() < c.db.giamST) d *= 1 - HIEU_LUC.giamST;
   if (r.khien) { const do_ = Math.min(r.khien.hp, d); d -= do_; if ((r.khien.hp -= do_) <= 0) r.khien = null; }
   h.hp -= d; h.mood = Math.max(0, h.mood - (1 + (t.moodD || 0)));
   bay(S, m.khu, r, 50, d ? '-' + Math.round(d) : 'Đỡ', d ? '#ff9a8c' : '#8fd0ff'); if (h.hp <= 0) veLinhHon(S, h, R, tenQuai(m));
@@ -58,7 +60,8 @@ function buocQuai(S, m, dt, R, ds) {
 // Một cú trúng quái: chí mạng, dòng phụ trang bị, hút máu. Trả về sát thương gây ra.
 function trung(S, h, m, c, R) {
   const E = c.db, cm = E.luonCrit || R() * 100 < c.crit, x3 = E.x3 && R() < E.x3;
-  const d = satThuong(c.atk, m.def) * (cm ? 1 + c.cdmg / 100 : 1) * (1 + (E.stThem || 0)) * (1 + (m.boss || m.de ? 0 : c.nhom[DS_KHU.indexOf(m.khu)])) * (x3 ? 3 : 1) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1);
+  const d = satThuong(c.atk, m.def) * (cm ? 1 + c.cdmg / 100 : 1) * (1 + (E.stThem || 0)) * (1 + (m.boss || m.de ? 0 : c.nhom[DS_KHU.indexOf(m.khu)])) * (x3 ? 3 : 1) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1);
+  if (cm && E.tamLinh && !(h.r.tamLinh > 0) && R() < E.tamLinh) { h.r.tamLinh = HIEU_TA.tamLinh.cho; h.hp = Math.min(c.hp, h.hp + c.hp * HIEU_TA.tamLinh.hp); bay(S, m.khu, h.r, 66, 'Tâm Linh', '#8df0b0'); }
   if (E.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * E.hutMau);
   m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id;
   bay(S, m.khu, m, 52 * HANG[m.hang].to, (x3 ? '×3 ' : '') + Math.round(d), x3 ? '#ff9f43' : cm ? '#ffd45a' : '#ffffff', cm || x3); return d;
@@ -111,6 +114,7 @@ export function roiDo(S, m, h, R) {
   const [pc, ps, tu, den] = ROI_DA[m.hang], khu = khuCuaQuai(m.loai);
   if (R() < pc) { const n = tu + Math.floor(R() * (den - tu + 1)); h.tui['cuong.0'] = (h.tui['cuong.0'] || 0) + n; bay(S, khu, m, 40, `+${n} đá cường hóa`, '#7fd4ff'); }
   if (R() < ps) { S.kho['sang.0'] = (S.kho['sang.0'] || 0) + 1; S.nhip.nl['sang.0'] = (S.nhip.nl['sang.0'] || 0) + 1; luc(S).tin.push(`${h.ten} nhặt được Đá Ánh Sáng`); }
+  for (const [id, p] of ROI_NANG[m.hang]) if (R() < p) { S.kho[id] = (S.kho[id] || 0) + 1; S.nhip.nl[id] = (S.nhip.nl[id] || 0) + 1; if (id.startsWith('dathan')) luc(S).tin.push(`${h.ten} nhặt được ${tenVP(id)}`); else bay(S, khu, m, 58, '+1 ' + tenVP(id), '#d9b8ff'); }   // vật phẩm nâng đồ vào thẳng Kho
 }
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {

@@ -13,7 +13,7 @@ import { TG_MAX } from '../data/thegioi.js';
 // thue: thuế đang cộng dồn, thueT: giây tới lần thu; dem, demTL: số quái đã hạ từng loại từ lần xét Tinh anh, Thủ lĩnh trước
 const TIEN = { thue: 0, thueT: THU_THUE, dem: [0, 0], haQuai: 0 };
 const demMoi = d => QUAI.map((_, i) => Math.floor(soDuong(d?.[i], 0))), monCu = it => it && typeof it === 'object' ? { ...it, k: 'rung', p: [it.p] } : it;
-export const PHIEN_BAN = 12;
+export const PHIEN_BAN = 13;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -28,6 +28,7 @@ export const CHUYEN_DOI = {
   9: S => ({ ...S, huCho: 0, huHa: 0 }),   // boss Hư Không
   10: S => ({ ...S, loi: S.kho?.['loitg.0'] > 0 && S.tg >= 5 ? S.tg : 0 }),   // mỗi thế giới một Lõi riêng, không còn nằm trong kho
   11: S => ({ ...S, bep: bepMoi() }),   // nấu món
+  12: S => S,   // món có thêm th, pt, ta (logic/nangdo.js), món cũ chưa có thì thôi
 };
 
 export const banMoi = () => ({

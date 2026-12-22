@@ -7,7 +7,7 @@ import { BEP, NAU } from '../data/bep.js';
 import { bacBep, xetNau } from '../logic/bep.js';
 import { icon, hinhNL, hinhMA } from './icon.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
-import { VAT_PHAM } from '../data/trangbi.js';
+import { VAT_PHAM, tenVP } from '../data/trangbi.js';
 import { bangLoRen, bangShop } from './bangtrangbi.js';
 import { giaNL } from '../logic/kinhte.js';
 import { xetTG } from '../logic/thegioi.js';
@@ -59,7 +59,7 @@ function bangCho(S) {
 export function bangVangMat(S, kq) {
   const g = Math.floor(kq.giay / 3600), p = Math.floor(kq.giay % 3600 / 60), nl = Object.entries(kq.nl);
   return { ten: 'Chào mừng trở lại', html: `<p>Bạn vắng ${g ? g + ' giờ ' : ''}${p} phút. Thợ săn vẫn làm việc.${kq.giay > 8 * 3600 ? ' Chỉ tính tối đa 8 giờ.' : ''}</p>${dong('Vàng thị trấn', '+' + vang(kq.vang))}${dong('Quái đã hạ', so(kq.ha))}
-    ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${(NGUYEN_LIEU[id.split('.')[0]] || VAT_PHAM[id.split('.')[0]]).ten} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
+    ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
     <button class="nut chinh" data-act="dong">Tiếp tục</button>` };
 }
 function bangChiSo(S, id) {

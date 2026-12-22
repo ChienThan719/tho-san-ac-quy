@@ -85,6 +85,11 @@ export const nhanChinh = en => 1 + .1 * en;   // số chính: +10% số gốc m�
 export const nhanPhu = en => 1 + .125 * Math.floor(en / 5);   // dòng phụ: tăng đều ở +5, +10, +15, +20, tối đa ×1,5
 export const GIA_CH = .15;                                             // giá bán lại +15% mỗi cấp
 // Vật phẩm nằm chung kho với nguyên liệu, ghi là 'cuong.0', 'sang.0'
-export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Rơi ra khi hạ Quỷ Vương Nham Thạch ở Núi Lửa.' } };
+export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Cũng dùng để phát triển đồ bậc 5 và nâng Tòa thị chính. Rơi khi hạ boss.' },
+  nangcap: { ten: 'Đá Nâng Cấp', gia: 0, ta: 'Tăng bậc trang bị. Rơi từ Tinh anh, Thủ lĩnh và boss.' }, bong: { ten: 'Đá Bóng Tối', gia: 0, ta: 'Dùng 1 viên khi tăng bậc: tỉ lệ +5%. Rơi từ Thủ lĩnh và boss.' },
+  tthe: { ten: 'Tinh thể cường hóa', gia: 0, ta: 'Dùng để cường hóa Thần. Rơi từ Tinh anh, Thủ lĩnh và boss.' }, dathan: { ten: 'Đá Thần', so: 5, gia: 0, ta: 'Dùng 5 viên khi cường hóa Thần cùng bậc: tỉ lệ +5%. Rơi từ quái thường.' },
+  hyvong: { ten: 'Đá Hy Vọng', gia: 0, ta: 'Tẩy tiềm ẩn cho đồ bậc 5. Rơi từ boss Hư Không.' }, hukhong: { ten: 'Tinh chất hư không', gia: 0, ta: 'Dùng 1 viên khi tẩy tiềm ẩn: chắc chắn thành công. Rơi từ boss Hư Không.' } };
+// Tên của 'dathan.2' là "Đá Thần III"
+export const tenVP = id => { const [k, b] = id.split('.'), v = VAT_PHAM[k]; return v.ten + (v.so ? ' ' + ['I', 'II', 'III', 'IV', 'V'][b] : ''); };
 export const ROI_DA = { thuong: [.01, .002, 1, 1], do: [.01, .002, 1, 1], xanh: [.01, .1, 1, 1], tinhanh: [.25, .03, 1, 2], thulinh: [1, .2, 3, 5] };   // [tỉ lệ đá cường hóa, tỉ lệ đá ánh sáng, số đá cường hóa ít nhất, nhiều nhất]
 export const SHOP_SANG = { gia: 5000, moiNgay: 10 }, MUA_TG = 1.5;     // giây đứng mua ở Shop
