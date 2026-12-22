@@ -18,8 +18,19 @@ Dòng chung: CRIT DMG +25–40%; tổng ATK +11–23%; (Duy nhất) bỏ qua 30�
 
 Dòng (Duy nhất) không tăng theo cường hóa và không cộng dồn, áp dụng cả vũ khí Núi Lửa.
 
-## 2. Còn chờ
+## 2. Vũ khí đặc biệt (Nguyệt Thực)
 
-- Dòng của Chiến binh: gấp 3 hay gấp 5 (tính trên giấy, gấp 3 thì Chiến binh yếu nhất khi đánh boss).
-- Vũ khí đặc biệt (Nguyệt Thực), giáp, trang sức: người dùng viết tiếp.
+Số người dùng đưa 22/12/2026. Mỗi cây có 5 dòng giống nhau ở mọi nghề, không có dòng riêng của cây bậc 6 thường.
+
+| | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
+|---|---|---|---|---|---|
+| ATK | 239.760 | 287.712 | 215.784 | 263.736 | 263.736 |
+
+Dòng: CRIT DMG +50–80%; tổng ATK +15–28%; (Duy nhất) bỏ qua 35–55% DEF của quái; (Duy nhất) +25–40% sát thương lên quái, trừ boss; (Duy nhất) khi tấn công có 15–25% vào trạng thái riêng của nghề.
+
+Hiệu ứng của trạng thái gắn với nghề 2 và nghề 3 nên chờ Đợt 7 và Đợt 8. Tên và hiệu ứng chưa chốt.
+
+## 3. Còn chờ
+
+- Giáp, trang sức: người dùng viết tiếp.
 - Nguyên liệu, giá, đổi nguyên liệu Cự Thú, và đồ bậc 6 có dùng được Thần, phát triển, tiềm ẩn không.
