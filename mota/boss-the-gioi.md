@@ -21,4 +21,3 @@ Cây cổ thụ mục rỗng, bên trong cháy âm ỉ, đối nghịch với C�
 ## Còn chờ
 
 - **Sức công đang để tạm 9 triệu** (× hệ số), bằng boss tuần. Người dùng dặn: đo và chốt chỉ số sau khi có nghề 2, 3, 4. Khi đó chạy `node tools/do-boss.mjs ngau cong` (đội 10 người đồ bậc 6, in ra số người còn sống theo từng phút và % máu gây được). Số đo thử 22/12/2026 ở thế giới 10, đội 10 người: đồ bậc 6 dòng ngẫu nhiên gây khoảng 1% máu mỗi lượt, đủ dòng công khoảng 6%, chưa ai gục.
-- Hình boss và icon Nhựa Diệt Thế đang là hình tạm (`tools/art/ve-dietthe.mjs`), chờ ảnh Gemini.

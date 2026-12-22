@@ -125,12 +125,13 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
   }
   // rễ nhọn trồi lên ở chỗ vòng đỏ vừa nổ; k: 0 lúc mới trồi, 1 lúc tan
   function reTroi(v, k) { const cao = 74 * Math.min(1, k * 5); g.save(); g.lineJoin = 'round'; for (const [dx, dy, to, ng] of [[-62, 6, .7, -.25], [-24, -20, .85, -.1], [4, 16, 1.1, .05], [38, -12, .9, .15], [70, 10, .65, .3]]) { const x = v.x + dx, y = v.y + dy, h = cao * to; g.beginPath(); g.moveTo(x - 11 * to, y); g.quadraticCurveTo(x - 5 * to, y - h * .5, x + h * ng, y - h); g.quadraticCurveTo(x + 7 * to, y - h * .45, x + 11 * to, y); g.closePath(); g.fillStyle = '#2b1815'; g.fill(); g.strokeStyle = '#120908'; g.lineWidth = 3; g.stroke(); g.strokeStyle = '#ff6a2a'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + h * ng * .7, y - h * .75); g.stroke(); } g.restore(); g.beginPath(); }
-  // --- Cổ Thụ Diệt Thế --- boss-dt.webp, 2 ô 600 × 600 (đứng, quật rễ), gốc ở (300, 560)
+  // --- Cổ Thụ Diệt Thế --- boss-dt.webp, 2 ô 600 × 600 (đứng, quật rễ)
   function veCay(m, T, tinh) {
-    const a = anhBC.dt?.[1]; if (!a?.naturalWidth) return; const cot = m.danh > 0 ? 1 : 0, k = .72, tho = tinh ? 0 : .006 * Math.sin(T * 1.6), ve = () => g.drawImage(a, cot * 600, 0, 600, 600, -300 * k, -560 * k, 600 * k, 600 * k);
+    const a = anhBC.dt?.[1]; if (!a?.naturalWidth) return; const cot = m.danh > 0 ? 1 : 0, k = .72, tho = tinh ? 0 : .006 * Math.sin(T * 1.6), ve = () => g.drawImage(a, cot * 600, 0, 600, 600, -[300, 288][cot] * k, -545 * k, 600 * k, 600 * k);
     g.fillStyle = '#0009'; g.beginPath(); g.ellipse(m.x, m.y - 8, 120, 34, 0, 0, 7); g.fill(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = tinh ? .4 : .4 + .08 * Math.sin(T * 2.3); g.drawImage(quang.d, m.x - 260, m.y - 130, 520, 230); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     g.save(); g.translate(m.x, m.y); g.transform(1, 0, tho, 1, 0, 0); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .16; ve(); } g.restore();
   }
+  const sau = o => o.k === 'dt' ? o.y - 75 : o.y;   // rễ cây xòe rộng nên người đứng cạnh gốc vẽ đè lên rễ
   function veCuThu(S, m, T, tinh) {
     if (!anhBC.bi?.[1].naturalWidth) return; const cot = m.danh > 0 ? 1 : 0, k = .62, tho = tinh ? 1 : 1 + .012 * Math.sin(T * 2), h = hinhThu(trangThaiTuan(S.bc.tuan).mauSac), ve = () => g.drawImage(h, cot * 600, 0, 600, 600, -[310, 298][cot] * k, -528 * k, 600 * k, 600 * k);
     g.fillStyle = '#0008'; g.beginPath(); g.ellipse(m.x, m.y - 6, 140, 34, 0, 0, 7); g.fill(); g.save(); g.translate(m.x, m.y); g.scale(m.mat, tho); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .2; ve(); } g.restore();
@@ -232,7 +233,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     for (const c of thay) {
       datGoc(c); if (c === 'tran') { veTran(); continue; }
       for (const b of taiKhu(S, c).bay) if (b.vong && b.t < .5) { const k = tinh ? 1 : .4 + 1.2 * b.t; g.globalAlpha = 1 - b.t * 2; g.strokeStyle = b.mau; g.lineWidth = 5; g.beginPath(); g.ellipse(b.x, b.y, b.vong * k, b.vong * .6 * k, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // vòng đánh lan của vũ khí bậc 6
-      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => a.y - b.y)) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.k === 'dt') veCay(o, T, tinh); else if (o.bc) veCuThu(S, o, T, tinh); else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
+      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => sau(a) - sau(b))) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.k === 'dt') veCay(o, T, tinh); else if (o.bc) veCuThu(S, o, T, tinh); else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
     }
     datGoc('tran'); dem(S, T, tinh); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }
