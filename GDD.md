@@ -222,7 +222,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 ## 3. Bản đồ và khu săn ⭐
 
-- **Bản đồ:** 4 mảnh hình thoi cùng cỡ ghép thành một bản đồ hình thoi liền, kéo và thu phóng tự do (người dùng chốt 22/12/2026). Chỉ trang trí ở viền ngoài. Góc trên Núi Lửa là chỗ đánh boss.
+- **Bản đồ:** 4 mảnh hình thoi cùng cỡ ghép thành một bản đồ hình thoi liền, kéo và thu phóng tự do (người dùng chốt 22/12/2026). Chỉ trang trí ở viền ngoài. Góc trên Núi Lửa là chỗ đánh boss. Thị trấn có hào nước bao quanh, cầu gỗ ở các lối ra; giữa các khu săn là vách đá, chừa lối ở giữa mỗi mép và ở ngã ba.
   - Thị trấn ở trên.
   - Rừng Sương ở trái, cấp 1–33.
   - Đầm Lầy ở dưới, cấp 34–66.
