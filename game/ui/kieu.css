@@ -71,7 +71,8 @@ textarea::placeholder { color: #948571 }
 .nut:disabled { opacity: .5; cursor: default }
 .chon.rong { width: 100%; margin-bottom: 12px } .chon.rong button { flex: 1 }
 .tsluoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 }
-.tsthe { position: relative; padding: 8px 9px 7px; background: linear-gradient(color-mix(in srgb, var(--bac) 30%, #16120f), #1b1714 62%); border: 1px solid color-mix(in srgb, var(--bac) 60%, #6d5d43); border-radius: 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .95em }
+.tso { display: flex; flex-direction: column; min-width: 0 } .haio { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px } .haio button { height: 40px; display: grid; place-content: center; background: #211d1a; border: 1px solid color-mix(in srgb, var(--bac) 45%, #4b4034); border-radius: 4px } .haio button:active { background: var(--go2) } .haio button:disabled { opacity: .35 } .haio svg { display: block; width: 24px; fill: var(--vang) }
+.tsthe { position: relative; flex: 1; width: 100%; padding: 8px 9px 7px; background: linear-gradient(color-mix(in srgb, var(--bac) 30%, #16120f), #1b1714 62%); border: 1px solid color-mix(in srgb, var(--bac) 60%, #6d5d43); border-radius: 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .95em }
 .tsthe .cap { position: absolute; left: 8px; top: 6px; font-weight: 700 } .tsthe .o-khoa { position: absolute; right: 8px; top: 8px; width: 18px } .o-khoa svg { display: block; fill: var(--vang) }
 .banthan { width: 76px; height: 76px; background-size: 219% auto; background-position: 54% 3.5% } .tsthe small { font-size: 12px } .bac, #noidung .bacto { color: var(--bac); font-weight: 800 }
 .tsthe .tt { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center }

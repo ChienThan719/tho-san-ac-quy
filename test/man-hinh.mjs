@@ -35,10 +35,15 @@ async function may(ten, viewport) {
   await bam('ve'); await bam('ct:food'); await tran('Quán ăn');
   // thợ săn: chưa có ai, triệu hồi 10 người, 4 người vào thị trấn
   await bam('tab:thosan'); assert.match(await p.textContent('#noidung'), /Chưa có thợ săn/); await bam('ct:hall');
-  await bam('trieuhoi:10'); assert.equal(await p.textContent('#da'), '160'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 10); await tran('Triệu hồi');
-  await p.evaluate(() => TSAQ.tua(8)); await bam('tab:thosan'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 4); await chup('5-tho-san'); await tran('Thợ săn');
-  await bam('muc:cho'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 6); await p.locator('[data-act^="ts:"]').first().click(); await bam('thets:quanly'); assert.ok(await p.locator('[data-act^="vaotran:"]').isDisabled());
-  await bam('ve'); await bam('muc:tran'); await p.locator('[data-act^="ts:"]').first().click(); await p.waitForFunction(() => { const c = document.querySelector('.dai canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v); }); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
+  await bam('trieuhoi:10'); assert.equal(await p.textContent('#da'), '160'); assert.equal(await p.locator('.tsthe').count(), 10); await tran('Triệu hồi');
+  await p.evaluate(() => TSAQ.tua(8)); await bam('tab:thosan'); assert.equal(await p.locator('.tsthe').count(), 4); await chup('5-tho-san'); await tran('Thợ săn');
+  await bam('muc:cho'); assert.equal(await p.locator('.tsthe').count(), 6); await p.locator('.tsthe').first().click(); await bam('thets:quanly'); assert.ok(await p.locator('[data-act^="vaotran:"]').isDisabled());
+  await bam('ve'); assert.ok(await p.locator('.haio [data-act^="xem:"]').first().isDisabled()); await bam('muc:tran');
+  // hai ô dưới thẻ: i mở thông tin, định vị đưa tới thợ săn trên bản đồ, kể cả người ở cảnh khác
+  await p.locator('.haio [data-act^="ts:"]').nth(1).click(); assert.match(await p.textContent('#noidung'), /DPS/); await bam('ve'); await bam('muc:tran');
+  const dv = p.locator('.haio [data-act^="xem:"]').first(), did = +(await dv.getAttribute('data-act')).split(':')[1]; await dv.click(); await p.waitForTimeout(700); await chup('5k-dinh-vi');
+  assert.ok(await p.evaluate(id => { const r = TSAQ.S.thoSan.find(h => h.id === id).r, [x, y] = TSAQ.raMan(r.x, r.y); return !document.body.classList.contains('cobang') && TSAQ.canh === r.c && x > 0 && x < innerWidth && y > 0 && y < innerHeight; }, did), 'định vị phải đưa tới thợ săn'); await bam('lenhdong'); await bam('tab:thosan');
+  await p.locator('.tsthe').first().click(); await p.waitForFunction(() => { const c = document.querySelector('.dai canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v); }); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
   await p.evaluate(() => { document.documentElement.dataset.chu = 2; }); await tran('Một thợ săn, chữ lớn'); await p.evaluate(() => { document.documentElement.dataset.chu = 1; });
   await bam('odo:wpn'); assert.match(await p.textContent('#bao'), /Vũ khí/); await bam('odo:pet1'); assert.match(await p.textContent('#bao'), /Thú cưng/); assert.equal(await p.locator('.odo').count(), 14); await bam('thets:tinhcach'); await tran('Tính cách'); await bam('thets:kynang'); assert.equal(await p.locator('.kn').count(), 3); await chup('5f-ky-nang'); await tran('Kỹ năng'); await bam('thets:quanly'); await bam('khoa'); assert.equal(await p.locator('[data-act^="chodi:"]').count(), 0); await chup('5g-khoa'); await tran('Đã khóa'); await bam('khoa'); await p.locator('[data-act^="chodi:"]').click(); assert.equal(await p.locator('[data-act^="chodi:"]').count(), 2); await tran('Quản lý'); await p.locator('[data-act$="/khong"]').click(); await bam('thets:chiso');
   // điểm chỉ số: chưa có tinh thể thì không có nút; có 1 viên thì cộng được 1 điểm

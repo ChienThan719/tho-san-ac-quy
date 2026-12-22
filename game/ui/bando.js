@@ -100,6 +100,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.fillStyle = '#17110dcc'; g.fillRect(px - 15, py - 3, 30, 5); g.fillStyle = v < NGUONG ? '#f0696c' : NHU_CAU[k].mau; g.fillRect(px - 14, py - 2, 28 * v, 3);
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     if (ro) { g.font = `700 ${co}px Nunito, sans-serif`; g.strokeStyle = '#17110d'; g.lineWidth = 3.5; g.strokeText(h.ten, px, py - 6 - co / 2); g.fillStyle = h.id === theo ? '#ffd888' : '#f6ead3'; g.fillText(h.ten, px, py - 6 - co / 2); }
+    // mũi tên chỉ vào người đang theo; có bong bóng nói thì nằm trên bong bóng
+    if (h.id === theo) { const y = py - co - 14 - (h.r.noi ? co + 16 : 0) - (S.caiDat.giamHieuUng ? 0 : Math.abs(Math.sin(truoc * 4)) * 6); g.fillStyle = '#e9b44c'; g.strokeStyle = '#17110d'; g.lineWidth = 3; g.beginPath(); g.moveTo(px - 10, y - 13); g.lineTo(px + 10, y - 13); g.lineTo(px, y); g.closePath(); g.stroke(); g.fill(); }
     if (h.r.noi && px > 0 && px < W && py > 30) {
       g.font = `700 ${co}px Nunito, sans-serif`; const w = g.measureText(h.r.noi.chu).width + 16, y = py - (ro ? co + 12 : 8), x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, px));
       if (oNoi.some(b => Math.abs(b[0] - x) < (b[2] + w) / 2 && Math.abs(b[1] - y) < co + 14)) return; oNoi.push([x, y, w]);   // không đè lên bong bóng khác
