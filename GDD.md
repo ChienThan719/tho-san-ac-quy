@@ -360,7 +360,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     | 4 | ×0,9 | 27% → 40,5% |
     | 5 | ×1 | 30% → 45% |
     | 6 (vũ khí) | ×1 | 30% → 45% |
-- **Cường hóa:** đến +20. Chỉ số chính +10% số gốc mỗi cấp (+20 là ×3); dòng phụ tăng đều ở +5, +10, +15, +20, tối đa ×1,5 (chốt 22/12/2026). Tốn đá cường hóa **và vàng** (vàng chảy về thị trấn). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá, tỉ lệ 100% → 5%).
+- **Cường hóa:** đến +20. Chỉ số chính +10% số gốc mỗi cấp (+20 là ×3); dòng phụ tăng đều ở +5, +10, +15, +20, tối đa ×1,5; riêng dòng (Duy nhất) không tăng theo cường hóa và không cộng dồn (chốt 22/12/2026). Tốn đá cường hóa **và vàng** (vàng chảy về thị trấn). Đây là thay đổi so với game cũ (game cũ chỉ tốn đá, tỉ lệ 100% → 5%).
   - **Tỉ lệ thành công:** giảm đều từ 100% (lên +1) xuống 50% (lên +20).
   - **Thất bại:** mất đá và vàng đã dùng. Đồ dưới +10 giữ nguyên cấp. Đồ đang **từ +10 trở lên** thì **tụt 1 cấp**.
   - **Đá Ánh Sáng** (vật phẩm mới): dùng 1 viên khi cường hóa để tỉ lệ thành công +10% (cộng thẳng, ví dụ 50% thành 60%), tối đa 100%. Nguồn:
@@ -419,7 +419,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
 - ✅ **Bí cảnh, boss thế giới Cự Thú Nuốt Trăng** (thay boss tuần của game cũ): từ thế giới 6, bản đồ riêng, máu 500 triệu × hệ số thế giới, giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.
 - ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài: quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
-- ◻ **Đồ bậc 6 và vũ khí đặc biệt** (dùng Nguyệt Tinh Cự Thú): làm sau.
+- ◻ **Đồ bậc 6 và vũ khí đặc biệt** (dùng Nguyệt Tinh Cự Thú): đang bàn, xem `mota/do-bac-6.md`.
 - ◻ **Hư Không:** một bản đồ riêng.
 - ◻ **Đấu Trường** (`AT*`): 3 đấu 3 với đội AI, 5 lượt mỗi ngày.
 

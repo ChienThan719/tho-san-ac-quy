@@ -1217,7 +1217,7 @@ const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần
 // Cường hóa +1 → +20: tốn đá cường hóa (số đá như ENS cũ) + vàng. Thưởng săn quái (tên cũ: thuế) của thị trấn vẫn giữ.
 // tiLe: giảm đều 100% → 50%. vang (Claude đề xuất): 100 × 1,25^(n−1) × 3^bậc trang bị.
 // Thất bại: mất đá + vàng; đồ đang từ +10 trở lên tụt 1 cấp, dưới +10 giữ cấp. Đá Ánh Sáng: 1 viên/lần, +10% tỉ lệ (cộng thẳng, tối đa 100%).
-// chinhMoiCap: số chính +10% số gốc mỗi cấp; dòng phụ tăng đều ở +5, +10, +15, +20, tối đa ×1,5 (người dùng chốt 22/12/2026).
+// chinhMoiCap: số chính +10% số gốc mỗi cấp; dòng phụ tăng đều ở +5, +10, +15, +20, tối đa ×1,5; dòng (Duy nhất) không tăng, không cộng dồn (người dùng chốt 22/12/2026).
 const CH={max:20,chinhMoiCap:0.10,phuToiDa:1.5,phuMoc:[5,10,15,20],thatBai:{matDaVaVang:true,tutCapTu:10,tutCap:1},daAnhSang:{congTiLe:0.10,moiLan:1,roi:{thuong:0.002,tinhAnh:0.03,thuLinh:0.20,bienDiXanh:0.10,boss:[1,3]},shop:{gia:5000,toiDaMoiNgay:10}},tiLe:n=>1-(n-1)*0.5/19,vang:(n,bac)=>Math.round(100*Math.pow(1.25,n-1)*Math.pow(3,bac))};
 const TTC4={
  bank:   {n:'Ngân hàng',          c:[{k:'vang',        n:'Vàng thợ săn nhận',                lv1:0.0515,moiLv:0.0015,maxLv:200},

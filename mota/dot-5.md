@@ -113,7 +113,7 @@ Tổng số cái và giá giữ như game cũ [cũ]. Loại nào rèn từ quái
 | Hiệu quả [cũ] | |
 |---|---|
 | Chỉ số chính | +10% số gốc mỗi cấp; +10 là ×2, +20 là ×3 (người dùng chốt lại 22/12/2026) |
-| Dòng phụ | ×1,125 từ +5, ×1,25 từ +10, ×1,375 từ +15, ×1,5 ở +20 (tối đa ×1,5, người dùng chốt 22/12/2026) |
+| Dòng phụ | ×1,125 từ +5, ×1,25 từ +10, ×1,375 từ +15, ×1,5 ở +20 (tối đa ×1,5, người dùng chốt 22/12/2026); dòng (Duy nhất) giữ nguyên |
 | Giá bán lại món đó | +15% mỗi cấp |
 
 **Nguồn đá:**

@@ -64,6 +64,8 @@ test('cường hóa: +20 là hết, trượt mất đá và vàng, từ +10 tụ
   h.vang = 1e6; assert.deepEqual(B.cuongHoa(S, h, it, false, T.chiSo, () => .99), { duoc: true, truoc: 0, sau: 1 }); assert.deepEqual([h.vang, S.kho['cuong.0']], [999900, 999]);
   it.en = 9; assert.deepEqual(B.cuongHoa(S, h, it, false, T.chiSo, () => .99), { duoc: false, truoc: 9, sau: 9 }); it.en = 10; assert.equal(B.cuongHoa(S, h, it, true, T.chiSo, () => .99).sau, 9); assert.equal(S.kho['sang.0'], 1);
   it.en = 19; assert.equal(B.canCH(it).tiLe, .5); assert.equal(B.canCH(it, true).tiLe, .6); assert.equal(B.cuongHoa(S, h, it, false, T.chiSo, () => .4).sau, 20); assert.equal(B.canCH(it), null); assert.equal(B.chinh(it), Math.round(192 * 3)); assert.equal(B.phu(it), 7.5); assert.deepEqual([4, 5, 10, 15].map(D.nhanPhu), [1, 1.125, 1.25, 1.375]); assert.equal(soLe(B.phu(mon('arm', 'thu', { p: 1, en: 5 }))), "1,13");
+  // dòng (Duy nhất) không tăng theo cường hóa, dòng thường vẫn ×1,5
+  const lua = { k: 'nui', o: 'wpn', l: 'cong', n: 'war', b: 5, q: 2, en: 20, p: [4, 8, 6] }; assert.deepEqual([0, 1, 2].map(i => B.phu(lua, i)), [6, 12, 6]); assert.deepEqual([...D.KHONG_TANG].sort(), ['anhSang', 'cuongNo', 'kep', 'laChan', 'loiLuot', 'loiST', 'luonCrit', 'nguyen', 'x3']);
   assert.ok(B.muaSang(S, 'a')); for (let i = 0; i < 20; i++) B.muaSang(S, 'a'); assert.deepEqual([S.sang.n, S.kho['sang.0']], [10, 11]); assert.ok(B.muaSang(S, 'b'));
 });
 

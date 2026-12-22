@@ -42,7 +42,8 @@ export const DONG = {
   anhSang: () => DUY + 'Ánh sáng thần đánh thêm 1 đòn gây 50% sát thương', kep: () => DUY + 'Mọi đòn đánh thường đều là đòn kép', nguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: quái nhận thêm 5% sát thương trong 5 giây`,
   loiLuot: v => `${DUY}Lôi tiễn thêm ${v} lượt phóng`, loiST: v => `${DUY}Sát thương Lôi tiễn +${v}%`, cuongNo: v => `${DUY}Khi tấn công có ${v}% vào cuồng nộ: tốc đánh +10% trong 10 giây`,
 };
-export const DONG_CHO = ['anhSang', 'loiLuot', 'loiST'], KHONG_TANG = ['loiLuot'];   // chờ Học viện mới có tác dụng; không tăng theo cường hóa
+export const DONG_CHO = ['anhSang', 'loiLuot', 'loiST'];   // chờ Học viện mới có tác dụng
+export const KHONG_TANG = Object.keys(DONG).filter(k => DONG[k]('').startsWith(DUY));   // dòng (Duy nhất) không tăng theo cường hóa, không cộng dồn
 export const HE_SO_O = { pant: .75, glv: .75 }, HE_SO_NGHE = { war: 1, kni: 1.1, mag: 1, arc: 1.1, ass: .8 }, MOI_BAC = 3;
 export const GIA_TB = { wpn: 900, arm: 750, pant: 750, glv: 750, nek: 600, ring: 600 };   // vàng, bậc 0 món Thường
 // Nguyên liệu: [thường 1, thường 2, hiếm] của loài trong LOAI
