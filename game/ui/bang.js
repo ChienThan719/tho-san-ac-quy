@@ -18,16 +18,14 @@ import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
 const vang = n => `${icon('vang')} ${typeof n === 'number' ? so(n) : n}`;
 
-// Thực đơn của Quán ăn, Quán rượu, Nhà trọ, Điện thờ. Số giây còn lại chạy ở [data-song], số phần đổi thì vẽ lại.
+// Thực đơn của Quán ăn, Quán rượu, Nhà trọ, Điện thờ. Số phần hoặc nguyên liệu đổi thì vẽ lại.
 function thucDon(S, id) {
   const B = BEP[id], q = S.bep[id], D = DICH_VU[id], cao = bacBep(S, id);
-  const mon = B.mon.slice(0, cao + 1).map(([ten, ta], b) => {
-    const x = xetNau(S, id, b), dang = b > 0 && q.nau === b;
-    return `<div class="monan">${hinhMA(id, b)}<div><b>${ten}</b> <small>bậc ${b}</small><small>${ta}</small><small class="so">+${so(D.luong[b])} ${D.hoi} · ${vang(GIA_DICH_VU[b])}</small></div>
-      <div class="ben">${b ? `<b>${q.co[b]}<small> / ${NAU.chua}</small></b>${dang ? `<small data-song="bep:${id}"></small>` : `<button class="nut" data-act="nau:${id}/${b}" aria-label="${B.lam} ${ten}" ${x.duoc ? '' : 'disabled'}>${B.lam}</button>`}<small>${x.day ? 'Đã đầy' : `Có ${so(x.co)} nguyên liệu`}</small>` : '<small>Bán vô hạn</small>'}</div></div>`;
-  }).join('');
+  const nut = (b, ten, me) => `<button class="nut" data-act="nau:${id}/${b}/${me}" aria-label="${B.lam} ${NAU.phan * me} phần ${ten}" ${xetNau(S, id, b, me).duoc ? '' : 'disabled'}>+${NAU.phan * me}</button>`;
+  const mon = B.mon.slice(0, cao + 1).map(([ten, ta], b) => `<div class="monan">${hinhMA(id, b)}<div><b>${ten}</b> <small>bậc ${b}</small><small>${ta}</small><small class="so">+${so(D.luong[b])} ${D.hoi} · ${vang(GIA_DICH_VU[b])}</small></div>
+      <div class="ben">${b ? `<b>${so(q.co[b])}<small> phần</small></b><div>${nut(b, ten, 1)}${nut(b, ten, 10)}</div><small>Có ${so(xetNau(S, id, b).co)} nguyên liệu</small>` : '<small>Bán vô hạn</small>'}</div></div>`).join('');
   return `<h3>Thực đơn</h3>${mon}${cao ? `<div class="dong"><span>${B.tu}<small>Món còn dưới ${NAU.tuDuoi} phần thì tự làm, luôn chừa lại ${NAU.chuaLai} nguyên liệu mỗi bậc</small></span><button class="gat" role="switch" data-act="tunau:${id}" aria-checked="${q.tu}" aria-label="${B.tu}"><i></i></button></div>
-    <p class="phu">Mỗi mẻ tốn ${NAU.nl} nguyên liệu thường cùng bậc, được ${NAU.phan} phần sau ${NAU.tg} giây. Thợ săn mua món bậc cao nhất còn hàng và đủ tiền, dùng trong ${DICH_VU_TG} giây.</p>` : ''}${khoiPhucVu(id)}`;
+    <p class="phu">Cứ ${NAU.nl} nguyên liệu thường cùng bậc làm được ${NAU.phan} phần, xong ngay. Thợ săn mua món bậc cao nhất còn hàng và đủ tiền, dùng trong ${DICH_VU_TG} giây.</p>` : ''}${khoiPhucVu(id)}`;
 }
 function hang(S, id) {
   if (BEP[id]) return thucDon(S, id);

@@ -170,7 +170,7 @@ function toiNoi(S, h, R) {
 }
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBep(S, dt); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBep(S); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; return choTrong(S) ? nhan(S, R) : null;
 }
 

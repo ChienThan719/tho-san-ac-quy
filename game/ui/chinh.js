@@ -171,7 +171,7 @@ const LENH = {
   khoa: () => { if (mo.startsWith('mon:')) { const { it } = timMon(S, mo.split(':')[1]); if (TB.nguoiMua(S, it)) return bao('Món này đã có người mua'); if (it.khoa) delete it.khoa; else it.khoa = true; luu(); veBang(true); return bao(it.khoa ? 'Đã khóa: không bán, không phân rã' : 'Đã mở khóa'); }
     const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
   nl: id => { tam = { nl: id }; veBang(true); },
-  nau: x => { const [id, b] = x.split('/'); if (nau(S, id, +b)) { luu(); veBang(true); } },
+  nau: x => { const [id, b, me] = x.split('/'); if (nau(S, id, +b, +me)) { luu(); veBang(true); } },
   tunau: id => { S.bep[id].tu = !S.bep[id].tu; luu(); veBang(true); },
   nang: id => { if (nang(S, id)) { luu(); thanhTren(); veBang(true); bao(`${CONG_TRINH[id].ten} đã lên cấp ${S.ct[id]}`); } },
   xem: id => moLenh(id),

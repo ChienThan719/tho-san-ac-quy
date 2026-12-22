@@ -1257,5 +1257,5 @@ const BOSS_HU={ten:'Kẻ Canh Cổng Hư Không',tuTheGioi:5,hp:4200000,atk:1663
 // Thế giới 6 → 50: mỗi thế giới có 1 Lõi duy nhất, chỉ mở được thế giới ngay sau. Hệ số nhân thêm max(0,1; 2 × 0,7^(n − 1)) như game cũ. Nguyên liệu tối đa bậc 5, thức tỉnh tối đa 5 lần.
 const TG_SAU={toiDa:50,bacToiDa:5,saoToiDa:5,loiMoiLan:1};
 
-// Nấu món ở Quán ăn, Quán rượu, Nhà trọ, Điện thờ (người dùng chốt 22/12/2026, mô tả ở mota/nau-mon.md). Mỗi mẻ: nl nguyên liệu thường cùng bậc → phan phần sau tg giây; chua: tối đa mỗi bậc; tự nấu khi còn dưới tuDuoi phần, chừa lại chuaLai nguyên liệu. Bậc 0 bán vô hạn.
-const BEP_SO={nl:20,phan:10,tg:30,chua:100,tuDuoi:20,chuaLai:50};
+// Nấu món ở Quán ăn, Quán rượu, Nhà trọ, Điện thờ (người dùng chốt 22/12/2026, mô tả ở mota/nau-mon.md). Mỗi mẻ: nl nguyên liệu thường cùng bậc → phan phần, xong ngay, không giới hạn số phần; tự nấu khi còn dưới tuDuoi phần, chừa lại chuaLai nguyên liệu. Bậc 0 bán vô hạn.
+const BEP_SO={nl:20,phan:10,tuDuoi:20,chuaLai:50};

@@ -135,11 +135,11 @@ test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán
 
 test('nấu món: tốn nguyên liệu, tự nấu, thợ săn mua hết phần, bản lưu', async () => {
   const { nau, xetNau, buocBep, docBep, bepMoi } = await import('../game/logic/bep.js'), { NAU, BEP } = await import('../game/data/bep.js');
-  assert.deepEqual(NAU, { nl: 20, phan: 10, tg: 30, chua: 100, tuDuoi: 20, chuaLai: 50 }); assert.ok(Object.values(BEP).every(b => b.mon.length === 6));
+  assert.deepEqual(NAU, { nl: 20, phan: 10, tuDuoi: 20, chuaLai: 50 }); assert.ok(Object.values(BEP).every(b => b.mon.length === 6));
   const S = banMoi(); S.kho = { 'long.1': 15, 'da.1': 30, 'mat.1': 99 }; const q = S.bep.food;
   assert.equal(nau(S, 'food', 1), false, 'quán cấp 0 chưa nấu được'); S.ct.food = 1; q.tu = false; assert.equal(nau(S, 'food', 2), false);
-  assert.ok(nau(S, 'food', 1)); assert.deepEqual(S.kho, { 'long.1': 15, 'da.1': 10, 'mat.1': 99 }); assert.equal(nau(S, 'food', 1), false, 'một mẻ một lúc'); buocBep(S, 29); assert.equal(q.co[1], 0); buocBep(S, 2); assert.deepEqual([q.co[1], q.nau], [10, 0]);
-  q.co[1] = 95; assert.ok(xetNau(S, 'food', 1).day); assert.equal(nau(S, 'food', 1), false);
-  q.co[1] = 19; q.tu = true; S.kho = { 'long.1': 69 }; buocBep(S, 1); assert.equal(q.nau, 0, 'chừa lại 50'); S.kho = { 'long.1': 70 }; buocBep(S, 1); assert.deepEqual([q.nau, S.kho['long.1']], [1, 50]);
-  S.nhip = { ...S.nhip }; const L = docLuu(chuoiLuu(S)); assert.deepEqual(L.bep, S.bep); assert.deepEqual(docBep({ food: { co: [5, 999, -1, 'x'], nau: 9, t: 1e9 } }).food, { tu: true, co: [0, 100, 0, 0, 0, 0], nau: 5, t: 30 }); const cu = JSON.parse(chuoiLuu(S)); cu.v = 11; delete cu.bep; assert.deepEqual(docLuu(JSON.stringify(cu)).bep, bepMoi());
+  assert.ok(nau(S, 'food', 1)); assert.deepEqual([q.co[1], S.kho], [10, { 'long.1': 15, 'da.1': 10, 'mat.1': 99 }]); assert.equal(xetNau(S, 'food', 1, 10).duoc, false);
+  S.kho = { 'long.1': 2000 }; for (let i = 0; i < 10; i++) assert.ok(nau(S, 'food', 1, 10)); assert.deepEqual([q.co[1], S.kho], [1010, {}], 'không giới hạn số phần');
+  q.co[1] = 5; q.tu = true; S.kho = { 'long.1': 69 }; buocBep(S); assert.equal(q.co[1], 5, 'chừa lại 50'); S.kho = { 'long.1': 100 }; buocBep(S); assert.deepEqual([q.co[1], S.kho['long.1']], [25, 60]);
+  assert.deepEqual(docLuu(chuoiLuu(S)).bep, S.bep); assert.deepEqual(docBep({ food: { co: [5, 999, -1, 'x'], nau: 2, t: 9 } }).food, { tu: true, co: [0, 999, 10, 0, 0, 0] }); const cu = JSON.parse(chuoiLuu(S)); cu.v = 11; delete cu.bep; assert.deepEqual(docLuu(JSON.stringify(cu)).bep, bepMoi());
 });

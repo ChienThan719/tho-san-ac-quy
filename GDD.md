@@ -272,7 +272,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Thánh đàn, Học viện, Bảng tin làng.
 - **Công trình dịch vụ bán theo bậc.** Đây là thay đổi so với game cũ. Có 6 bậc hàng, từ bậc 0 đến bậc 5, ứng với thế giới W0 đến W5. Muốn bán hàng bậc n thì công trình phải đạt **cấp n**. Ban đầu mọi công trình ở cấp 0. Giá chung cho mọi bậc: **90 / 270 / 810 / 2.430 / 7.290 / 21.870 vàng** (bậc 0 → 5, mỗi bậc ×3).
   - **Quán ăn / Quán rượu / Nhà trọ** bán đồ hồi No đủ / Tâm trạng / Thể lực. Hiệu quả hồi trong 10 giây.
-    - ✅ Nguyên liệu để làm đồ lấy từ đồ rơi của quái cùng bậc: 20 nguyên liệu thường → 10 phần, 30 giây một mẻ, chứa 100 phần mỗi bậc, có tự nấu. Bậc 0 bán vô hạn. Điện thờ theo cùng luật (chốt 22/12/2026, `mota/nau-mon.md`).
+    - ✅ Nguyên liệu để làm đồ lấy từ đồ rơi của quái cùng bậc: 20 nguyên liệu thường → 10 phần, nấu xong ngay, không giới hạn số phần, có tự nấu. Bậc 0 bán vô hạn. Điện thờ theo cùng luật (chốt 22/12/2026, `mota/nau-mon.md`).
   - **Điện thờ** bán đồ hồi HP trong 10 giây.
   - **Thánh đàn** hồi sinh thợ săn đã chết.
   - **Tiệm thuốc** bán 5 loại thuốc. Mỗi loại, mỗi thợ săn mang tối đa **5 chai** trong túi.

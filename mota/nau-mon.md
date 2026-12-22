@@ -4,10 +4,10 @@ Số ở `game/data/bep.js` (`NAU`, `BEP`), luật ở `game/logic/bep.js`. Ngư
 
 - Áp dụng cho **Quán ăn, Quán rượu, Nhà trọ, Điện thờ**. Thánh đàn không cần nguyên liệu.
 - Bậc 0 bán vô hạn. Bậc 1–5 phải nấu trước; quán cấp n nấu được tới bậc n.
-- Một mẻ: 20 nguyên liệu thường cùng bậc → 10 phần, 30 giây, mỗi nơi một mẻ một lúc. Chứa tối đa 100 phần mỗi bậc. Tự lấy loại đang có nhiều nhất.
+- Một mẻ: 20 nguyên liệu thường cùng bậc → 10 phần, **xong ngay, không giới hạn số phần** (người dùng chốt lại 22/12/2026; bản đầu có 30 giây một mẻ và tối đa 100 phần). Nút nấu 10 hoặc 100 phần. Tự lấy loại đang có nhiều nhất.
 - Tự nấu (mặc định bật): món còn dưới 20 phần thì nấu, bậc cao trước, luôn chừa lại 50 nguyên liệu mỗi bậc.
 - Thợ săn mua bậc cao nhất còn hàng và đủ tiền. Giá và lượng hồi không đổi.
-- Khi vắng mặt: mẻ đang nấu thì xong, không nấu thêm và không bán bớt.
+- Khi vắng mặt: không nấu thêm và không bán bớt.
 
 ## Ảnh hưởng tới boss Hư Không
 
