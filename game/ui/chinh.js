@@ -10,7 +10,7 @@ import { hinhO } from './odo.js';
 import { O_DO, O_PHU, O_DIEM } from '../data/thosan.js';
 import { bangKho, theChe, theMon, theSam, timMon, capNhatTB } from './bangtrangbi.js';
 import * as TB from '../logic/trangbi.js';
-import { CHAT } from '../data/trangbi.js';
+import { CHAT, LOAI } from '../data/trangbi.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
@@ -153,7 +153,7 @@ const LENH = {
   // trang bị
   che: id => { U.sl = 1; U.ra = []; moThe('che:' + id); }, mon: id => { const m = timMon(S, id); if (m) { delete m.it.moi; moThe('mon:' + id); } }, sam: id => moThe('sam:' + id),
   lr: k => { U.lr = k; veBang(); }, khutb: k => { U.khu = k; veBang(true); }, lockhu: k => { U.locKhu = k; veBang(true); }, nhomtb: k => { U.nhom = k; veBang(true); }, chhid: id => { U.hid = +id; U.o = null; veBang(true); }, cho: o => { U.o = o; veBang(true); }, sang: () => { U.sang = !U.sang; veBang(true); },
-  toicuong: v => { const [hid, o] = v.split('/'); Object.assign(U, { lr: 'cuong', viec: 'cuong', hid: +hid, o }); moBang('ct:smith'); }, renner: v => { Object.assign(U, { lr: 'che', nhom: v.split('/')[1] }); moBang('ct:smith'); },
+  toicuong: v => { const [hid, o] = v.split('/'); Object.assign(U, { lr: 'cuong', viec: 'cuong', hid: +hid, o }); moBang('ct:smith'); }, renner: v => { const nhom = v.split('/')[1]; Object.assign(U, { lr: 'che', nhom, khu: LOAI[U.khu][nhom] ? U.khu : 'nui' }); moBang('ct:smith'); },
   ren: id => { const k = TB.ren(S, ...id.split('/'), U.sl, Math.random, Math.min(U.bac, bacTG(S))); if (!k.length) return; U.sl = 1; U.ra = k.map(i => i.id); luu(); veBang(true); const it = k.reduce((a, b) => b.q > a.q ? b : a); bao(k.length === 1 ? `Rèn xong ${TB.tenMon(it)}: ${CHAT[it.q][0]}` : `Rèn xong ${k.length} món, tốt nhất là ${CHAT[it.q][0]}`); },
   mua: v => { const [hid, id] = v.split('/'), h = tim(S, hid), it = timMon(S, id)?.it; if (TB.datMua(S, h, it)) { luu(); veBang(true); bao(`${h.ten} đã mua ${TB.tenMon(it)}, đang tới Shop lấy`); } else veBang(true); },
   gopmua: v => { const [hid, id] = v.split('/'), h = tim(S, hid), it = timMon(S, id)?.it; if (it && !TB.chanMua(S, h, it) && TB.gopDu(S, h, TB.giaTB(it))) { thanhTren(); LENH.mua(v); } else veBang(true); },

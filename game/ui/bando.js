@@ -13,6 +13,7 @@ import { BI_CANH } from '../data/bicanh.js';
 import { trangThaiTuan } from '../logic/bicanh.js';
 import { soGon } from '../logic/dinhdang.js';
 import { taiKhu, tenQuai } from '../logic/san.js';
+import { HIEU_LUC } from '../data/trangbi.js';
 import { trongNha } from '../logic/duong.js';
 import { hinhNguoi, khung } from './nguoi.js';
 
@@ -80,6 +81,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.fillStyle = '#0005'; g.beginPath(); g.ellipse(r.x, r.y, 11, 4, 0, 0, 7); g.fill();
     if (h.id === theo) { g.strokeStyle = '#e9b44c'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(r.x, r.y, 16, 7, 0, 0, 7); g.stroke(); }
     if (r.khien) { g.strokeStyle = '#8fd0ff'; g.lineWidth = 2; g.globalAlpha = .8; g.beginPath(); g.ellipse(r.x, r.y - 22, 19, 28, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
+    if (r.aura && !h.chet) { g.fillStyle = '#5fc23a'; g.globalAlpha = tinh ? .24 : .2 + .06 * Math.sin(T * 5); g.beginPath(); g.ellipse(r.x, r.y, HIEU_LUC.tam, HIEU_LUC.tam * .6, 0, 0, 7); g.fill(); g.globalAlpha = 1; }
     if (!o) return;
     g.save(); if (h.chet) g.globalAlpha = tinh ? .5 : .45 + .12 * Math.sin(T * 3); g.translate(r.x, r.y - (h.chet ? 8 : 0)); g.scale(r.mat * KN, KN); g.imageSmoothingEnabled = false; g.drawImage(o, i * 64, j * 64, 64, 64, -32, -61, 64, 64); g.restore();
   }
@@ -138,7 +140,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
   }
   function chuBay(S, canh, tinh) {
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 3;
-    for (const b of taiKhu(S, canh).bay) { const [px, py] = raMan(b.x, b.y, canh); g.globalAlpha = Math.min(1, (.9 - b.t) * 3); g.font = `800 ${(b.to ? 16 : 13) + S.caiDat.chu * 1.5}px Nunito, sans-serif`; const y = py - (tinh ? 0 : b.t * 26), chu = b.chu.replace(/\d{6,}/, n => soGon(+n)); g.strokeText(chu, px, y); g.fillStyle = b.mau; g.fillText(chu, px, y); }
+    for (const b of taiKhu(S, canh).bay) if (!b.vong) { const [px, py] = raMan(b.x, b.y, canh); g.globalAlpha = Math.min(1, (.9 - b.t) * 3); g.font = `800 ${(b.to ? 16 : 13) + S.caiDat.chu * 1.5}px Nunito, sans-serif`; const y = py - (tinh ? 0 : b.t * 26), chu = b.chu.replace(/\d{6,}/, n => soGon(+n)); g.strokeText(chu, px, y); g.fillStyle = b.mau; g.fillText(chu, px, y); }
     g.globalAlpha = 1;
   }
   function tenTS(S, h) {
@@ -221,6 +223,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     const boss = S.r?.boss?.m, luot = bi && S.r?.bi?.luot; if (luot?.m) { datGoc('bi'); veVung(luot, T, tinh); }
     for (const c of thay) {
       datGoc(c); if (c === 'tran') { veTran(); continue; }
+      for (const b of taiKhu(S, c).bay) if (b.vong && b.t < .5) { const k = tinh ? 1 : .4 + 1.2 * b.t; g.globalAlpha = 1 - b.t * 2; g.strokeStyle = b.mau; g.lineWidth = 5; g.beginPath(); g.ellipse(b.x, b.y, b.vong * k, b.vong * .6 * k, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // vòng đánh lan của vũ khí bậc 6
       for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === 'bi' && luot?.m ? [luot.m] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => a.y - b.y)) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.bc) veCuThu(S, o, T, tinh); else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
     }
     datGoc('tran'); dem(S, T, tinh); g.setTransform(dpr, 0, 0, dpr, 0, 0);

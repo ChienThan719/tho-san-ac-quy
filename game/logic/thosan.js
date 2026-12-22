@@ -35,13 +35,15 @@ function chiaDiem(R) {
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
   const A = h.sao || 0, E = tongTB(h), f = (k, i) => Math.round((GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0)));
-  return { hp: f('hp', 0), sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4), def: f('def', 5),
-    crit: E.p.luonCrit ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100, 0, 100), cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A),
+  return { hp: f('hp', 0), sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4), def: f('def', 5) * (h.r?.aura ? 1 + HIEU_LUC.auraDoc.def : 1),
+    crit: E.p.luonCrit ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100, 0, 100), cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100),
     aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (h.r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0))), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva'), 0, 50), spd: TOC_DI * (1 + cong('spd')), db: E.p, nhom: E.n };
 }
 export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên cấp, như game cũ
 // sát thương mỗi giây khi đánh thường, chưa trừ thủ và chưa tính dòng theo nhóm quái
-export const dps = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) * (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
+export const dpsThuong = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) * (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
+// cộng thêm chiêu của vũ khí bậc 6 lên một mục tiêu. Aura độc tính theo phần thời gian aura còn bật.
+export const dps = c => { const E = c.db, L = HIEU_LUC, A = L.auraDoc; return dpsThuong(c) * (1 + ['muaDoc', 'lanNguyen', 'nanhDoc'].reduce((a, k) => a + (E[k] || 0) * L[k].he, 0) / c.aspd + (E.auraDoc ? (1 - (1 - E.auraDoc) ** (A.tg / c.aspd)) * A.he / A.nhip : 0)); };
 export function taoThoSan(S, R = Math.random) {
   const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, sao: 0, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran', tb: {} };
   const c = chiSo(h); for (const k of NC) h[k] = c[k]; h.tui = {}; return h;
@@ -77,7 +79,7 @@ export function goi(h, k, R = Math.random) {
 }
 
 // --- từng bước ---
-const moiR = p => ({ x: p.x, y: p.y, c: 'tran', st: 'ranh', d: [], dich: null, t: 0, mat: 1, buoc: 0, danh: 0, noi: null });   // c: cảnh đang đứng, 'tran' hoặc mã khu; khien, cuong: lá chắn và cuồng nộ từ vũ khí
+const moiR = p => ({ x: p.x, y: p.y, c: 'tran', st: 'ranh', d: [], dich: null, t: 0, mat: 1, buoc: 0, danh: 0, noi: null });   // c: cảnh đang đứng, 'tran' hoặc mã khu; khien, cuong, aura: lá chắn, cuồng nộ, Aura độc từ vũ khí
 export function noi(h, k, R) { if (h.r) h.r.noi = { chu: chon(R, NGHE[h.nghe].tam > 40 ? LOI[k].filter(c => !c.startsWith('Kiếm ta')) : LOI[k]), t: 4 }; }
 // Đường đi qua các mảnh bản đồ: tới điểm có 'sang' thì tính tọa độ theo mảnh kia (vẫn đứng đúng chỗ đó). dich 'boss' nằm trong Núi Lửa.
 const qua = (p, tu, den) => ({ ...p, sang: { c: den, ...doiCho(p, tu, den) } }), veManh = (p, c) => ({ x: p.x - VI_TRI[c].x, y: p.y - VI_TRI[c].y });
@@ -126,7 +128,7 @@ export function buocThoSan(S, dt, R = Math.random) {
   for (const h of trongTran(S)) {
     const r = h.r ||= h.viec ? { ...moiR(cua(h.viec.o)), st: 'trong', dich: h.viec.o, t: h.viec.t, tg: h.viec.t } : moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h), t = TINH_CACH[h.tc][2];
     if (r.noi && (r.noi.t -= dt) <= 0) r.noi = null;
-    if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; for (const k of ['cuong', 'mien', 'tamLinh']) if (r[k] > 0) r[k] -= dt;
+    if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.aura && (r.aura.t -= dt) <= 0) r.aura = null; for (const k of ['cuong', 'mien', 'tamLinh']) if (r[k] > 0) r[k] -= dt;
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
     if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || h.mua != null || h.diBan || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * (1 + (t.staD || 0)));

@@ -407,7 +407,6 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Đá Thức Tỉnh và Cổ Thư **chia theo 15 nhánh nghề 3** (15 loại mỗi thứ, ví dụ Đá Thức Tỉnh Chiến Tướng, Cổ Thư Long Kỵ); loại của nhánh nào chỉ dùng cho nhánh đó.
   - **Cổ Thư Toàn Năng:** dùng thay Cổ Thư của bất kỳ nghề nào.
 - **Tiềm ẩn:** đã làm (xem trên). Thuộc tính bộ (`SETS`): chưa làm.
-- **Vũ khí bậc 6:** cần 4 Lõi Boss. Có 20 dòng độc nhất, kèm Sổ tay vũ khí.
 - **Kho:** lọc, sắp xếp, khóa đồ, chọn nhiều để phân rã, đánh dấu đồ mới.
 - **Thanh toán:** Lò rèn trả bằng vàng của thợ săn đang mặc đồ.
 
@@ -419,7 +418,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
 - ✅ **Bí cảnh, boss thế giới Cự Thú Nuốt Trăng** (thay boss tuần của game cũ): từ thế giới 6, bản đồ riêng, máu 500 triệu × hệ số thế giới, giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.
 - ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài: quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
-- ◻ **Đồ bậc 6 và vũ khí đặc biệt** (dùng Nguyệt Tinh Cự Thú): đang bàn, xem `mota/do-bac-6.md`.
+- ✅ **Vũ khí bậc 6 thường** (chốt 22/12/2026, `mota/do-bac-6.md`): mỗi nghề một cây, 4 dòng chung và 1 dòng (Duy nhất) theo nghề. Rèn bằng 5 Huyết Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa; giá 1.968.300 vàng.
+- ◻ **Vũ khí đặc biệt** (Nguyệt Tinh Cự Thú): đã có số, trạng thái riêng chờ nghề 2 và nghề 3. **Giáp, trang sức bậc 6:** chưa có số.
 - ◻ **Hư Không:** một bản đồ riêng.
 - ◻ **Đấu Trường** (`AT*`): 3 đấu 3 với đội AI, 5 lượt mỗi ngày.
 

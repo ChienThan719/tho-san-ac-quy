@@ -1,8 +1,17 @@
-# Đồ bậc 6 (đang bàn, chưa làm)
+# Đồ bậc 6
 
-Số trong mục 1 do người dùng đưa 22/12/2026. Giáp, trang sức, vũ khí đặc biệt và nguyên liệu chưa chốt.
+Vũ khí thường (mục 1) đã làm. Vũ khí đặc biệt (mục 2) có số, chưa làm. Giáp và trang sức chưa có số.
 
-## 1. Vũ khí
+## 1. Vũ khí thường (đã làm)
+
+Số do người dùng đưa 22/12/2026. Rèn ở Lò rèn, khu đồ **Cự Thú**, hiện ra từ thế giới 6.
+
+- **Nguyên liệu mỗi cây:** 5 Huyết Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa. Phân rã trả lại một nửa (Huyết Tinh trả 2).
+- **Giá:** 1.968.300 vàng món Thường ở +0. Chất lượng ra ngẫu nhiên như đồ khác.
+- **Nâng cấp:** cường hóa, Thần, phát triển, tiềm ẩn theo công thức chung. Phát triển dùng tinh chất Ma Hỏa.
+- **DPS trong các dòng chiêu** là sát thương mỗi giây của đòn thường, đã gồm chí mạng. Chiêu vẫn trừ DEF, hưởng dòng bỏ qua DEF và dòng sát thương lên quái.
+- Đánh lan trúng mọi con trong bán kính 130. Aura độc kích hoạt lại thì tính lại 7 giây.
+- "Quái, trừ boss" gồm quái thường, Biến dị, Tinh anh, Thủ lĩnh và đệ của boss.
 
 Mỗi cây có 5 dòng: 1 dòng riêng theo nghề và 4 dòng chung. ATK là số ở +0, chất lượng Thường, đã riêng từng nghề.
 
@@ -17,6 +26,8 @@ Mỗi cây có 5 dòng: 1 dòng riêng theo nghề và 4 dòng chung. ATK là s�
 Dòng chung: CRIT DMG +25–40%; tổng ATK +11–23%; (Duy nhất) bỏ qua 30–50% DEF của quái; (Duy nhất) +20–35% sát thương lên quái, trừ boss.
 
 Dòng (Duy nhất) không tăng theo cường hóa và không cộng dồn, áp dụng cả vũ khí Núi Lửa.
+
+**Sức mạnh** (đo trong game, thế giới 6, cấp 100, đồ khác Núi Lửa bậc 5 +20, vũ khí +20 dòng giữa khoảng, so với vũ khí Núi Lửa bậc 5 +20 tốt nhất, đánh một mục tiêu; boss / quái): Chiến binh ×2,6 / 3,2; Hiệp sĩ ×3,9 / 4,9; Cung thủ ×1,8 / 2,1; Pháp sư ×3 / 3,5; Sát thủ ×4,9 / 6,2.
 
 ## 2. Vũ khí đặc biệt (Nguyệt Thực)
 
@@ -33,4 +44,5 @@ Hiệu ứng của trạng thái gắn với nghề 2 và nghề 3 nên chờ Đ
 ## 3. Còn chờ
 
 - Giáp, trang sức: người dùng viết tiếp.
-- Nguyên liệu, giá, đổi nguyên liệu Cự Thú, và đồ bậc 6 có dùng được Thần, phát triển, tiềm ẩn không.
+- Vũ khí đặc biệt: nguyên liệu, giá, tên và hiệu ứng của trạng thái.
+- Đổi nguyên liệu Cự Thú.

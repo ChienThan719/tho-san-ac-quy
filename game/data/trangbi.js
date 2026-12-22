@@ -4,8 +4,8 @@ export const O_TB = { wpn: 'Vũ khí', arm: 'Áo giáp', pant: 'Quần', glv: 'G
 export const NHOM_TB = { wpn: ['Vũ khí', ['wpn']], giap: ['Giáp', ['arm', 'pant', 'glv']], suc: ['Trang sức', ['nek', 'ring']] };
 export const nhomCua = o => Object.keys(NHOM_TB).find(k => NHOM_TB[k][1].includes(o));
 export const TEN_CS = { atk: 'ATK', def: 'DEF', hp: 'HP' };
-// Ba khu đồ. mau: màu khung, gia: hệ số giá so với Rừng Sương, them: nguyên liệu thêm cho vũ khí.
-export const KHU_TB = { rung: { ten: 'Rừng Sương', mau: '#4fae5a', gia: 1 }, dam: { ten: 'Đầm Lầy', mau: '#a56ae0', gia: 1.5 }, nui: { ten: 'Núi Lửa', mau: '#e6b93c', gia: 3, themVK: ['tinh', 1] } };
+// Ba khu đồ và đồ Cự Thú bậc 6. mau: màu khung, gia: hệ số giá so với Rừng Sương, them: nguyên liệu thêm cho vũ khí, bac: đồ chỉ có đúng một bậc.
+export const KHU_TB = { rung: { ten: 'Rừng Sương', mau: '#4fae5a', gia: 1 }, dam: { ten: 'Đầm Lầy', mau: '#a56ae0', gia: 1.5 }, nui: { ten: 'Núi Lửa', mau: '#e6b93c', gia: 3, themVK: ['tinh', 1] }, thu: { ten: 'Cự Thú', mau: '#e2553f', gia: 3, bac: 6 } };
 // Loại đồ theo khu và nhóm. cs: chỉ số chính; so: giá trị bậc 0 món Thường (mỗi bậc ×3) hoặc bac: giá trị bậc 0 → 4 (bậc 5 = bậc 4 × 3);
 // phu: các dòng phụ cố định [dòng, thấp nhất, cao nhất]; nl: loài thứ mấy của khu cho nguyên liệu; gia và ct: giá và công thức riêng nếu khác GIA_TB, CONG_THUC
 const CONG = { ten: 'Công', nl: 0 }, THU = { ten: 'Thủ', nl: 1 };
@@ -25,14 +25,19 @@ export const LOAI = {
     giap: { cong: { ...CONG, cs: 'def', bac: [288, 864, 2592, 7776, 23328], phu: [['atk', 5, 12], ['crit', 3, 7], ['hutMau', 8, 20]] }, thu: { ...THU, cs: 'def', bac: [288, 864, 2592, 7776, 23328], phu: [['def', 5, 12], ['hp', 5, 12], ['giamST', 8, 20]] } },
     suc: { cong: { ...CONG, cs: 'hp', bac: [2400, 7200, 21600, 64800, 194400], phu: [['atk', 5, 12], ['crit', 3, 7], ['hutMau', 4, 10]] }, thu: { ...THU, cs: 'hp', bac: [2400, 7200, 21600, 64800, 194400], phu: [['def', 5, 12], ['hp', 5, 12], ['giamST', 4, 10]] } },
   },
+  // Bậc 6 (người dùng chốt 22/12/2026, mota/do-bac-6.md). nghe: ATK món Thường ghi riêng từng nghề; can: nguyên liệu; pt: tinh chất quái khi phát triển
+  thu: { wpn: { cong: { ...CONG, cs: 'atk', nghe: { war: 163760, kni: 186098, arc: 148878, mag: 171210, ass: 171210 }, phu: [['cdmg', 25, 40], ['atk', 11, 23], ['xuyen', 30, 50], ['stQuai', 20, 35]], can: [['huyettinh.0', 5], ['cuongthu.0', 300], ['oanhon.0', 300], ['mahoa.0', 300]], pt: 'mahoa' } } },
 };
 // Dòng thứ 3 của vũ khí Núi Lửa theo nghề. Dòng không có số (0, 0) chỉ là có hay không.
 export const DONG3 = {
   war: { cong: [['x3', 3, 8]], thu: [['luonCrit', 0, 0]] }, kni: { cong: [['laChan', 10, 20]], thu: [['anhSang', 0, 0]] }, arc: { cong: [['atk', 15, 30]], thu: [['kep', 0, 0]] },
   mag: { cong: [['nguyen', 10, 20]], thu: [['loiLuot', 1, 2], ['loiST', 5, 15]] }, ass: { cong: [['x3', 3, 8]], thu: [['cuongNo', 7, 14]] },
 };
+// Dòng riêng theo nghề của vũ khí bậc 6
+export const DONG6 = { war: [['x3', 15, 30]], kni: [['auraDoc', 15, 25]], arc: [['muaDoc', 25, 35]], mag: [['lanNguyen', 5, 15]], ass: [['nanhDoc', 15, 25]] };
 export const NHOM_QUAI = ['Thú nhân', 'Xác sống', 'Ác quỷ'];          // dòng stNhom, quay lúc rèn; cùng thứ tự với KHU trong data/quai.js
-export const HIEU_LUC = { giamST: .25, tranSTCrit: 180, laChan: { hp: .05, tg: 7 }, nguyen: { them: .05, tg: 5 }, cuongNo: { aspd: .1, tg: 10 } };   // tg: giây; kích hoạt lại thì tính lại từ đầu
+export const HIEU_LUC = { giamST: .25, tranSTCrit: 180, laChan: { hp: .05, tg: 7 }, nguyen: { them: .05, tg: 5 }, cuongNo: { aspd: .1, tg: 10 },
+  auraDoc: { def: 1, tg: 7, nhip: 2, he: 4 }, muaDoc: { he: 4 }, lanNguyen: { he: 8 }, nanhDoc: { he: 10 }, tam: 130 };   // he: số lần DPS đòn thường; tam: bán kính đánh lan;   // tg: giây; kích hoạt lại thì tính lại từ đầu
 const DUY = '(Duy nhất) ';
 // Chữ của từng dòng; v là số đã viết sẵn ("5" hoặc "3–8"), nh: tên nhóm quái
 export const DONG = {
@@ -41,6 +46,9 @@ export const DONG = {
   x3: v => `${DUY}${v}% tỉ lệ gây sát thương ×3`, luonCrit: () => DUY + 'Mọi sát thương đều chí mạng, sát thương chí mạng tối đa 180%', laChan: v => `${DUY}Khi tấn công có ${v}% tạo lá chắn bằng 5% HP trong 7 giây`,
   anhSang: () => DUY + 'Ánh sáng thần đánh thêm 1 đòn gây 50% sát thương', kep: () => DUY + 'Mọi đòn đánh thường đều là đòn kép', nguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: quái nhận thêm 5% sát thương trong 5 giây`,
   loiLuot: v => `${DUY}Lôi tiễn thêm ${v} lượt phóng`, loiST: v => `${DUY}Sát thương Lôi tiễn +${v}%`, cuongNo: v => `${DUY}Khi tấn công có ${v}% vào cuồng nộ: tốc đánh +10% trong 10 giây`,
+  cdmg: v => `+${v}% sát thương chí mạng`, xuyen: v => `${DUY}Khi tấn công bỏ qua ${v}% DEF của quái`, stQuai: v => `${DUY}+${v}% sát thương lên quái, trừ boss`,
+  auraDoc: v => `${DUY}Khi tấn công có ${v}% tỏa Aura độc 7 giây: DEF +100%, mỗi 2 giây gây 400% DPS xung quanh`, muaDoc: v => `${DUY}Khi tấn công có ${v}% gọi Mưa độc: đánh lan 400% DPS`,
+  lanNguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: đánh lan 800% DPS`, nanhDoc: v => `${DUY}Khi tấn công có ${v}% thi triển Nanh độc: 1.000% DPS lên một mục tiêu`,
 };
 export const DONG_CHO = ['anhSang', 'loiLuot', 'loiST'];   // chờ Học viện mới có tác dụng
 export const KHONG_TANG = Object.keys(DONG).filter(k => DONG[k]('').startsWith(DUY));   // dòng (Duy nhất) không tăng theo cường hóa, không cộng dồn
@@ -74,9 +82,9 @@ export const TEN_MON = { rung: {
   glv: { cong: ['Găng Vuốt Quỷ', 'Cào một cái, để lại năm vệt cháy.'], thu: ['Găng Đá Nóng', 'Bắt tay ai cũng làm người ta giật mình.'] },
   nek: { cong: ['Chuỗi Sừng Cháy', 'Mùi khét nhẹ, lâu rồi cũng quen.'], thu: ['Chuỗi Lõi Đá', 'Ấm áp trước ngực, như có thêm một trái tim.'] },
   ring: { cong: ['Nhẫn Mắt Lửa', 'Con mắt trên nhẫn vẫn đảo quanh tìm mồi.'], thu: ['Nhẫn Vảy Đen', 'Một chiếc vảy nhỏ, cứng hơn cả búa thợ rèn.'] },
-} };
+}, thu: { wpn: { cong: ['Cự Thú', 'Tôi trong máu Cự Thú. Đêm trăng đỏ, nó khẽ rung lên.'] } } };
 export const THU_TRUOC = ['war', 'kni'];                               // nghề hợp giáp và trang sức loại Thủ; ba nghề kia hợp loại Công
-export const VK_HOP = { rung: { '': 'nhanh' }, dam: { '': 'cong' }, nui: { '': 'cong', war: 'thu', arc: 'thu' } };   // loại vũ khí nên dùng, '' là mặc định
+export const VK_HOP = { rung: { '': 'nhanh' }, dam: { '': 'cong' }, nui: { '': 'cong', war: 'thu', arc: 'thu' }, thu: { '': 'cong' } };   // loại vũ khí nên dùng, '' là mặc định
 
 // --- cường hóa ---
 export const CH = { max: 20, tut: 10, sang: .1 };                      // từ +tut trở lên mà trượt thì tụt 1 cấp; sang: Đá Ánh Sáng cộng thẳng tỉ lệ
@@ -89,9 +97,9 @@ export const GIA_CH = .15;                                             // giá b
 export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Cũng dùng để nâng Tòa thị chính. Rơi khi hạ boss.' },
   nangcap: { ten: 'Đá Nâng Cấp', gia: 0, ta: 'Tăng bậc trang bị. Rơi từ Tinh anh, Thủ lĩnh và boss.' }, bong: { ten: 'Đá Bóng Tối', gia: 0, ta: 'Dùng 1 viên khi tăng bậc: tỉ lệ +5%. Rơi từ Thủ lĩnh và boss.' },
   tthe: { ten: 'Tinh thể cường hóa', gia: 0, ta: 'Dùng để cường hóa Thần. Rơi từ Tinh anh, Thủ lĩnh và boss.' }, dathan: { ten: 'Đá Thần', so: 5, gia: 0, ta: 'Dùng 5 viên khi cường hóa Thần cùng bậc: tỉ lệ +5%. Rơi từ quái thường.' },
-  hyvong: { ten: 'Đá Hy Vọng', gia: 0, ta: 'Tẩy tiềm ẩn cho đồ bậc 5. Rơi từ boss Hư Không.' }, hukhong: { ten: 'Tinh chất hư không', gia: 0, ta: 'Dùng 1 viên khi tẩy tiềm ẩn: chắc chắn thành công. Rơi từ boss Hư Không.' },
-  ...Object.fromEntries([['cuongthu', 'Tinh chất Cuồng Thú'], ['thietbi', 'Tinh chất Thiết Bì'], ['oanhon', 'Tinh chất Oán Hồn'], ['tukhi', 'Tinh chất Tử Khí'], ['mahoa', 'Tinh chất Ma Hỏa'], ['magiap', 'Tinh chất Ma Giáp']].map(([k, ten]) => [k, { ten, gia: 160, tc: true, ta: 'Dùng để phát triển trang bị bậc 5.' }])),
-  huyettinh: { ten: 'Huyết Tinh Cự Thú', gia: 0, ta: 'Phát triển vũ khí. Rơi ở Bí cảnh tuần Trăng Máu.' }, thachtinh: { ten: 'Thạch Tinh Cự Thú', gia: 0, ta: 'Phát triển áo, quần, găng. Rơi ở Bí cảnh tuần Trăng Đá.' },
+  hyvong: { ten: 'Đá Hy Vọng', gia: 0, ta: 'Tẩy tiềm ẩn cho đồ từ bậc 5. Rơi từ boss Hư Không.' }, hukhong: { ten: 'Tinh chất hư không', gia: 0, ta: 'Dùng 1 viên khi tẩy tiềm ẩn: chắc chắn thành công. Rơi từ boss Hư Không.' },
+  ...Object.fromEntries([['cuongthu', 'Tinh chất Cuồng Thú'], ['thietbi', 'Tinh chất Thiết Bì'], ['oanhon', 'Tinh chất Oán Hồn'], ['tukhi', 'Tinh chất Tử Khí'], ['mahoa', 'Tinh chất Ma Hỏa'], ['magiap', 'Tinh chất Ma Giáp']].map(([k, ten]) => [k, { ten, gia: 160, tc: true, ta: 'Dùng để phát triển trang bị từ bậc 5.' }])),
+  huyettinh: { ten: 'Huyết Tinh Cự Thú', gia: 0, ta: 'Phát triển vũ khí, rèn vũ khí bậc 6. Rơi ở Bí cảnh tuần Trăng Máu.' }, thachtinh: { ten: 'Thạch Tinh Cự Thú', gia: 0, ta: 'Phát triển áo, quần, găng. Rơi ở Bí cảnh tuần Trăng Đá.' },
   doctinh: { ten: 'Độc Tinh Cự Thú', gia: 0, ta: 'Phát triển nhẫn, dây chuyền. Rơi ở Bí cảnh tuần Trăng Độc.' }, nguyettinh: { ten: 'Nguyệt Tinh Cự Thú', gia: 0, ta: 'Để chế tạo vũ khí đặc biệt ở đợt sau. Rơi ở Bí cảnh tuần Nguyệt Thực.' } };   // tc: tinh chất quái, thợ săn nhặt rồi bán ở Chợ
 // Tên của 'dathan.2' là "Đá Thần III"
 export const tenVP = id => { const [k, b] = id.split('.'), v = VAT_PHAM[k]; return v.ten + (v.so ? ' ' + ['I', 'II', 'III', 'IV', 'V'][b] : ''); };

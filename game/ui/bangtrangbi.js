@@ -17,7 +17,7 @@ const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>$
 const nhom = (ten, act, ds, dang) => `<div class="chon rong" role="group" aria-label="${ten}">${ds.map(([k, t]) => `<button data-act="${act}:${k}" aria-pressed="${dang === k}">${t}</button>`).join('')}</div>`;
 const DS_NHOM = Object.entries(NHOM_TB).map(([k, v]) => [k, v[0]]);
 const cs = it => TEN_CS[T.loaiCua(it).cs] + ' +' + so(T.chinh(it)), chuPhu = it => T.chuDong(it).join('<br>');
-const DS_KHU_TB = Object.entries(KHU_TB).map(([k, v]) => [k, v.ten]), khuVT = it => `--khu:${KHU_TB[it.k].mau}`;
+const khuTB = S => Object.entries(KHU_TB).filter(([, v]) => !v.bac || S.tg >= TG_QUAI_MOI).map(([k, v]) => [k, v.ten]), khuVT = it => `--khu:${KHU_TB[it.k].mau}`;
 // Dòng chờ kỹ năng của Học viện thì báo là chưa có tác dụng
 const dsDong = (it, chu) => chu(it).map(t => `<p>◆ ${t}</p>`).join('') + (T.dongCua(it).some(([d]) => DONG_CHO.includes(d)) ? '<p class="phu">Dòng về kỹ năng có tác dụng khi Học viện mở.</p>' : '');
 const chat = it => `<span class="chat${it.q}" style="color:${CHAT[it.q][2]}">${CHAT[it.q][0]}</span>`;
@@ -35,11 +35,12 @@ export function bangLoRen(S, U) {
   return nhom('Việc ở Lò rèn', 'lr', [['che', 'Chế tạo'], ['cuong', 'Nâng trang bị']], U.lr) + (U.lr === 'che' ? luoiChe(S, U) : khoiCuong(S, U));
 }
 function luoiChe(S, U) {
-  const ds = NHOM_TB[U.nhom][1].flatMap(o => (o === 'wpn' ? Object.keys(VU_KHI) : ['']).flatMap(n => Object.keys(LOAI[U.khu][U.nhom]).map(l => ({ k: U.khu, o, l, n, b: bacU(S, U), q: 2, en: 0 }))));
-  return nhom('Khu', 'khutb', DS_KHU_TB, U.khu) + nhom('Nhóm', 'nhomtb', DS_NHOM, U.nhom) + chonBac(S, U) + `<div class="luoi">${ds.map(it => { const n = T.renDuoc(S, it.k, it.o, it.l, it.b); return oMon(it, `che:${it.k}/${it.o}/${it.l}/${it.n}`, n ? '' : 'thieunl', `${cs(it)}<br>${n ? 'Rèn được ' + so(n) : 'Thiếu nguyên liệu'}`); }).join('')}</div><p class="phu">Đồ ${KHU_TB[U.khu].ten}, bậc ${bacU(S, U)}.${U.khu === 'nui' && U.nhom === 'wpn' ? ' Vũ khí khu này cần thêm 1 Tinh chất boss, rơi ra khi hạ boss.' : ''} Rèn xong đồ vào Kho, rồi bạn chọn người mua.</p>`;
+  if (KHU_TB[U.khu].bac && S.tg < TG_QUAI_MOI) U.khu = 'rung'; if (!LOAI[U.khu][U.nhom]) U.nhom = 'wpn'; const rieng = KHU_TB[U.khu].bac, b = rieng ?? bacU(S, U);   // đồ Cự Thú chỉ có một bậc và chưa có giáp, trang sức
+  const ds = NHOM_TB[U.nhom][1].flatMap(o => (o === 'wpn' ? Object.keys(VU_KHI) : ['']).flatMap(n => Object.keys(LOAI[U.khu][U.nhom]).map(l => ({ k: U.khu, o, l, n, b, q: 2, en: 0 }))));
+  return nhom('Khu', 'khutb', khuTB(S), U.khu) + (rieng ? '' : nhom('Nhóm', 'nhomtb', DS_NHOM, U.nhom) + chonBac(S, U)) + `<div class="luoi">${ds.map(it => { const n = T.renDuoc(S, it.k, it.o, it.l, it.b); return oMon(it, `che:${it.k}/${it.o}/${it.l}/${it.n}`, n ? '' : 'thieunl', `${cs(it)}<br>${n ? 'Rèn được ' + so(n) : 'Thiếu nguyên liệu'}`); }).join('')}</div><p class="phu">Đồ ${KHU_TB[U.khu].ten}, bậc ${b}.${rieng ? ' Cần Huyết Tinh Cự Thú, rơi ở Bí cảnh tuần Trăng Máu.' : U.khu === 'nui' && U.nhom === 'wpn' ? ' Vũ khí khu này cần thêm 1 Tinh chất boss, rơi ra khi hạ boss.' : ''} Rèn xong đồ vào Kho, rồi bạn chọn người mua.</p>`;
 }
 export function theChe(S, U, id) {
-  const [k, o, l, n] = id.split('/'), b = bacU(S, U), it = { k, o, l, n, b, q: 2, en: 0 }, L = T.loaiCua(it), max = T.renDuoc(S, k, o, l, b);
+  const [k, o, l, n] = id.split('/'), b = KHU_TB[k].bac ?? bacU(S, U), it = { k, o, l, n, b, q: 2, en: 0 }, L = T.loaiCua(it), max = T.renDuoc(S, k, o, l, b);
   return { ten: 'Chế tạo ' + O_TB[o].toLowerCase(), html: `<div class="thetb">${dauMon(it)}<div><h3>${T.tenMon(it)}</h3><p class="phu">${o === 'wpn' ? 'Vũ khí ' + NGHE[n].ten : O_TB[o]} · ${KHU_TB[k].ten} · loại ${L.ten}</p><p><b>${cs(it)}</b> <small>bậc ${b}, chất lượng Thường</small></p></div></div>
     <div class="dongphu">${dsDong(it, T.chuDongRen)}<p class="phu">${TEN_MON[k][o][l][1]}</p></div>
     <h3>Nguyên liệu <small>cần / đang có</small></h3>${T.canRen(k, o, l, b).map(([k, c]) => `<div class="dong nlr" data-nlr="${k}/${c}"><span>${hinhNL(k)} ${(NGUYEN_LIEU[k.split('.')[0]] || VAT_PHAM[k.split('.')[0]]).ten}</span><b></b></div>`).join('')}
@@ -104,8 +105,9 @@ export function theMon(S, U, id) {
 }
 
 // --- chọn đồ cho một người ---
+const THU_TU = Object.keys(KHU_TB);
 export function theSam(S, id) {
-  const [hid, k] = id.split('/'), h = S.thoSan.find(x => x.id === +hid), ds = T.dangBay(S, h, k).sort((a, b) => DS_KHU.indexOf(b.k) - DS_KHU.indexOf(a.k) || T.loaiHop(h, b) - T.loaiHop(h, a) || T.chinh(b) - T.chinh(a));
+  const [hid, k] = id.split('/'), h = S.thoSan.find(x => x.id === +hid), ds = T.dangBay(S, h, k).sort((a, b) => THU_TU.indexOf(b.k) - THU_TU.indexOf(a.k) || T.loaiHop(h, b) - T.loaiHop(h, a) || T.chinh(b) - T.chinh(a));
   return { ten: 'Đồ cho ' + h.ten, html: `<div data-h="${h.id}">${nhom('Nhóm', 'sam', DS_NHOM.map(([n, t]) => [`${h.id}/${n}`, t]), id)}<p class="phu">${tuiTien(h)}. Góp thì phần trả nợ quay về thị trấn ngay.</p>
     ${ds.length ? ds.map(it => `<div class="nguoimua">${oMon(it, 'mon:' + it.id)}<p>${chat(it)} · ${vang(T.giaTB(it))}<br><small>${sosanh(h, it)}<br>${chuPhu(it)}</small>${T.loaiHop(h, it) ? '<br><small class="hop">Hợp với nghề</small>' : ''}</p>${nutTra(S, h, T.giaTB(it), `mua:${h.id}/${it.id}`, 'Mua', T.chanMua(S, h, it))}</div>`).join('') : `<div class="sapco"><h3>Chưa có món hợp</h3><p>Kho chưa có ${NHOM_TB[k][0].toLowerCase()} nào cho ${h.ten}.</p></div><button class="nut chinh" data-act="renner:${h.nghe}/${k}">Tới Lò rèn</button>`}
     <div class="chan"><button class="nut" data-act="ve">Đóng</button></div></div>` };
@@ -119,14 +121,14 @@ export function bangKho(S, U, nl) {
 function khoTB(S, U) {
   if (!S.tb.length) return `<div class="sapco">${icon('kho')}<h3>Chưa có trang bị</h3><p>Đồ rèn xong sẽ nằm ở đây.</p></div><button class="nut chinh" data-act="ct:smith">Tới Lò rèn</button>`;
   const ds = S.tb.filter(it => (!U.loc || nhomCua(it.o) === U.loc) && (!U.locKhu || it.k === U.locKhu)).sort((a, b) => U.xep === 'manh' ? T.giaTB(b) - T.giaTB(a) || b.id - a.id : b.id - a.id), c = U.chon;
-  return nhom('Lọc theo khu', 'lockhu', [['', 'Tất cả'], ...DS_KHU_TB], U.locKhu) + nhom('Lọc theo nhóm', 'loc', [['', 'Tất cả'], ...DS_NHOM], U.loc) + `<div class="doi"><button class="nut" data-act="xep">${U.xep === 'manh' ? 'Tốt nhất trước' : 'Mới nhất trước'}</button><button class="nut" data-act="chonnhieu" aria-pressed="${!!c}">${c ? 'Thôi chọn' : 'Chọn nhiều'}</button></div>
+  return nhom('Lọc theo khu', 'lockhu', [['', 'Tất cả'], ...khuTB(S)], U.locKhu) + nhom('Lọc theo nhóm', 'loc', [['', 'Tất cả'], ...DS_NHOM], U.loc) + `<div class="doi"><button class="nut" data-act="xep">${U.xep === 'manh' ? 'Tốt nhất trước' : 'Mới nhất trước'}</button><button class="nut" data-act="chonnhieu" aria-pressed="${!!c}">${c ? 'Thôi chọn' : 'Chọn nhiều'}</button></div>
     ${c ? '<button class="nut" data-act="chonkem">Chọn đồ Rất kém và Kém</button>' : ''}<div class="luoi">${ds.map(it => c ? oMon(it, 'tich:' + it.id, c.has(it.id) ? 'dangchon' : T.raDuoc(S, it) ? '' : 'khongchon') : oMon(it, 'mon:' + it.id)).join('') || '<p class="phu">Không có món nào.</p>'}</div>
     ${c ? `<div class="chan">${U.hoi ? `<p>Phân rã ${c.size} món, nhận lại một nửa nguyên liệu?</p>` : ''}<button class="nut nguy" data-act="rach" ${c.size ? '' : 'disabled'}>${U.hoi ? 'Bấm lần nữa để phân rã' : `Phân rã ${c.size} món`}</button></div>` : ''}`;
 }
 function khoNL(S, U, nl) {
   const ma = nl && nl.split('.')[0], v = NGUYEN_LIEU[ma], o = id => { const x = NGUYEN_LIEU[id.split('.')[0]]; return `<button class="o ${x.hiem ? 'hiem' : ''}" data-act="nl:${id}" aria-pressed="${id === nl}">${hinhNL(id)}<b>${x.ten}</b><small>${so(S.kho[id] || 0)}</small></button>`; };
   const chiTiet = () => `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', S.tg >= TG_QUAI_MOI ? QUAI[QUAI_MOI + nhomQuai(v.quai)] + ' ở cả ba khu' : `${QUAI[v.quai]} ở ${KHU[khuCuaQuai(v.quai)].ten}`)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}${dong('Dùng để rèn', v.quai === 0 ? 'Đồ loại Công, vũ khí loại Tốc đánh' : v.quai === 1 ? 'Đồ loại Thủ, vũ khí loại Công' : `Đồ ${KHU[khuCuaQuai(v.quai)].ten} loại ${v.quai % 2 ? 'Thủ' : 'Công'}`)}`;
-  return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (S.tg >= TG_QUAI_MOI ? '<h3>Tinh chất quái</h3>' + Object.entries(VAT_PHAM).filter(([, x]) => x.tc).map(([k, x], i) => `<div class="dong"><span>${hinhNL(k + '.0')} ${x.ten}<small>Rơi từ ${QUAI[QUAI_MOI + (i >> 1)]}. Phát triển đồ ${KHU[DS_KHU[i >> 1]].ten}.</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('') : '') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
+  return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (S.tg >= TG_QUAI_MOI ? '<h3>Tinh chất quái</h3>' + Object.entries(VAT_PHAM).filter(([, x]) => x.tc).map(([k, x], i) => `<div class="dong"><span>${hinhNL(k + '.0')} ${x.ten}<small>Rơi từ ${QUAI[QUAI_MOI + (i >> 1)]}. Phát triển đồ ${KHU[DS_KHU[i >> 1]].ten}${i % 2 ? '' : ', rèn vũ khí bậc 6'}.</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('') : '') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
 }
 const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id] || 0)}</b></div>`)).join('');
 
