@@ -58,7 +58,7 @@ test('nhu cầu: tự đi khi dưới 35%, đúng thứ tự, phục vụ 10 gi�
 });
 
 test('bản lưu: từ phiên bản 1, bỏ trạng thái chạy, bỏ dữ liệu hỏng', () => {
-  const cu = docLuu('{"v":1,"vang":700,"da":250,"ct":{"hall":2},"caiDat":{}}'); assert.deepEqual([cu.v, cu.vang, cu.thoSan, cu.idMoi, cu.den], [11, 700, [], 1, 600]);
+  const cu = docLuu('{"v":1,"vang":700,"da":250,"ct":{"hall":2},"caiDat":{}}'); assert.deepEqual([cu.v, cu.vang, cu.thoSan, cu.idMoi, cu.den], [12, 700, [], 1, 600]);
   const S = banMoi(); T.trieuHoi(S, 1, rnd()); assert.ok(S.thoSan[0].r); const L = docMa(taoMa(S)); assert.equal(L.thoSan[0].r, undefined); assert.equal(chuoiLuu(L), chuoiLuu(S));
   const x = JSON.parse(chuoiLuu(S)); x.thoSan[0].ten = '<img>'; x.thoSan[0].hp = -9; x.thoSan[0].khoa = true; x.thoSan.push({ id: 5 }, null, { ...x.thoSan[0] }); x.idMoi = 0;
   const y = docLuu(JSON.stringify(x)); assert.equal(y.thoSan.length, 1); assert.equal(y.thoSan[0].ten, 'An'); assert.equal(y.thoSan[0].hp, 1); assert.ok(y.idMoi > y.thoSan[0].id);

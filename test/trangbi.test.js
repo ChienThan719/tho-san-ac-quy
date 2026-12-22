@@ -95,7 +95,7 @@ test('phân rã trả nửa nguyên liệu và nửa đá; đồ khóa và đồ
 
 test('đá rơi từ quái; bản lưu cũ và món hỏng', () => {
   const [S, h] = mot(), R = rnd(21); S.gio = 100; h.tui = {}; for (let i = 0; i < 20000; i++) { roiDo(S, { loai: 0, hang: 'thuong' }, h, R); if (S.r) S.r.tin = []; } assert.ok(Math.abs(h.tui['cuong.0'] - 200) < 60 && Math.abs(S.kho['sang.0'] - 40) < 25, h.tui['cuong.0'] + ' ' + S.kho['sang.0']);
-  const cu = JSON.parse(chuoiLuu(S)); cu.v = 5; delete cu.tb; delete cu.idTb; delete cu.sang; delete cu.thoSan[0].tb; const m = docLuu(JSON.stringify(cu)); assert.deepEqual([m.v, m.tb, m.idTb, m.thoSan[0].tb], [11, [], 1, {}]);
+  const cu = JSON.parse(chuoiLuu(S)); cu.v = 5; delete cu.tb; delete cu.idTb; delete cu.sang; delete cu.thoSan[0].tb; const m = docLuu(JSON.stringify(cu)); assert.deepEqual([m.v, m.tb, m.idTb, m.thoSan[0].tb], [12, [], 1, {}]);
   // bản 6: đồ cũ thành đồ Rừng Sương, dòng phụ giữ nguyên số
   const s6 = JSON.parse(chuoiLuu(S)); s6.v = 6; s6.dem = [3, 4]; delete s6.demTL; s6.tb = [{ id: 1, o: 'arm', l: 'thu', b: 0, q: 3, p: 4, en: 7 }]; s6.thoSan[0].tb = { wpn: { id: 2, o: 'wpn', l: 'nhanh', n: 'war', b: 0, q: 2, p: 5, en: 1 } }; const m6 = docLuu(JSON.stringify(s6)), w6 = m6.thoSan[0].tb.wpn;
   assert.deepEqual([m6.tb[0], m6.dem, m6.demTL, w6.k, w6.p, B.chinh(w6)], [{ id: 1, k: 'rung', o: 'arm', l: 'thu', b: 0, q: 3, p: [4], en: 7 }, [3, 4, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], 'rung', [5], 304]);

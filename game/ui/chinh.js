@@ -14,6 +14,8 @@ import { CHAT } from '../data/trangbi.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
+import { nau } from '../logic/bep.js';
+import { BEP } from '../data/bep.js';
 import { viecTG, duViec, moTG } from '../logic/thegioi.js';
 import { sinhQuai } from '../logic/san.js';
 import { BOSS, BO } from '../data/boss.js';
@@ -169,6 +171,8 @@ const LENH = {
   khoa: () => { if (mo.startsWith('mon:')) { const { it } = timMon(S, mo.split(':')[1]); if (TB.nguoiMua(S, it)) return bao('Món này đã có người mua'); if (it.khoa) delete it.khoa; else it.khoa = true; luu(); veBang(true); return bao(it.khoa ? 'Đã khóa: không bán, không phân rã' : 'Đã mở khóa'); }
     const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
   nl: id => { tam = { nl: id }; veBang(true); },
+  nau: x => { const [id, b] = x.split('/'); if (nau(S, id, +b)) { luu(); veBang(true); } },
+  tunau: id => { S.bep[id].tu = !S.bep[id].tu; luu(); veBang(true); },
   nang: id => { if (nang(S, id)) { luu(); thanhTren(); veBang(true); bao(`${CONG_TRINH[id].ten} đã lên cấp ${S.ct[id]}`); } },
   xem: id => moLenh(id),
   // thanh lệnh
@@ -223,7 +227,7 @@ async function chay() {
     const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ')); }
     for (const t of S.r?.tin.splice(0) || []) bao(t);
     if ((song += dt) >= .3 && !mo) { song = 0; songLenh(); veBoss(); }
-    if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || mo === 'ct:tree' || mo === 'ct:train' || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }
+    if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || mo === 'ct:tree' || mo === 'ct:train' || l === 'ct' && BEP[id] || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }
     thanhTren(); bando.ve(nay / 1000); requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);

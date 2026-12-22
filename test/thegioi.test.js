@@ -49,6 +49,6 @@ test('đồ bậc 1: nguyên liệu bậc 1 nhiều gấp rưỡi, giá gấp ba
   const S = banMoi(), R = rnd(3); assert.deepEqual(B.canRen('rung', 'wpn', 'nhanh', 1), [['long.1', 18], ['nanh.1', 18], ['mat.1', 6]]); assert.deepEqual(B.canRen('nui', 'wpn', 'cong', 5).at(-1), ['tinh.0', 1]);
   S.kho = { 'long.1': 18, 'nanh.1': 18, 'mat.1': 6, 'long.0': 99, 'nanh.0': 99, 'mat.0': 99 }; const [it] = B.ren(S, 'rung', 'wpn', 'nhanh', 'war', 1, () => .5, 1); assert.equal(it.b, 1); assert.equal(B.giaTB(it), 2700); assert.equal(B.chinh(it), 828); assert.equal(S.kho['long.1'], undefined); assert.equal(B.ren(S, 'rung', 'wpn', 'nhanh', 'war', 1, R, 9).length, 0);
   B.phanRa(S, [it.id]); assert.deepEqual([S.kho['long.1'], S.kho['mat.1']], [9, 3]);
-  S.ct.food = 2; assert.deepEqual([100, 270, 5000].map(vang => T.bacMua(S, { vang }, 'food')), [0, 1, 2]);
+  S.ct.food = 2; S.bep.food.co = [0, 9, 9, 0, 0, 0]; assert.deepEqual([100, 270, 5000].map(vang => T.bacMua(S, { vang }, 'food')), [0, 1, 2]); S.bep.food.co[2] = 0; assert.equal(T.bacMua(S, { vang: 5000 }, 'food'), 1);
   S.kho['da.1'] = 95; S.vang = 2000; assert.ok(xetNang(S, 'hall').duoc); assert.ok(nang(S, 'hall')); assert.equal(S.ct.hall, 1);
 });

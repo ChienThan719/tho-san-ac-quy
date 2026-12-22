@@ -3,6 +3,7 @@
 import { CONG_TRINH, DICH_VU, DICH_VU_TG, GIA_DICH_VU, THANH_DAN } from '../data/congtrinh.js';
 import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TINH_THE, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI } from '../data/thosan.js';
 import { capCT, capTTC } from './thitran.js';
+import { buocBep, conMon } from './bep.js';
 import { duongDi, cua, CONG, CONG_SAN, MEP } from './duong.js';
 import { tra, buocThue, banHang, coHang } from './kinhte.js';
 import { ghiNhip } from './vangmat.js';
@@ -149,8 +150,8 @@ export function buocThoSan(S, dt, R = Math.random) {
     }
   }
 }
-// Bậc hàng sẽ mua: cao nhất đang bán mà đủ tiền; không đủ tiền món nào thì bậc 0, thiếu ghi nợ.
-export const bacMua = (S, h, id) => { let b = Math.min(5, capCT(S, id)); while (b > 0 && h.vang < GIA_DICH_VU[b]) b--; return b; };
+// Bậc hàng sẽ mua: cao nhất còn hàng mà đủ tiền; không đủ tiền món nào thì bậc 0, thiếu ghi nợ.
+export const bacMua = (S, h, id) => { let b = Math.min(5, capCT(S, id)); while (b > 0 && (h.vang < GIA_DICH_VU[b] || !conMon(S, id, b))) b--; return b; };
 function toiNoi(S, h, R) {
   const r = h.r, cap = bacMua(S, h, r.dich);
   if (r.dich === 'boss') { if (!thamGia(S, h)) return quyetDinh(S, h, R); r.st = 'boss'; r.t = .3; r.ban1 = false; return; }
@@ -164,12 +165,12 @@ function toiNoi(S, h, R) {
     tra(S, h, v.gia); h.viec = { o: v.o, t: v.tg }; r.st = 'trong'; r.tg = r.t = v.tg; r.noi = null; return;
   }
   const v = DICH_VU[r.dich], dan = r.dich === 'altar' && h.chet; if (!v && !dan) { r.st = 'ranh'; r.t = .3; return; }
-  const no = h.no || 0; tra(S, h, GIA_DICH_VU[cap]); if ((h.no || 0) > no && !dan) noi(h, 'no', R);
+  const no = h.no || 0; if (!dan && cap) S.bep[r.dich].co[cap]--; tra(S, h, GIA_DICH_VU[cap]); if ((h.no || 0) > no && !dan) noi(h, 'no', R);
   r.st = 'trong'; r.tg = r.t = dan ? THANH_DAN.tg[cap] : DICH_VU_TG; r.hoi = dan ? THANH_DAN.hp[cap] : v.luong[cap];
 }
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBep(S, dt); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; return choTrong(S) ? nhan(S, R) : null;
 }
 

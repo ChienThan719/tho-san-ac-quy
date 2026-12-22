@@ -3,12 +3,15 @@ import { ICON } from '../art/hinh.js';
 const TAM = { vang: '🪙', da: '💎', ngay: '☀️', dem: '🌙', thosan: '🏹', xaydung: '🔨', kho: '📦', caidat: '⚙️', nguyenlieu: '🪵', khoa: '🔒', nangcap: '⬆️', thitran: '🏰' };
 import { NGUYEN_LIEU } from '../data/quai.js';
 import { KY_NANG } from '../data/thosan.js';
+import { DS_BEP } from '../data/bep.js';
 const NL = Object.keys(NGUYEN_LIEU);
 const O_ICON = ['war', 'arc', 'mag', 'kni', 'ass', 'helm', 'arm', 'pant', 'glv', 'nek', 'ring', 'belt'];   // thứ tự trong art/icon-trangbi.webp
 export const hinhMon = it => { const i = O_ICON.indexOf(it.o === 'wpn' ? it.n : it.o); return `<span class="htb" aria-hidden="true" style="background-position:${i % 4 / 3 * 100}% ${Math.floor(i / 4) * 50}%"></span>`; };
 // kỹ năng thứ i của nghề, thứ tự trong art/icon-kynang.webp như KY_NANG
 export const hinhKN = (nghe, i) => `<span class="hkn" aria-hidden="true" style="background-position:${i * 50}% ${Object.keys(KY_NANG).indexOf(nghe) * 25}%"></span>`;
 export const hinhNL = id => { const i = NL.indexOf(id.split('.')[0]); if (i < 0) return id.startsWith('loitg.') ? '<span class="nl loitg" aria-hidden="true"></span>' : id.startsWith('tinh.') ? '<span class="nl tinhboss" aria-hidden="true"></span>' : `<span class="nl vp ${id.split('.')[0]}" aria-hidden="true"></span>`; return `<span class="nl" aria-hidden="true" style="background-position:${i % 6 * 20}% ${Math.floor(i / 6) * 50}%"></span>`; };
+// món bậc b của một nơi phục vụ, thứ tự trong art/icon-monan.webp như BEP
+export const hinhMA = (id, b) => `<span class="hma" aria-hidden="true" style="background-position:${b * 20}% ${DS_BEP.indexOf(id) / 3 * 100}%"></span>`;
 export function icon(ten) {
   const i = ICON.indexOf(ten);
   return i < 0 ? `<span class="ic" aria-hidden="true">${TAM[ten]}</span>`

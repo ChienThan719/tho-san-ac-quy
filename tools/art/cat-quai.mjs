@@ -1,5 +1,5 @@
 // Cắt hình Gemini (nền hồng #FF00FF): thietke/rungsuong, damlay, nuilua (mỗi ảnh 2 × 2: đứng, đánh × 2 loài) → game/art/quai.webp, 2 cột × 6 hàng, ô 192 × 192;
-// thietke/icon-nguyenlieu (3 × 2) và icon-nguyenlieu2 (6 × 2), thứ tự như NGUYEN_LIEU trong data/quai.js → game/art/icon-nguyenlieu.webp, 6 cột × 3 hàng, ô 96 × 96. thietke/boss-nuilua (đứng, nện búa) → boss.webp, 2 ô 400 × 400; thietke/icon-tinhchat → icon-tinh.webp, 96 × 96. Nền xanh lá #00FF00: thietke/boss-hukhong → boss-hu.webp, thietke/icon-loithegioi → icon-loi.webp. Ảnh .png hoặc .jpeg đều được. Chạy: node tools/art/cat-quai.mjs
+// thietke/icon-nguyenlieu (3 × 2) và icon-nguyenlieu2 (6 × 2), thứ tự như NGUYEN_LIEU trong data/quai.js → game/art/icon-nguyenlieu.webp, 6 cột × 3 hàng, ô 96 × 96. thietke/boss-nuilua (đứng, nện búa) → boss.webp, 2 ô 400 × 400; thietke/icon-tinhchat → icon-tinh.webp, 96 × 96. Nền xanh lá #00FF00: thietke/boss-hukhong → boss-hu.webp, thietke/icon-loithegioi → icon-loi.webp. thietke/icon-monan (6 × 4, nền hồng) → icon-monan.webp, thứ tự như BEP trong data/bep.js. Ảnh .png hoặc .jpeg đều được. Chạy: node tools/art/cat-quai.mjs
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '../playwright.mjs';
 const goc = new URL('../../', import.meta.url), doc = t => { const u = ['png', 'jpeg', 'jpg'].map(d => new URL(`thietke/${t}.${d}`, goc)).find(u => existsSync(u)); return `data:image/${u.pathname.endsWith('png') ? 'png' : 'jpeg'};base64,` + readFileSync(u).toString('base64'); };
@@ -24,6 +24,8 @@ const kq = await p.evaluate(`(async () => {${ma.slice(i, j)}
   const a = await luoi(${JSON.stringify(doc('icon-nguyenlieu'))}, 3, 2, N, true), b = await luoi(${JSON.stringify(doc('icon-nguyenlieu2'))}, 6, 2, N, true, i => i > 5);
   const boss = await luoi(${JSON.stringify(doc('boss-nuilua'))}, 2, 1, 400, false, () => true), tinh = await luoi(${JSON.stringify(doc('icon-tinhchat'))}, 1, 1, N, true);
   const hu = await luoi(${JSON.stringify(doc('boss-hukhong'))}, 2, 1, 400, false, () => false, tachXanh), loi = await luoi(${JSON.stringify(doc('icon-loithegioi'))}, 1, 1, N, true, () => false, tachXanh);
-  return { 'boss-hu.webp': ghep(800, 400, [[hu, 0, 0]]), 'icon-loi.webp': ghep(N, N, [[loi, 0, 0]]), 'boss.webp': ghep(800, 400, [[boss, 0, 0]]), 'icon-tinh.webp': ghep(N, N, [[tinh, 0, 0]]), 'quai.webp': ghep(384, 1152, Q), 'icon-nguyenlieu.webp': ghep(6 * N, 3 * N, [[a, 0, 0, 0, 0, 3 * N, N], [a, 3 * N, 0, 0, N, 3 * N, N], [b, 0, N]]) };
+  // món ăn 6 × 4; bình thuốc cuối tỏa sáng nên bỏ phần hồng lẫn trong quầng sáng
+  const mon = await luoi(${JSON.stringify(doc('icon-monan'))}, 6, 4, N, true, i => i === 11 || i > 21);
+  return { 'icon-monan.webp': ghep(6 * N, 4 * N, [[mon, 0, 0]]), 'boss-hu.webp': ghep(800, 400, [[hu, 0, 0]]), 'icon-loi.webp': ghep(N, N, [[loi, 0, 0]]), 'boss.webp': ghep(800, 400, [[boss, 0, 0]]), 'icon-tinh.webp': ghep(N, N, [[tinh, 0, 0]]), 'quai.webp': ghep(384, 1152, Q), 'icon-nguyenlieu.webp': ghep(6 * N, 3 * N, [[a, 0, 0, 0, 0, 3 * N, N], [a, 3 * N, 0, 0, N, 3 * N, N], [b, 0, N]]) };
 })()`);
 for (const t in kq) { const d = Buffer.from(kq[t].split(',')[1], 'base64'); writeFileSync(new URL('game/art/' + t, goc), d); console.log(t, d.length >> 10, 'KB'); } await b.close();

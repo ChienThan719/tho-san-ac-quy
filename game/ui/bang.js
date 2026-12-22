@@ -1,9 +1,11 @@
 // Nội dung các bảng. Mỗi hàm nhận trạng thái, trả về { ten, html }. Chỉ gọi lại khi dữ liệu đổi.
-import { CONG_TRINH, NHOM_CT, DICH_VU_TG } from '../data/congtrinh.js';
+import { CONG_TRINH, NHOM_CT, DICH_VU_TG, DICH_VU, GIA_DICH_VU } from '../data/congtrinh.js';
 import { NGUON } from '../data/nguon.js';
 import { capCT, daMo, gioiHanCap, hangDangBan, chiSo4CT, giaTriChiSo, capTTC, xetNang } from '../logic/thitran.js';
 import { so, soLe, phanTram } from '../logic/dinhdang.js';
-import { icon, hinhNL } from './icon.js';
+import { BEP, NAU } from '../data/bep.js';
+import { bacBep, xetNau } from '../logic/bep.js';
+import { icon, hinhNL, hinhMA } from './icon.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
 import { VAT_PHAM } from '../data/trangbi.js';
 import { bangLoRen, bangShop } from './bangtrangbi.js';
@@ -16,13 +18,24 @@ import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
 const vang = n => `${icon('vang')} ${typeof n === 'number' ? so(n) : n}`;
 
+// Thực đơn của Quán ăn, Quán rượu, Nhà trọ, Điện thờ. Số giây còn lại chạy ở [data-song], số phần đổi thì vẽ lại.
+function thucDon(S, id) {
+  const B = BEP[id], q = S.bep[id], D = DICH_VU[id], cao = bacBep(S, id);
+  const mon = B.mon.slice(0, cao + 1).map(([ten, ta], b) => {
+    const x = xetNau(S, id, b), dang = b > 0 && q.nau === b;
+    return `<div class="monan">${hinhMA(id, b)}<div><b>${ten}</b> <small>bậc ${b}</small><small>${ta}</small><small class="so">+${so(D.luong[b])} ${D.hoi} · ${vang(GIA_DICH_VU[b])}</small></div>
+      <div class="ben">${b ? `<b>${q.co[b]}<small> / ${NAU.chua}</small></b>${dang ? `<small data-song="bep:${id}"></small>` : `<button class="nut" data-act="nau:${id}/${b}" aria-label="${B.lam} ${ten}" ${x.duoc ? '' : 'disabled'}>${B.lam}</button>`}<small>${x.day ? 'Đã đầy' : `Có ${so(x.co)} nguyên liệu`}</small>` : '<small>Bán vô hạn</small>'}</div></div>`;
+  }).join('');
+  return `<h3>Thực đơn</h3>${mon}${cao ? `<div class="dong"><span>${B.tu}<small>Món còn dưới ${NAU.tuDuoi} phần thì tự làm, luôn chừa lại ${NAU.chuaLai} nguyên liệu mỗi bậc</small></span><button class="gat" role="switch" data-act="tunau:${id}" aria-checked="${q.tu}" aria-label="${B.tu}"><i></i></button></div>
+    <p class="phu">Mỗi mẻ tốn ${NAU.nl} nguyên liệu thường cùng bậc, được ${NAU.phan} phần sau ${NAU.tg} giây. Thợ săn mua món bậc cao nhất còn hàng và đủ tiền, dùng trong ${DICH_VU_TG} giây.</p>` : ''}${khoiPhucVu(id)}`;
+}
 function hang(S, id) {
+  if (BEP[id]) return thucDon(S, id);
   const h = hangDangBan(S, id); if (!h) return '';
   let t = '';
-  if (h.hoi) t = dong('Hồi ' + h.hoi, `${so(h.luong)} trong ${DICH_VU_TG} giây`);
-  else if (id === 'altar') t = dong('Sống lại với', phanTram(h.hp) + ' HP') + dong('Thời gian hồi sinh', h.tg + ' giây');
+  if (id === 'altar') t = dong('Sống lại với', phanTram(h.hp) + ' HP') + dong('Thời gian hồi sinh', h.tg + ' giây');
   else t = dong('Thuốc đang bán', '5 loại, bậc ' + h.bac);
-  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${t}${dong('Giá mỗi lần', vang(h.gia))}${h.hoi || id === 'altar' ? khoiPhucVu(id) : ''}`;
+  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${t}${dong('Giá mỗi lần', vang(h.gia))}${id === 'altar' ? khoiPhucVu(id) : ''}`;
 }
 
 function khoiTG(S, hoi) {

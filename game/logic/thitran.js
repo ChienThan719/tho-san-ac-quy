@@ -36,9 +36,12 @@ export function xetNang(S, id) {
   if (!g) return null; const co = coNL(S, g.nguyenLieu), chanTTC = c >= gioiHanCap(S, id);
   return { ...g, cap: c + 1, co, chanTTC, duVang: S.vang >= g.vang, duNL: co >= g.nguyenLieu.sl, duoc: !chanTTC && S.vang >= g.vang && co >= g.nguyenLieu.sl };
 }
+// Trừ nguyên liệu cùng loại và bậc, lấy ô nhiều nhất trước.
+export function truNL(S, nl) {
+  let can = nl.sl; for (const k of oKho(S, nl).sort((a, b) => S.kho[b] - S.kho[a])) { const n = Math.min(can, S.kho[k]); if (!(S.kho[k] -= n)) delete S.kho[k]; if (!(can -= n)) break; }
+}
 export function nang(S, id) {
-  const x = xetNang(S, id); if (!x?.duoc) return false; S.vang -= x.vang; let can = x.nguyenLieu.sl;
-  for (const k of oKho(S, x.nguyenLieu).sort((a, b) => S.kho[b] - S.kho[a])) { const n = Math.min(can, S.kho[k]); if (!(S.kho[k] -= n)) delete S.kho[k]; if (!(can -= n)) break; }
+  const x = xetNang(S, id); if (!x?.duoc) return false; S.vang -= x.vang; truNL(S, x.nguyenLieu);
   S.ct[id]++; return true;
 }
 

@@ -1,4 +1,5 @@
 // Bảng về thợ săn: danh sách, trang một người, khối triệu hồi. Thanh và chữ thay đổi liên tục do capNhatSong ghi, không vẽ lại bảng.
+import { BEP } from '../data/bep.js';
 import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, KY_NANG, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI, PHONG_CHO } from '../data/thosan.js';
 import { chiSo, dps, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, soLe, phutGiay, phanTram } from '../logic/dinhdang.js';
@@ -103,5 +104,5 @@ export function capNhatSong(S, goc) {
     for (const i of o.querySelectorAll('[data-ts]')) { const k = i.dataset.ts; if (k === 'thanhxp') i.style.width = Math.floor(Math.min(1, h.xp / canEXP(h.cap)) * 100) + '%'; else { chu(i, G[k]()); if (k === 'no') i.hidden = !h.no; } }
     for (const i of o.querySelectorAll('[data-tt]')) chu(i, trangThai(h));
   }
-  for (const o of goc.querySelectorAll('[data-song]')) { const [l, id] = o.dataset.song.split(':'); chu(o, l === 'den' ? phutGiay(Math.ceil(S.den)) : l === 'thue' ? so(Math.round(S.thue)) : l === 'thuet' ? Math.ceil(S.thueT) + ' giây' : dangTrong(S, id).map(h => h.ten).join(', ') || 'Chưa có ai'); }
+  for (const o of goc.querySelectorAll('[data-song]')) { const [l, id] = o.dataset.song.split(':'); chu(o, l === 'den' ? phutGiay(Math.ceil(S.den)) : l === 'thue' ? so(Math.round(S.thue)) : l === 'thuet' ? Math.ceil(S.thueT) + ' giây' : l === 'bep' ? `${BEP[id].dang}, ${Math.ceil(S.bep[id].t)} giây` : dangTrong(S, id).map(h => h.ten).join(', ') || 'Chưa có ai'); }
 }

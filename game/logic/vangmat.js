@@ -13,7 +13,7 @@ export function ghiNhip(S, dt, vangTruoc, haTruoc) {
 }
 // giay: số giây vắng mặt. Trả về bảng tóm tắt, hoặc null nếu chưa có gì để nhận.
 export function nhanVangMat(S, giay) {
-  if (giay > 0) { S.bossCho = Math.max(0, S.bossCho - giay); S.huCho = Math.max(0, S.huCho - giay); quaViec(S, giay); }   // boss vẫn hồi, người đang thức tỉnh hoặc tập luyện vẫn tính giờ
+  if (giay > 0) { S.bossCho = Math.max(0, S.bossCho - giay); S.huCho = Math.max(0, S.huCho - giay); quaViec(S, giay); for (const q of Object.values(S.bep)) q.t = Math.max(0, q.t - giay); }   // boss vẫn hồi, mẻ đang nấu xong, người đang thức tỉnh hoặc tập luyện vẫn tính giờ
   const n = S.nhip, el = Math.min(giay, VANG_MAT.toiDa); if (!(giay >= VANG_MAT.tu) || n.t < 60 || !trongTran(S).length) return null;
   const k = el / n.t, kq = { giay, vang: Math.max(0, Math.round(n.vang * k * VANG_MAT.vang)), ha: Math.round(n.ha * k * VANG_MAT.vang), nl: {}, cap: [] };
   S.vang += kq.vang; S.haQuai += kq.ha;

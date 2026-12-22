@@ -156,3 +156,5 @@ input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; 
 
 /* boss Hư Không */
 #boss > div + div { margin-top: 6px } #boss .b-hu { border-color: #6a3fa8 } #boss .b-hu b { color: #d9c2ff } #boss .b-hu .mau i { background: #a566ff } .loitg { background: url(../art/icon-loi.webp) 0 0 / 100% 100% no-repeat }
+.monan { display: grid; grid-template-columns: 56px 1fr 92px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #3a2c1f } .monan small { line-height: 1.35 } .monan > div > small:not(:first-of-type) { display: block } .monan .so { color: var(--chu) } .monan .so .ic { width: 1.2em; height: 1.2em }
+.hma { width: 56px; height: 56px; background: url(../art/icon-monan.webp) 0 0 / 600% 400% no-repeat } .monan .ben { text-align: center } .monan .ben > small { display: block } .monan .nut { margin: 4px 0 }
