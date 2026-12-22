@@ -47,9 +47,13 @@ export const SUC_CHUA = { dau: 4, moiCap: 2 };    // người trong thị trấn
 export const BU_NHIN = { nhip: 2.5, mood: 1, hp: .01, sat: 1 };
 export const MIEN_PHI = true;
 
-// Lời tạm, sẽ thay bằng lời của ChatGPT.
+// Lời bong bóng, soạn bằng ChatGPT (thietke/loi-bong-bong.txt). Bỏ câu Ít ra nó không đánh trả vì bù nhìn đang đánh trả.
 export const LOI = {
-  hp: ['Đau quá, phải băng lại đã.', 'Vết thương này cần chữa.'], sat: ['Đói meo rồi!', 'Phải kiếm gì ăn thôi.'],
-  mood: ['Chán quá, đi uống một ly.', 'Cần chút tiếng cười.'], sta: ['Buồn ngủ díu cả mắt.', 'Chân mỏi nhừ rồi.'],
-  train: ['Tập thêm một lúc nữa.', 'Bù nhìn, đỡ này!'], den: ['Chào cả nhà!', 'Thị trấn đây rồi.'], cho: ['Tôi về phòng chờ nhé.'],
+  hp: ['Ái da, đau quá đi mất!', 'Phải đi băng bó thôi.', 'Vết thương này hơi sâu...', 'Máu chảy rồi, chữa thôi!', 'Cần thuốc trước khi gục mất.', 'Đánh nhau đến rách cả áo!', 'Cho tôi xin ít thuốc nào.', 'Thế này thì săn sao nổi.', 'Đi chữa cái thân tàn này thôi.', 'Đau thế này chịu hết nổi rồi!'],
+  sat: ['Bụng réo còn to hơn quái!', 'Đói lả rồi, đi ăn thôi.', 'Kiếm gì bỏ bụng đã.', 'Có món gì nóng không?', 'Cho tôi miếng bánh nào!', 'Đánh quái chẳng no được đâu.', 'Ăn xong mới có sức!', 'Ngửi thấy mùi súp rồi!', 'Đói thế này sao vung kiếm?', 'Thịt nguội cũng được!'],
+  mood: ['Chán quá, làm chén thôi.', 'Quán rượu còn mở chứ?', 'Uống chút cho đời vui.', 'Hôm nay buồn quá đi mất.', 'Cho tôi ly gì cay cay.', 'Ra quán nghe chuyện thiên hạ.', 'Nhấp chút rượu cho ấm lòng.', 'Không có chuyện vui à?', 'Chán đến mọc rêu mất!', 'Đi tìm bạn rượu thôi.'],
+  sta: ['Chân tôi sắp đình công.', 'Về nằm một lát thôi.', 'Mắt díp cả rồi...', 'Ngủ chút lấy sức đã.', 'Mai săn tiếp cũng chưa muộn.', 'Cho tôi cái giường nào.', 'Đầu gối kêu như cửa cũ.', 'Hôm nay đủ cực rồi.', 'Tôi cần chợp mắt một chút.', 'Đừng gọi tôi dậy sớm nhé!'],
+  train: ['Đập bù nhìn cho tỉnh người!', 'Bao cát kia, tới lượt ngươi!', 'Tập chút kẻo tay rỉ sét.', 'Đứng yên nhé, hình nộm!', 'Cho nó biết tay nào!', 'Khởi động rồi mới đánh.', 'Luyện thêm vài đường kiếm.', 'Bù nhìn không biết né à?', 'Đánh mãi vẫn không rên.'],
+  den: ['Cuối cùng cũng tới nơi!', 'Chỗ này trông còn sống đấy.', 'Hy vọng có giường với súp.', 'Đường vào đúng là ác mộng.', 'Thị trấn này có vẻ ổn.', 'Người đâu, tôi mới tới!', 'May quá, còn có tường thành.', 'Cho hỏi quán trọ ở đâu?', 'Đến nơi rồi, nghỉ thôi!', 'Ở đây có việc săn không?'],
+  cho: ['Về phòng chờ thôi.', 'Để tôi ngồi đây một lát.', 'Có việc thì gọi nhé.', 'Tôi đợi lệnh tiếp theo.', 'Cuối cùng cũng được ngồi.', 'Chỗ này yên tĩnh ghê.', 'Đừng để tôi chờ lâu nhé.', 'Tôi nghỉ chân ở đây.', 'Khi nào đi thì gọi tôi.', 'Ngồi đợi cũng là việc mà.'],
 };
