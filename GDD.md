@@ -343,8 +343,12 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`.
 - **Chế tạo:** theo bậc, công thức tăng theo bậc (`RC`, `RCT`). Mỗi bậc chế được 2 loại thường và 1 loại hiếm.
 - **Chất lượng và dòng phụ** (`QL`, `SUBW/SUBR/SUBK`, `NSUB`): dòng phụ theo từng ô. Có khóa dòng và roll giá trị bằng đá quý. Có "Đổi 1 dòng".
-  - **Giáp chia theo loại (chốt 22/12/2026):** nhóm giáp (mũ, áo giáp, quần, găng tay) có 6 loại. Rừng Sương có 2 loại, màu xanh: loại công và loại thủ; bốn loại kia chờ khu sau. Chỉ số chính mỗi món theo bậc 0 → 4: loại công 87 / 261 / 783 / 2.349 / 7.047, loại thủ 105 / 315 / 945 / 2.835 / 8.505. Dòng phụ mọi bậc chỉ ra +1–5% tổng ATK (loại công) hoặc +1–5% tổng DEF (loại thủ).
-  - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1** (trừ giáp Rừng Sương). Giá trị roll theo bậc (hệ số 0,5 + 0,1 × bậc, tối đa ×1, giống cách tính dòng phụ của game cũ):
+  - **Trang bị chia theo loại (chốt 22/12/2026):** bảng đủ ở `mota/dot-5.md` mục 2, số ở `solieu-moi.js` (`TBLOAI`). Mỗi bậc ×3, bậc 0 → 5. Đồ Rừng Sương màu xanh lá, 1 dòng phụ cố định +1–5% ở mọi bậc. Vẫn quay chất lượng.
+    - **Giáp** có 6 loại, Rừng Sương có 2: loại công (DEF 87, dòng ATK), loại thủ (DEF 105, dòng DEF). Mũ bằng áo giáp; quần và găng tay bằng 75%.
+    - **Trang sức** chia công/thủ như giáp, HP 800.
+    - **Vũ khí** mỗi nghề 2 loại ở mỗi khu. Rừng Sương: ATK 276 dòng tốc đánh, ATK 192 dòng ATK. Hệ số nghề: Chiến binh 1, Hiệp sĩ 1,1, Pháp sư 1, Cung thủ 1,1, Sát thủ 0,8.
+    - Khi rèn: dòng cố định hiện đầy đủ, dòng ngẫu nhiên hiện "????????????" đủ số dòng.
+  - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1** (trừ đồ Rừng Sương). Giá trị roll theo bậc (hệ số 0,5 + 0,1 × bậc, tối đa ×1, giống cách tính dòng phụ của game cũ):
 
     | Bậc | Hệ số | Khoảng roll |
     |---|---|---|

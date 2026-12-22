@@ -11,19 +11,19 @@ Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm
 | A | Thợ săn đang nợ thì mua đồ bằng gì | **Mua chịu**, ngừng mua khi nợ từ 3.000 vàng |
 | B | Ai quyết định mua | **Thợ săn tự mua** món tốt hơn khi về thị trấn; muốn giữ món nào thì khóa món đó |
 | C | Lò rèn cấp 0 cường hóa tới đâu | **Tới +20**, không giới hạn theo cấp Lò rèn |
-| D | Dòng phụ chưa có tác dụng (boss, kỹ năng, biến hình) | **Chưa cho ra** ở đợt này, thêm lại khi có boss và Học viện |
+| D | Vũ khí loại công (192) yếu hơn hẳn loại nhanh (276) | Cho loại công **rẻ hơn**: 600 vàng và ít nguyên liệu, làm đồ dùng tạm |
 
-**Vì sao cần chốt A.** Mô phỏng 3 giờ, 4 thợ săn, trung bình 6 lần chạy. Có đủ nguyên liệu là rèn ngay, chưa tính thời gian đi tới Shop. "Mỗi giờ" lấy ở giờ cuối.
+**Vì sao cần chốt A.** Mô phỏng 3 giờ với số mới, 4 thợ săn, trung bình 10 lần chạy. Có đủ nguyên liệu là rèn ngay, ai cũng dùng vũ khí loại nhanh, chưa tính thời gian đi tới Shop. "Mỗi giờ" lấy ở giờ cuối.
 
 | Cách mua | Món mặc được (đủ là 24) | Nợ mỗi người | Quái hạ mỗi giờ | Thị trấn thu mỗi giờ |
 |---|---|---|---|---|
-| Không có trang bị (hiện nay) | 0 | 3.380 | 222 | 9.799 |
-| Chỉ mua bằng tiền mặt [cũ] | 1 | 3.424 | 230 | 10.413 |
-| Mua chịu, ngừng ở 1.500 | 9 | 3.364 | 294 | 12.648 |
-| **Mua chịu, ngừng ở 3.000** | 14 | 3.577 | 314 | 14.734 |
-| Phát không, thị trấn không lấy tiền | 23 | 1.245 | 346 | 13.621 |
+| Không có trang bị (hiện nay) | 0 | 3.114 | 230 | 10.094 |
+| Chỉ mua bằng tiền mặt [cũ] | 2 | 3.132 | 240 | 10.873 |
+| Mua chịu, ngừng ở 1.500 | 11 | 2.981 | 362 | 12.396 |
+| **Mua chịu, ngừng ở 3.000** | 17 | 2.782 | 412 | 15.663 |
+| Phát không, thị trấn không lấy tiền | 23 | 684 | 473 | 12.457 |
 
-Mua bằng tiền mặt thì gần như không ai có đồ. Mua chịu tới 3.000 thì nợ gần như không đổi so với hiện nay, mà thị trấn thu nhiều hơn khoảng một nửa.
+Mua bằng tiền mặt thì gần như không ai có đồ. Mua chịu tới 3.000 thì nợ không tăng so với hiện nay, mà thị trấn thu nhiều hơn khoảng một nửa.
 
 ## 1. Vòng trang bị
 
@@ -33,39 +33,63 @@ Mua bằng tiền mặt thì gần như không ai có đồ. Mua chịu tới 3.
 4. Món cũ đang mặc trở về Kho, để bán cho người khác hoặc phân rã [đề xuất].
 5. Người chơi cường hóa món thợ săn đang mặc.
 
-## 2. Trang bị bậc 0 (đồ Rừng Sương)
+## 2. Trang bị Rừng Sương
 
-| Ô | Chỉ số [cũ] | Giá mua [cũ] | Lông sói | Da trư nhân | Nanh sói | Ngà trư nhân | Mắt sói đêm | Khuyên mũi cổ |
-|---|---|---|---|---|---|---|---|---|
-| Vũ khí | ATK +100 | 900 | 6 | 6 | 6 | 6 | 2 | 2 |
-| Dây chuyền | HP +800 | 600 | 5 | 5 | 5 | 5 | 2 | 1 |
-| Nhẫn | HP +800 | 600 | 5 | 5 | 4 | 4 | 1 | 1 |
+Số chính và dòng phụ dưới đây do người dùng chốt 22/12/2026 **[mới]**. Mỗi món có 1 dòng phụ cố định, ghi "%" là tính trên tổng chỉ số. Bậc sau gấp 3 bậc trước. Đợt 5 chỉ rèn được bậc 0. Đồ Rừng Sương có màu **xanh lá**.
 
-- Công thức là số của game cũ, ghép vào nguyên liệu mới.
+### Giáp (cộng DEF)
+
+Tất cả có 6 loại, Rừng Sương có 2, bốn loại kia chờ khu sau. Dòng phụ: loại công +1–5% ATK, loại thủ +1–5% DEF. Quần và găng tay bằng 75% áo giáp.
+
+| Bậc | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Áo giáp, Mũ, loại công | 87 | 261 | 783 | 2.349 | 7.047 | 21.141 |
+| Áo giáp, Mũ, loại thủ | 105 | 315 | 945 | 2.835 | 8.505 | 25.515 |
+| Quần, Găng tay, loại công | 65 | 196 | 587 | 1.762 | 5.285 | 15.856 |
+| Quần, Găng tay, loại thủ | 79 | 236 | 709 | 2.126 | 6.379 | 19.136 |
+
+### Trang sức (cộng HP)
+
+Chia loại công và loại thủ như giáp, dòng phụ giống giáp, hai loại cùng số HP.
+
+| Bậc | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Dây chuyền, Nhẫn, Đai | 800 | 2.400 | 7.200 | 21.600 | 64.800 | 194.400 |
+
+### Vũ khí (cộng ATK)
+
+Mỗi nghề có 2 loại ở mỗi khu. Rừng Sương: **loại nhanh** có dòng +1–5% tốc đánh, **loại công** có dòng +1–5% ATK. Hệ số nghề: Chiến binh ×1, Hiệp sĩ ×1,1, Pháp sư ×1, Cung thủ ×1,1, Sát thủ ×0,8.
+
+| Bậc | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Chiến binh, loại nhanh | 276 | 828 | 2.484 | 7.452 | 22.356 | 67.068 |
+| Chiến binh, loại công | 192 | 576 | 1.728 | 5.184 | 15.552 | 46.656 |
+| Hiệp sĩ, loại nhanh | 304 | 911 | 2.732 | 8.197 | 24.592 | 73.775 |
+| Hiệp sĩ, loại công | 211 | 634 | 1.901 | 5.702 | 17.107 | 51.322 |
+| Pháp sư, loại nhanh | 276 | 828 | 2.484 | 7.452 | 22.356 | 67.068 |
+| Pháp sư, loại công | 192 | 576 | 1.728 | 5.184 | 15.552 | 46.656 |
+| Cung thủ, loại nhanh | 304 | 911 | 2.732 | 8.197 | 24.592 | 73.775 |
+| Cung thủ, loại công | 211 | 634 | 1.901 | 5.702 | 17.107 | 51.322 |
+| Sát thủ, loại nhanh | 221 | 662 | 1.987 | 5.962 | 17.885 | 53.654 |
+| Sát thủ, loại công | 154 | 461 | 1.382 | 4.147 | 12.442 | 37.325 |
+
 - Vũ khí theo nghề [cũ]: Chiến binh Kiếm, Cung thủ Cung, Pháp sư Trượng, Hiệp sĩ Khiên, Sát thủ Thương.
-- **Mũ và Đai chưa có.** Game cũ chỉ cho rơi từ boss và Ngục Sâu, nên hai ô này để trống tới đợt đó.
-- Vũ khí và trang sức: mỗi bậc sau gấp đôi chỉ số và giá [cũ]. Đợt 5 chỉ có bậc 0, bậc 1 trở lên đi cùng Đợt 6.
+- Loại nhanh hơn loại công 84 ATK ở bậc 0, trong khi hai dòng phụ gần ngang nhau, nên loại nhanh luôn tốt hơn. Đề xuất cho loại công rẻ hơn để làm đồ dùng tạm (câu D ở mục 0).
+- **Mũ và Đai chưa rèn được** [cũ]: chờ boss và Ngục Sâu, hai ô này để trống.
 
-**Giáp chia theo loại [mới].** Nhóm giáp gồm áo giáp, quần, găng tay (và mũ khi có). Tất cả có 6 loại, Rừng Sương có 2: **loại công** và **loại thủ**. Bốn loại kia chờ khu sau. Giáp Rừng Sương có màu xanh lá.
+### Nguyên liệu và giá
 
-Chỉ số chính (DEF) của mỗi món, bậc sau gấp 3 bậc trước:
+Tổng số cái và giá giữ như game cũ [cũ]. Loại nào rèn từ quái nào là [đề xuất]: vũ khí nhanh, giáp công, trang sức công dùng đồ **Sói Nhân**; vũ khí công, giáp thủ, trang sức thủ dùng đồ **Trư Nhân**.
 
-| Bậc | 0 | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|---|
-| Loại công | 87 | 261 | 783 | 2.349 | 7.047 |
-| Loại thủ | 105 | 315 | 945 | 2.835 | 8.505 |
-
-- Dòng phụ cố định theo loại, mọi bậc đều chỉ ra dòng này: loại công **+1–5% tổng ATK**, loại thủ **+1–5% tổng DEF**.
-- Hiểu "chỉ số chính" của cả hai loại là DEF: chờ người dùng xác nhận.
-- Nguyên liệu [đề xuất]: loại công rèn từ đồ Sói Nhân, loại thủ từ đồ Trư Nhân. Tổng số cái giữ như công thức cũ:
-
-| Món | Giá mua [cũ] | Lông sói / Da trư nhân | Nanh sói / Ngà trư nhân | Mắt sói đêm / Khuyên mũi cổ |
+| Món | Giá mua | Lông sói / Da trư nhân | Nanh sói / Ngà trư nhân | Mắt sói đêm / Khuyên mũi cổ |
 |---|---|---|---|---|
+| Vũ khí loại nhanh | 900 | 12 | 12 | 4 |
+| Vũ khí loại công [đề xuất] | 600 | 8 | 8 | 2 |
 | Áo giáp | 750 | 12 | 10 | 3 |
 | Quần | 750 | 10 | 10 | 3 |
 | Găng tay | 750 | 10 | 8 | 2 |
-
-- Chọn loại khi tự mua [đề xuất]: Chiến binh, Hiệp sĩ ưu tiên loại thủ; Cung thủ, Pháp sư, Sát thủ ưu tiên loại công.
+| Dây chuyền | 600 | 10 | 10 | 3 |
+| Nhẫn | 600 | 10 | 8 | 2 |
 
 **Chất lượng**, quay ngẫu nhiên lúc rèn, nhân cả chỉ số lẫn giá [cũ]:
 
@@ -74,23 +98,14 @@ Chỉ số chính (DEF) của mỗi món, bậc sau gấp 3 bậc trước:
 | Tỉ lệ | 10% | 20% | 45% | 20% | 5% |
 | Hệ số | ×0,75 | ×0,9 | ×1 | ×1,1 | ×1,25 |
 
-**Dòng phụ của vũ khí và trang sức** (chờ người dùng chốt có chia loại không): món bậc 0 có 1 dòng, giá trị bằng một nửa khoảng gốc [cũ]:
-
-| Có ở | Dòng (khoảng ở bậc 0) |
-|---|---|
-| Cả hai | ATK 7,5–15%, Tốc đánh 5–10%, CRIT 5–7,5%, ST CRIT 15–17,5%, Né tránh 5–7,5%, Hút máu 5–10% |
-| Vũ khí | Đòn kế tiếp ×3 7,5–12,5%, Sát thương lên quái thường 10–15%, Bỏ qua DEF quái 17,5–25% |
-| Trang sức | HP 7,5–12,5%, DEF 7,5–12,5%, Tỉ lệ giảm 25% sát thương 7,5–10%, Tốc chạy 5–10%, Giảm hao No đủ / Tâm trạng / Thể lực 5–10% |
-| | Vàng nhận thêm 5–10%, Kinh nghiệm nhận thêm 5–10% |
-
-- Số thực tế làm tròn thành số nguyên như game cũ.
-- Tạm chưa cho ra (câu D): Sát thương lên boss, Giảm sát thương từ boss, Tỉ lệ biến hình, Giảm hồi chiêu, Sát thương kỹ năng.
-- Dòng sát thương theo nhóm quái [mới] chỉ có từ bậc 1, và không ra trên giáp Rừng Sương.
+- Chất lượng không ảnh hưởng dòng phụ. Dòng phụ quay trong khoảng 1–5%, số nguyên.
+- Khu sau có thể có món ra dòng ngẫu nhiên; bảng do người dùng ghi.
 
 ## 3. Thợ săn mua đồ
 
 - Khi về thị trấn và đã hồi đủ nhu cầu, thợ săn xem Shop. Có món tốt hơn món đang mặc và còn dưới hạn nợ thì đi mua.
-- "Tốt hơn" là chỉ số chính cao hơn, tính cả cường hóa [cũ]. Có nhiều món thì chọn món tăng nhiều nhất.
+- Chọn loại [đề xuất]: Chiến binh, Hiệp sĩ ưu tiên giáp và trang sức loại thủ; Cung thủ, Pháp sư, Sát thủ ưu tiên loại công. Chưa có loại hợp thì mặc tạm loại kia.
+- "Tốt hơn" là đúng loại ưu tiên, rồi tới chỉ số chính cao hơn, tính cả cường hóa. Có nhiều món thì chọn món tăng nhiều nhất.
 - Thiếu tiền thì ghi nợ thêm 10%, trừ dần vào vàng săn được, giống các dịch vụ khác [cũ].
 - Hai người không tranh một món: ai chọn trước thì món đó được giữ chỗ.
 - Khóa một món thì không ai mua và không phân rã nhầm được.
@@ -127,18 +142,25 @@ Chỉ số chính (DEF) của mỗi món, bậc sau gấp 3 bậc trước:
 ## 6. Màn hình
 
 - **Lò rèn** (chạm công trình): hai mục **Chế tạo** và **Cường hóa**.
-  - Chế tạo: chọn Vũ khí / Giáp / Trang sức, mỗi món hiện chỉ số và nguyên liệu, thiếu gì tô đỏ. Nút Rèn. Rèn xong hiện món vừa ra với màu chất lượng.
+  - Chế tạo: chọn Vũ khí / Giáp / Trang sức, hiện lưới các món rèn được. Chạm một món thì mở **bảng chế tạo**:
+    - icon, tên, ô, loại, chỉ số chính;
+    - dòng phụ: **dòng cố định thì hiện đầy đủ** ("+1–5% tổng DEF"), **dòng ngẫu nhiên thì hiện "????????????"**, mỗi dòng sẽ ra là một hàng, đủ số dòng đã quy định;
+    - một câu mô tả ngắn, tự viết;
+    - danh sách nguyên liệu, mỗi hàng có icon, tên, số cần và số đang có, thiếu thì tô đỏ;
+    - thanh kéo chọn số lượng, tối đa bằng số món đủ nguyên liệu; nút **Rèn** và **Đóng**.
+  - Bảng này dựa theo cách bố trí trong ảnh người dùng gửi. Hình, khung, tên món và câu chữ là của game mình, không chép.
+  - Rèn xong hiện từng món vừa ra, kèm chất lượng và dòng phụ đã quay.
   - Cường hóa: chọn thợ săn, chọn món đang mặc. Hiện chỉ số trước và sau, tỉ lệ, vàng, đá, ô bật Đá Ánh Sáng, nút Cường hóa.
 - **Shop trang bị:** các món đang bày, giá, ai đang đi mua. Mua Đá Ánh Sáng cũng ở đây.
 - **Tab Kho:** ba mục **Trang bị / Nguyên liệu / Vật phẩm**. Trang bị có lọc theo ô, sắp xếp, khóa, chọn nhiều để phân rã, chấm báo đồ mới.
-- **Thẻ thợ săn:** các ô quanh người hiện icon món đang mặc, viền theo chất lượng, số +cường hóa ở góc. Chạm vào ô để xem chỉ số, dòng phụ, nút Cường hóa và Tháo về Kho. DPS và chỉ số tính cả đồ.
+- **Thẻ thợ săn:** các ô quanh người hiện icon món đang mặc, viền xanh lá theo khu, chấm màu chất lượng và số +cường hóa ở góc. Chạm vào ô để xem chỉ số, dòng phụ, nút Cường hóa và Tháo về Kho. DPS và chỉ số tính cả đồ.
 - **Trên bản đồ:** mặc giáp, quần, găng hay vũ khí thì hình thợ săn đổi theo, dùng lớp hình đã có sẵn.
 - **Thanh lệnh của Linh:** mở nút **Mua đồ** (Vũ khí / Giáp / Trang sức, đi mua ngay) và **Rèn đồ** (mở Lò rèn đúng người đó). Đang quá hạn nợ thì Linh báo.
 
 ## 7. Chưa làm ở đợt này
 
 - Cường hóa Thần, Nâng sao, Tiềm ẩn và Nghi thức, vũ khí bậc 6: cần vật phẩm từ boss và Ngục Sâu.
-- Khóa dòng, Đổi 1 dòng, roll lại giá trị: món bậc 0 chỉ có 1 dòng, để khi có bậc cao hơn.
+- Khóa dòng, Đổi 1 dòng, roll lại giá trị: đồ Rừng Sương chỉ có 1 dòng cố định, để khi có đồ ra dòng ngẫu nhiên.
 - Thuộc tính bộ: lúc này chỉ có đồ Rừng nên chưa có gì để chọn, để Đợt 6.
 - Tiệm thuốc và nâng cấp Lò rèn, Shop: chờ nguyên liệu bậc 1.
 
@@ -163,6 +185,6 @@ Chưa có hình thì tạm dùng icon CC0 của game cũ, nên không phải ch�
 - `data/trangbi.js` (số liệu), `logic/trangbi.js` (rèn, cộng chỉ số, mua, cường hóa, phân rã), `ui/bangtrangbi.js` (Lò rèn, Shop, Kho). `chiSo` cộng thêm đồ đang mặc.
 - Bản lưu tăng một phiên bản, bản cũ tự chuyển: chưa ai có đồ, Kho giữ nguyên.
 - Test logic: số liệu khớp game cũ, công thức, chất lượng, cộng chỉ số, mua chịu và hạn nợ, giữ chỗ, cường hóa đủ các mốc, tụt cấp, phân rã, chuyển bản lưu.
-- Bảng ở mục 0 tính với giáp số cũ. Chạy lại mô phỏng 3 giờ sau khi làm xong, so với bảng ở mục 0.
+- Chạy lại mô phỏng 3 giờ sau khi làm xong, so với bảng ở mục 0.
 - Test màn hình: điện thoại, iPad ngang, iPad dọc.
 - Chia làm 2 lần đăng: **5a** rèn, Kho, mua, mặc, hiện trên bản đồ; **5b** cường hóa, đá, phân rã, lệnh của Linh.

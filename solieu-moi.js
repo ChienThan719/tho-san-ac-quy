@@ -1151,11 +1151,13 @@ const ZNHOM=[ // theo thứ tự khu: Rừng Sương, Đầm Lầy, Núi Lửa
 // Khoảng roll = bac5 × hệ số theo bậc (0,5 + 0,1 × bậc, tối đa 1).
 const SUBNHOM={nhom:['thu','xac','quy'],tuBac:1,oTrangBi:'mọi ô',bac5:[0.30,0.45],heSo:{1:0.6,2:0.7,3:0.8,4:0.9,5:1,6:1}};
 
-// Giáp (mũ, áo giáp, quần, găng tay) chia theo loại, tất cả 6 loại; Rừng Sương có 2. chinh: chỉ số chính mỗi món, bậc 0 → 4 (×3 mỗi bậc).
-// phu: dòng phụ duy nhất ở mọi bậc, % trên tổng chỉ số.
-const GIAPLOAI={
- rungCong:{khu:0,mau:'xanh',chinh:[87,261,783,2349,7047], phu:{atk:[0.01,0.05]}},
- rungThu: {khu:0,mau:'xanh',chinh:[105,315,945,2835,8505],phu:{def:[0.01,0.05]}}};
+// Trang bị chia theo loại (thay MAIN cũ). chinh: chỉ số chính bậc 0, mỗi bậc sau ×3 (bậc 0 → 5), rồi nhân hệ số ô hoặc hệ số nghề và hệ số chất lượng (QL cũ).
+// phu: dòng phụ cố định, giống nhau ở mọi bậc, % trên tổng chỉ số. Giáp có tất cả 6 loại, vũ khí 2 loại mỗi khu; khu sau người dùng ghi bảng.
+const TBLOAI={moiBac:3,
+ rung:{mau:'xanh lá',
+  giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},cong:{chinh:87,phu:{atk:[0.01,0.05]}},thu:{chinh:105,phu:{def:[0.01,0.05]}}},
+  trangSuc:{chiSo:'hp',heSoO:{nek:1,ring:1,belt:1},cong:{chinh:800,phu:{atk:[0.01,0.05]}},thu:{chinh:800,phu:{def:[0.01,0.05]}}},
+  vuKhi:{chiSo:'atk',heSoNghe:{war:1,kni:1.1,mag:1,arc:1.1,ass:0.8},nhanh:{chinh:276,phu:{aspd:[0.01,0.05]}},cong:{chinh:192,phu:{atk:[0.01,0.05]}}}}};
 
 // Công trình dịch vụ bán theo bậc 0–5 (ứng với thế giới W0–W5). Công trình phải đạt cấp n mới bán bậc n (ban đầu cấp 0).
 // Mảng 6 phần tử = bậc 0 → 5.
