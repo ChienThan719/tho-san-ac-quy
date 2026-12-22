@@ -60,11 +60,13 @@ export const LOI = {
   sat: ['Bụng réo còn to hơn quái!', 'Đói lả rồi, đi ăn thôi.', 'Kiếm gì bỏ bụng đã.', 'Có món gì nóng không?', 'Cho tôi miếng bánh nào!', 'Đánh quái chẳng no được đâu.', 'Ăn xong mới có sức!', 'Ngửi thấy mùi súp rồi!', 'Đói thế này sao vung kiếm?', 'Thịt nguội cũng được!'],
   mood: ['Chán quá, làm chén thôi.', 'Quán rượu còn mở chứ?', 'Uống chút cho đời vui.', 'Hôm nay buồn quá đi mất.', 'Cho tôi ly gì cay cay.', 'Ra quán nghe chuyện thiên hạ.', 'Nhấp chút rượu cho ấm lòng.', 'Không có chuyện vui à?', 'Chán đến mọc rêu mất!', 'Đi tìm bạn rượu thôi.'],
   sta: ['Chân tôi sắp đình công.', 'Về nằm một lát thôi.', 'Mắt díp cả rồi...', 'Ngủ chút lấy sức đã.', 'Mai săn tiếp cũng chưa muộn.', 'Cho tôi cái giường nào.', 'Đầu gối kêu như cửa cũ.', 'Hôm nay đủ cực rồi.', 'Tôi cần chợp mắt một chút.', 'Đừng gọi tôi dậy sớm nhé!'],
-  // bốn nhóm dưới là lời tạm, chờ thietke/loi-san-quai.txt
-  san: ['Vào rừng thôi!', 'Hôm nay săn cho đã tay.', 'Sương dày quá, đi sát nhau.', 'Sói đâu, ra đây!'],
-  cap: ['Tôi mạnh lên rồi!', 'Thấy tay mình khỏe hẳn.', 'Lên một bậc nữa!'],
-  song: ['Tôi vừa mơ thấy bà tôi.', 'Vẫn còn sống à? May quá.', 'Lần sau tôi sẽ né.'],
-  no: ['Cho tôi ghi sổ nhé.', 'Săn xong tôi trả liền.', 'Túi rỗng rồi, nợ tạm vậy.'],
+  // đi săn: thietke/loi-san-quai.txt. Câu nhắc tới kiếm thì Cung thủ và Pháp sư không nói.
+  san: ['Đi thôi, sương chẳng đợi ai!', 'Hy vọng hôm nay không lạc.', 'Rừng này nhìn lạnh gáy thật.', 'Kiếm tiền mua áo mới nào!', 'Lại phải chui vào rừng rồi.', 'Mong hôm nay gặp ít quái.', 'Đường này quen mà vẫn rén.', 'Cầu trời đừng mưa giữa rừng.', 'Đi săn thôi, bụng đói rồi!', 'Có ai đi cùng không vậy?'],
+  ha: ['Nằm xuống nhé, anh bạn!', 'Xong một con, khỏe re!', 'Cũng không khó lắm nhỉ?', 'Thịt đâu, chiến lợi phẩm đâu?', 'Lần sau nhớ chọn đối thủ nhé!', 'Kiếm ta vẫn còn bén!', 'Phù, cuối cùng cũng xong.', 'Một nhát gọn ghẽ!', 'Lại thêm một con hết thở.', 'Công sức này đáng từng đồng!'],
+  cap: ['Ồ, ta mạnh hơn rồi!', 'Cảm giác khác hẳn luôn!', 'Lại cao thêm một bậc!', 'Công luyện tập không uổng!', 'Giờ thì ngon rồi!', 'Sức mạnh tăng, bụng vẫn đói.', 'Thêm cấp, thêm tự tin!', 'Cuối cùng cũng tiến bộ!', 'Quái lần này tới số rồi.', 'Phải ăn mừng mới được!'],
+  to: ['Ủa, sao con này to thế?', 'Chắc nó ăn khỏe lắm.', 'Bình tĩnh, đừng hoảng!', 'Ta có nên chạy không nhỉ?', 'Cái bóng kia che hết trời!', 'Ai gọi con này tới vậy?', 'Kiếm ta bỗng thấy nhỏ ghê.', 'Thôi xong, gặp hàng khủng rồi!', 'Đánh được thì giàu to!', 'Mong nó chưa ăn sáng!'],
+  song: ['Ơ, ta còn sống à?', 'Vừa rồi đau thật đấy...', 'Lần sau phải cẩn thận hơn.', 'Ai kéo ta về thế?', 'Chết hụt một phen hú vía!', 'May mà còn nguyên đầu.', 'Ta tưởng hết đời rồi chứ!', 'Cho ta nằm thêm chút nữa.', 'Lại phải làm lại từ đầu.', 'Thôi, lần này không chủ quan!'],
+  no: ['Ghi sổ giúp ta nhé!', 'Cuối tháng ta trả!', 'Túi tiền nhẹ tênh rồi.', 'Cho khất thêm vài hôm nhé.', 'Ta nợ, chứ không quỵt đâu!', 'Hôm nay ăn chịu được không?', 'Ví ta vừa bị quái cướp à?', 'Có tiền ta trả ngay mà!', 'Chủ quán, đừng nhìn ta thế!', 'Lại thêm một dòng nợ rồi...'],
   den: ['Cuối cùng cũng tới nơi!', 'Chỗ này trông còn sống đấy.', 'Hy vọng có giường với súp.', 'Đường vào đúng là ác mộng.', 'Thị trấn này có vẻ ổn.', 'Người đâu, tôi mới tới!', 'May quá, còn có tường thành.', 'Cho hỏi quán trọ ở đâu?', 'Đến nơi rồi, nghỉ thôi!', 'Ở đây có việc săn không?'],
   cho: ['Về phòng chờ thôi.', 'Để tôi ngồi đây một lát.', 'Có việc thì gọi nhé.', 'Tôi đợi lệnh tiếp theo.', 'Cuối cùng cũng được ngồi.', 'Chỗ này yên tĩnh ghê.', 'Đừng để tôi chờ lâu nhé.', 'Tôi nghỉ chân ở đây.', 'Khi nào đi thì gọi tôi.', 'Ngồi đợi cũng là việc mà.'],
 };

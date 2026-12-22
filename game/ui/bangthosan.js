@@ -2,7 +2,8 @@
 import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, KY_NANG, CAP_MAX, TRIEU_HOI, PHONG_CHO } from '../data/thosan.js';
 import { chiSo, dps, canEXP, bacCua, tongDiem, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, phutGiay, phanTram } from '../logic/dinhdang.js';
-import { icon } from './icon.js';
+import { icon, hinhNL } from './icon.js';
+import { NGUYEN_LIEU } from '../data/quai.js';
 import { hinhO } from './odo.js';
 
 const dong = (a, b) => `<div class="dong"><span>${a}</span><b>${b}</b></div>`;
@@ -42,7 +43,7 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
     chiso: () => `<div class="tsten"><p><b class="bacto">${bac}</b><br>Cấp ${h.cap} <span class="nghe">${NGHE[h.nghe].ten}</span></p><p class="dps">DPS<b>${so(dps(c))}</b></p></div>
       <div class="haicot"><div>${NC.map(k => `<div class="nc"><button class="goi" data-act="goi:${h.id}/${k}" aria-label="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}>+</button><span class="thanh"><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></span></div>`).join('')}</div>
       <div>${dong('ATK', so(c.atk))}${dong('DEF', so(c.def))}${dong('CRIT', phanTram(c.crit / 100))}${dong('Tốc đánh', giay(c.aspd))}${dong('Né tránh', phanTram(c.eva / 100))}</div></div>`,
-    tinhcach: () => `${dong(t[0], t[3])}${dong('Sát thương chí mạng', '+' + phanTram(c.cdmg / 100))}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}`,
+    tinhcach: () => `${dong(t[0], t[3])}${dong('Sát thương chí mạng', '+' + phanTram(c.cdmg / 100))}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${NGUYEN_LIEU[id.split('.')[0]].ten}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
     kynang: () => KY_NANG[h.nghe].map(([ten, loai, mota]) => `<div class="kn"><p><b>${ten}</b> <small>${loai}</small></p><p class="phu">${mota}</p></div>`).join('') + '<p class="phu">Chưa học. Học viện sẽ dạy kỹ năng ở đợt sau.</p>',
     thucung: () => '<p class="phu">Thú cưng sẽ thêm ở đợt sau.</p>',
     quanly: () => `${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` + (h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>`)

@@ -39,7 +39,8 @@
 - Chân dung thợ săn Gemini: `thietke/ts-<nghề>-<nam|nu>.png` → `game/art/chandung/`, dùng ở danh sách và lúc triệu hồi; thẻ một người dùng hình trên bản đồ. Thay hình thì chạy `node tools/art/cat-hinh.mjs thosan`.
 - Hình thợ săn trên bản đồ (`game/art/thosan/`, `game/art/thosan.js`) trích nguyên từ game cũ; `ui/nguoi.js` ghép lớp và đổi màu. Trạng thái lúc chạy của thợ săn nằm ở `h.r`, không vào bản lưu. Đường đá trong `logic/duong.js` phải khớp `nen-thitran.js`.
 - Đổi cấu trúc bản lưu: tăng `PHIEN_BAN` và thêm hàm vào `CHUYEN_DOI` trong `game/logic/luu.js`.
-- Rừng Sương: số liệu ở `data/quai.js`, luật ở `logic/san.js`, tiền ở `logic/kinhte.js`. Quái và chữ bay nằm ở `S.r` (không lưu); `h.r.c` là cảnh thợ săn đang đứng (`tran` hoặc `rung`). Nền: `node tools/art/ve-rung.mjs`. Quái trong `game/art/quai.png` là hình tạm do `tools/art/ve-quai.mjs` vẽ, chờ `thietke/quai-rungsuong.png`.
+- Rừng Sương: số liệu ở `data/quai.js`, luật ở `logic/san.js`, tiền ở `logic/kinhte.js`. Quái và chữ bay nằm ở `S.r` (không lưu); `h.r.c` là cảnh thợ săn đang đứng (`tran` hoặc `rung`). Nền: `node tools/art/ve-rung.mjs`. Hình quái và icon nguyên liệu Gemini: thay `thietke/rungsuong.png`, `thietke/icon-nguyenlieu.png` rồi chạy `node tools/art/cat-quai.mjs`; chỗ chân đứng ở `CHAN` trong `ui/bando.js`.
+- Nguyên liệu ghi là `tên.bậc` (`long.0`): túi ở `h.tui`, kho ở `S.kho`. Thu nhập gần đây ở `S.nhip`, `logic/vangmat.js` dùng để tính thưởng khi vắng mặt.
 - Kiểm tra: `npm test` (logic, dưới 1 giây) và `npm run test:man-hinh` (điện thoại, iPad ngang, iPad dọc; khoảng 10 giây). Chạy thử: `npm start`.
 
 ## Nơi đăng

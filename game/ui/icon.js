@@ -1,6 +1,9 @@
 // Icon giao diện. Khi có art/icon.webp (cắt từ hình Gemini) thì tự dùng hình; chưa có thì dùng ký hiệu tạm.
 import { ICON } from '../art/hinh.js';
 const TAM = { vang: '🪙', da: '💎', ngay: '☀️', dem: '🌙', thosan: '🏹', xaydung: '🔨', kho: '📦', caidat: '⚙️', nguyenlieu: '🪵', khoa: '🔒', nangcap: '⬆️', thitran: '🏰' };
+import { NGUYEN_LIEU } from '../data/quai.js';
+const NL = Object.keys(NGUYEN_LIEU);
+export const hinhNL = id => { const i = NL.indexOf(id.split('.')[0]); return `<span class="nl" aria-hidden="true" style="background-position:${i % 3 * 50}% ${Math.floor(i / 3) * 100}%"></span>`; };
 export function icon(ten) {
   const i = ICON.indexOf(ten);
   return i < 0 ? `<span class="ic" aria-hidden="true">${TAM[ten]}</span>`

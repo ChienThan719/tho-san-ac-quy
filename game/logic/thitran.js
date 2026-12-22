@@ -1,5 +1,6 @@
 // Luật của thị trấn. Không đụng giao diện.
-import { CONG_TRINH, CHI_SO_4CT, MO_CHI_SO, GIA_TTC, GIA_DICH_VU, DICH_VU, THANH_DAN } from '../data/congtrinh.js';
+import { CONG_TRINH, CHI_SO_4CT, MO_CHI_SO, GIA_TTC, GIA_CT, GIA_DICH_VU, DICH_VU, THANH_DAN } from '../data/congtrinh.js';
+import { NGUYEN_LIEU } from '../data/quai.js';
 
 export const capCT = (S, id) => S.ct[id] || 0;
 export const capTTC = S => capCT(S, 'hall');
@@ -22,6 +23,23 @@ export const chiSo4CT = (S, id) => (CHI_SO_4CT[id] || []).map((cs, i) => {
 export function giaNangTTC(S) {
   const c = capTTC(S);
   return c >= CONG_TRINH.hall.capMax ? null : { vang: GIA_TTC.vang[c], nguyenLieu: GIA_TTC.nguyenLieu[c] };
+}
+
+const HIEM = { 'thường': false, 'hiếm': true };
+// các ô trong kho dùng được cho một loại nguyên liệu và bậc
+const oKho = (S, { loai, bac }) => Object.keys(S.kho).filter(id => { const [k, b] = id.split('.'); return +b === bac && !!NGUYEN_LIEU[k].hiem === HIEM[loai]; });
+export const coNL = (S, nl) => oKho(S, nl).reduce((a, id) => a + S.kho[id], 0);
+// Công trình nâng được trong đợt này: dịch vụ và Thánh đàn; Tòa thị chính theo bảng riêng.
+export const NANG_DUOC = ['hall', 'food', 'tavern', 'inn', 'temple', 'altar'];
+export function xetNang(S, id) {
+  if (!NANG_DUOC.includes(id)) return null; const c = capCT(S, id), g = id === 'hall' ? giaNangTTC(S) : c < GIA_CT.vang.length ? { vang: GIA_CT.vang[c], nguyenLieu: GIA_CT.nguyenLieu[c] } : null;
+  if (!g) return null; const co = coNL(S, g.nguyenLieu), chanTTC = c >= gioiHanCap(S, id);
+  return { ...g, cap: c + 1, co, chanTTC, duVang: S.vang >= g.vang, duNL: co >= g.nguyenLieu.sl, duoc: !chanTTC && S.vang >= g.vang && co >= g.nguyenLieu.sl };
+}
+export function nang(S, id) {
+  const x = xetNang(S, id); if (!x?.duoc) return false; S.vang -= x.vang; let can = x.nguyenLieu.sl;
+  for (const k of oKho(S, x.nguyenLieu).sort((a, b) => S.kho[b] - S.kho[a])) { const n = Math.min(can, S.kho[k]); if (!(S.kho[k] -= n)) delete S.kho[k]; if (!(can -= n)) break; }
+  S.ct[id]++; return true;
 }
 
 // Món đang bán ở cấp hiện tại (bậc hàng = cấp công trình, tối đa bậc 5).

@@ -53,6 +53,10 @@ async function may(ten, viewport) {
   const [rx, ry, rid] = await p.evaluate(() => { const v = TSAQ.S.thoSan.filter(h => h.r?.st === 'san').map(h => [...TSAQ.raMan(h.r.x, h.r.y - 16), h.id]); return v.find(([x, y]) => x > 10 && x < innerWidth - 10 && y > 110 && y < innerHeight - 90) || []; });
   if (rid) { await p.touchscreen.tap(rx, ry); await p.waitForTimeout(400); assert.ok(await p.evaluate(() => document.body.classList.contains('thets')), 'chạm người trong rừng'); assert.match(await p.textContent('.exp'), /EXP/); await chup('8b-the'); await tran('Thẻ khi đi săn'); await bam('dong:the'); }
   await p.evaluate(() => { TSAQ.S.gio = 1000; }); await chup('8c-rung-dem'); await bam('canh:tran'); assert.equal(await p.evaluate(() => TSAQ.canh), 'tran');
+
+  await p.evaluate(() => { TSAQ.S.kho = { 'long.0': 1234, 'nanh.0': 8, 'mat.0': 2, 'da.0': 5 }; }); await bam('tab:kho'); assert.equal(await p.locator('[data-act^="nl:"]').count(), 6); await bam('nl:mat.0'); assert.match(await p.textContent('#noidung'), /Sói Nhân/); await p.evaluate(() => { Object.assign(TSAQ.S.nhip, { t: 600, vang: 1500 }); }); await p.waitForFunction(() => /^\+1\d\d\/phút$/.test(document.getElementById('moiphut').textContent)); await chup('9-kho'); await tran('Kho');
+  await bam('dong'); await bam('tab:xaydung'); await bam('ct:market'); await chup('9b-cho'); await tran('Chợ'); await bam('ve'); await bam('ct:food'); assert.ok(await p.locator('[data-act="nang:food"]').isDisabled()); await p.locator('[data-act="nang:food"]').scrollIntoViewIfNeeded(); await chup('9c-nang'); await tran('Nâng cấp'); await bam('dong');
+  await p.evaluate(() => { TSAQ.S.lucLuu = Date.now() - 3 * 3600e3; TSAQ.xetVangMat(); }); assert.equal(await p.textContent('#tenbang'), 'Chào mừng trở lại'); await chup('9d-vang-mat'); await tran('Vắng mặt'); await bam('dong');
   const vang0 = await p.evaluate(() => TSAQ.S.vang); assert.ok(vang0 > 500, 'thị trấn có thu ' + vang0);
   // cài đặt, sao lưu rồi khôi phục
   await bam('tab:caidat'); await bam('chu:2'); await chup('6-cai-dat'); await tran('Cài đặt chữ lớn');

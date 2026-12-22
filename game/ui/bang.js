@@ -1,9 +1,11 @@
 // Nội dung các bảng. Mỗi hàm nhận trạng thái, trả về { ten, html }. Chỉ gọi lại khi dữ liệu đổi.
 import { CONG_TRINH, NHOM_CT, DICH_VU_TG } from '../data/congtrinh.js';
 import { NGUON } from '../data/nguon.js';
-import { capCT, daMo, gioiHanCap, giaNangTTC, hangDangBan, chiSo4CT, giaTriChiSo, capTTC } from '../logic/thitran.js';
+import { capCT, daMo, gioiHanCap, hangDangBan, chiSo4CT, giaTriChiSo, capTTC, xetNang } from '../logic/thitran.js';
 import { so, phanTram } from '../logic/dinhdang.js';
-import { icon } from './icon.js';
+import { icon, hinhNL } from './icon.js';
+import { NGUYEN_LIEU, QUAI, RUNG } from '../data/quai.js';
+import { giaNL } from '../logic/kinhte.js';
 import { khoiTrieuHoi, khoiPhucVu } from './bangthosan.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
@@ -19,13 +21,31 @@ function hang(S, id) {
 }
 
 function bangTTC(S) {
-  const c = capTTC(S), g = giaNangTTC(S);
-  const mo = Object.entries(CONG_TRINH).filter(([, v]) => v.moO)
+    const mo = Object.entries(CONG_TRINH).filter(([, v]) => v.moO)
     .map(([id, v]) => dong(v.ten, daMo(S, id) ? 'Đã mở' : `${icon('khoa')} cấp ${v.moO}`, daMo(S, id) ? '' : 'khoa')).join('');
-  return `<h3>Thuế săn quái</h3>${dong('Đang cộng dồn', vang('<span data-song="thue"></span>'))}${dong('Thu sau', '<span data-song="thuet"></span>')}<h3>Mở khóa công trình</h3>${mo}` + (g ? `<h3>Cần để lên cấp ${c + 1}</h3>${dong('Vàng', vang(g.vang))}${dong(`Nguyên liệu ${g.nguyenLieu.loai} bậc ${g.nguyenLieu.bac}`, so(g.nguyenLieu.sl))}
-    <p class="phu">Nguyên liệu bậc 1 chỉ có ở thế giới sau, nên bây giờ chưa nâng được.</p>` : '');
+  return `<h3>Thuế săn quái</h3>${dong('Đang cộng dồn', vang('<span data-song="thue"></span>'))}${dong('Thu sau', '<span data-song="thuet"></span>')}<h3>Mở khóa công trình</h3>${mo}`;
 }
 
+function khoiNang(S, id) {
+  const x = xetNang(S, id); if (!x) return ''; const nl = x.nguyenLieu;
+  const vi = id === 'hall' && nl.bac > 0 && !x.co ? `Nguyên liệu bậc ${nl.bac} chỉ có ở thế giới sau.` : x.chanTTC ? 'Không được vượt cấp Tòa thị chính. Hãy nâng Tòa thị chính trước.' : '';
+  return `<h3>Cần để lên cấp ${x.cap}</h3>${dong('Vàng', vang(`${so(S.vang)} / ${so(x.vang)}`), x.duVang ? '' : 'thieu')}${dong(`Nguyên liệu ${nl.loai} bậc ${nl.bac}`, `${so(x.co)} / ${so(nl.sl)}`, x.duNL ? '' : 'thieu')}
+    <button class="nut chinh" data-act="nang:${id}" ${x.duoc ? '' : 'disabled'}>Nâng lên cấp ${x.cap}</button>${vi ? `<p class="phu">${vi}</p>` : ''}`;
+}
+function bangCho() {
+  return '<h3>Giá thu mua</h3>' + dong('Nguyên liệu thường', vang(giaNL('long.0'))) + dong('Nguyên liệu hiếm', vang(giaNL('mat.0'))) + '<p class="phu">Thợ săn tự ghé bán khi về thị trấn. Vàng thị trấn trả, nguyên liệu vào Kho.</p>' + khoiPhucVu('market');
+}
+export function bangKho(S, { nl } = {}) {
+  const ds = Object.keys(NGUYEN_LIEU).map(k => k + '.0'), v = nl && NGUYEN_LIEU[nl.split('.')[0]];
+  return { ten: 'Kho', html: `<div class="luoi">${ds.map(id => { const x = NGUYEN_LIEU[id.split('.')[0]]; return `<button class="o ${x.hiem ? 'hiem' : ''}" data-act="nl:${id}" aria-pressed="${id === nl}">${hinhNL(id)}<b>${x.ten}</b><small>${so(S.kho[id] || 0)}</small></button>`; }).join('')}</div>
+    ${v ? `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', QUAI[v.quai] + ' ở ' + RUNG.ten)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}` : '<p class="phu">Chạm vào một món để xem rơi từ quái nào. Nguyên liệu sẽ dùng để chế trang bị ở Đợt 4.</p>'}` };
+}
+export function bangVangMat(S, kq) {
+  const g = Math.floor(kq.giay / 3600), p = Math.floor(kq.giay % 3600 / 60), nl = Object.entries(kq.nl);
+  return { ten: 'Chào mừng trở lại', html: `<p>Bạn vắng ${g ? g + ' giờ ' : ''}${p} phút. Thợ săn vẫn làm việc.${kq.giay > 8 * 3600 ? ' Chỉ tính tối đa 8 giờ.' : ''}</p>${dong('Vàng thị trấn', '+' + vang(kq.vang))}${dong('Quái đã hạ', so(kq.ha))}
+    ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${NGUYEN_LIEU[id.split('.')[0]].ten} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
+    <button class="nut chinh" data-act="dong">Tiếp tục</button>` };
+}
 function bangChiSo(S, id) {
   const ds = chiSo4CT(S, id); if (!ds.length) return '';
   return '<h3>Hiệu quả cho mọi thợ săn</h3>' + ds.map(c => dong(`${c.ten}<small>${phanTram(giaTriChiSo(c, 1))} lúc đầu, tối đa ${phanTram(giaTriChiSo(c, c.maxLv))}</small>`,
@@ -36,7 +56,7 @@ export function bangCongTrinh(S, id, { moi } = {}) {
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
     : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
-  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S) : hang(S, id) + bangChiSo(S, id)}` };
+  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S) : id === 'market' ? bangCho() : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
 }
 
 export const bangXayDung = S => ({
@@ -46,8 +66,6 @@ export const bangXayDung = S => ({
     return `<button class="o ${mo ? '' : 'khoa'}" data-act="ct:${id}"><canvas data-hinh="${id}${mo || !c.moO ? '' : '_khoa'}" width="144" height="120"></canvas><b>${c.ten}</b><small>${mo ? c.coCap ? 'Cấp ' + capCT(S, id) : 'Xem thông tin' : 'Cần Tòa thị chính cấp ' + c.moO}</small></button>`;
   }).join('') + '</div>').join(''),
 });
-
-export const bangSapCo = (ten, loi) => ({ ten, html: `<div class="sapco">${icon(ten === 'Kho' ? 'kho' : 'thosan')}<h3>Sắp có</h3><p>${loi}</p></div>` });
 
 const CHU = ['Vừa', 'Lớn', 'Rất lớn'];
 export function bangCaiDat(S, { ma, loi, hoiXoa } = {}) {

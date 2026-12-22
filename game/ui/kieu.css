@@ -21,8 +21,11 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 #tren { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: calc(8px + env(safe-area-inset-left)); right: 8px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none }
 .the { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 8px; background: #17110de8; border: 1px solid var(--vien); border-radius: 8px; font-variant-numeric: tabular-nums; font-size: 15px }
 .the .ic { font-size: 18px; vertical-align: 0; display: block }
+.nl { display: inline-block; width: 52px; height: 52px; background: url(../art/icon-nguyenlieu.webp) 0 0 / 300% 200% no-repeat } .o.hiem { border-color: #c08af0 } .tui { display: flex; flex-wrap: wrap; gap: 4px 12px } .tui span { display: inline-flex; align-items: center } .tui .nl { width: 30px; height: 30px }
+.thieu b { color: #ffb3a4 }
 #canh { pointer-events: auto; border-radius: 8px; padding: 2px } #canh button { min-height: 36px; border-radius: 6px }
 #noidung .no { margin: -4px 0 0; color: #ffb3a4; font-size: .88em }
+#moiphut { color: var(--mo); font-size: .78em } #moiphut:empty { display: none }
 #dongho { min-width: 2.7em; text-align: center }
 
 #duoi { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; height: var(--duoi); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display: flex; justify-content: center; background: var(--than); border-top: 2px solid var(--vien) }

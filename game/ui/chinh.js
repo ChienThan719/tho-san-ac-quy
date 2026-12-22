@@ -9,8 +9,11 @@ import { veNguoi } from './nguoi.js';
 import { hinhO } from './odo.js';
 import { O_DO, O_PHU } from '../data/thosan.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
+import { nhanVangMat } from '../logic/vangmat.js';
+import { nang } from '../logic/thitran.js';
+import { CONG_TRINH } from '../data/congtrinh.js';
 import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi } from '../logic/thosan.js';
-import { bangCongTrinh, bangXayDung, bangCaiDat, bangSapCo } from './bang.js';
+import { bangCongTrinh, bangXayDung, bangCaiDat, bangKho, bangVangMat } from './bang.js';
 
 const $ = id => document.getElementById(id);
 let S, bando, mo = null, tam = {}, baoLoi = false;   // mo = bảng đang mở: 'ct:hall', 'xaydung', 'caidat'…
@@ -37,7 +40,7 @@ let hen; function bao(t) { const b = $('bao'); b.textContent = t; b.classList.ad
 // --- thanh trên: chỉ ghi khi chữ đổi ---
 const cu = {}; const ghi = (id, t) => { if (cu[id] !== t) { cu[id] = t; $(id).textContent = t; } };
 function thanhTren() {
-  ghi('vang', soGon(S.vang)); ghi('da', soGon(S.da));
+  ghi('vang', soGon(S.vang)); const n = S.nhip, mp = n.t < 60 ? 0 : Math.round(n.vang / n.t * 60); ghi('moiphut', mp ? `${mp > 0 ? '+' : '−'}${soGon(Math.abs(mp))}/phút` : ''); ghi('da', soGon(S.da));
   const d = laDem(S.gio); ghi('buoi', d ? 'Đêm' : 'Ngày'); ghi('dongho', dongHo(S.gio));
   if (cu.dem !== d) { cu.dem = d; $('icbuoi').innerHTML = icon(d ? 'dem' : 'ngay'); }
 }
@@ -46,8 +49,10 @@ function thanhTren() {
 const NOI_DUNG = {
   xaydung: () => bangXayDung(S), caidat: () => bangCaiDat(S, tam),
   thosan: () => bangThoSan(S, { muc }),
-  kho: () => bangSapCo('Kho', 'Nguyên liệu thợ săn mang về sẽ nằm ở đây, trong lần cập nhật tới.'),
+  kho: () => bangKho(S, tam), vangmat: () => bangVangMat(S, vm),
 };
+let vm = null;   // tóm tắt lần vắng mặt vừa rồi
+function xetVangMat() { if (!S.lucLuu) return; const k = nhanVangMat(S, (Date.now() - S.lucLuu) / 1000); luu(); if (!k || !(k.vang || k.ha)) return; vm = k; if (k.giay >= 300) moBang('vangmat'); else bao('Khi bạn vắng mặt: +' + soGon(k.vang) + ' vàng'); }
 let muc = 'tran', anhCT; // ảnh công trình cho các ô trong tab Xây dựng
 function veO() {
   for (const c of $('noidung').querySelectorAll('canvas[data-hinh]')) {
@@ -95,6 +100,8 @@ const LENH = {
   thets: k => { tam = { the: k }; veBang(true); },
   odo: k => bao(O_DO[k] ? O_DO[k] + ': đang trống. Trang bị sẽ có ở đợt sau.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
   khoa: () => { const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
+  nl: id => { tam = { nl: id }; veBang(true); },
+  nang: id => { if (nang(S, id)) { luu(); thanhTren(); veBang(true); bao(`${CONG_TRINH[id].ten} đã lên cấp ${S.ct[id]}`); } },
   xem: id => { moBang(null); bando.theo(+id, true); },
   goi: v => { const [id, k] = v.split('/'), t = goi(tim(S, id), k); if (t) bao(t); },
   vephong: id => { const h = tim(S, id); if (vePhong(S, h)) { luu(); veBang(true); } else bao('Phòng chờ đã đầy'); },
@@ -122,8 +129,8 @@ async function chay() {
   anhCT = new Image(); anhCT.src = 'art/congtrinh.webp';
   bando = await taoBanDo($('bando'), { layS: () => S, vungChe, doiCanh: c => { for (const b of document.querySelectorAll('#canh button')) b.setAttribute('aria-pressed', String(b.dataset.act === 'canh:' + c)); }, bamNguoi: id => moBang('ts:' + id, true), bamCongTrinh: id => id ? moBang('ct:' + id, true) : mo && moBang(null) });
   await Promise.all([anhCT.decode(), document.fonts.load('700 14px Nunito', 'Tòa thị chính')]);
-  veBang(); document.body.classList.add('xong');
-  let truoc = performance.now(), dem = 0, song = 0, dau = '';
+  veBang(); document.body.classList.add('xong'); xetVangMat();
+  let truoc = performance.now(), dem = 0, song = 0, dau = '', dauKho = '';
   // danh sách chỉ vẽ lại khi có người đến, đi hoặc đổi chỗ
   const dauVan = () => S.thoSan.map(h => h.id + h.o + h.cap + (h.veCho ? 'v' : '')).join();
   const vong = nay => {
@@ -132,12 +139,12 @@ async function chay() {
     if (dem >= 10) { dem = 0; luu(); }
     const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ')); }
     for (const t of S.r?.tin.splice(0) || []) bao(t);
-    if ((song += dt) >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else capNhatSong(S, $('noidung')); }
+    if ((song += dt) >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else capNhatSong(S, $('noidung')); const kho = JSON.stringify(S.kho); if (mo === 'kho' && kho !== dauKho) { dauKho = kho; veBang(true); } }
     thanhTren(); bando.ve(nay / 1000); requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);
-  addEventListener('pagehide', luu); document.addEventListener('visibilitychange', () => { if (document.hidden) luu(); });
+  addEventListener('pagehide', luu); document.addEventListener('visibilitychange', () => { if (document.hidden) luu(); else xetVangMat(); });
   // cho test màn hình
-  window.TSAQ = { get S() { return S; }, raMan: bando.raMan, get canh() { return bando.canh; }, tua: giay => { for (let t = 0; t < giay; t += .1) buocTran(S, .1); } };
+  window.TSAQ = { get S() { return S; }, raMan: bando.raMan, get canh() { return bando.canh; }, xetVangMat, tua: giay => { for (let t = 0; t < giay; t += .1) buocTran(S, .1); } };
 }
 chay().catch(e => { console.error(e); $('tai').innerHTML = '<p>Game chưa tải được. Kiểm tra mạng rồi mở lại trang.</p>'; });

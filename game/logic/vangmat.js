@@ -1,0 +1,20 @@
+// Khi vắng mặt: nhận một phần thu nhập theo tốc độ trung bình lúc đang chơi.
+import { VANG_MAT, NGUYEN_LIEU } from '../data/quai.js';
+import { trongTran } from './thosan.js';
+import { nhanEXP } from './san.js';
+
+export const nhipMoi = () => ({ t: 0, vang: 0, ha: 0, xp: {}, nl: {} });
+// Ghi lại thu nhập lúc đang chơi; quá 30 phút thì giảm nửa để số gần đây nặng hơn.
+export function ghiNhip(S, dt, vangTruoc, haTruoc) {
+  const n = S.nhip; n.t += dt; n.vang += S.vang - vangTruoc; n.ha += S.haQuai - haTruoc;
+  if (n.t > 1800) { for (const k of ['t', 'vang', 'ha']) n[k] /= 2; for (const o of [n.xp, n.nl]) for (const k in o) o[k] /= 2; }
+}
+// giay: số giây vắng mặt. Trả về bảng tóm tắt, hoặc null nếu chưa có gì để nhận.
+export function nhanVangMat(S, giay) {
+  const n = S.nhip, el = Math.min(giay, VANG_MAT.toiDa); if (!(giay >= VANG_MAT.tu) || n.t < 60 || !trongTran(S).length) return null;
+  const k = el / n.t, kq = { giay, vang: Math.max(0, Math.round(n.vang * k * VANG_MAT.vang)), ha: Math.round(n.ha * k * VANG_MAT.vang), nl: {}, cap: [] };
+  S.vang += kq.vang; S.haQuai += kq.ha;
+  for (const id in n.nl) { const sl = Math.floor(n.nl[id] * k * VANG_MAT.vang); if (sl > 0 && NGUYEN_LIEU[id.split('.')[0]]) { S.kho[id] = (S.kho[id] || 0) + sl; kq.nl[id] = sl; } }
+  for (const h of trongTran(S)) { const x = (n.xp[h.id] || 0) * k * VANG_MAT.exp, cu = h.cap; if (x > 0 && nhanEXP(S, h, x)) kq.cap.push([h.ten, cu, h.cap]); }
+  return kq;
+}

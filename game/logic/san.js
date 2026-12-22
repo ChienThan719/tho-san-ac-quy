@@ -1,9 +1,9 @@
 // Rừng Sương: quái, đánh nhau, phần thưởng. Quái nằm trong S.r nên không vào bản lưu.
-import { RUNG, QUAI, HANG, TI_LE_BIEN_DI, TINH_ANH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI } from '../data/quai.js';
-import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC, LOI } from '../data/thosan.js';
+import { RUNG, QUAI, HANG, TI_LE_BIEN_DI, TINH_ANH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI } from '../data/quai.js';
+import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
-import { chiSo, canEXP, veLinhHon } from './thosan.js';
+import { chiSo, canEXP, veLinhHon, noi } from './thosan.js';
 
 const TAM = { x: RUNG.w / 2, y: RUNG.h / 2 }, BAI = { rx: 620, ry: 320 };   // bãi săn hình bầu dục giữa rừng
 export const CONG_RUNG = { x: TAM.x + RUNG.w * .28, y: TAM.y - RUNG.h * .28 };
@@ -46,7 +46,7 @@ function buocQuai(S, m, dt, R, ds) {
 export function buocSan(S, h, dt, R) {
   const r = h.r, c = chiSo(h), g = rung(S), t = TINH_CACH[h.tc][2]; r.t = Math.max(0, r.t - dt);
   let m = g.quai.find(m => m.id === r.mt && m.hp > 0);
-  if (!m || m.bam !== h.id) { const D = g.quai.filter(m => m.hp > 0), gan = D.filter(m => m.bam === h.id), tot = (gan.length ? gan : m ? [m] : D).reduce((a, b) => !a || xa(b, r) < xa(a, r) ? b : a, null); m = tot; r.mt = m?.id; }
+  if (!m || m.bam !== h.id) { const D = g.quai.filter(m => m.hp > 0), gan = D.filter(m => m.bam === h.id), tot = (gan.length ? gan : m ? [m] : D).reduce((a, b) => !a || xa(b, r) < xa(a, r) ? b : a, null); m = tot; if (tot && r.mt !== tot.id && HANG[tot.hang].mau) noi(h, 'to', R); r.mt = m?.id; }
   if (!m) return; const gan = NGHE[h.nghe].tam < 40, tam = gan ? CHAM : NGHE[h.nghe].tam, to = HANG[m.hang].to;
   if (xa(r, m) > tam * (gan ? to : 1) + 2) {
     // đánh gần thì mỗi người chọn một chỗ quanh con quái, khỏi đứng chồng lên nhau
@@ -60,10 +60,20 @@ export function buocSan(S, h, dt, R) {
   bay(S, m, 52 * to, String(Math.round(d)), cm ? '#ffd45a' : '#ffffff', cm); if (m.hp <= 0) haQuai(S, m, h, R);
 }
 export function nhanEXP(S, h, x) {
-  if (h.cap >= CAP_MAX) return 0; h.xp += x; const cu = h.cap;
+  if (h.cap >= CAP_MAX) return 0; h.xp += x; S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; const cu = h.cap;
   while (h.cap < CAP_MAX && h.xp >= canEXP(h.cap)) { h.xp -= canEXP(h.cap); h.cap++; } if (h.cap >= CAP_MAX) h.xp = 0;
-  if (h.cap > cu && h.r) { if (h.r.c === 'rung') bay(S, h.r, 66, 'Lên cấp ' + h.cap, '#ffd45a', true); if (h.cap % 5 === 0) h.r.noi = { chu: LOI.cap[h.id % LOI.cap.length], t: 4 }; }
+  if (h.cap > cu && h.r) { if (h.r.c === 'rung') bay(S, h.r, 66, 'Lên cấp ' + h.cap, '#ffd45a', true); if (h.cap % 5 === 0) noi(h, 'cap', Math.random); }
   return h.cap - cu;
+}
+// Người ra đòn cuối nhặt nguyên liệu; ban đêm rơi nhiều hơn.
+export function roiDo(S, m, h, R) {
+  const them = laDem(S.gio) ? ROI.dem : 1, T = ROI.tinhanh; h.tui ||= {};
+  for (const [k, v] of Object.entries(NGUYEN_LIEU)) {
+    if (v.quai !== m.loai) continue; let n = 0;
+    if (m.hang === 'tinhanh') { const [a, b] = v.hiem ? T.hiem : T.thuong; n = Math.floor((a + Math.floor(R() * (b - a + 1))) * them + (them > 1 ? R() : 0)); }
+    else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) if (R() < (v.hiem ? ROI.hiem : ROI.thuong) * them) n++;
+    if (n) h.tui[k + '.0'] = (h.tui[k + '.0'] || 0) + n;
+  }
 }
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {
@@ -73,6 +83,7 @@ export function haQuai(S, m, ke, R = Math.random) {
     const v = nhanVang(S, h, RUNG.vang * H.vang * q * (1 + (TINH_CACH[h.tc][2].gold || 0))); if (h.r?.c === 'rung' && !h.chet) bay(S, h.r, 34, '+' + v, '#e9b44c');
     nhanEXP(S, h, RUNG.xp * H.xp * q * (h.cap <= RUNG.capDen ? EXP_DUNG_KHU : EXP_QUA_CAP));
   }
+  roiDo(S, m, ke, R); if (ke.r && !ke.chet && R() < .08) noi(ke, 'ha', R);
   const [p, n] = DA_ROI[m.hang]; if (R() < p) { S.da += n; rung(S).tin.push(`${ke.ten} nhặt được ${n} đá quý`); }
 }
 export function buocRung(S, dt, R = Math.random) {

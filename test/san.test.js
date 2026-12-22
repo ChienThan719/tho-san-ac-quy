@@ -7,7 +7,9 @@ import * as Q from '../game/data/quai.js';
 import { NC } from '../game/data/thosan.js';
 import * as T from '../game/logic/thosan.js';
 import * as N from '../game/logic/san.js';
-import { tra, nhanVang, buocThue } from '../game/logic/kinhte.js';
+import { nhanVangMat } from '../game/logic/vangmat.js';
+import { xetNang, nang } from '../game/logic/thitran.js';
+import { tra, nhanVang, buocThue, banHang, giaNL } from '../game/logic/kinhte.js';
 import { banMoi, docLuu, chuoiLuu } from '../game/logic/luu.js';
 
 const doc = (f, ten) => { const s = '\n' + readFileSync(new URL('../' + f, import.meta.url), 'utf8').replaceAll('\r', ''); return JSON.parse(vm.runInNewContext(ten.map(t => { const i = s.indexOf(`\nconst ${t}=`), j = s.indexOf('\nconst ', i + 1); return s.slice(i, j < 0 ? undefined : j); }).join('') + `\n;JSON.stringify({${ten}})`)); };
@@ -42,6 +44,26 @@ test('quái: Tinh anh sau 10 con cùng loại, tỉ lệ Biến dị, ban đêm 
   S.gio = 1000; assert.equal(N.sinhQuai(S, R, { loai: 0, hang: 'thuong' }).hp, 1680);
 });
 
+test('nguyên liệu: tỉ lệ rơi, bán ở Chợ, thị trấn hết vàng thì giữ lại', () => {
+  const { MAT } = doc('solieu-cu.js', ['MAT']); assert.equal(MAT[0].length, Q.QUAI.length);
+  const R = rnd(4), S = doi(1, R), h = S.thoSan[0], m = { loai: 0, hang: 'thuong' }; S.gio = 100;
+  for (let i = 0; i < 20000; i++) N.roiDo(S, m, h, R); assert.ok(Math.abs(h.tui['long.0'] - 6000) < 250 && Math.abs(h.tui['mat.0'] - 1000) < 120, JSON.stringify(h.tui)); assert.equal(h.tui['da.0'], undefined);
+  h.tui = {}; N.roiDo(S, { loai: 1, hang: 'tinhanh' }, h, R); assert.ok(h.tui['da.0'] >= 3 && h.tui['da.0'] <= 5 && h.tui['khuyen.0'] >= 1);
+  h.tui = { 'long.0': 10, 'mat.0': 1 }; h.vang = 0; S.vang = 32; assert.equal(banHang(S, h), 30); assert.deepEqual([S.vang, h.vang, h.tui, S.kho], [2, 30, { 'long.0': 4, 'mat.0': 1 }, { 'long.0': 6 }]); assert.equal(giaNL('mat.2'), 80);
+});
+
+test('nâng công trình: cần đủ vàng, nguyên liệu cùng bậc, không vượt Tòa thị chính', () => {
+  const S = banMoi(); S.vang = 5000; S.kho = { 'long.0': 999, 'long.1': 80, 'da.1': 70, 'mat.1': 50 };
+  assert.equal(nang(S, 'food'), false); assert.ok(xetNang(S, 'food').chanTTC); assert.ok(nang(S, 'hall')); assert.deepEqual([S.ct.hall, S.vang, S.kho['long.1'], S.kho['da.1'], S.kho['mat.1']], [1, 3000, undefined, 50, 50]);
+  assert.ok(nang(S, 'food')); assert.deepEqual([S.ct.food, S.vang, S.kho['da.1']], [1, 2000, undefined]); assert.equal(nang(S, 'hall'), false); assert.equal(xetNang(S, 'smith'), null);
+});
+
+test('vắng mặt: 50% vàng và nguyên liệu, 25% EXP, tối đa 8 giờ', () => {
+  const S = doi(1, rnd()), h = S.thoSan[0]; S.nhip = { t: 600, vang: 1000, ha: 20, xp: { [h.id]: 40 }, nl: { 'long.0': 12 } }; const v = S.vang;
+  assert.equal(nhanVangMat(S, 30), null); const k = nhanVangMat(S, 600); assert.deepEqual([k.vang, S.vang - v, k.ha, k.nl, h.xp, h.cap], [500, 500, 10, { 'long.0': 6 }, 0, 2]);
+  assert.equal(nhanVangMat(S, 1e6).vang, 24000);
+});
+
 test('chết: linh hồn về Thánh đàn, trả 90 vàng, 30 giây sau sống lại với 20% HP rồi đi chữa', () => {
   const R = rnd(9), S = doi(1, R), h = S.thoSan[0]; let i = 0; while (h.r.st !== 'san' && i++ < 2000) T.buocTran(S, .1, R); assert.equal(h.r.c, 'rung');
   const v = h.vang; T.veLinhHon(S, h, R, 'Sói Nhân'); assert.match(T.trangThai(h), /Linh hồn/); assert.equal(docLuu(chuoiLuu(S)).thoSan[0].chet, true);
@@ -55,7 +77,7 @@ test('một giờ chơi: lên cấp, thị trấn có tiền, không ai kẹt, q
     const R = rnd(11 + n), S = doi(n, R); S.den = 1e9; const lauSan = new Map(); let chet = 0;
     for (let t = 0; t < 3600; t += .2) { const c = S.thoSan.filter(h => h.chet).length; T.buocTran(S, .2, R); chet += Math.max(0, S.thoSan.filter(h => h.chet).length - c); S.gio = (S.gio + .2) % 1200;
       assert.ok(S.r.quai.length <= 20); for (const h of S.thoSan) { if (h.r.st === 'san') { lauSan.set(h.id, t); assert.ok(N.trongBai(h.r) || Math.hypot(h.r.x - 1000, h.r.y - 600) < 700); } assert.ok(t - (lauSan.get(h.id) ?? t) < 400, h.ten + ' kẹt'); for (const k of NC) assert.ok(h[k] >= 0); } }
-    const ds = S.thoSan; if (process.env.IN) console.log(n, 'người: hạ', S.haQuai, 'cấp', ds.map(h => h.cap).join(), 'vàng', ds.map(h => h.vang).join(), 'nợ', ds.map(h => h.no).join(), 'chết', chet, 'thị trấn +', Math.round(S.vang - 500), 'đá', S.da);
+    const ds = S.thoSan; if (process.env.IN) console.log(n, 'người: hạ', S.haQuai, 'cấp', ds.map(h => h.cap).join(), 'vàng', ds.map(h => h.vang).join(), 'nợ', ds.map(h => h.no).join(), 'kho', JSON.stringify(S.kho), 'chết', chet, 'thị trấn +', Math.round(S.vang - 500), 'đá', S.da);
     assert.ok(ds.every(h => h.cap >= 8), ds.map(h => h.cap).join()); assert.ok(S.vang > 500 + 500 * n);
   }
 });

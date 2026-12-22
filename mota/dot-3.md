@@ -1,4 +1,4 @@
-# Đợt 3: Rừng Sương (đã duyệt; phần 3a xong)
+# Đợt 3: Rừng Sương (xong 22/12/2026)
 
 Mục tiêu: thợ săn tự ra Rừng Sương đánh quái, mang vàng, EXP và nguyên liệu về. Thị trấn thu thuế, bán dịch vụ có giá và nâng cấp được công trình.
 
@@ -25,6 +25,8 @@ Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
 | Nợ mỗi người, nếu trả theo phần hồi | 56 | 146 | 53 |
 | Thị trấn thu mỗi giờ, trả đủ 90 (đang dùng) | 2.939 | 5.185 | 11.255 |
 | Thị trấn thu mỗi giờ, nếu trả theo phần hồi | 2.376 | 4.572 | 9.219 |
+
+Đo lại sau phần 3b (4 người, đã bán nguyên liệu ở Chợ): sau 2 giờ mỗi người vẫn nợ khoảng 2.570 vàng, thị trấn thu khoảng 9.500 vàng mỗi giờ.
 
 ## 1. Bản đồ
 
@@ -109,9 +111,9 @@ Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
 
 ## 9. Hình và chữ (làm song song)
 
-Chưa có thì Claude vẽ tạm. Lưu vào `thietke/`.
+Đã có đủ hình và lời thoại trong `thietke/`.
 
-**Gemini, `thietke/quai-rungsuong.png`:**
+**Gemini, `thietke/rungsuong.png`:**
 
 > Vẽ pixel art cho một game idle quản lý thị trấn trung cổ hậu tận thế, tự sáng tác, không giống nhân vật của game hay phim nào. Một ảnh 1024 × 1024 chia lưới 2 cột × 2 hàng, mỗi ô một con quái đứng trọn người, cả đầu và chân, nhìn nghiêng, mặt quay sang phải. Hàng 1: Sói Nhân, người sói lông xám gầy, lưng gù, quấn vải rách; ô trái đang đứng thủ thế, ô phải đang vung vuốt. Hàng 2: Trư Nhân, người heo rừng to béo, da nâu, ngà dài, đeo giáp vai gỗ, cầm chùy gỗ; ô trái đang đứng, ô phải đang bổ chùy. Hai ô cùng hàng phải là cùng một con, cùng kích thước, bàn chân ngang nhau. Màu tối, hơi u ám, viền đậm, ánh sáng từ trên trái. Nền trơn một màu hồng cánh sen #FF00FF, không bóng đổ, không chữ, không khung.
 
@@ -125,9 +127,9 @@ Chưa có thì Claude vẽ tạm. Lưu vào `thietke/`.
 
 ## 10. Phần kỹ thuật và kiểm tra
 
-- `data/quai.js` (số liệu), `logic/san.js` (quái, đánh, rơi đồ), `logic/kinhte.js` (giá, thuế, nợ, nâng cấp, vắng mặt), `ui/rung.js`.
+- `data/quai.js` (số liệu), `logic/san.js` (quái, đánh, rơi đồ), `logic/kinhte.js` (giá, thuế, nợ, bán hàng), `logic/thitran.js` (nâng cấp), `logic/vangmat.js` (vắng mặt), `ui/bando.js` (vẽ cả hai cảnh).
 - Bản lưu tăng một phiên bản, bản cũ tự chuyển. Quái không lưu, mở game thì sinh lại.
 - Test logic: sát thương, chia thưởng, rơi đồ, lên cấp, thuế, ghi nợ, điều kiện nâng cấp, vắng mặt, chuyển bản lưu.
 - Mô phỏng 1 giờ chơi với 1, 2 và 4 người để chắc thợ săn không nợ mãi.
 - Test màn hình: điện thoại, iPad ngang, iPad dọc, dùng thao tác chạm.
-- Chia làm 2 lần đăng: **3a** (xong 22/12/2026) rừng, quái, vàng, EXP, thuế, nợ, Thánh đàn; **3b** nguyên liệu, Chợ, Kho, nút nâng công trình, vắng mặt.
+- Chia làm 2 lần đăng: **3a** (xong 22/12/2026) rừng, quái, vàng, EXP, thuế, nợ, Thánh đàn; **3b** (xong 22/12/2026) nguyên liệu, Chợ, Kho, nút nâng công trình, vắng mặt.

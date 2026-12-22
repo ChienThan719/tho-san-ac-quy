@@ -1,5 +1,5 @@
 // Tiền: thợ săn trả cho thị trấn, ghi nợ, nhận thưởng, thuế.
-import { LAI_NO, THU_THUE } from '../data/quai.js';
+import { LAI_NO, THU_THUE, NGUYEN_LIEU, GIA_NL } from '../data/quai.js';
 
 // Trả đủ thì trừ vàng; thiếu thì trả hết vàng đang có, phần thiếu ghi nợ thêm 10%.
 export function tra(S, h, gia) {
@@ -9,6 +9,17 @@ export function tra(S, h, gia) {
 // Nhận vàng: trừ nợ trước, tiền trả nợ về thị trấn.
 export function nhanVang(S, h, v) {
   v = Math.round(v); const t = Math.min(h.no || 0, v); if (t) { h.no -= t; S.vang += t; } h.vang += v - t; return v;
+}
+export const giaNL = id => { const [k, bac] = id.split('.'); return (NGUYEN_LIEU[k].hiem ? GIA_NL.hiem : GIA_NL.thuong) * 2 ** +bac; };
+export const coHang = h => Object.values(h.tui || {}).some(n => n > 0);
+// Bán hết túi cho thị trấn; thị trấn hết vàng thì phần còn lại ở trong túi. Trả về số vàng nhận được.
+export function banHang(S, h) {
+  let thu = 0;
+  for (const id in h.tui) {
+    const g = giaNL(id), n = Math.min(h.tui[id], Math.floor(S.vang / g)); if (n <= 0) continue;
+    S.vang -= n * g; thu += n * g; S.kho[id] = (S.kho[id] || 0) + n; S.nhip.nl[id] = (S.nhip.nl[id] || 0) + n; if (!(h.tui[id] -= n)) delete h.tui[id];
+  }
+  return thu ? nhanVang(S, h, thu) : 0;
 }
 // Trả về số thuế vừa thu, 0 nếu chưa tới lúc.
 export function buocThue(S, dt) {

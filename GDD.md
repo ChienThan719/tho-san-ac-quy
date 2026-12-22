@@ -451,7 +451,7 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 
 1. ✅ **Khung (xong 21/12/2026):** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
 2. ✅ **Thợ săn đi lại (xong 22/12/2026):** triệu hồi, nhu cầu và 4 công trình dịch vụ, thẻ thợ săn. Chi tiết ở `mota/dot-2.md`. Tạm thời dịch vụ miễn phí và thợ săn đấu bù nhìn ở Khu tập luyện; Đợt 3 đã bỏ cả hai.
-3. **Săn quái (phần 3a xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
+3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
 4. **Trang bị:** Shop, Lò rèn (chế tạo, cường hóa), Kho.
 5. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.
 6. **Học viện:** kỹ năng, nghề 2. Thanh lệnh của Linh.

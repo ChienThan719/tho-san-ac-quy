@@ -15,4 +15,12 @@ export const NHIP_QUAI = 2, TAM_QUAI = 120, CHAY_QUAI = 36, DAO_QUAI = 16, CHAM 
 export const DEM = 1.2;                                  // máu và công ban đêm
 export const EXP_DUNG_KHU = 1.25, EXP_QUA_CAP = .75;
 export const DA_ROI = { thuong: [.005, 1], xanh: [.005, 1], do: [.005, 1], tinhanh: [.05, 3] };   // [tỉ lệ, số đá quý]
+// Nguyên liệu, theo thứ tự ô trong art/icon-nguyenlieu.webp. quai: loại quái rơi ra. Trong kho và túi ghi là 'tên.bậc', ví dụ 'long.0'.
+export const NGUYEN_LIEU = {
+  long: { ten: 'Lông sói', quai: 0 }, nanh: { ten: 'Nanh sói', quai: 0 }, mat: { ten: 'Mắt sói đêm', quai: 0, hiem: true },
+  da: { ten: 'Da trư nhân', quai: 1 }, nga: { ten: 'Ngà trư nhân', quai: 1 }, khuyen: { ten: 'Khuyên mũi cổ', quai: 1, hiem: true },
+};
+export const ROI = { thuong: .3, hiem: .05, dem: 1.3, xanh: 5, tinhanh: { thuong: [3, 5], hiem: [1, 2] } };   // xanh: số lần rơi của Biến dị Xanh
+export const GIA_NL = { thuong: 5, hiem: 20 }, BAN_TG = 1.5;   // giá bậc 0, mỗi bậc ×2; giây đứng bán ở Chợ
+export const VANG_MAT = { tu: 60, toiDa: 8 * 3600, vang: .5, exp: .25 };
 export const LAI_NO = 1.1, THU_THUE = 60;

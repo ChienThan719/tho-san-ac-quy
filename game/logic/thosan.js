@@ -4,7 +4,9 @@ import { CONG_TRINH, DICH_VU, DICH_VU_TG, GIA_DICH_VU, THANH_DAN } from '../data
 import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI } from '../data/thosan.js';
 import { capCT, capTTC } from './thitran.js';
 import { duongDi, cua, CONG, CONG_SAN } from './duong.js';
-import { tra, buocThue } from './kinhte.js';
+import { tra, buocThue, banHang, coHang } from './kinhte.js';
+import { ghiNhip } from './vangmat.js';
+import { BAN_TG, NGUYEN_LIEU } from '../data/quai.js';
 import { CONG_RUNG, choSan, buocSan, buocRung } from './san.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -29,7 +31,7 @@ export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên c�
 export const dps = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) / c.aspd;
 export function taoThoSan(S, R = Math.random) {
   const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran' };
-  const c = chiSo(h); for (const k of NC) h[k] = c[k]; return h;
+  const c = chiSo(h); for (const k of NC) h[k] = c[k]; h.tui = {}; return h;
 }
 
 // --- chỗ ở ---
@@ -61,7 +63,7 @@ export function goi(h, k, R = Math.random) {
 
 // --- từng bước ---
 const moiR = p => ({ x: p.x, y: p.y, c: 'tran', st: 'ranh', d: [], dich: null, t: 0, mat: 1, buoc: 0, danh: 0, noi: null });   // c: cảnh đang đứng, 'tran' hoặc 'rung'
-function noi(h, k, R) { if (h.r) h.r.noi = { chu: chon(R, LOI[k]), t: 4 }; }
+export function noi(h, k, R) { if (h.r) h.r.noi = { chu: chon(R, NGHE[h.nghe].tam > 40 ? LOI[k].filter(c => !c.startsWith('Kiếm ta')) : LOI[k]), t: 4 }; }
 // Đường đi qua hai cảnh: tới điểm có 'sang' thì hiện ra ở cảnh kia.
 function di(h, dich, toi) {
   const r = h.r, rung = dich === 'rung'; r.st = 'di'; r.dich = dich; r.mt = null; toi ||= rung ? null : cua(dich);
@@ -74,6 +76,7 @@ export function quyetDinh(S, h, R = Math.random) {
   if (h.chet) return di(h, 'altar');
   if (h.veCho) return di(h, 'hall');
   const c = chiSo(h), k = h.goi || NC.find(k => h[k] < c[k] * NGUONG);
+  if (k && !h.goi && coHang(h) && !h.r.ban1) return di(h, 'market');   // về thị trấn thì ghé Chợ bán nguyên liệu trước
   if (k) { noi(h, k, R); return di(h, NHU_CAU[k].o); }
   if (R() < .4) noi(h, 'san', R);
   di(h, 'rung', choSan(R));
@@ -100,6 +103,7 @@ export function buocThoSan(S, dt, R = Math.random) {
       const k = viecTai(r.dich); if (k) { const nay = Math.min(dt, r.t); h[k] = Math.min(c[k], h[k] + r.hoi * nay / DICH_VU_TG); }
       if ((r.t -= dt) <= 0) {
         if (r.dich === 'altar') { h.chet = false; h.hp = c.hp * r.hoi; noi(h, 'song', R); }
+        if (r.dich === 'market') banHang(S, h);
         if (h.goi === k) delete h.goi; r.st = 'ranh'; r.t = .3;
       }
     } else if (r.st === 'san') {
@@ -109,7 +113,8 @@ export function buocThoSan(S, dt, R = Math.random) {
 }
 function toiNoi(S, h, R) {
   const r = h.r, cap = Math.min(5, capCT(S, r.dich));
-  if (r.dich === 'rung') { r.st = 'san'; r.t = .3; return; }
+  if (r.dich === 'rung') { r.st = 'san'; r.t = .3; r.ban1 = false; return; }
+  if (r.dich === 'market') { r.st = 'trong'; r.tg = r.t = BAN_TG; r.ban1 = true; return; }
   if (r.dich === 'hall' && h.veCho) { delete h.veCho; h.o = 'cho'; delete h.r; return; }
   const v = DICH_VU[r.dich], dan = r.dich === 'altar' && h.chet; if (!v && !dan) { r.st = 'ranh'; r.t = .3; return; }
   const no = h.no || 0; tra(S, h, GIA_DICH_VU[cap]); if ((h.no || 0) > no && !dan) noi(h, 'no', R);
@@ -117,7 +122,7 @@ function toiNoi(S, h, R) {
 }
 // Cả thị trấn và khu rừng, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  buocThoSan(S, dt, R); buocRung(S, dt, R); buocThue(S, dt); S.den -= dt; if (S.den > 0) return null;
+  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocRung(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; return choTrong(S) ? nhan(S, R) : null;
 }
 
@@ -128,11 +133,13 @@ export function trangThai(h) {
   if (!r || r.st === 'ranh') return 'Đang nghĩ xem làm gì';
   if (r.st === 'di') return r.dich === 'hall' ? 'Đang về Phòng chờ' : r.dich === 'rung' ? 'Đang tới Rừng Sương' : 'Đang tới ' + CONG_TRINH[r.dich].ten;
   if (r.st === 'san') return 'Đang săn ở Rừng Sương';
+  if (r.dich === 'market') return 'Đang bán nguyên liệu ở Chợ';
   return `${NHU_CAU[viecTai(r.dich)].viec}, ${giay()}`;
 }
 export const dangTrong = (S, id) => trongTran(S).filter(h => h.r?.st === 'trong' && h.r.dich === id);
 
 const duong = x => Number.isFinite(x) && x > 0 ? x : 0;
+export const docKho = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, n]) => { const [t, b] = k.split('.'); return Object.hasOwn(NGUYEN_LIEU, t) && /^[0-5]$/.test(b) && Number.isInteger(n) && n > 0; }));
 // Kiểm tra dữ liệu người khi đọc bản lưu; hỏng thì bỏ người đó.
 export function docThoSan(h) {
   if (!h || !Number.isInteger(h.id) || !Object.hasOwn(NGHE, h.nghe) || !TINH_CACH[h.tc] || !Array.isArray(h.diem) || h.diem.length !== 10 || !h.diem.every(d => Number.isInteger(d) && d >= 0 && d <= 3)) return null;
@@ -140,6 +147,7 @@ export function docThoSan(h) {
     vang: duong(h.vang), no: Math.floor(duong(h.no)), ha: Math.floor(duong(h.ha)), da: DA.includes(h.da) ? h.da : DA[0], toc: TOC.includes(h.toc) ? h.toc : TOC[0], o: h.o === 'cho' ? 'cho' : 'tran' };
   if (h.khoa === true) o.khoa = true; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   const c = chiSo(o); for (const k of NC) o[k] = Number.isFinite(h[k]) ? kep(h[k], k === 'hp' ? 1 : 0, c[k]) : c[k];
+  o.tui = docKho(h.tui);
   if (h.chet === true) { o.chet = true; o.hp = 0; }
   return o;
 }
