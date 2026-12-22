@@ -188,6 +188,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe }
     if (ngon.size) { keo = { di: true, luc: performance.now() }; quan = { x: 0, y: 0 }; }
   };
   canvas.addEventListener('pointerup', tha); canvas.addEventListener('pointercancel', tha);
+  // Bản đồ đã xử lý ở pointerup; chặn cú click trình duyệt gửi thêm sau khi chạm, nếu không nó rơi trúng bảng vừa mở và đóng bảng ngay.
+  canvas.addEventListener('touchend', e => e.preventDefault(), { passive: false });
   canvas.addEventListener('wheel', e => { e.preventDefault(); bay = null; const p = vt(e); phongTai(p.x, p.y, cam.z * Math.exp(-e.deltaY * .0015)); }, { passive: false });
 
   function trungNguoi(x, y) {

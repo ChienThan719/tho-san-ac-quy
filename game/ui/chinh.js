@@ -71,9 +71,10 @@ function veBang(giuCuon) {
   if (loai === 'ts') { const k = !!tim(S, id).khoa; $('khoats').innerHTML = hinhO(k ? 'khoa' : 'mo'); $('khoats').setAttribute('aria-pressed', String(k)); $('khoats').setAttribute('aria-label', k ? 'Mở khóa' : 'Khóa lại'); }
   n.scrollTop = giuCuon ? y : 0; $('ve').hidden = loai !== 'ct' && loai !== 'ts'; veO();
 }
+let lucMo = 0;   // lớp nền tối bỏ qua cú bấm dính theo lúc vừa mở
 function moBang(ten, bay) {
   if (ten !== mo) tam = {};
-  const doi = ten !== mo; mo = ten; const [loai, id] = (ten || '').split(':');
+  const doi = ten !== mo; mo = ten; if (doi) lucMo = performance.now(); const [loai, id] = (ten || '').split(':');
   bando.chon(loai === 'ct' ? id : null, bay); bando.theo(loai === 'ts' ? +id : null, bay); veBang(!doi);
 }
 const vungChe = () => !mo || mo.startsWith('ts:') ? { phai: 0, duoi: 0 } : { phai: 0, duoi: $('bang').offsetHeight };
@@ -83,7 +84,7 @@ function caiDat() { document.documentElement.dataset.chu = S.caiDat.chu; documen
 // --- mọi nút đi qua đây, theo data-act ---
 const LENH = {
   tab: t => moBang(t === 'thitran' || t === mo ? null : t),
-  dong: () => moBang(null),
+  dong: v => { if (v !== 'man' || performance.now() - lucMo > 400) moBang(null); },
   ve: () => moBang(mo.startsWith('ts') ? 'thosan' : 'xaydung'),
   ct: id => moBang('ct:' + id, true),
   // thợ săn
