@@ -6,6 +6,7 @@ import { HINH } from '../art/hinh.js';
 import { taoBanDo } from './bando.js';
 import { icon } from './icon.js';
 import { veNguoi } from './nguoi.js';
+import { hinhO } from './odo.js';
 import { O_DO } from '../data/thosan.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi } from '../logic/thosan.js';
@@ -64,7 +65,9 @@ function veBang(giuCuon) {
   if (!mo) return;
   if (loai === 'ts' && !tim(S, id)) return moBang('thosan');
   const { ten, html } = loai === 'ct' ? bangCongTrinh(S, id, tam) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : NOI_DUNG[loai]();
-  $('tenbang').textContent = ten; n.innerHTML = html; n.scrollTop = giuCuon ? y : 0; $('ve').hidden = loai !== 'ct' && loai !== 'ts'; veO();
+  $('tenbang').textContent = ten; n.innerHTML = html; $('khoats').hidden = loai !== 'ts';
+  if (loai === 'ts') { const k = !!tim(S, id).khoa; $('khoats').innerHTML = hinhO(k ? 'khoa' : 'mo'); $('khoats').setAttribute('aria-pressed', String(k)); $('khoats').setAttribute('aria-label', k ? 'Mở khóa' : 'Khóa lại'); }
+  n.scrollTop = giuCuon ? y : 0; $('ve').hidden = loai !== 'ct' && loai !== 'ts'; veO();
 }
 function moBang(ten, bay) {
   if (ten !== mo) tam = {};
@@ -87,11 +90,12 @@ const LENH = {
   trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); if (+n === 1) bao(k.moi[0].ten + (k.moi[0].o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ')); },
   thets: k => { tam = { the: k }; veBang(true); },
   odo: k => bao(O_DO[k] + ': đang trống. Trang bị sẽ có ở đợt sau.'),
+  khoa: () => { const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
   xem: id => { moBang(null); bando.theo(+id, true); },
   goi: v => { const [id, k] = v.split('/'), t = goi(tim(S, id), k); if (t) bao(t); },
   vephong: id => { const h = tim(S, id); if (vePhong(S, h)) { luu(); veBang(true); } else bao('Phòng chờ đã đầy'); },
   vaotran: id => { const h = tim(S, id); if (vaoTran(S, h)) { luu(); veBang(true); bao(h.ten + ' đã vào thị trấn'); } },
-  chodi: v => { const [id, t] = v.split('/'), h = tim(S, id); if (t === 'co') { choDi(S, h); luu(); moBang('thosan'); bao(h.ten + ' đã rời thị trấn'); } else { tam = { the: 'quanly', hoi: t === 'hoi' }; veBang(true); } },
+  chodi: v => { const [id, t] = v.split('/'), h = tim(S, id); if (t === 'co' && choDi(S, h)) { luu(); moBang('thosan'); bao(h.ten + ' đã rời thị trấn'); } else { tam = { the: 'quanly', hoi: t === 'hoi' }; veBang(true); } },
   chu: i => { S.caiDat.chu = +i; caiDat(); luu(); veBang(true); },
   hieuung: () => { S.caiDat.giamHieuUng = !S.caiDat.giamHieuUng; caiDat(); luu(); veBang(true); },
   saoluu: () => { tam = { ma: taoMa(S) }; veBang(true); },

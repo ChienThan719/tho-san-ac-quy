@@ -45,7 +45,8 @@ export function trieuHoi(S, n, R = Math.random) {
 }
 export function vaoTran(S, h, R = Math.random) { if (h.o === 'tran' || trongTran(S).length >= sucChua(S)) return false; h.o = 'tran'; h.r = moiR(cua('hall')); noi(h, 'den', R); return true; }
 export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= PHONG_CHO) return false; h.veCho = true; delete h.goi; if (h.r && h.r.st !== 'trong') { noi(h, 'cho', R); di(h, 'hall'); } return true; }
-export const choDi = (S, h) => { S.thoSan = S.thoSan.filter(x => x !== h); };
+// người đã khóa (h.khoa) thì không cho rời đi được
+export const choDi = (S, h) => { if (h.khoa) return false; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
 
 // Gọi đi làm việc k (hp, sat, mood, sta). Trả về câu trả lời, hoặc null nếu người này không gọi được.
 export function goi(h, k, R = Math.random) {
@@ -127,7 +128,7 @@ export function docThoSan(h) {
   if (!h || !Number.isInteger(h.id) || !Object.hasOwn(NGHE, h.nghe) || !TINH_CACH[h.tc] || !Array.isArray(h.diem) || h.diem.length !== 10 || !h.diem.every(d => Number.isInteger(d) && d >= 0 && d <= 3)) return null;
   const o = { id: h.id, ten: TEN.includes(h.ten) ? h.ten : TEN[0], gt: h.gt === 'female' ? 'female' : 'male', nghe: h.nghe, tc: h.tc, diem: h.diem, cap: Number.isInteger(h.cap) ? kep(h.cap, 1, 100) : 1,
     vang: Number.isFinite(h.vang) && h.vang >= 0 ? h.vang : 0, da: DA.includes(h.da) ? h.da : DA[0], toc: TOC.includes(h.toc) ? h.toc : TOC[0], o: h.o === 'cho' ? 'cho' : 'tran' };
-  if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
+  if (h.khoa === true) o.khoa = true; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   const c = chiSo(o); for (const k of NC) o[k] = Number.isFinite(h[k]) ? kep(h[k], k === 'hp' ? 1 : 0, c[k]) : c[k];
   return o;
 }

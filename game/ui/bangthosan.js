@@ -35,19 +35,18 @@ const THE = { chiso: 'Chỉ số', kynang: 'Kỹ năng', quanly: 'Quản lý' };
 export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
   const c = chiSo(h), [, bac, mau] = BAC[bacCua(h)], t = TINH_CACH[h.tc], tran = h.o === 'tran', day = trongTran(S).length >= sucChua(S), can = canEXP(h.cap);
   const giay = v => (Math.round(v * 100) / 100).toString().replace('.', ',') + ' giây';
-  const o = k => `<button class="odo" data-act="odo:${k}" aria-label="${O_DO[k]}: trống">${hinhO(k)}</button>`, cot = ds => `<div class="ocot">${ds.map(o).join('')}</div>`;
+  const o = k => `<button class="odo o-${k}" data-act="odo:${k}" aria-label="${O_DO[k]}: trống">${hinhO(k)}</button>`;
   const ND = {
-    chiso: () => `<div class="haicot"><div>${NC.map(k => `<div class="nc"><button class="goi" data-act="goi:${h.id}/${k}" aria-label="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}>+</button><span class="thanh"><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></span></div>`).join('')}</div>
-      <div>${dong('ATK', so(c.atk))}${dong('DEF', so(c.def))}${dong('CRIT', phanTram(c.crit / 100))}${dong('Né tránh', phanTram(c.eva / 100))}</div></div>${dong('DPS', so(dps(c)))}
+    chiso: () => `<div class="tsten"><p><b class="bacto">${bac}</b><br>Cấp ${h.cap} · ${NGHE[h.nghe].ten}</p><p class="dps">DPS<b>${so(dps(c))}</b></p></div><div class="haicot"><div>${NC.map(k => `<div class="nc"><button class="goi" data-act="goi:${h.id}/${k}" aria-label="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}>+</button><span class="thanh"><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></span></div>`).join('')}</div>
+      <div>${dong('ATK', so(c.atk))}${dong('DEF', so(c.def))}${dong('CRIT', phanTram(c.crit / 100))}${dong('Né tránh', phanTram(c.eva / 100))}</div></div>
       ${dong('Đánh một đòn mỗi', giay(c.aspd))}${dong('Sát thương chí mạng', '+' + phanTram(c.cdmg / 100))}${dong('Tốc chạy', so(c.spd))}${dong('Tính cách: ' + t[0], t[3])}`,
     kynang: () => KY_NANG[h.nghe].map(([ten, loai, mota]) => `<div class="kn"><p><b>${ten}</b> <small>${loai}</small></p><p class="phu">${mota}</p></div>`).join('') + '<p class="phu">Chưa học. Học viện sẽ dạy kỹ năng ở đợt sau.</p>',
     quanly: () => `${tran ? h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<p class="phu">Về Phòng chờ thì nhường chỗ cho người khác, gọi lại lúc nào cũng được.</p><button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>` : '<p class="phu">Đang đợi ở Phòng chờ.</p>'}
-      ${hoi ? `<p>${h.ten} sẽ rời đi và không quay lại. Bạn chắc chứ?</p><div class="doi"><button class="nut" data-act="chodi:${h.id}/khong">Giữ lại</button><button class="nut nguy" data-act="chodi:${h.id}/co">Cho đi</button></div>` : `<button class="nut nguy" data-act="chodi:${h.id}/hoi">Cho rời thị trấn</button>`}`,
+      ${h.khoa ? '<p class="phu">Đang khóa. Bấm ổ khóa ở góc trên để mở khóa trước khi cho rời thị trấn.</p>' : hoi ? `<p>${h.ten} sẽ rời đi và không quay lại. Bạn chắc chứ?</p><div class="doi"><button class="nut" data-act="chodi:${h.id}/khong">Giữ lại</button><button class="nut nguy" data-act="chodi:${h.id}/co">Cho đi</button></div>` : `<button class="nut nguy" data-act="chodi:${h.id}/hoi">Cho rời thị trấn</button>`}`,
   };
   return { ten: h.ten, html: `<div class="tsk" data-h="${h.id}" style="--bac:${mau}">
-    <div class="tshang"><b class="bacto">${bac}</b><span>${NGHE[h.nghe].ten} · cấp ${h.cap}</span><span class="vi">${icon('vang')} <b>${so(h.vang)}</b></span></div>
-    <div class="tsdung">${cot(['wpn', 'helm', 'arm', 'pant'])}<div class="dai"><img src="${chanDung(h)}" width="400" height="600" alt=""><canvas data-nguoi="${h.id}" data-kieu="than" width="104" height="108" aria-label="Hình trên bản đồ"></canvas></div>${cot(['glv', 'nek', 'ring', 'belt'])}</div>
-    <p class="phu viec" data-tt></p>
+    <div class="tshang"><span class="phu" data-tt></span><span class="vi">${icon('vang')} <b>${so(h.vang)}</b></span></div>
+    <div class="dai"><canvas data-nguoi="${h.id}" data-kieu="than" width="156" height="162" role="img" aria-label="${NGHE[h.nghe].ten}"></canvas>${Object.keys(O_DO).map(o).join('')}</div>
     <div class="exp"><i style="width:${Math.min(100, (h.xp || 0) / can * 100)}%"></i><b>EXP ${so(h.xp || 0)} / ${so(can)}</b></div>
     <div class="chon rong" role="group" aria-label="Mục">${Object.entries(THE).map(([k, ten]) => `<button data-act="thets:${k}" aria-pressed="${the === k}">${ten}</button>`).join('')}</div>
     <div class="tsnd">${ND[the]()}</div>

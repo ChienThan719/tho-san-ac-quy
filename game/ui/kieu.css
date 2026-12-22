@@ -70,14 +70,15 @@ textarea::placeholder { color: #948571 }
 /* thẻ một thợ săn: cửa sổ giữa màn hình */
 #man { display: none; position: fixed; z-index: 1; inset: 0; background: #0c0806b8 } .thets #man { display: block }
 .thets #bang { inset: 0 0 var(--duoi); margin: auto; width: min(460px, 100% - 16px); height: fit-content; max-height: calc(100dvh - var(--duoi) - 16px - env(safe-area-inset-top)); padding: 0; border: 2px solid #7a5d3c; border-radius: 6px; outline: 1px solid var(--vien); outline-offset: -8px; box-shadow: 0 0 0 3px var(--than), 0 12px 40px #000; transform: none; transition: none }
-.thets .daubang { padding: 10px 14px 6px } .thets .daubang h2 { text-align: center; padding-right: 44px } .thets .daubang [data-act=dong] { display: none } .thets #ve { margin: 0 }
+.thets .daubang { padding: 10px 14px 6px } .thets .daubang h2 { text-align: center } .thets .daubang [data-act=dong] { display: none } .thets #ve { margin: 0 }
 .thets #noidung { padding: 10px 16px 0 }
 .tshang { display: flex; align-items: center; gap: 8px } .tshang .vi { margin-left: auto; padding: 2px 12px; border-radius: 6px; background: var(--than); border: 1px solid var(--vien) } .bacto { font-size: 1.1em }
-.tsdung { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 4px } .ocot { display: grid; gap: 7px }
-.odo { width: 52px; height: 52px; padding: 11px; background: var(--than); border: 1px solid #5d4731; border-radius: 6px } .odo svg { display: block; width: 100%; fill: #5f4d3b }
-.dai { position: relative; flex: 1; height: 229px; border-radius: 8px; background: radial-gradient(closest-side, color-mix(in srgb, var(--bac) 34%, transparent), transparent) }
-.dai img { display: block; height: 100%; width: auto; margin: auto } .dai canvas { position: absolute; right: 0; bottom: 0; width: 48px; height: 50px }
-#noidung .viec { text-align: center; margin: 0 0 6px }
+.dai { position: relative; height: 262px; max-width: 380px; margin: 4px auto 10px; background: radial-gradient(closest-side, color-mix(in srgb, var(--bac) 36%, transparent), transparent) }
+.dai canvas { position: absolute; left: 50%; top: 50%; width: 156px; height: 162px; transform: translate(-50%, -50%); image-rendering: pixelated }
+.odo { position: absolute; width: 52px; height: 52px; margin: -26px; padding: 11px; background: var(--than); border: 1px solid #5d4731; border-radius: 6px } .odo svg { display: block; width: 100%; fill: #6b5743 }
+.o-helm { left: 50%; top: 26px } .o-nek { left: 22%; top: 50px } .o-arm { left: 78%; top: 50px } .o-wpn { left: 9%; top: 131px } .o-glv { left: 91%; top: 131px } .o-ring { left: 22%; top: 212px } .o-pant { left: 78%; top: 212px } .o-belt { left: 50%; top: 236px }
+.tsten { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px } #noidung .tsten p { margin: 0; line-height: 1.3 } #noidung .tsten .bacto { font-size: 1.3em } .dps { text-align: right; color: var(--mo); font-weight: 700 } .dps b { display: block; font-size: 1.6em; line-height: 1.1; color: var(--chu); font-variant-numeric: tabular-nums }
+#khoats svg { display: block; width: 24px; margin: auto; fill: var(--mo) } #khoats[aria-pressed=true] { background: var(--vang) } #khoats[aria-pressed=true] svg { fill: #24160a }
 .exp { position: relative; height: 24px; margin-bottom: 10px; background: var(--than); border: 1px solid #5d4731; border-radius: 4px; text-align: center; font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums } .exp i { position: absolute; inset: 0 auto 0 0; background: #6f4bb0 } .exp b { position: relative }
 .thets .chon.rong { margin-bottom: 8px } .tsnd { min-height: 292px }
 .haicot { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px } .haicot .dong { padding: 0; height: 38px } .tsnd > .dong { padding: 6px 0 }
