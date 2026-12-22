@@ -1,7 +1,8 @@
 // Tăng bậc, cường hóa Thần, phát triển, tiềm ẩn cho món đang mặc. Thợ săn đang mặc trả vàng, lần sau đắt hơn lần trước.
 // Trên món: th = Thần 1–5, pt = số lần phát triển, ta = dòng tiềm ẩn, tm = dòng vừa tẩy ra đang chờ chọn.
 import { TANG_BAC, THAN, PHAT_TRIEN, TIEM_AN, DONG_TA, LA_MA } from '../data/nangdo.js';
-import { nhomCua, MOI_BAC } from '../data/trangbi.js';
+import { nhomCua, MOI_BAC, LOAI } from '../data/trangbi.js';
+import { DS_KHU, TINH_CHAT } from '../data/quai.js';
 import { tra } from './kinhte.js';
 import { bacTG, BAC_MAX } from '../data/thegioi.js';
 
@@ -15,7 +16,7 @@ export function xetNang(S, h, it, viec, dung) {
 }
 const xBac = (S, it) => it.b >= BAC_MAX ? { can: [], tiLe: 0, chan: 'Đã đạt bậc cao nhất' } : { can: [['nangcap.0', TANG_BAC.da[it.b]]], them: ['bong.0', 1], cong: TANG_BAC.them, vang: TANG_BAC.vang[it.b], tiLe: TANG_BAC.tiLe[it.b], chan: it.b >= bacTG(S) ? `Cần mở thế giới ${it.b + 1}` : '' };
 const xThan = (S, it) => { const n = it.th || 0; return n >= THAN.tiLe.length ? { can: [], tiLe: 0, chan: 'Đã đạt Thần V' } : { can: [['tthe.0', THAN.tinhThe]], them: ['dathan.' + n, THAN.daThan], cong: THAN.them, vang: THAN.vang[n] * MOI_BAC ** it.b, tiLe: THAN.tiLe[n], chan: it.en < THAN.tuEn ? `Cần cường hóa +${THAN.tuEn}` : '' }; };
-const xPT = (S, it) => ({ can: [[PHAT_TRIEN.nl, PHAT_TRIEN.sl]], vang: PHAT_TRIEN.vang[it.pt || 0], tiLe: 1, chan: it.b < PHAT_TRIEN.tuBac ? 'Cần đồ bậc 5' : (it.pt || 0) >= PHAT_TRIEN.max ? 'Đã phát triển hết' : '' });
+const xPT = (S, it) => ({ can: (it.pt || 0) >= PHAT_TRIEN.max ? [] : [[TINH_CHAT[DS_KHU.indexOf(it.k)][LOAI[it.k][nhomCua(it.o)][it.l].nl] + '.0', PHAT_TRIEN.tc[it.pt || 0]], [PHAT_TRIEN.nl[nhomCua(it.o)] + '.0', PHAT_TRIEN.hiem[it.pt || 0]]], vang: PHAT_TRIEN.vang[it.pt || 0], tiLe: 1, chan: it.b < PHAT_TRIEN.tuBac ? 'Cần đồ bậc 5' : (it.pt || 0) >= PHAT_TRIEN.max ? 'Đã phát triển hết' : '' });
 const xTA = (S, it) => ({ can: [['hyvong.0', TIEM_AN.da]], them: ['hukhong.0', TIEM_AN.tinh], cong: 1, vang: TIEM_AN.vang, tiLe: TIEM_AN.tiLe, chan: it.b < TIEM_AN.tuBac ? 'Cần đồ bậc 5' : it.tm ? 'Chọn dòng vừa tẩy trước' : '' });
 // Trả về { duoc } hoặc null nếu chưa làm được. Trượt chỉ mất vật phẩm và vàng. Giữ nguyên phần trăm HP.
 export function nangDo(S, h, it, viec, dung, chiSo, R = Math.random) {

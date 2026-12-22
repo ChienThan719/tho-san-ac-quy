@@ -95,7 +95,7 @@ test('phân rã trả nửa nguyên liệu và nửa đá; đồ khóa và đồ
 
 test('đá rơi từ quái; bản lưu cũ và món hỏng', () => {
   const [S, h] = mot(), R = rnd(21); S.gio = 100; h.tui = {}; for (let i = 0; i < 20000; i++) { roiDo(S, { loai: 0, hang: 'thuong' }, h, R); if (S.r) S.r.tin = []; } assert.ok(Math.abs(h.tui['cuong.0'] - 200) < 60 && Math.abs(S.kho['sang.0'] - 40) < 25, h.tui['cuong.0'] + ' ' + S.kho['sang.0']);
-  const cu = JSON.parse(chuoiLuu(S)); cu.v = 5; delete cu.tb; delete cu.idTb; delete cu.sang; delete cu.thoSan[0].tb; const m = docLuu(JSON.stringify(cu)); assert.deepEqual([m.v, m.tb, m.idTb, m.thoSan[0].tb], [13, [], 1, {}]);
+  const cu = JSON.parse(chuoiLuu(S)); cu.v = 5; delete cu.tb; delete cu.idTb; delete cu.sang; delete cu.thoSan[0].tb; const m = docLuu(JSON.stringify(cu)); assert.deepEqual([m.v, m.tb, m.idTb, m.thoSan[0].tb], [14, [], 1, {}]);
   // bản 6: đồ cũ thành đồ Rừng Sương, dòng phụ giữ nguyên số
   const s6 = JSON.parse(chuoiLuu(S)); s6.v = 6; s6.dem = [3, 4]; delete s6.demTL; s6.tb = [{ id: 1, o: 'arm', l: 'thu', b: 0, q: 3, p: 4, en: 7 }]; s6.thoSan[0].tb = { wpn: { id: 2, o: 'wpn', l: 'nhanh', n: 'war', b: 0, q: 2, p: 5, en: 1 } }; const m6 = docLuu(JSON.stringify(s6)), w6 = m6.thoSan[0].tb.wpn;
   assert.deepEqual([m6.tb[0], m6.dem, m6.demTL, w6.k, w6.p, B.chinh(w6)], [{ id: 1, k: 'rung', o: 'arm', l: 'thu', b: 0, q: 3, p: [4], en: 7 }, [3, 4, 0, 0, 0, 0, 0, 0, 0], Array(9).fill(0), 'rung', [5], 304]);
@@ -114,7 +114,7 @@ test('nâng trang bị: tăng bậc, Thần, phát triển, tiềm ẩn', async 
   // Thần: cần +20; Đá Thần đúng bậc cộng 5%
   S.kho = { 'tthe.0': 30, 'dathan.0': 5, 'dathan.1': 5 }; it.en = 19; assert.equal(lam('than', false, 0), null); it.en = 20; assert.ok(lam('than', true, .54).duoc); assert.deepEqual([it.th, S.kho], [1, { 'tthe.0': 25, 'dathan.1': 5 }]); assert.ok(!lam('than', false, .41).duoc); assert.ok(lam('than', true, .44).duoc); assert.equal(it.th, 2); assert.equal(T.chiSo(h).db.giamThan, .015); assert.equal(N.chuThan(it), 'Giảm 1,5% sát thương phải chịu');
   // phát triển: luôn thành công, nhân dồn 1,3
-  it.b = 5; S.kho = { 'tinh.0': 45 }; const goc = B.chinh(it); for (let i = 0; i < 4; i++) assert.ok(lam('pt', false, .999).duoc); assert.equal(lam('pt', false, 0), null); assert.ok(Math.abs(B.chinh(it) / goc - 1.3 ** 4) < 1e-4); assert.deepEqual([S.kho, Math.round(h.hp / T.chiSo(h).hp * 100)], [{ 'tinh.0': 5 }, 50]);
+  it.b = 5; S.kho = { 'mahoa.0': 1005, 'thachtinh.0': 11 }; const goc = B.chinh(it); for (let i = 0; i < 4; i++) assert.ok(lam('pt', false, .999).duoc); assert.equal(lam('pt', false, 0), null); assert.ok(Math.abs(B.chinh(it) / goc - 1.3 ** 4) < 1e-4); assert.deepEqual([S.kho, Math.round(h.hp / T.chiSo(h).hp * 100)], [{ 'mahoa.0': 5, 'thachtinh.0': 1 }, 50]);
   // tiềm ẩn: 30%, có Tinh chất hư không thì chắc chắn; mức theo số món cùng dòng
   S.kho = { 'hyvong.0': 9, 'hukhong.0': 2 }; assert.ok(!lam('ta', false, .31).duoc); assert.ok(lam('ta', true, .999).duoc); assert.equal(it.ta, 'tamLinh'); assert.ok(lam('ta', false, .25).duoc); assert.equal(it.tm, 'congLy'); assert.equal(lam('ta', false, 0), null); assert.ok(N.chonTA(h, it, true, T.chiSo)); assert.deepEqual([it.ta, it.tm, S.kho], ['congLy', undefined, { 'hyvong.0': 3, 'hukhong.0': 1 }]);
   assert.equal(T.chiSo(h).db.congLy, undefined); ['pant', 'glv', 'nek', 'ring', 'wpn'].forEach((o, i) => { h.tb[o] = monMoi('nui', o, 'cong', { id: i + 2, b: 5, en: 20, th: 5, ta: 'congLy' }); assert.equal(T.chiSo(h).db.congLy, [.1, .1, .2, .2, .3][i]); });

@@ -67,3 +67,27 @@ test('boss Hư Không: 10 người đồ Đầm Lầy +20 hạ trong khoảng 8 
   const cu = { ...JSON.parse(chuoiLuu(S)), v: 10, kho: { 'loitg.0': 2 } }; delete cu.loi; assert.deepEqual([docLuu(JSON.stringify(cu)).loi, docLuu(JSON.stringify(cu)).kho], [5, {}]); assert.equal(docLuu(JSON.stringify({ ...cu, v: 11, loi: 4 })).loi, 0, 'Lõi cũ không dùng cho thế giới khác');
   assert.ok(G.moTG(S, R)); assert.deepEqual([S.tg, S.loi, G.xetTG(S).duoc], [6, 0, false]); S.loi = 5; assert.equal(G.moTG(S, R), false); S.loi = 0; assert.ok(G.sanDuoc(S, S.thoSan[0])); const x = { r: S.thoSan[0].r, tui: {}, ten: 'x' }; for (let i = 0; i < 60; i++) N.roiDo(S, { loai: 4, hang: 'thuong' }, x, R); assert.ok(x.tui['sung.5'] > 0 && !x.tui['sung.6']); assert.equal(docLuu(chuoiLuu(S)).tg, 6);
 });
+
+test('bí cảnh: tuần và trạng thái, đội 4 người, giữ máu, rương theo mốc, hạ gục, nghỉ 30 phút, bản lưu', async () => {
+  const C = await import('../game/logic/bicanh.js'), D = await import('../game/data/bicanh.js'), M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return BI_CANH')();
+  for (const k in M) if (k !== 'trangThai') assert.deepEqual(D.BI_CANH[k], M[k], k); assert.deepEqual(D.TRANG_THAI.map(({ ta, mauSac, ...x }) => x), M.trangThai);
+  assert.deepEqual([C.tuanCua(Date.UTC(2026, 11, 20, 23), 0), C.tuanCua(Date.UTC(2026, 11, 21), 0), C.tuanCua(Date.UTC(2026, 11, 27, 23), 0)], [2972, 2973, 2973]); assert.deepEqual([0, 1, 2, 3, 4].map(i => C.trangThaiTuan(D.TUAN_DAU + i).ten), ['Trăng Máu', 'Trăng Đá', 'Trăng Độc', 'Nguyệt Thực', 'Trăng Máu']);
+  const tuan = C.tuanCua(Date.now()), R = rnd(31), S = doi(6, 100, R); S.ct.hall = 5; for (const h of S.thoSan) { h.o = 'tran'; h.sao = 5; h.vang = 1e6; const c = T.chiSo(h); for (const k of NC) h[k] = c[k]; }
+  S.tg = 5; chay(S, 3, R); assert.equal(S.bc, null); S.tg = 6; const goc = D.BI_CANH.atk; D.BI_CANH.atk = 0;
+  try {
+    chay(S, 200, R, () => S.r.bi.luot?.m); const L = S.r.bi.luot; assert.deepEqual([L.ids.length, C.dangTrongBC(S).length, S.bc.mhp], [4, 4, Math.round(5e8 * (C.trangThaiTuan(tuan).mau || 1) * HE_TG[6])]);
+    const ngoai = S.thoSan.filter(h => !L.ids.includes(h.id)); assert.ok(ngoai.every(h => h.r.st !== 'bc')); assert.equal(T.trangThai(S.thoSan.find(h => h.id === L.ids[0])), 'Đang chờ đồng đội trong bí cảnh');
+    // mốc rương: mất 25% máu được 2 rương
+    chay(S, 5, R); L.m.hp = S.bc.mhp * .745; const da = S.da, nl = C.trangThaiTuan(tuan).nl + '.0'; chay(S, .3, R); assert.equal(S.bc.ruong, 2); assert.ok(S.kho[nl] >= 6 && S.kho[nl] <= 10); assert.ok(S.da - da >= 10 && S.da - da <= 20); assert.deepEqual([S.kho['tthe.0'], S.kho['nangcap.0']], [2, 2]);
+    // hết 3 phút: máu giữ nguyên, 4 người nghỉ 30 phút, ra lại thị trấn; còn 2 người thì chưa đủ đội
+    chay(S, 185, R, () => !S.r.bi.luot); assert.ok(S.bc.hp < S.bc.mhp * .746 && S.bc.hp > 0); assert.equal(Object.keys(S.bc.nghi).length, 4); assert.ok(S.thoSan.every(h => h.r.c !== 'bi')); chay(S, 20, R); assert.equal(S.r.bi.luot, null); assert.ok(C.hangTuan(S)[0][1] > 0);
+    const m2 = docLuu(chuoiLuu(S)); assert.deepEqual([m2.bc.hp, m2.bc.ruong, m2.bc.nghi], [S.bc.hp, 2, S.bc.nghi]); nhanVangMat(S, 1800); assert.deepEqual(S.bc.nghi, {});
+    // hạ gục: đủ 10 mốc và 5 rương thêm, tuần này không vào nữa
+    chay(S, 200, R, () => S.r.bi.luot?.m); S.r.bi.luot.m.hp = 1; const kho = S.kho[nl], d2 = S.da; chay(S, 20, R, () => S.bc.hp <= 0); chay(S, .5, R); assert.deepEqual([S.bc.ruong, S.r.bi.luot], [10, null]); const them = S.kho[nl] - kho; assert.ok(them >= 39 && them <= 65, them); assert.ok(S.da - d2 >= 165); S.bc.nghi = {}; chay(S, 5, R); assert.equal(S.r.bi.luot, null);
+    // tuần mới: đổi trạng thái, máu đầy
+    C.buocBC(S, .1, R, tuan + 1); assert.deepEqual([S.bc.tuan, S.bc.ruong, S.bc.hp === S.bc.mhp], [tuan + 1, 0, true]);
+    // boss mạnh thì cả đội gục, linh hồn về Thánh đàn, lượt kết thúc
+    S.bc = null; D.BI_CANH.atk = 1e12; chay(S, 220, R, () => S.r.bi.luot?.m); chay(S, 170, R, () => !S.r.bi.luot); assert.equal(S.r.bi.luot, null); assert.ok(S.thoSan.filter(h => h.chet).length >= 1); assert.ok(S.thoSan.filter(h => h.chet).every(h => h.r.c === 'tran'));
+  } finally { D.BI_CANH.atk = goc; }
+  assert.equal(docLuu(JSON.stringify({ ...JSON.parse(chuoiLuu(S)), bc: { tuan: 'x' } })).bc, null);
+});

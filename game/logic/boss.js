@@ -14,7 +14,7 @@ import { tenVP } from '../data/trangbi.js';
 const B = BOSS.bai, xa = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const duCap = (S, h) => h.o === 'tran' && !h.veCho && h.cap >= BOSS.capTu && !h.viec && sanDuoc(S, h);
 export const nguoiBoss = S => trongTran(S).filter(h => duCap(S, h));
-export const thamGia = (S, h) => !!S.r?.boss && duCap(S, h);
+export const thamGia = (S, h) => !!S.r?.boss && !h.r?.bc && duCap(S, h);   // đang trong đội bí cảnh thì đánh xong đã
 export const dangDanh = S => S.thoSan.filter(h => h.r?.st === 'boss');
 // mỗi người một chỗ đứng quanh bãi
 export const choBoss = h => { const a = h.id * 2.4; return { x: B.x + Math.cos(a) * B.rx * .62, y: B.y + Math.sin(a) * B.ry * .62 }; };

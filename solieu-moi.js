@@ -1261,6 +1261,10 @@ const TG_SAU={toiDa:50,bacToiDa:5,saoToiDa:5,loiMoiLan:1};
 const BEP_SO={nl:20,phan:10,tuDuoi:20,chuaLai:50};
 
 // Nâng trang bị (người dùng chốt 22/12/2026, mô tả ở mota/nang-trang-bi.md). bac: số Đá Nâng Cấp và tỉ lệ từ bậc 0 → 5; than: Thần I → V, mỗi lần tinhThe Tinh thể cường hóa, thêm 5 Đá Thần đúng bậc thì tỉ lệ +5%;
-// phatTrien: đồ bậc 5, luôn thành công, mỗi lần chỉ số chính đang có ×1,3 (nguyên liệu và số lượng tạm thời); tiemAn: moc là số món mặc cùng dòng cho mức 1, 2, 3, tinh: Tinh chất hư không để tỉ lệ thành 100%.
+// phatTrien: đồ bậc 5, luôn thành công, mỗi lần chỉ số chính đang có ×1,3 (tc: tinh chất quái, hiem: nguyên liệu Bí cảnh); tiemAn: moc là số món mặc cùng dòng cho mức 1, 2, 3, tinh: Tinh chất hư không để tỉ lệ thành 100%.
 const NANG_DO={bac:{da:[1,2,4,6,10],tiLe:[0.9,0.7,0.5,0.35,0.2],them:0.05,vang:[2000,8000,30000,100000,300000]},than:{tuEn:20,tinhThe:5,tiLe:[0.5,0.4,0.3,0.2,0.1],daThan:5,them:0.05,vang:[1200,1800,2700,4050,6075],so:{wpn:[0.08,0.1,0.12,0.14,0.16],giap:[0.012,0.015,0.018,0.021,0.024],suc:[0.08,0.1,0.12,0.14,0.16]}},
- phatTrien:{tuBac:5,max:4,nl:'tinh.0',sl:10,he:1.3,vang:[1e6,2e6,3e6,4e6]},tiemAn:{tuBac:5,da:2,tiLe:0.3,tinh:1,vang:500000,moc:[2,4,6]}};
+ phatTrien:{tuBac:5,max:4,tc:[100,200,300,400],hiem:[1,2,3,4],nl:{wpn:'huyettinh',giap:'thachtinh',suc:'doctinh'},he:1.3,vang:[1e6,2e6,3e6,4e6]},tiemAn:{tuBac:5,da:2,tiLe:0.3,tinh:1,vang:500000,moc:[2,4,6]}};
+
+// Bí cảnh, boss thế giới Cự Thú Nuốt Trăng (người dùng chốt máu, rương, 4 trạng thái 22/12/2026; công đo để đội đồ Núi Lửa +20 trụ khoảng 3 phút; mô tả ở mota/bi-canh.md)
+const BI_CANH={hp:500e6,atk:9e6,def:120,doi:4,danh:180,nghi:1800,nhip:6,bao:1.5,tam:130,ruong:10,haRuong:5,haDa:100,qua:{nl:[3,5],da:[5,10],tthe:1,nangcap:1},
+ trangThai:[{ten:'Trăng Máu',nl:'huyettinh',nhip:4.5},{ten:'Trăng Đá',nl:'thachtinh',giam:0.5},{ten:'Trăng Độc',nl:'doctinh',doc:{tg:3,he:0.15}},{ten:'Nguyệt Thực',nl:'nguyettinh',mau:1.5,nhip:4.5,giam:0.5,doc:{tg:3,he:0.15}}]};

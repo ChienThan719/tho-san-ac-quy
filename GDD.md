@@ -417,7 +417,9 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Ngục Sâu** (`DG*`): đánh theo tầng. Chìa khóa, Chúa Ngục, rương huy hiệu, 3 đội hình đặt sẵn, né vòng đỏ.
 - **Thử thách tuần** (`WKR`): 4 luật xoay vòng.
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
-- ◻ **Boss tuần** (`WB*`): từ thế giới 6, máu ×300, giữ máu cả tuần.
+- ✅ **Bí cảnh, boss thế giới Cự Thú Nuốt Trăng** (thay boss tuần của game cũ): từ thế giới 6, bản đồ riêng, máu 500 triệu × hệ số thế giới, giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.
+- ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài: quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
+- ◻ **Đồ bậc 6 và vũ khí đặc biệt** (dùng Nguyệt Tinh Cự Thú): làm sau.
 - ◻ **Hư Không:** một bản đồ riêng.
 - ◻ **Đấu Trường** (`AT*`): 3 đấu 3 với đội AI, 5 lượt mỗi ngày.
 
