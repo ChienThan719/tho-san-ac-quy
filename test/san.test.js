@@ -49,7 +49,7 @@ test('nguyên liệu: tỉ lệ rơi, bán ở Chợ, thị trấn hết vàng t
   const R = rnd(4), S = doi(1, R), h = S.thoSan[0], m = { loai: 0, hang: 'thuong' }; S.gio = 100;
   for (let i = 0; i < 20000; i++) N.roiDo(S, m, h, R); assert.ok(Math.abs(h.tui['long.0'] - 6000) < 250 && Math.abs(h.tui['mat.0'] - 1000) < 120, JSON.stringify(h.tui)); assert.equal(h.tui['da.0'], undefined);
   h.tui = {}; N.roiDo(S, { loai: 1, hang: 'tinhanh' }, h, R); assert.ok(h.tui['da.0'] >= 3 && h.tui['da.0'] <= 5 && h.tui['khuyen.0'] >= 1);
-  h.tui = { 'long.0': 10, 'mat.0': 1 }; h.vang = 0; S.vang = 32; assert.equal(banHang(S, h), 30); assert.deepEqual([S.vang, h.vang, h.tui, S.kho], [2, 30, { 'long.0': 4, 'mat.0': 1 }, { 'long.0': 6 }]); assert.equal(giaNL('mat.2'), 80);
+  h.tui = { 'long.0': 10, 'mat.0': 1 }; S.kho = {}; h.vang = 0; S.vang = 32; assert.equal(banHang(S, h), 30); assert.deepEqual([S.vang, h.vang, h.tui, S.kho], [2, 30, { 'long.0': 4, 'mat.0': 1 }, { 'long.0': 6 }]); assert.equal(giaNL('mat.2'), 80);
 });
 
 test('nâng công trình: cần đủ vàng, nguyên liệu cùng bậc, không vượt Tòa thị chính', () => {
@@ -88,8 +88,9 @@ test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán
   assert.deepEqual([D.LINH.chao, D.LINH.do, D.LINH.di, D.LINH.hoc, D.LINH.song, D.LINH.quan, D.DAP_VUI, D.DAP_MET, D.DAP_NHAN, D.DAP_TIEC], [C.LNL[''], C.LNL.it, C.LNL.mv, C.LNL.le, C.LNL.li, C.LNL.mg, C.RHV, C.RHT, C.RHO, C.RHN]);
   const R = rnd(11), S = doi(1, R), h = S.thoSan[0];
   // nút chưa có: không làm gì, thợ săn đáp câu tiếc
-  for (const v of ['mua', 'ren', 'thuoc', 'dam', 'nui', 'nguc', 'kn', 'bp']) { const k = Lh.lamLenh(S, h, v, R); assert.equal(k.ok, false); assert.ok(k.tiec); }
-  assert.ok(Lh.nutCua(S, h, 'do').find(b => b.v === 'mua').lk); assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'ban').lk);
+  assert.match(Lh.lamLenh(S, h, 'mua', R).linh, /Kho chưa có/); assert.equal(Lh.lamLenh(S, h, 'ren', R).mo, 'ren');
+  for (const v of ['thuoc', 'dam', 'nui', 'nguc', 'kn', 'bp']) { const k = Lh.lamLenh(S, h, v, R); assert.equal(k.ok, false); assert.ok(k.tiec); }
+  assert.ok(Lh.nutCua(S, h, 'do').find(b => b.v === 'thuoc').lk); assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'ban').lk);
   assert.ok(D.DAP_TIEC.includes(Lh.cauDap(h, 'tiec', R))); h.mood = 0; assert.ok(D.DAP_MET.includes(Lh.cauDap(h, 'nhan', R))); h.mood = T.chiSo(h).mood;
   // sinh hoạt: đầy thì từ chối, thiếu thì đi
   assert.equal(Lh.lamLenh(S, h, 'song/sat', R).ok, false); h.sat = 10; assert.equal(Lh.lamLenh(S, h, 'song/sat', R).ok, true); assert.equal(h.goi, 'sat');

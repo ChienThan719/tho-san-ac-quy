@@ -4,7 +4,9 @@ import { NGUON } from '../data/nguon.js';
 import { capCT, daMo, gioiHanCap, hangDangBan, chiSo4CT, giaTriChiSo, capTTC, xetNang } from '../logic/thitran.js';
 import { so, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL } from './icon.js';
-import { NGUYEN_LIEU, QUAI, RUNG } from '../data/quai.js';
+import { NGUYEN_LIEU } from '../data/quai.js';
+import { VAT_PHAM } from '../data/trangbi.js';
+import { bangLoRen, bangShop } from './bangtrangbi.js';
 import { giaNL } from '../logic/kinhte.js';
 import { khoiTrieuHoi, khoiPhucVu } from './bangthosan.js';
 
@@ -35,15 +37,10 @@ function khoiNang(S, id) {
 function bangCho() {
   return '<h3>Giá thu mua</h3>' + dong('Nguyên liệu thường', vang(giaNL('long.0'))) + dong('Nguyên liệu hiếm', vang(giaNL('mat.0'))) + '<p class="phu">Thợ săn tự ghé bán khi về thị trấn. Vàng thị trấn trả, nguyên liệu vào Kho.</p>' + khoiPhucVu('market');
 }
-export function bangKho(S, { nl } = {}) {
-  const ds = Object.keys(NGUYEN_LIEU).map(k => k + '.0'), v = nl && NGUYEN_LIEU[nl.split('.')[0]];
-  return { ten: 'Kho', html: `${dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe))}<div class="luoi">${ds.map(id => { const x = NGUYEN_LIEU[id.split('.')[0]]; return `<button class="o ${x.hiem ? 'hiem' : ''}" data-act="nl:${id}" aria-pressed="${id === nl}">${hinhNL(id)}<b>${x.ten}</b><small>${so(S.kho[id] || 0)}</small></button>`; }).join('')}</div>
-    ${v ? `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', QUAI[v.quai] + ' ở ' + RUNG.ten)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}` : '<p class="phu">Chạm vào một món để xem rơi từ quái nào. Nguyên liệu sẽ dùng để chế trang bị ở Đợt 5.</p>'}` };
-}
 export function bangVangMat(S, kq) {
   const g = Math.floor(kq.giay / 3600), p = Math.floor(kq.giay % 3600 / 60), nl = Object.entries(kq.nl);
   return { ten: 'Chào mừng trở lại', html: `<p>Bạn vắng ${g ? g + ' giờ ' : ''}${p} phút. Thợ săn vẫn làm việc.${kq.giay > 8 * 3600 ? ' Chỉ tính tối đa 8 giờ.' : ''}</p>${dong('Vàng thị trấn', '+' + vang(kq.vang))}${dong('Quái đã hạ', so(kq.ha))}
-    ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${NGUYEN_LIEU[id.split('.')[0]].ten} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
+    ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${(NGUYEN_LIEU[id.split('.')[0]] || VAT_PHAM[id.split('.')[0]]).ten} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
     <button class="nut chinh" data-act="dong">Tiếp tục</button>` };
 }
 function bangChiSo(S, id) {
@@ -52,11 +49,11 @@ function bangChiSo(S, id) {
     c.mo ? 'Đã mở' : `${icon('khoa')} cấp ${c.moO}`, c.mo ? '' : 'khoa')).join('') + '<p class="phu">Cấp mở khóa tính theo Tòa thị chính.</p>';
 }
 
-export function bangCongTrinh(S, id, { moi } = {}) {
+export function bangCongTrinh(S, id, { moi, U, ngay } = {}) {
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
     : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
-  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S) : id === 'market' ? bangCho() : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
+  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S) : id === 'market' ? bangCho() : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
 }
 
 export const bangXayDung = S => ({

@@ -8,6 +8,8 @@ import { tra, buocThue, banHang, coHang } from './kinhte.js';
 import { ghiNhip } from './vangmat.js';
 import { NGHI_TRAN } from '../data/linh.js';
 import { BAN_TG, NGUYEN_LIEU } from '../data/quai.js';
+import { tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.js';
+import { MUA_TG } from '../data/trangbi.js';
 import { CONG_RUNG, choSan, buocSan, buocRung } from './san.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -24,14 +26,14 @@ function chiaDiem(R) {
 // diem: hp, no đủ, tâm trạng, thể lực, atk, def, crit, st chí mạng, tốc đánh, né
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
-  const f = (k, i) => Math.round(GOC[k] * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)));
+  const E = tongTB(h), f = (k, i) => Math.round((GOC[k] * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0)));
   return { hp: f('hp', 0), sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4), def: f('def', 5),
-    crit: kep(5 + P(6) + cong('crit'), 0, 100), cdmg: 50 + 5 * P(7), aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd'))), eva: kep(5 + P(9) + cong('eva'), 0, 50), spd: TOC_DI * (1 + cong('spd')) };
+    crit: kep(5 + P(6) + cong('crit'), 0, 100), cdmg: 50 + 5 * P(7), aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd') + E.p.aspd)), eva: kep(5 + P(9) + cong('eva'), 0, 50), spd: TOC_DI * (1 + cong('spd')) };
 }
 export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên cấp, như game cũ
 export const dps = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) / c.aspd;
 export function taoThoSan(S, R = Math.random) {
-  const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran' };
+  const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran', tb: {} };
   const c = chiSo(h); for (const k of NC) h[k] = c[k]; h.tui = {}; return h;
 }
 
@@ -53,7 +55,7 @@ export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(
 export const nhanTinhThe = h => tongDiem(h) >= TINH_THE.tu;   // người này rời đi thì được 1 Tinh thể cộng điểm
 export function congDiem(S, h, i) { if (!(S.tinhThe > 0) || !(h.diem[i] < TINH_THE.max)) return false; S.tinhThe--; h.diem[i]++; return true; }
 // người đã khóa (h.khoa) thì không cho rời đi được
-export const choDi = (S, h) => { if (h.khoa) return false; if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
+export const choDi = (S, h) => { if (h.khoa) return false; S.tb.push(...Object.values(h.tb)); if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
 
 // Gọi đi làm việc k (hp, sat, mood, sta). Trả về câu trả lời, hoặc null nếu người này không gọi được.
 export function goi(h, k, R = Math.random) {
@@ -79,6 +81,7 @@ export function quyetDinh(S, h, R = Math.random) {
   h.r.nghi = false;
   if (h.chet) return di(h, 'altar');
   if (h.veCho) return di(h, 'hall');
+  if (h.mua != null) return di(h, 'eq');   // lệnh Mua đồ
   if (h.r.ve) return di(h, 'hall');   // lệnh Về thị trấn
   if (h.diBan && coHang(h)) return di(h, 'market');   // lệnh Bán nguyên liệu
   delete h.diBan;
@@ -98,7 +101,7 @@ export function buocThoSan(S, dt, R = Math.random) {
     const r = h.r ||= moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h), t = TINH_CACH[h.tc][2];
     if (r.noi && (r.noi.t -= dt) <= 0) r.noi = null;
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
-    if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || h.diBan || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
+    if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || h.mua != null || h.diBan || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * (1 + (t.staD || 0)));
       let s = c.spd * (r.c === 'tran' || h.chet ? DI_THI_TRAN : 1) * (h.sta > 0 || h.chet ? 1 : HET_THE_LUC) * dt; r.buoc += dt * 9;
       while (s > 0 && r.d.length) {
@@ -111,10 +114,11 @@ export function buocThoSan(S, dt, R = Math.random) {
       if ((r.t -= dt) <= 0) {
         if (r.dich === 'altar') { h.chet = false; h.hp = c.hp * r.hoi; noi(h, 'song', R); }
         if (r.dich === 'market') banHang(S, h);
+        if (r.dich === 'eq') { const it = nhanMon(S, h, chiSo); if (it) S.r?.tin.push(`${h.ten} đã mặc ${tenMon(it)}`); }
         if (h.goi === k) delete h.goi; r.st = 'ranh'; r.t = .3;
       }
     } else if (r.st === 'san') {
-      if (h.veCho || h.goi || h.diBan || r.ve || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
+      if (h.veCho || h.goi || h.mua != null || h.diBan || r.ve || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
     }
   }
 }
@@ -122,7 +126,8 @@ function toiNoi(S, h, R) {
   const r = h.r, cap = Math.min(5, capCT(S, r.dich));
   if (r.dich === 'rung') { r.st = 'san'; r.t = .3; r.ban1 = false; return; }
   if (r.dich === 'market') { r.st = 'trong'; r.tg = r.t = BAN_TG; r.ban1 = true; delete h.diBan; return; }
-  if (r.dich === 'hall' && h.veCho) { delete h.veCho; h.o = 'cho'; delete h.r; return; }
+  if (r.dich === 'eq') { r.st = 'trong'; r.tg = r.t = MUA_TG; return; }
+  if (r.dich === 'hall' && h.veCho) { delete h.veCho; if (h.mua != null) nhanMon(S, h, chiSo); h.o = 'cho'; delete h.r; return; }
   if (r.dich === 'hall' && r.ve) { r.ve = false; r.st = 'ranh'; r.t = NGHI_TRAN; r.nghi = true; return; }
   const v = DICH_VU[r.dich], dan = r.dich === 'altar' && h.chet; if (!v && !dan) { r.st = 'ranh'; r.t = .3; return; }
   const no = h.no || 0; tra(S, h, GIA_DICH_VU[cap]); if ((h.no || 0) > no && !dan) noi(h, 'no', R);
@@ -143,18 +148,21 @@ export function trangThai(h) {
   if (r.st === 'di') return r.dich === 'hall' ? (h.veCho ? 'Đang về Phòng chờ' : 'Đang về thị trấn') : r.dich === 'rung' ? 'Đang tới Rừng Sương' : 'Đang tới ' + CONG_TRINH[r.dich].ten;
   if (r.st === 'san') return 'Đang săn ở Rừng Sương';
   if (r.dich === 'market') return 'Đang bán nguyên liệu ở Chợ';
+  if (r.dich === 'eq') return 'Đang nhận đồ ở Shop trang bị';
   return `${NHU_CAU[viecTai(r.dich)].viec}, ${giay()}`;
 }
 export const dangTrong = (S, id) => trongTran(S).filter(h => h.r?.st === 'trong' && h.r.dich === id);
 
 const duong = x => Number.isFinite(x) && x > 0 ? x : 0;
-export const docKho = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, n]) => { const [t, b] = k.split('.'); return Object.hasOwn(NGUYEN_LIEU, t) && /^[0-5]$/.test(b) && Number.isInteger(n) && n > 0; }));
+export const docKho = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, n]) => { const [t, b] = k.split('.'); return (Object.hasOwn(NGUYEN_LIEU, t) || laVatPham(t)) && /^[0-5]$/.test(b) && Number.isInteger(n) && n > 0; }));
 // Kiểm tra dữ liệu người khi đọc bản lưu; hỏng thì bỏ người đó.
-export function docThoSan(h) {
+export function docThoSan(h, co = new Set()) {
   if (!h || !Number.isInteger(h.id) || !Object.hasOwn(NGHE, h.nghe) || !TINH_CACH[h.tc] || !Array.isArray(h.diem) || h.diem.length !== 10 || !h.diem.every(d => Number.isInteger(d) && d >= 0 && d <= TINH_THE.max)) return null;
   const o = { id: h.id, ten: TEN.includes(h.ten) ? h.ten : TEN[0], gt: h.gt === 'female' ? 'female' : 'male', nghe: h.nghe, tc: h.tc, diem: h.diem, cap: Number.isInteger(h.cap) ? kep(h.cap, 1, CAP_MAX) : 1, xp: duong(h.xp),
     vang: duong(h.vang), no: Math.floor(duong(h.no)), ha: Math.floor(duong(h.ha)), da: DA.includes(h.da) ? h.da : DA[0], toc: TOC.includes(h.toc) ? h.toc : TOC[0], o: h.o === 'cho' ? 'cho' : 'tran' };
   if (h.khoa === true) o.khoa = true; if (h.khu === 'rung') o.khu = 'rung'; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
+  o.tb = {}; for (const k of Object.keys(h.tb && typeof h.tb === 'object' ? h.tb : {})) { const it = docMon(h.tb[k], co); if (it && it.o === k && (k !== 'wpn' || it.n === o.nghe)) o.tb[k] = it; }
+  if (Number.isInteger(h.mua) && o.o === 'tran') o.mua = h.mua;
   const c = chiSo(o); for (const k of NC) o[k] = Number.isFinite(h[k]) ? kep(h[k], k === 'hp' ? 1 : 0, c[k]) : c[k];
   o.tui = docKho(h.tui);
   if (h.chet === true) { o.chet = true; o.hp = 0; }

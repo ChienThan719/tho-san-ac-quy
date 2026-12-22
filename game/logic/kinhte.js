@@ -1,5 +1,6 @@
 // Tiền: thợ săn trả cho thị trấn, ghi nợ, nhận thưởng, thuế.
 import { LAI_NO, THU_THUE, NGUYEN_LIEU, GIA_NL } from '../data/quai.js';
+import { VAT_PHAM } from '../data/trangbi.js';
 
 // Trả đủ thì trừ vàng; thiếu thì trả hết vàng đang có, phần thiếu ghi nợ thêm 10%.
 export function tra(S, h, gia) {
@@ -10,7 +11,7 @@ export function tra(S, h, gia) {
 export function nhanVang(S, h, v) {
   v = Math.round(v); const t = Math.min(h.no || 0, v); if (t) { h.no -= t; S.vang += t; } h.vang += v - t; return v;
 }
-export const giaNL = id => { const [k, bac] = id.split('.'); return (NGUYEN_LIEU[k].hiem ? GIA_NL.hiem : GIA_NL.thuong) * 2 ** +bac; };
+export const giaNL = id => { const [k, bac] = id.split('.'); return VAT_PHAM[k] ? VAT_PHAM[k].gia : (NGUYEN_LIEU[k].hiem ? GIA_NL.hiem : GIA_NL.thuong) * 2 ** +bac; };
 export const coHang = h => Object.values(h.tui || {}).some(n => n > 0);
 // Bán hết túi cho thị trấn; thị trấn hết vàng thì phần còn lại ở trong túi. Trả về số vàng nhận được.
 export function banHang(S, h) {

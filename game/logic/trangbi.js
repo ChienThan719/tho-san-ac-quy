@@ -1,0 +1,92 @@
+// Trang bị: rèn, cộng chỉ số, mua, góp, cường hóa, phân rã. Không đụng giao diện.
+// Một món: { id, o: ô, l: loại, n?: nghề (vũ khí), b: bậc, q: chất lượng, p: % dòng phụ, en: cường hóa, khoa?, moi? }. Trong kho ở S.tb, đang mặc ở h.tb[ô].
+// h.mua: id món đã trả tiền, đang tới Shop lấy; món đó vẫn nằm trong S.tb.
+import { VU_KHI, NHOM_TB, nhomCua, LOAI, PHU, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM } from '../data/trangbi.js';
+import { tra, nhanVang } from './kinhte.js';
+
+export const loaiCua = it => LOAI[nhomCua(it.o)][it.l];
+export const tenMon = it => (it.en ? `+${it.en} ` : '') + (it.o === 'wpn' ? VU_KHI[it.n] + ' ' : '') + TEN_MON[it.o][it.l][0];
+const goc = it => Math.round(+(loaiCua(it).so * MOI_BAC ** it.b * (HE_SO_O[it.o] || 1) * (it.o === 'wpn' ? HE_SO_NGHE[it.n] : 1) * CHAT[it.q][1]).toFixed(6));
+export const chinh = (it, en = it.en) => Math.round(+(goc(it) * nhanChinh(en)).toFixed(6));
+export const phu = (it, en = it.en) => +(it.p * nhanPhu(en)).toFixed(2);
+export const giaTB = it => Math.round(+(GIA_TB[it.o] * CHAT[it.q][1] * (1 + GIA_CH * it.en)).toFixed(6));   // giá bậc 1 trở lên chưa chốt
+// Tổng cộng từ đồ đang mặc: c = cộng thẳng, p = % trên tổng
+export function tongTB(h) {
+  const T = { c: { atk: 0, def: 0, hp: 0 }, p: { atk: 0, def: 0, aspd: 0 } };
+  for (const o in h.tb) { const it = h.tb[o], l = loaiCua(it); T.c[l.cs] += chinh(it); T.p[l.phu] += phu(it) / 100; } return T;
+}
+
+// --- rèn ---
+export const canRen = (o, l) => NL_LOAI[LOAI[nhomCua(o)][l].nl].map((k, i) => [k + '.0', CONG_THUC[o][i]]);
+export const renDuoc = (S, o, l) => Math.min(...canRen(o, l).map(([k, n]) => Math.floor((S.kho[k] || 0) / n)));
+const bot = (S, k, n) => { if (!(S.kho[k] -= n)) delete S.kho[k]; };
+export function ren(S, o, l, n, sl = 1, R = Math.random) {
+  if (!TEN_MON[o]?.[l] || o === 'wpn' && !VU_KHI[n] || !Number.isInteger(sl) || sl < 1 || renDuoc(S, o, l) < sl) return [];
+  for (const [k, c] of canRen(o, l)) bot(S, k, c * sl);
+  return Array.from({ length: sl }, () => {
+    let r = R() * 100, q = 0; while (q < CHAT.length - 1 && r >= CHAT[q][3]) r -= CHAT[q++][3];
+    const it = { id: S.idTb++, o, l, b: 0, q, p: PHU[0] + Math.floor(R() * (PHU[1] - PHU[0] + 1)), en: 0, moi: true }; if (o === 'wpn') it.n = n; S.tb.push(it); return it;
+  });
+}
+
+// --- mua và mặc ---
+export const nguoiMua = (S, it) => S.thoSan.find(h => h.mua === it.id);
+export const hopNghe = (h, it) => it.o !== 'wpn' || it.n === h.nghe;
+export const loaiHop = (h, it) => it.o === 'wpn' ? it.l === 'nhanh' : (it.l === 'thu') === THU_TRUOC.includes(h.nghe);
+export const dangBay = (S, h, nhom) => S.tb.filter(it => !it.khoa && hopNghe(h, it) && (!nhom || NHOM_TB[nhom][1].includes(it.o)) && (!nguoiMua(S, it) || h.mua === it.id));
+// Lý do chưa ra lệnh mua được, '' là được. Không xét tiền.
+export function chanMua(S, h, it) {
+  if (h.o !== 'tran') return 'Đang ở Phòng chờ'; if (h.veCho) return 'Đang về Phòng chờ'; if (h.chet) return 'Đang chờ hồi sinh';
+  if (h.mua != null) return h.mua === it.id ? 'Đang tới lấy' : 'Đang đi lấy món khác';
+  if (!S.tb.includes(it)) return 'Không còn trong Kho'; if (it.khoa) return 'Món này đang khóa'; if (!hopNghe(h, it)) return 'Không hợp nghề'; return nguoiMua(S, it) ? 'Có người đang mua' : '';
+}
+// Trả tiền ngay lúc ra lệnh, để dọc đường có tốn tiền ăn hay hồi sinh cũng không hụt.
+export function datMua(S, h, it) { if (!it || chanMua(S, h, it) || h.vang < giaTB(it)) return false; tra(S, h, giaTB(it)); h.mua = it.id; return true; }
+// Thị trấn góp cho đủ 'can' vàng trong túi: phần trả nợ quay về thị trấn ngay.
+export const thieu = (h, can) => h.vang >= can ? 0 : Math.ceil((h.no || 0) + can - h.vang);
+export function gopDu(S, h, can) { const v = thieu(h, can); if (S.vang < v) return false; S.vang -= v; if (v) nhanVang(S, h, v); return true; }
+// Đồ đổi thì giữ nguyên phần trăm HP
+export function mac(S, h, it, chiSo) {
+  const k = h.hp / chiSo(h).hp, cu = h.tb[it.o]; S.tb = S.tb.filter(x => x !== it); if (cu) S.tb.push(cu); delete it.moi; h.tb[it.o] = it; h.hp = chiSo(h).hp * k;
+}
+export function thao(S, h, o, chiSo) { const it = h.tb[o]; if (!it) return false; const k = h.hp / chiSo(h).hp; delete h.tb[o]; S.tb.push(it); h.hp = chiSo(h).hp * k; return true; }
+// Tới nơi lấy món đã trả tiền và mặc vào.
+export function nhanMon(S, h, chiSo) { const it = S.tb.find(x => x.id === h.mua); delete h.mua; if (it) mac(S, h, it, chiSo); return it || null; }
+
+// --- cường hóa ---
+export const canCH = (it, sang) => it.en >= CH.max ? null : { vang: vangCH(it.en + 1, it.b), da: DA_CH[it.en], tiLe: Math.min(1, tiLeCH(it.en + 1) + (sang ? CH.sang : 0)) };
+export function chanCH(S, h, it, sang) {   // không xét tiền
+  if (!it || h.tb[it.o] !== it) return 'Phải có người mặc trước'; const c = canCH(it, sang); if (!c) return 'Đã đạt +' + CH.max;
+  return (S.kho['cuong.0'] || 0) < c.da ? 'Thiếu đá cường hóa' : sang && !S.kho['sang.0'] ? 'Hết Đá Ánh Sáng' : '';
+}
+// Trả về { duoc, truoc, sau } hoặc null nếu chưa làm được.
+export function cuongHoa(S, h, it, sang, chiSo, R = Math.random) {
+  if (chanCH(S, h, it, sang)) return null; const c = canCH(it, sang), truoc = it.en, k = h.hp / chiSo(h).hp; if (h.vang < c.vang) return null;
+  tra(S, h, c.vang); bot(S, 'cuong.0', c.da); if (sang) bot(S, 'sang.0', 1);
+  const duoc = R() < c.tiLe; if (duoc) it.en++; else if (it.en >= CH.tut) it.en--; h.hp = chiSo(h).hp * k; return { duoc, truoc, sau: it.en };
+}
+export function muaSang(S, ngay) {
+  const d = S.sang.ngay === ngay ? S.sang.n : 0; if (d >= SHOP_SANG.moiNgay || S.vang < SHOP_SANG.gia) return false;
+  S.vang -= SHOP_SANG.gia; S.sang = { ngay, n: d + 1 }; S.kho['sang.0'] = (S.kho['sang.0'] || 0) + 1; return true;
+}
+
+// --- phân rã: trả một nửa nguyên liệu và một nửa đá đã dùng ---
+export const raDuoc = (S, it) => !it.khoa && !nguoiMua(S, it);
+export function phanRa(S, ids) {
+  const kq = { n: 0, nl: {} };
+  for (const it of S.tb.filter(x => ids.includes(x.id) && raDuoc(S, x))) {
+    const add = (k, n) => { if (n > 0) { S.kho[k] = (S.kho[k] || 0) + n; kq.nl[k] = (kq.nl[k] || 0) + n; } };
+    for (const [k, c] of canRen(it.o, it.l)) add(k, Math.max(1, Math.floor(c / 2))); add('cuong.0', Math.floor(DA_CH.slice(0, it.en).reduce((a, b) => a + b, 0) / 2));
+    S.tb = S.tb.filter(x => x !== it); kq.n++;
+  } return kq;
+}
+export const doKem = S => S.tb.filter(it => it.q <= 1 && raDuoc(S, it)).map(it => it.id);
+
+// --- đọc bản lưu ---
+export function docMon(x, co) {
+  if (!x || !Number.isInteger(x.id) || x.id < 1 || co.has(x.id) || !Object.hasOwn(TEN_MON, x.o) || !Object.hasOwn(TEN_MON[x.o], x.l) || x.o === 'wpn' && !Object.hasOwn(VU_KHI, x.n)) return null;
+  const so = (v, a, b, m) => Number.isInteger(v) && v >= a && v <= b ? v : m; co.add(x.id);
+  const it = { id: x.id, o: x.o, l: x.l, b: so(x.b, 0, 5, 0), q: so(x.q, 0, CHAT.length - 1, 2), p: so(x.p, ...PHU, PHU[0]), en: so(x.en, 0, CH.max, 0) };
+  if (x.o === 'wpn') it.n = x.n; if (x.khoa === true) it.khoa = true; if (x.moi === true) it.moi = true; return it;
+}
+export const laVatPham = k => Object.hasOwn(VAT_PHAM, k);

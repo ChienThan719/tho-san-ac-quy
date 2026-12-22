@@ -112,6 +112,18 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Giấy phép:** SIL Open Font License 1.1
 - **Nguồn:** fonts.google.com
 
+## Icon trang bị: 496 pixel art icons for medieval/fantasy RPG
+
+- **Tác giả:** Henrique Lazarini (7Soul1)
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/496-pixel-art-icons-for-medievalfantasy-rpg
+
+## Icon trang bị: Roguelike/RPG Items
+
+- **Tác giả:** Joe Williamson (@JoeCreates)
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/roguelikerpg-items
+
 ## 18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 2 quái Rừng Sương, 6 nguyên liệu, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh
 
 - **Tác giả:** Chủ dự án tạo bằng Google Gemini cho game này

@@ -1,35 +1,28 @@
-# Đợt 5: Trang bị (chờ duyệt)
+# Đợt 5: Trang bị (xong 22/12/2026)
 
 Mục tiêu: nguyên liệu trong Kho rèn thành đồ, thợ săn mua về mặc, đánh nhanh hơn và bền hơn. Đồ cường hóa được tới +20.
 
-Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm lại, **[đề xuất]** Claude đề xuất, chờ người dùng duyệt.
+Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm lại, **[đề xuất]** Claude tự chọn, người dùng muốn đổi thì đổi.
 
-## 0. Cần người dùng chốt
+## 0. Người dùng đã chốt (22/12/2026)
 
-| | Chuyện | Đề xuất |
-|---|---|---|
-| A | Thợ săn đang nợ thì mua đồ bằng gì | **Mua chịu**, ngừng mua khi nợ từ 3.000 vàng |
-| B | Ai quyết định mua | **Thợ săn tự mua** món tốt hơn khi về thị trấn; muốn giữ món nào thì khóa món đó |
-| C | Lò rèn cấp 0 cường hóa tới đâu | **Tới +20**, không giới hạn theo cấp Lò rèn |
-| D | Vũ khí loại công (192) yếu hơn hẳn loại nhanh (276) | Cho loại công **rẻ hơn**: 600 vàng và ít nguyên liệu, làm đồ dùng tạm |
+- **Không mua chịu.** Thợ săn trả bằng vàng đang có. Ai thiếu tiền hoặc đang nợ thì thị trấn **góp** cho đủ. Số góp = nợ + giá − vàng đang có; phần trả nợ quay về thị trấn ngay.
+- **Người chơi ra lệnh mua**, thợ săn không tự mua.
+- Cường hóa tới **+20**, không giới hạn theo cấp Lò rèn.
+- Dòng phụ chưa có tác dụng thì để sau.
 
-**Vì sao cần chốt A.** Mô phỏng 3 giờ với số mới, 4 thợ săn, trung bình 10 lần chạy. Có đủ nguyên liệu là rèn ngay, ai cũng dùng vũ khí loại nhanh, chưa tính thời gian đi tới Shop. "Mỗi giờ" lấy ở giờ cuối.
+Mô phỏng bằng code thật, 4 thợ săn, 3 giờ, trung bình 6 lần chạy; "mỗi giờ" lấy ở giờ cuối:
 
-| Cách mua | Món mặc được (đủ là 24) | Nợ mỗi người | Quái hạ mỗi giờ | Thị trấn thu mỗi giờ |
+| | Món mặc được (đủ là 24) | Nợ mỗi người | Quái hạ mỗi giờ | Thị trấn thu mỗi giờ |
 |---|---|---|---|---|
-| Không có trang bị (hiện nay) | 0 | 3.114 | 230 | 10.094 |
-| Chỉ mua bằng tiền mặt [cũ] | 2 | 3.132 | 240 | 10.873 |
-| Mua chịu, ngừng ở 1.500 | 11 | 2.981 | 362 | 12.396 |
-| **Mua chịu, ngừng ở 3.000** | 17 | 2.782 | 412 | 15.663 |
-| Phát không, thị trấn không lấy tiền | 23 | 684 | 473 | 12.457 |
-
-Mua bằng tiền mặt thì gần như không ai có đồ. Mua chịu tới 3.000 thì nợ không tăng so với hiện nay, mà thị trấn thu nhiều hơn khoảng một nửa.
+| Không trang bị | 0 | 3.065 | 223 | 9.963 |
+| Rèn và góp ngay khi đủ | 24 | 0 | 513 | 10.644 |
 
 ## 1. Vòng trang bị
 
 1. Thợ săn bán nguyên liệu ở Chợ, nguyên liệu vào Kho (đã có).
 2. Người chơi rèn đồ ở **Lò rèn**, tốn nguyên liệu, xong ngay [cũ]. Đồ mới vào Kho.
-3. **Shop trang bị** bày các món trong Kho chưa khóa. Thợ săn tới mua và mặc luôn. Tiền về thị trấn đủ 100% [mới].
+3. **Shop trang bị** bày các món trong Kho chưa khóa. Người chơi ra lệnh cho thợ săn mua; thợ săn trả tiền ngay, tới Shop lấy rồi mặc luôn. Tiền về thị trấn đủ 100% [mới].
 4. Món cũ đang mặc trở về Kho, để bán cho người khác hoặc phân rã [đề xuất].
 5. Người chơi cường hóa món thợ săn đang mặc.
 
@@ -74,7 +67,7 @@ Mỗi nghề có 2 loại ở mỗi khu. Rừng Sương: **loại nhanh** có d�
 | Sát thủ, loại công | 154 | 461 | 1.382 | 4.147 | 12.442 | 37.325 |
 
 - Vũ khí theo nghề [cũ]: Chiến binh Kiếm, Cung thủ Cung, Pháp sư Trượng, Hiệp sĩ Khiên, Sát thủ Thương.
-- Loại nhanh hơn loại công 84 ATK ở bậc 0, trong khi hai dòng phụ gần ngang nhau, nên loại nhanh luôn tốt hơn. Đề xuất cho loại công rẻ hơn để làm đồ dùng tạm (câu D ở mục 0).
+- Loại nhanh hơn loại công 84 ATK ở bậc 0, trong khi hai dòng phụ gần ngang nhau, nên loại nhanh luôn tốt hơn. Đề xuất cho loại công rẻ hơn (600 vàng, 8/8/2 nguyên liệu) **chưa được chốt**, nên đang để cùng giá.
 - **Mũ và Đai chưa rèn được** [cũ]: chờ boss và Ngục Sâu, hai ô này để trống.
 
 ### Nguyên liệu và giá
@@ -84,7 +77,7 @@ Tổng số cái và giá giữ như game cũ [cũ]. Loại nào rèn từ quái
 | Món | Giá mua | Lông sói / Da trư nhân | Nanh sói / Ngà trư nhân | Mắt sói đêm / Khuyên mũi cổ |
 |---|---|---|---|---|
 | Vũ khí loại nhanh | 900 | 12 | 12 | 4 |
-| Vũ khí loại công [đề xuất] | 600 | 8 | 8 | 2 |
+| Vũ khí loại công | 900 | 12 | 12 | 4 |
 | Áo giáp | 750 | 12 | 10 | 3 |
 | Quần | 750 | 10 | 10 | 3 |
 | Găng tay | 750 | 10 | 8 | 2 |
@@ -101,21 +94,20 @@ Tổng số cái và giá giữ như game cũ [cũ]. Loại nào rèn từ quái
 - Chất lượng không ảnh hưởng dòng phụ. Dòng phụ quay trong khoảng 1–5%, số nguyên.
 - Khu sau có thể có món ra dòng ngẫu nhiên; bảng do người dùng ghi.
 
-## 3. Thợ săn mua đồ
+## 3. Mua đồ
 
-- Khi về thị trấn và đã hồi đủ nhu cầu, thợ săn xem Shop. Có món tốt hơn món đang mặc và còn dưới hạn nợ thì đi mua.
-- Chọn loại [đề xuất]: Chiến binh, Hiệp sĩ ưu tiên giáp và trang sức loại thủ; Cung thủ, Pháp sư, Sát thủ ưu tiên loại công. Chưa có loại hợp thì mặc tạm loại kia.
-- "Tốt hơn" là đúng loại ưu tiên, rồi tới chỉ số chính cao hơn, tính cả cường hóa. Có nhiều món thì chọn món tăng nhiều nhất.
-- Thiếu tiền thì ghi nợ thêm 10%, trừ dần vào vàng săn được, giống các dịch vụ khác [cũ].
-- Hai người không tranh một món: ai chọn trước thì món đó được giữ chỗ.
-- Khóa một món thì không ai mua và không phân rã nhầm được.
+- Ra lệnh từ ba chỗ: chạm món trong Shop hoặc Kho rồi chọn người; chạm ô trống trên thẻ thợ săn; nút Mua đồ của Linh.
+- Đủ tiền thì nút là "Mua", thiếu thì là "Góp … rồi mua". Tiền trả ngay lúc ra lệnh, nên dọc đường tốn tiền ăn hay hồi sinh cũng không hụt [đề xuất].
+- Món đã trả tiền thì không ai khác mua, không phân rã, không khóa được.
+- Món hợp nghề xếp trước [đề xuất]: Chiến binh, Hiệp sĩ hợp giáp và trang sức loại thủ; ba nghề kia hợp loại công. Vẫn mua được loại còn lại.
+- Khóa một món trong Kho thì món đó không bày ở Shop.
 
 ## 4. Cường hóa
 
 - Lên +1 đến +20 **[mới]**. Tỉ lệ giảm đều từ 100% xuống 50%.
 - Vàng bậc 0: +1 là 100, +5 là 244, +10 là 745, +20 là 6.939. Bảng đủ ở `GDD.md` mục 5.
 - Thất bại thì mất đá và vàng. Đồ từ +10 trở lên tụt 1 cấp, dưới +10 giữ nguyên [mới].
-- **Vàng do người đang mặc trả** [mới], về thị trấn. Thiếu thì ghi nợ như khi mua đồ, cùng hạn 3.000 [đề xuất]. Bấm nút Góp ngay tại chỗ nếu muốn thị trấn trả giúp.
+- **Vàng do người đang mặc trả** [mới], về thị trấn. Thiếu thì nút đổi thành "Góp … rồi cường hóa" [mới].
 - **Đá cường hóa** lấy trong Kho. Số viên từ +1 đến +20 [cũ]: 1, 1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 23, 26, 30, 35.
 
 | Hiệu quả [cũ] | |
@@ -155,7 +147,7 @@ Tổng số cái và giá giữ như game cũ [cũ]. Loại nào rèn từ quái
 - **Tab Kho:** ba mục **Trang bị / Nguyên liệu / Vật phẩm**. Trang bị có lọc theo ô, sắp xếp, khóa, chọn nhiều để phân rã, chấm báo đồ mới.
 - **Thẻ thợ săn:** các ô quanh người hiện icon món đang mặc, viền xanh lá theo khu, chấm màu chất lượng và số +cường hóa ở góc. Chạm vào ô để xem chỉ số, dòng phụ, nút Cường hóa và Tháo về Kho. DPS và chỉ số tính cả đồ.
 - **Trên bản đồ:** mặc giáp, quần, găng hay vũ khí thì hình thợ săn đổi theo, dùng lớp hình đã có sẵn.
-- **Thanh lệnh của Linh:** mở nút **Mua đồ** (Vũ khí / Giáp / Trang sức, đi mua ngay) và **Rèn đồ** (mở Lò rèn đúng người đó). Đang quá hạn nợ thì Linh báo.
+- **Thanh lệnh của Linh:** nút **Mua đồ** mở bảng chọn đồ của người đó, **Rèn đồ** mở Lò rèn. Kho chưa có món hợp thì Linh báo.
 
 ## 7. Chưa làm ở đợt này
 
@@ -184,7 +176,6 @@ Chưa có hình thì tạm dùng icon CC0 của game cũ, nên không phải ch�
 
 - `data/trangbi.js` (số liệu), `logic/trangbi.js` (rèn, cộng chỉ số, mua, cường hóa, phân rã), `ui/bangtrangbi.js` (Lò rèn, Shop, Kho). `chiSo` cộng thêm đồ đang mặc.
 - Bản lưu tăng một phiên bản, bản cũ tự chuyển: chưa ai có đồ, Kho giữ nguyên.
-- Test logic: số liệu khớp game cũ, công thức, chất lượng, cộng chỉ số, mua chịu và hạn nợ, giữ chỗ, cường hóa đủ các mốc, tụt cấp, phân rã, chuyển bản lưu.
-- Chạy lại mô phỏng 3 giờ sau khi làm xong, so với bảng ở mục 0.
+- Test logic: số liệu khớp game cũ, công thức, chất lượng, cộng chỉ số, mua và góp, giữ chỗ, cường hóa đủ các mốc, tụt cấp, phân rã, chuyển bản lưu.
 - Test màn hình: điện thoại, iPad ngang, iPad dọc.
-- Chia làm 2 lần đăng: **5a** rèn, Kho, mua, mặc, hiện trên bản đồ; **5b** cường hóa, đá, phân rã, lệnh của Linh.
+- Dự định chia 2 lần, sau làm gộp một lần: **5a** rèn, Kho, mua, mặc, hiện trên bản đồ; **5b** cường hóa, đá, phân rã, lệnh của Linh.

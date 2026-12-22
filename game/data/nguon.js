@@ -109,6 +109,18 @@ export const NGUON = [
   "link": "fonts.google.com"
  },
  {
+  "ten": "Icon trang bị: 496 pixel art icons for medieval/fantasy RPG",
+  "tg": "Henrique Lazarini (7Soul1)",
+  "gp": "CC0",
+  "link": "opengameart.org/content/496-pixel-art-icons-for-medievalfantasy-rpg"
+ },
+ {
+  "ten": "Icon trang bị: Roguelike/RPG Items",
+  "tg": "Joe Williamson (@JoeCreates)",
+  "gp": "CC-BY-SA 3.0",
+  "link": "opengameart.org/content/roguelikerpg-items"
+ },
+ {
   "ten": "18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 2 quái Rừng Sương, 6 nguyên liệu, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh",
   "tg": "Chủ dự án tạo bằng Google Gemini cho game này",
   "gp": "dùng riêng cho game này, phi thương mại",

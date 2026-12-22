@@ -135,3 +135,17 @@ textarea::placeholder { color: #948571 }
 .cobang #lenh { display: none }
 @media (max-width: 480px) { #lenh { grid-template-columns: 1fr; padding: 8px } .anhlinh { width: 46px; height: 46px } }
 .colenh:not(.cobang) #bao { bottom: calc(var(--duoi) + var(--lenh, 0px) + 22px) }
+
+/* trang bị */
+.htb { display: block; width: 52px; height: 52px; background: url(../art/icon-trangbi.webp) 0 0 / 400% 300% no-repeat }
+.khung { position: relative; display: block; padding: 2px; margin-bottom: 5px; background: var(--than); border: 2px solid var(--khu); border-radius: 4px } .khung::after { content: ''; position: absolute; left: 3px; top: 3px; width: 9px; height: 9px; background: var(--q); border: 1px solid #0c0806 }
+.khung em, .odo em { position: absolute; right: 2px; bottom: 0; font: 800 12px/1.2 Nunito, sans-serif; color: #ffe08a; text-shadow: 0 0 3px #000, 0 1px 2px #000 } .khung.to .htb { width: 76px; height: 76px }
+.mon { position: relative } .mon.thieunl .khung { opacity: .55 } .mon.dangchon { border-color: var(--vang); box-shadow: inset 0 0 0 1px var(--vang) } .mon.khongchon { opacity: .4 }
+.mon .moi { position: absolute; right: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #e0523c } .okhoa { position: absolute; right: 5px; top: 5px; width: 16px } .okhoa svg { display: block; fill: var(--vang) }
+.nl.vp { background: none; padding: 7px } .nl.vp svg { display: block; width: 100%; fill: #63b6f0 } .nl.vp.sang svg { fill: #ffe08a } .dong .nl { width: 34px; height: 34px; vertical-align: middle } .dong .nl.vp { padding: 4px }
+.thetb { display: flex; gap: 14px; align-items: center; margin-bottom: 10px } .thetb p { margin: 0 0 2px !important } #noidung .thetb h3 { margin: 0; color: var(--chu) } .daumon { flex: none } .daumon .khung { margin: 0 }
+.dongphu { padding: 10px 12px; background: #211d1a; border: 1px solid #3f372e; color: #8fd694; font-weight: 700 } .dongphu .chinh { color: var(--chu) } .dongphu .phu { font-weight: 500 } #noidung .dongphu p:last-child { margin: 0 }
+input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; accent-color: var(--vang) } #slchu { color: var(--vang) } .nut.ngan { width: auto; flex: none; margin: 0 }
+.nguoimua { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid #3a2c1f } #noidung .nguoimua p { flex: 1 1 150px; margin: 0; line-height: 1.4 } .nguoimua .nut { flex: 1 1 170px; width: auto; margin: 0 } .nguoimua .mon { flex: 0 0 104px } .hop { color: #8fd694 } .tien b { color: var(--chu) }
+.nguoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin-bottom: 10px } .nguoi button { min-height: 44px; border: 1px solid var(--vien); border-radius: 4px; background: var(--go2); font-weight: 700; line-height: 1.2 } .nguoi small { display: block; font-size: 12px; font-weight: 500 } .nguoi [aria-pressed=true] { background: var(--vang); color: #24160a } .nguoi [aria-pressed=true] small { color: #24160a }
+.odo.coco { padding: 0; border: 2px solid var(--khu) } .odo.coco .htb { width: 100%; height: 100% } .odo.coco::after { content: ''; position: absolute; left: 3px; top: 3px; width: 8px; height: 8px; background: var(--q); border: 1px solid #0c0806 }

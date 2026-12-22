@@ -1,6 +1,7 @@
 // Rừng Sương: quái, đánh nhau, phần thưởng. Quái nằm trong S.r nên không vào bản lưu.
 import { RUNG, QUAI, HANG, TI_LE_BIEN_DI, TINH_ANH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
+import { ROI_DA } from '../data/trangbi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
 import { chiSo, canEXP, veLinhHon, noi } from './thosan.js';
@@ -74,6 +75,10 @@ export function roiDo(S, m, h, R) {
     else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) if (R() < (v.hiem ? ROI.hiem : ROI.thuong) * them) n++;
     if (n) h.tui[k + '.0'] = (h.tui[k + '.0'] || 0) + n;
   }
+  // đá cường hóa vào túi để bán ở Chợ; Đá Ánh Sáng vào thẳng Kho
+  const [pc, ps] = ROI_DA[m.hang];
+  if (R() < pc) { const n = m.hang === 'tinhanh' && R() < .5 ? 2 : 1; h.tui['cuong.0'] = (h.tui['cuong.0'] || 0) + n; bay(S, m, 40, `+${n} đá cường hóa`, '#7fd4ff'); }
+  if (R() < ps) { S.kho['sang.0'] = (S.kho['sang.0'] || 0) + 1; S.nhip.nl['sang.0'] = (S.nhip.nl['sang.0'] || 0) + 1; rung(S).tin.push(`${h.ten} nhặt được Đá Ánh Sáng`); }
 }
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {

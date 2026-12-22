@@ -5,12 +5,13 @@ import { NHU_CAU, PHONG_CHO } from '../data/thosan.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
 import { chiSo, goi, vePhong, choDi, quyetDinh, nhanTinhThe } from './thosan.js';
 import { coHang, nhanVang } from './kinhte.js';
+import { dangBay } from './trangbi.js';
 import { so } from './dinhdang.js';
 
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
 export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
 // Nút chưa có trong game mới: lý do hiện khi bấm.
-const CHUA = { mua: 'có ở đợt Trang bị', ren: 'có ở đợt Trang bị', thuoc: 'Tiệm thuốc chưa bán thuốc', dam: 'có ở đợt khu săn mới', nui: 'có ở đợt khu săn mới', nguc: 'Ngục Sâu chưa mở', kn: 'có ở đợt Học viện', bp: 'Bí Pháp chưa mở' };
+const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc', dam: 'có ở đợt khu săn mới', nui: 'có ở đợt khu săn mới', nguc: 'Ngục Sâu chưa mở', kn: 'có ở đợt Học viện', bp: 'Bí Pháp chưa mở' };
 const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
 
 // Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
@@ -32,7 +33,7 @@ export function nutCua(S, h, nhom, hoi) {
   }
 }
 
-// Làm một lệnh. Trả về { ok, linh: câu Linh nói, mo?: 'the' | 'dong', muc?: mục của thẻ, hoi?: true }.
+// Làm một lệnh. Trả về { ok, linh: câu Linh nói, mo?: 'the' | 'dong' | 'sam' (chọn đồ) | 'ren' (Lò rèn), muc?: mục của thẻ, hoi?: true }.
 export function lamLenh(S, h, lenh, R = Math.random) {
   const [ten, p] = lenh.split('/'), n = h.ten;
   if (CHUA[ten]) return { ok: false, tiec: true, linh: 'Ơ... mục này chưa mở ạ: ' + CHUA[ten] + '.' };
@@ -54,6 +55,8 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   if (h.veCho) return { ok: false, linh: n + ' đang về Phòng chờ, chưa nhận lệnh được ạ.' };
   if (ten === 'vephong') return vePhong(S, h, R) ? { ok: true, linh: 'Dạ, ' + n + ' sẽ về Phòng chờ nghỉ ngơi.' } : { ok: false, linh: `Phòng chờ đã đủ ${PHONG_CHO} người rồi ạ.` };
   if (h.chet) return { ok: false, linh: n + ' đang chờ hồi sinh, chưa nhận lệnh được ạ.' };
+  if (ten === 'mua') return h.mua != null ? { ok: false, linh: n + ' đang đi mua đồ rồi ạ.' } : dangBay(S, h).length ? { ok: true, mo: 'sam', linh: 'Dạ, em mời hội trưởng chọn đồ cho ' + n + '.' } : { ok: false, linh: `Kho chưa có món nào hợp với ${n} ạ. Mình rèn trước nhé.` };
+  if (ten === 'ren') return { ok: true, mo: 'ren', linh: 'Dạ, em mở Lò rèn.' };
   const r = h.r, ban = r?.st === 'trong', luc = ban ? ' sau khi xong việc đang làm' : ' ngay', doiNgay = () => { if (r && (r.st === 'di' || r.st === 'ranh' && r.nghi)) quyetDinh(S, h, R); };
   if (ten === 'song') {
     if (!NHU_CAU[p]) return { ok: false, linh: 'Lệnh không đúng ạ.' };

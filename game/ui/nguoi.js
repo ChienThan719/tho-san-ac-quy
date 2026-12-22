@@ -7,7 +7,8 @@ const nap = k => { if (!anh.has(k)) anh.set(k, new Promise((ok, loi) => { const 
 const so = c => parseInt(c.slice(1), 16), bangMau = (m, k) => new Map(m.base.map((c, i) => [so(c), so((m.opts[k] || m.base)[i])]));
 // áo mũ Pháp sư: nhuộm tím sang chàm cho khớp chân dung; gậy và đá phép giữ nguyên
 const cham = { get: c => { const r = c >> 16, g = c >> 8 & 255, b = c & 255; return r > g * 1.15 && b > g * 1.15 ? Math.round(r * .3 + b * .12) << 16 | Math.round(b * .42) << 8 | Math.round(b * .85) : undefined; } };
-const khoaCua = h => [h.nghe, h.gt, h.da, h.toc].join('_');
+const DO = ['wpn', 'arm', 'pant', 'glv'], lopDo = (h, o) => o + (h.tb?.[o] ? 1 : 0);   // đang mặc đồ Rừng Sương thì dùng lớp 1
+const khoaCua = h => [h.nghe, h.gt, h.da, h.toc, ...DO.map(o => lopDo(h, o))].join('_');
 
 export function sanSang(h) {
   const k = khoaCua(h); if (dangLam.has(k)) return dangLam.get(k);
@@ -22,8 +23,9 @@ export function sanSang(h) {
       for (let p = 0; p < a.length; p += 4) { if (!a[p + 3]) continue; const c = mau.get(a[p] << 16 | a[p + 1] << 8 | a[p + 2]); if (c !== undefined) { a[p] = c >> 16; a[p + 1] = c >> 8 & 255; a[p + 2] = c & 255; } }
       tg.putImageData(d, 0, 0); g.drawImage(t, 0, 0);
     };
-    for (const n of ['wpn0', 'helm0', 'arm0']) lop(n, 0, n === 'wpn0' ? null : ao);
-    lop('body0', 1, da); for (const n of ['pant0', 'arm0', 'belt0', 'glv0']) lop(n, 1, ao); lop('head0', 1, da); lop('hair0', 1, toc); lop('helm0', 1, ao); lop('wpn0', 1);
+    const W1 = lopDo(h, 'wpn'), mauAo = n => n.endsWith('0') ? ao : null;
+    for (const n of [W1, 'helm0', lopDo(h, 'arm')]) lop(n, 0, n === W1 ? null : mauAo(n));
+    lop('body0', 1, da); for (const n of [lopDo(h, 'pant'), lopDo(h, 'arm'), 'belt0', lopDo(h, 'glv')]) lop(n, 1, mauAo(n)); lop('head0', 1, da); lop('hair0', 1, toc); lop('helm0', 1, ao); lop(W1, 1);
     xong.set(k, o); return o;
   });
   viec.catch(() => dangLam.delete(k)); dangLam.set(k, viec); return viec;

@@ -4,11 +4,12 @@ import { CONG_TRINH } from '../data/congtrinh.js';
 import { TU_DEN } from '../data/thosan.js';
 import { THU_THUE } from '../data/quai.js';
 import { docThoSan, docKho } from './thosan.js';
+import { docMon } from './trangbi.js';
 import { nhipMoi } from './vangmat.js';
 
 // thue: thuế đang cộng dồn, thueT: giây tới lần thu; dem: số quái đã hạ từng loại từ lần xét Tinh anh trước
 const TIEN = { thue: 0, thueT: THU_THUE, dem: [0, 0], haQuai: 0 };
-export const PHIEN_BAN = 5;
+export const PHIEN_BAN = 6;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -16,6 +17,7 @@ export const CHUYEN_DOI = {
   2: S => ({ ...S, ...TIEN }),   // Đợt 3a: đi săn, thuế
   3: S => ({ ...S, kho: {}, nhip: nhipMoi() }),   // Đợt 3b: nguyên liệu, vắng mặt
   4: S => ({ ...S, tinhThe: 0 }),   // Tinh thể cộng điểm
+  5: S => ({ ...S, tb: [], idTb: 1, sang: { ngay: '', n: 0 }, thoSan: (Array.isArray(S.thoSan) ? S.thoSan : []).map(h => ({ ...h, tb: {} })) }),   // Đợt 5: trang bị
 };
 
 export const banMoi = () => ({
@@ -24,6 +26,7 @@ export const banMoi = () => ({
   gio: 60,                       // giây trong chu kỳ ngày đêm; bắt đầu lúc trời đã sáng
   ct: Object.fromEntries(Object.keys(CONG_TRINH).filter(k => CONG_TRINH[k].coCap).map(k => [k, 0])),
   ...TIEN, dem: [0, 0], kho: {}, nhip: nhipMoi(),   // kho nguyên liệu, thu nhập gần đây
+  tb: [], idTb: 1, sang: { ngay: '', n: 0 },   // trang bị trong kho, số thứ tự món, số Đá Ánh Sáng đã mua hôm nay
   thoSan: [], idMoi: 1, den: TU_DEN,   // thợ săn, số thứ tự kế tiếp, giây tới khi có người tự đến
   caiDat: { chu: 1, giamHieuUng: false },
   lucLuu: 0,
@@ -48,11 +51,14 @@ export function docLuu(chuoi) {
   S = nangPhienBan(S);
   const M = banMoi(), ct = {}, cd = S.caiDat || {};
   for (const k in M.ct) ct[k] = Math.min(CONG_TRINH[k].capMax ?? Infinity, Math.floor(soDuong(S.ct?.[k], 0)));
-  const co = new Set(), thoSan = (Array.isArray(S.thoSan) ? S.thoSan : []).map(docThoSan).filter(h => h && !co.has(h.id) && co.add(h.id));
+  const coTb = new Set(), co = new Set(), thoSan = (Array.isArray(S.thoSan) ? S.thoSan : []).map(h => docThoSan(h, coTb)).filter(h => h && !co.has(h.id) && co.add(h.id));
   const idMoi = Math.max(1, ...thoSan.map(h => h.id + 1), Number.isInteger(S.idMoi) ? S.idMoi : 1), den = Math.min(TU_DEN, soDuong(S.den, TU_DEN));
+  const tb = (Array.isArray(S.tb) ? S.tb : []).map(x => docMon(x, coTb)).filter(Boolean), idTb = Math.max(1, ...[...coTb].map(i => i + 1), Number.isInteger(S.idTb) ? S.idTb : 1), giu = new Set();
+  for (const h of thoSan) if (h.mua != null && (!tb.some(x => x.id === h.mua) || giu.has(h.mua))) delete h.mua; else if (h.mua != null) giu.add(h.mua);
+  const sang = { ngay: String(S.sang?.ngay || '').slice(0, 10), n: Math.floor(soDuong(S.sang?.n, 0)) };
   delete S.r; const n = S.nhip || {}, so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Number.isFinite(v) && v > 0));
   const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl) };
-  return { ...M, ...S, thoSan, idMoi, den, kho: docKho(S.kho), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), dem: [0, 1].map(i => Math.floor(soDuong(S.dem?.[i], 0))), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  return { ...M, ...S, tb, idTb, sang, thoSan, idMoi, den, kho: docKho(S.kho), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), dem: [0, 1].map(i => Math.floor(soDuong(S.dem?.[i], 0))), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng } };
 }
 
