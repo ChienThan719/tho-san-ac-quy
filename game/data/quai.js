@@ -1,10 +1,14 @@
 // Số liệu quái và ba khu săn. Lấy từ solieu-cu.js (ZONES, MT, AGR, MCD) và solieu-moi.js (ZNHOM, biến dị); test/san.test.js kiểm tra.
-// Mỗi khu là một cảnh; nhom: tên nhóm quái, cong: chỗ thợ săn hiện ra khi vào khu.
-export const CO_KHU = { w: 2000, h: 1200 };
+// Bốn mảnh hình thoi cùng cỡ ghép thành một bản đồ hình thoi lớn: Thị trấn trên, Rừng Sương trái, Núi Lửa phải, Đầm Lầy dưới.
+// Tọa độ trong luật chơi tính theo từng mảnh; VI_TRI là chỗ đặt góc mảnh trên bản đồ lớn, doiCho đổi điểm từ mảnh này sang mảnh kia.
+// nhom: tên nhóm quái, cong: chỗ vào khu, trùng với chỗ ra khỏi thị trấn (CONG_SAN trong logic/duong.js); bai: giữa bãi săn, đặt gần cổng để quãng đường đi săn như trước khi ghép bản đồ.
+export const CO_KHU = { w: 2800, h: 1680 }, THE_GIOI = { w: 5600, h: 3360 };
+export const VI_TRI = { tran: { x: 1400, y: 0 }, rung: { x: 0, y: 840 }, nui: { x: 2800, y: 840 }, dam: { x: 1400, y: 1680 } };
+export const doiCho = (p, tu, den) => ({ x: p.x + VI_TRI[tu].x - VI_TRI[den].x, y: p.y + VI_TRI[tu].y - VI_TRI[den].y });
 export const KHU = {
-  rung: { ten: 'Rừng Sương', capTu: 1, capDen: 33, hp: 1400, atk: 48, def: 50, xp: 75, vang: 30, thue: 6, nhom: 'Thú nhân', cong: { x: 1560, y: 264 } },
-  dam: { ten: 'Đầm Lầy', capTu: 34, capDen: 66, hp: 1850, atk: 130, def: 65, xp: 210, vang: 60, thue: 12, nhom: 'Xác sống', cong: { x: 1000, y: 60 } },
-  nui: { ten: 'Núi Lửa', capTu: 67, capDen: 100, hp: 2300, atk: 250, def: 80, xp: 450, vang: 90, thue: 18, nhom: 'Ác quỷ', cong: { x: 440, y: 264 } },
+  rung: { ten: 'Rừng Sương', capTu: 1, capDen: 33, hp: 1400, atk: 48, def: 50, xp: 75, vang: 30, thue: 6, nhom: 'Thú nhân', cong: { x: 2040, y: 456 }, bai: { x: 1480, y: 792 } },
+  dam: { ten: 'Đầm Lầy', capTu: 34, capDen: 66, hp: 1850, atk: 130, def: 65, xp: 210, vang: 60, thue: 12, nhom: 'Xác sống', cong: { x: 1400, y: 20 }, bai: { x: 1400, y: 540 } },
+  nui: { ten: 'Núi Lửa', capTu: 67, capDen: 100, hp: 2300, atk: 250, def: 80, xp: 450, vang: 90, thue: 18, nhom: 'Ác quỷ', cong: { x: 760, y: 456 }, bai: { x: 1320, y: 792 } },
 };
 export const DS_KHU = Object.keys(KHU), laKhu = k => Object.hasOwn(KHU, k);
 // Mỗi khu 2 loài, đánh số nối tiếp: 0–1 Rừng Sương, 2–3 Đầm Lầy, 4–5 Núi Lửa (cũng là hàng trong art/quai.webp).
@@ -18,6 +22,7 @@ export const HANG = {
   thulinh: { ten: 'Thủ lĩnh', hp: 100, atk: 6, xp: 50, vang: 50, thue: 10, to: 2, mau: '#ff5a4f' },
   xanh: { ten: 'Biến dị Xanh', hp: 5, atk: 1, xp: 1, vang: 1, thue: 1, to: 1.2, mau: '#5ee07a' },
   do: { ten: 'Biến dị Đỏ', hp: 15, atk: 1, xp: 5, vang: 1, thue: 1, to: 1.2, mau: '#ff5a4f' },
+  boss: { ten: '', to: 3, mau: '#ff9f43' },   // số liệu ở data/boss.js
 };
 export const TI_LE_BIEN_DI = 1 / 200;                    // mỗi loại
 export const TINH_ANH = { moi: 10, tiLe: .5, toiDa: 2 }; // hạ đủ số con cùng loại thì có thể ra Tinh anh

@@ -1,6 +1,8 @@
-# Boss Núi Lửa: Quỷ Vương Nham Thạch (chờ duyệt)
+# Boss Núi Lửa: Quỷ Vương Nham Thạch (đã làm 22/12/2026)
 
-Người dùng chốt 22/12/2026: Tinh chất để rèn vũ khí Núi Lửa rơi từ một **boss riêng**. Mọi số dưới đây là đề xuất, chưa code.
+Người dùng chốt 22/12/2026: Tinh chất để rèn vũ khí Núi Lửa rơi từ một **boss riêng**. Số trong game ở `game/data/boss.js`, luật ở `game/logic/boss.js`.
+
+Chỗ đánh boss là **miệng núi lửa ở góc trên của Núi Lửa** (người dùng chốt).
 
 ## Cách gọi
 
@@ -20,7 +22,14 @@ Người dùng chốt 22/12/2026: Tinh chất để rèn vũ khí Núi Lửa rơ
 - Thợ săn dưới 35% HP vẫn về chữa rồi quay lại như khi đi săn. Chết thì về Thánh đàn, sống lại rồi quay lại.
 - Dòng "sát thương lên nhóm quái" không tác dụng lên boss (luật đã có trong `GDD.md`).
 
-Ước tính bằng công thức, đồ Đầm Lầy +5: mỗi người gây khoảng 800 sát thương mỗi giây. 4 người đánh liên tục hết khoảng 4 phút, 2 người khoảng 8 phút, chưa tính lúc về chữa. Code xong sẽ chạy mô phỏng và báo lại nếu lệch.
+Mô phỏng sau khi làm (12 trận mỗi mức, mọi công trình cấp 0). Ước tính 4 phút cho 4 người trước đây sai, vì hơn nửa trận là đi về chữa:
+
+| Đội | 800.000 máu (đang dùng) | 600.000 | 500.000 | 400.000 |
+|---|---|---|---|---|
+| 2 người cấp 67, đồ Đầm Lầy +5 | 0/12 | 0/12 | 0/12 | 0/12 |
+| 4 người cấp 67, đồ Đầm Lầy +5 | 0/12 | 5/12 | 12/12, 8,1 phút | 12/12, 6 phút |
+| 4 người cấp 80, đồ Đầm Lầy +7 | 2/12 | 11/12 | 12/12, 6,2 phút | 12/12, 4,8 phút |
+| 6 người cấp 80, đồ Đầm Lầy +5 | 12/12, 5,9 phút | 12/12, 4 phút | 12/12, 3,4 phút | 12/12, 2,7 phút |
 
 ## Phần thưởng khi thắng
 

@@ -12,6 +12,7 @@ export function ghiNhip(S, dt, vangTruoc, haTruoc) {
 }
 // giay: số giây vắng mặt. Trả về bảng tóm tắt, hoặc null nếu chưa có gì để nhận.
 export function nhanVangMat(S, giay) {
+  if (giay > 0) S.bossCho = Math.max(0, S.bossCho - giay);   // boss vẫn hồi lúc vắng mặt
   const n = S.nhip, el = Math.min(giay, VANG_MAT.toiDa); if (!(giay >= VANG_MAT.tu) || n.t < 60 || !trongTran(S).length) return null;
   const k = el / n.t, kq = { giay, vang: Math.max(0, Math.round(n.vang * k * VANG_MAT.vang)), ha: Math.round(n.ha * k * VANG_MAT.vang), nl: {}, cap: [] };
   S.vang += kq.vang; S.haQuai += kq.ha;

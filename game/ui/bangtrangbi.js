@@ -31,7 +31,7 @@ export function bangLoRen(S, U) {
 }
 function luoiChe(S, U) {
   const ds = NHOM_TB[U.nhom][1].flatMap(o => (o === 'wpn' ? Object.keys(VU_KHI) : ['']).flatMap(n => Object.keys(LOAI[U.khu][U.nhom]).map(l => ({ k: U.khu, o, l, n, b: 0, q: 2, en: 0 }))));
-  return nhom('Khu', 'khutb', DS_KHU_TB, U.khu) + nhom('Nhóm', 'nhomtb', DS_NHOM, U.nhom) + `<div class="luoi">${ds.map(it => { const n = T.renDuoc(S, it.k, it.o, it.l); return oMon(it, `che:${it.k}/${it.o}/${it.l}/${it.n}`, n ? '' : 'thieunl', `${cs(it)}<br>${n ? 'Rèn được ' + so(n) : 'Thiếu nguyên liệu'}`); }).join('')}</div><p class="phu">Đồ ${KHU_TB[U.khu].ten}, bậc 0.${U.khu === 'nui' && U.nhom === 'wpn' ? ' Vũ khí khu này cần thêm 1 Tinh chất boss; boss chưa mở nên tạm thời chưa rèn được.' : ''} Rèn xong đồ vào Kho, rồi bạn chọn người mua.</p>`;
+  return nhom('Khu', 'khutb', DS_KHU_TB, U.khu) + nhom('Nhóm', 'nhomtb', DS_NHOM, U.nhom) + `<div class="luoi">${ds.map(it => { const n = T.renDuoc(S, it.k, it.o, it.l); return oMon(it, `che:${it.k}/${it.o}/${it.l}/${it.n}`, n ? '' : 'thieunl', `${cs(it)}<br>${n ? 'Rèn được ' + so(n) : 'Thiếu nguyên liệu'}`); }).join('')}</div><p class="phu">Đồ ${KHU_TB[U.khu].ten}, bậc 0.${U.khu === 'nui' && U.nhom === 'wpn' ? ' Vũ khí khu này cần thêm 1 Tinh chất boss, rơi ra khi hạ Quỷ Vương Nham Thạch ở Núi Lửa.' : ''} Rèn xong đồ vào Kho, rồi bạn chọn người mua.</p>`;
 }
 export function theChe(S, U, id) {
   const [k, o, l, n] = id.split('/'), it = { k, o, l, n, b: 0, q: 2, en: 0 }, L = T.loaiCua(it), max = T.renDuoc(S, k, o, l);

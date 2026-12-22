@@ -15,6 +15,8 @@ import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
 import { sinhQuai } from '../logic/san.js';
+import { BOSS } from '../data/boss.js';
+import { chanGoi, goiBoss, nguoiBoss, dangDanh } from '../logic/boss.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
 import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo, noi } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangVangMat } from './bang.js';
@@ -111,6 +113,15 @@ function songLenh() {   // mỗi 0,3 giây: người rời đi thì đóng, ch�
   const t = $('lenh').querySelector('[data-tt]'), tt = trangThai(h); if (t && t.textContent !== tt) t.textContent = tt;
   const d = dauNut(S, h, L); if (d !== dauL) { dauL = d; $('lenh').querySelector('.nutlenh').innerHTML = htmlNut(S, h, L); }
 }
+// --- ô boss dưới thanh trên: hiện khi xem Núi Lửa hoặc đang có trận; chỉ dựng lại khi đổi trạng thái, còn lại chỉ ghi chữ ---
+let dauB = ''; const phut = t => `${Math.floor(Math.ceil(t) / 60)}:${String(Math.ceil(t) % 60).padStart(2, '0')}`;
+function veBoss() {
+  const e = $('boss'), b = S.r?.boss, xem = bando.canh === 'nui', chan = chanGoi(S), kieu = b ? b.st : S.bossCho > 0 ? 'nghi' : 'goi', d = (b || xem ? kieu + (b && !xem) + (kieu === 'goi' && !!chan) : '');
+  if (d !== dauB) { dauB = d; e.hidden = !d; e.innerHTML = !d ? '' : `<div><span class="chu"><b>${BOSS.ten}</b>${kieu === 'danh' ? '<span class="mau"><i></i></span>' : ''}<small></small></span>${kieu === 'goi' ? `<button data-act="goiboss" ${chan ? 'disabled' : ''}>Gọi boss</button>` : b ? '<button data-act="xemboss">Tới xem</button>' : ''}</div>`; }
+  if (!d) return; const n = nguoiBoss(S).length, toi = dangDanh(S).length, t = e.querySelector('small'), chu = kieu === 'cho' ? `Ra sau ${phut(b.t)} · ${toi}/${n} người đã tới` : kieu === 'danh' ? `${soGon(Math.ceil(b.m.hp))} máu · còn ${phut(b.t)} · ${toi}/${n} người` : kieu === 'nghi' ? `Quay lại sau ${phut(S.bossCho)}` : chan || `${n} thợ săn đủ sức tham chiến`;
+  if (t.textContent !== chu) t.textContent = chu; const i = e.querySelector('i'); if (i) i.style.width = Math.max(0, b.m.hp / b.m.mhp * 100) + '%';
+}
+const xemBoss = () => { bando.theo(null); bando.bayToi({ x: BOSS.bai.x, y: BOSS.bai.y - 60 }, 'nui'); };
 const vungChe = () => !mo ? { phai: 0, duoi: L ? $('lenh').offsetHeight + 8 : 0 } : laThe(mo.split(':')[0]) ? { phai: 0, duoi: 0 } : { phai: 0, duoi: $('bang').offsetHeight };
 
 function caiDat() { document.documentElement.dataset.chu = S.caiDat.chu; document.documentElement.classList.toggle('tinh', S.caiDat.giamHieuUng); }
@@ -118,7 +129,8 @@ function caiDat() { document.documentElement.dataset.chu = S.caiDat.chu; documen
 // --- mọi nút đi qua đây, theo data-act ---
 const LENH = {
   tab: t => { if (t === 'thitran' && !mo) bando.sangCanh('tran'); moBang(t === 'thitran' || t === mo ? null : t); },
-  canh: c => { L = null; if (mo) moBang(null); bando.theo(null); veLenh(); bando.sangCanh(c); },
+  canh: c => { L = null; if (mo) moBang(null); bando.theo(null); veLenh(); bando.sangCanh(c); veBoss(); },
+  goiboss: () => { if (goiBoss(S)) { luu(); veBoss(); xemBoss(); bao(`Đã gọi ${BOSS.ten}, mọi người đang kéo tới`); } }, xemboss: () => xemBoss(),
   dong: v => { if (v !== 'man' || performance.now() - lucMo > 400) moBang(null); },
   ve: () => moBang(THE_CON.includes(mo.split(':')[0]) ? lui.pop() || null : mo.startsWith('ts') ? 'thosan' : 'xaydung'),
   // trang bị
@@ -200,7 +212,7 @@ async function chay() {
     if (dem >= 10) { dem = 0; luu(); }
     const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ')); }
     for (const t of S.r?.tin.splice(0) || []) bao(t);
-    if ((song += dt) >= .3 && !mo) { song = 0; songLenh(); }
+    if ((song += dt) >= .3 && !mo) { song = 0; songLenh(); veBoss(); }
     if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }
     thanhTren(); bando.ve(nay / 1000); requestAnimationFrame(vong);
   };

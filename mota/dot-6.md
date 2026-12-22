@@ -104,7 +104,7 @@ Dòng thứ 3 của vũ khí **[mới]**:
 - Dòng của Ánh sáng thần và Lôi tiễn chỉ có tác dụng từ Đợt 7, khi thợ săn học được kỹ năng.
 - Người dùng không ghi thời gian [đề xuất]: lá chắn 7 giây, nguyền rủa 5 giây, cuồng nộ 10 giây; kích hoạt lại thì tính lại từ đầu, không cộng dồn.
 - Đòn kép: đòn thứ hai gây 100% sát thương, chỉ tính đòn đánh thường, kỹ năng không tính **[mới]**.
-- Mỗi vũ khí Núi Lửa cần thêm **1 Tinh chất boss** mới rèn được **[mới]**. Tinh chất rơi từ một boss riêng, người dùng chốt 22/12/2026; bản mô tả chờ duyệt ở `mota/boss-nui-lua.md`. Phân rã không trả lại Tinh chất [đề xuất].
+- Mỗi vũ khí Núi Lửa cần thêm **1 Tinh chất boss** mới rèn được **[mới]**. Tinh chất rơi từ một boss riêng, người dùng chốt 22/12/2026; đã làm, mô tả ở `mota/boss-nui-lua.md`. Phân rã không trả lại Tinh chất [đề xuất].
 - Sát thương chí mạng tối đa 180% tính trên chỉ số "Sát thương chí mạng" ở thẻ thợ săn (gốc 50%).
 
 - Giá bậc 0: vũ khí 2.700, giáp 2.250, trang sức 1.800 [cũ, bằng 3 lần Rừng Sương].

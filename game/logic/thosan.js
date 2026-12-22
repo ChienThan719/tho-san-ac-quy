@@ -3,14 +3,16 @@
 import { CONG_TRINH, DICH_VU, DICH_VU_TG, GIA_DICH_VU, THANH_DAN } from '../data/congtrinh.js';
 import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TINH_THE, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI } from '../data/thosan.js';
 import { capCT, capTTC } from './thitran.js';
-import { duongDi, cua, CONG, CONG_SAN } from './duong.js';
+import { duongDi, cua, CONG, CONG_SAN, MEP } from './duong.js';
 import { tra, buocThue, banHang, coHang } from './kinhte.js';
 import { ghiNhip } from './vangmat.js';
 import { NGHI_TRAN } from '../data/linh.js';
-import { BAN_TG, NGUYEN_LIEU, KHU, laKhu } from '../data/quai.js';
+import { BAN_TG, NGUYEN_LIEU, KHU, laKhu, VI_TRI, doiCho } from '../data/quai.js';
+import { BOSS } from '../data/boss.js';
 import { dangBay, tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.js';
 import { MUA_TG, HIEU_LUC } from '../data/trangbi.js';
 import { choSan, buocSan, buocKhu, khuCua } from './san.js';
+import { thamGia, choBoss, buocBoss, buocDanhBoss } from './boss.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -72,13 +74,15 @@ export function goi(h, k, R = Math.random) {
 // --- từng bước ---
 const moiR = p => ({ x: p.x, y: p.y, c: 'tran', st: 'ranh', d: [], dich: null, t: 0, mat: 1, buoc: 0, danh: 0, noi: null });   // c: cảnh đang đứng, 'tran' hoặc mã khu; khien, cuong: lá chắn và cuồng nộ từ vũ khí
 export function noi(h, k, R) { if (h.r) h.r.noi = { chu: chon(R, NGHE[h.nghe].tam > 40 ? LOI[k].filter(c => !c.startsWith('Kiếm ta')) : LOI[k]), t: 4 }; }
-// Đường đi qua các cảnh: tới điểm có 'sang' thì hiện ra ở cảnh kia. Từ khu này sang khu khác thì đi qua thị trấn.
+// Đường đi qua các mảnh bản đồ: tới điểm có 'sang' thì tính tọa độ theo mảnh kia (vẫn đứng đúng chỗ đó). dich 'boss' nằm trong Núi Lửa.
+const qua = (p, tu, den) => ({ ...p, sang: { c: den, ...doiCho(p, tu, den) } }), veManh = (p, c) => ({ x: p.x - VI_TRI[c].x, y: p.y - VI_TRI[c].y });
 export function di(h, dich, toi) {
-  const r = h.r, khu = laKhu(dich); r.st = 'di'; r.dich = dich; r.mt = null; toi ||= khu ? null : cua(dich);
+  const r = h.r, khu = dich === 'boss' ? BOSS.khu : laKhu(dich) && dich; r.st = 'di'; r.dich = dich; r.mt = null; toi ||= khu ? null : cua(dich);
   const lx = (h.id * 37 % 5 - 2) * 7, ly = (h.id * 53 % 7 - 3) * 4, lech = d => d.map((p, i) => i < d.length - 1 ? { ...p, x: p.x + lx, y: p.y + ly } : p);   // mỗi người đi lệch một chút
-  if (r.c === dich) { r.d = [toi]; return; }
-  const cu = r.c !== 'tran' && CONG_SAN[r.c], ra = cu ? [{ ...KHU[r.c].cong, sang: { c: 'tran', ...cu.ngoai } }, cu.trong] : [], tu = cu ? cu.trong : r;
-  if (khu) { const { trong, ngoai } = CONG_SAN[dich]; r.d = [...ra, ...lech(duongDi(tu, trong)), { ...ngoai, sang: { c: dich, ...KHU[dich].cong } }, toi]; }
+  if (r.c === khu) { r.d = [toi]; return; }
+  if (khu && r.c !== 'tran') { r.d = [qua(veManh(MEP[`${r.c}/${khu}`] || MEP[`${khu}/${r.c}`], r.c), r.c, khu), toi]; return; }
+  const cu = r.c !== 'tran' && CONG_SAN[r.c], ra = cu ? [qua(KHU[r.c].cong, r.c, 'tran'), cu.trong] : [], tu = cu ? cu.trong : r;
+  if (khu) { const { trong, ngoai } = CONG_SAN[khu]; r.d = [...lech(duongDi(tu, trong)), qua(ngoai, 'tran', khu), toi]; }
   else r.d = [...ra, ...lech(duongDi(tu, toi))];
 }
 export function quyetDinh(S, h, R = Math.random) {
@@ -87,6 +91,10 @@ export function quyetDinh(S, h, R = Math.random) {
   if (h.veCho) return di(h, 'hall');
   if (h.mua != null) return di(h, 'eq');   // lệnh Mua đồ
   if (h.r.ve) return di(h, 'hall');   // lệnh Về thị trấn
+  if (thamGia(S, h) && !h.goi) {   // boss được gọi: hồi đầy 4 thanh rồi tới; boss đã ra thì chỉ về chữa khi dưới ngưỡng
+    const c = chiSo(h), k = NC.filter(k => h[k] < c[k] * (S.r.boss.m ? NGUONG : .9)).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0]; delete h.diBan;
+    if (k) return di(h, NHU_CAU[k].o); return di(h, 'boss', choBoss(h));
+  }
   if (h.diBan && coHang(h)) return di(h, 'market');   // lệnh Bán nguyên liệu
   delete h.diBan;
   const c = chiSo(h), k = h.goi || NC.find(k => h[k] < c[k] * NGUONG);
@@ -94,7 +102,7 @@ export function quyetDinh(S, h, R = Math.random) {
   if (k) { noi(h, k, R); return di(h, NHU_CAU[k].o); }
   // đang nợ mà Shop có món cho ô còn trống: đôi khi than, để người chơi biết mà góp
   if (h.no > 0 && dangBay(S, h).some(it => !h.tb[it.o]) && R() < .4) noi(h, 'themDo', R); else if (R() < .4) noi(h, { dam: 'sanDam', nui: 'sanNui' }[khuCua(h)] || 'san', R);
-  di(h, khuCua(h), choSan(R));
+  di(h, khuCua(h), choSan(R, khuCua(h)));
 }
 export function veLinhHon(S, h, R, ai) {
   h.hp = 0; h.chet = true; h.r.noi = null; delete h.goi; S.r?.tin.push(`${h.ten} gục trước ${ai}, linh hồn về Thánh đàn`); di(h, 'altar');
@@ -124,12 +132,15 @@ export function buocThoSan(S, dt, R = Math.random) {
         if (h.goi === k) delete h.goi; r.st = 'ranh'; r.t = .3;
       }
     } else if (r.st === 'san') {
-      if (h.veCho || h.goi || h.mua != null || h.diBan || r.ve || khuCua(h) !== r.c || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
+      if (h.veCho || h.goi || h.mua != null || h.diBan || r.ve || khuCua(h) !== r.c || thamGia(S, h) || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
+    } else if (r.st === 'boss') {
+      if (!thamGia(S, h) || h.goi || h.mua != null || r.ve || S.r.boss.m && NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocDanhBoss(S, h, dt, R);
     }
   }
 }
 function toiNoi(S, h, R) {
   const r = h.r, cap = Math.min(5, capCT(S, r.dich));
+  if (r.dich === 'boss') { if (!thamGia(S, h)) return quyetDinh(S, h, R); r.st = 'boss'; r.t = .3; r.ban1 = false; return; }
   if (laKhu(r.dich)) { r.st = 'san'; r.t = .3; r.ban1 = false; return; }
   if (r.dich === 'market') { r.st = 'trong'; r.tg = r.t = BAN_TG; r.ban1 = true; delete h.diBan; return; }
   if (r.dich === 'eq') { r.st = 'trong'; r.tg = r.t = MUA_TG; return; }
@@ -141,7 +152,7 @@ function toiNoi(S, h, R) {
 }
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; return choTrong(S) ? nhan(S, R) : null;
 }
 
@@ -151,6 +162,8 @@ export function trangThai(h) {
   if (h.chet) return r?.st === 'trong' ? 'Đang hồi sinh, ' + giay() : 'Linh hồn đang về Thánh đàn';
   if (r?.nghi) return 'Đang nghỉ ở thị trấn';
   if (!r || r.st === 'ranh') return 'Đang nghĩ xem làm gì';
+  if (r.st === 'boss') return r.cho ? 'Đang chờ boss xuất hiện' : 'Đang đánh ' + BOSS.ten;
+  if (r.st === 'di' && r.dich === 'boss') return 'Đang kéo tới chỗ boss';
   if (r.st === 'di') return r.dich === 'hall' ? (h.veCho ? 'Đang về Phòng chờ' : 'Đang về thị trấn') : laKhu(r.dich) ? 'Đang tới ' + KHU[r.dich].ten : 'Đang tới ' + CONG_TRINH[r.dich].ten;
   if (r.st === 'san') return 'Đang săn ở ' + KHU[r.c].ten;
   if (r.dich === 'market') return 'Đang bán nguyên liệu ở Chợ';

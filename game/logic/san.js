@@ -1,18 +1,20 @@
 // Ba khu săn: quái, đánh nhau, phần thưởng. Quái nằm trong S.r nên không vào bản lưu.
-import { KHU, CO_KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI } from '../data/quai.js';
+import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { ROI_DA, HIEU_LUC } from '../data/trangbi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
 import { chiSo, canEXP, veLinhHon, noi } from './thosan.js';
+import { thangBoss } from './boss.js';
+import { BOSS } from '../data/boss.js';
 
-const TAM = { x: CO_KHU.w / 2, y: CO_KHU.h / 2 }, BAI = { rx: 620, ry: 320 };   // bãi săn hình bầu dục giữa khu
-export const trongBai = p => Math.hypot((p.x - TAM.x) / BAI.rx, (p.y - TAM.y) / BAI.ry) <= 1.001;
-const vaoBai = p => { const k = Math.hypot((p.x - TAM.x) / BAI.rx, (p.y - TAM.y) / BAI.ry); return k <= 1 ? p : { x: TAM.x + (p.x - TAM.x) / k, y: TAM.y + (p.y - TAM.y) / k }; };
-export function choSan(R) { const a = R() * 6.283, k = Math.sqrt(R()); return { x: TAM.x + Math.cos(a) * BAI.rx * k, y: TAM.y + Math.sin(a) * BAI.ry * k }; }
+const BAI = { rx: 620, ry: 320 };   // bãi săn hình bầu dục quanh KHU[khu].bai
+export const trongBai = (p, khu) => Math.hypot((p.x - KHU[khu].bai.x) / BAI.rx, (p.y - KHU[khu].bai.y) / BAI.ry) <= 1.001;
+const vaoBai = (p, khu) => { const TAM = KHU[khu].bai, k = Math.hypot((p.x - TAM.x) / BAI.rx, (p.y - TAM.y) / BAI.ry); return k <= 1 ? p : { x: TAM.x + (p.x - TAM.x) / k, y: TAM.y + (p.y - TAM.y) / k }; };
+export function choSan(R, khu) { const TAM = KHU[khu].bai, a = R() * 6.283, k = Math.sqrt(R()); return { x: TAM.x + Math.cos(a) * BAI.rx * k, y: TAM.y + Math.sin(a) * BAI.ry * k }; }
 
-// S.r: id quái kế tiếp, tin chờ báo, và mỗi khu { quai, sinh, bay }
-export const luc = S => S.r ||= { id: 1, tin: [], ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
+// S.r: id quái kế tiếp, tin chờ báo, trận boss (logic/boss.js), và mỗi khu { quai, sinh, bay }
+export const luc = S => S.r ||= { id: 1, tin: [], boss: null, ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
 export const taiKhu = (S, k) => luc(S)[k];
 export const khuCua = h => h.khu || khuTheoCap(h.cap);   // khu được giao, không thì tự chọn theo cấp
 export const dangSan = (S, k) => S.thoSan.filter(h => h.r?.st === 'san' && (!k || h.r.c === k));
@@ -20,14 +22,14 @@ const xa = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const buocToi = (o, p, s) => { const d = xa(o, p); if (d < .5) return; const k = Math.min(1, s / d); if (Math.abs(p.x - o.x) > .5) o.mat = p.x > o.x ? 1 : -1; o.x += (p.x - o.x) * k; o.y += (p.y - o.y) * k; };
 const bay = (S, k, o, cao, chu, mau, to) => { const b = taiKhu(S, k).bay; if (b.length > 40) b.shift(); b.push({ x: o.x, y: o.y - cao, chu, mau, to, t: 0 }); };
 export const satThuong = (atk, def) => atk * 1000 / (1000 + def);
-export const tenQuai = m => (m.hang === 'thuong' ? '' : HANG[m.hang].ten + ' ') + QUAI[m.loai];
+export const tenQuai = m => m.boss ? BOSS.ten : (m.hang === 'thuong' ? '' : HANG[m.hang].ten + ' ') + QUAI[m.loai];
 
 // --- quái ---
 export function sinhQuai(S, R = Math.random, ep, khu = ep ? khuCuaQuai(ep.loai) : 'rung') {
   const g = taiKhu(S, khu), K = KHU[khu], loai = ep?.loai ?? DS_KHU.indexOf(khu) * 2 + (R() < .5 ? 0 : 1), con = k => g.quai.filter(m => m.hang === k).length; let hang = ep?.hang || 'thuong';
   if (!ep) for (const [dem, L, k] of [[S.demTL, THU_LINH, 'thulinh'], [S.dem, TINH_ANH, 'tinhanh']]) if (hang === 'thuong' && dem[loai] >= L.moi) { dem[loai] = 0; if (R() < L.tiLe && con(k) < L.toiDa) hang = k; }
   if (!ep && hang === 'thuong') { const x = R(); hang = x < TI_LE_BIEN_DI ? 'xanh' : x < 2 * TI_LE_BIEN_DI ? 'do' : 'thuong'; }
-  const H = HANG[hang], n = laDem(S.gio) ? DEM : 1, hp = Math.round(K.hp * H.hp * n), p = choSan(R);
+  const H = HANG[hang], n = laDem(S.gio) ? DEM : 1, hp = Math.round(K.hp * H.hp * n), p = choSan(R, khu);
   const m = { id: S.r.id++, khu, loai, hang, hp, mhp: hp, atk: K.atk * H.atk * n, def: K.def, x: p.x, y: p.y, mat: R() < .5 ? 1 : -1, t: 1, dao: 0, di: null, bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 };
   g.quai.push(m); if (hang !== 'thuong') S.r.tin.push(`${tenQuai(m)} xuất hiện ở ${K.ten}!`); return m;
 }
@@ -43,7 +45,7 @@ function buocQuai(S, m, dt, R, ds) {
   m.t -= dt; for (const k of ['trung', 'danh', 'nguyen']) m[k] = Math.max(0, m[k] - dt);
   let h = ds.find(h => h.id === m.bam); if (!h) { m.bam = null; h = ds.find(h => xa(h.r, m) < TAM_QUAI); if (h) m.bam = h.id; }
   if (!h) {
-    if ((m.dao -= dt) <= 0) { m.dao = 2 + 3 * R(); m.di = vaoBai({ x: m.x + (R() - .5) * 100, y: m.y + (R() - .5) * 70 }); }
+    if ((m.dao -= dt) <= 0) { m.dao = 2 + 3 * R(); m.di = vaoBai({ x: m.x + (R() - .5) * 100, y: m.y + (R() - .5) * 70 }, m.khu); }
     if (m.di && xa(m, m.di) > 1) { buocToi(m, m.di, DAO_QUAI * dt); m.buoc += dt * 4; } return;
   }
   const H = HANG[m.hang]; if (xa(m, h.r) > (CHAM + 4) * H.to) { buocToi(m, { x: h.r.x + (m.x < h.r.x ? -1 : 1) * CHAM * H.to, y: h.r.y + (m.id % 3 - 1) * 12 }, CHAY_QUAI * dt); m.buoc += dt * 8; return; }
@@ -54,7 +56,7 @@ function buocQuai(S, m, dt, R, ds) {
 // Một cú trúng quái: chí mạng, dòng phụ trang bị, hút máu. Trả về sát thương gây ra.
 function trung(S, h, m, c, R) {
   const E = c.db, cm = E.luonCrit || R() * 100 < c.crit, x3 = E.x3 && R() < E.x3;
-  const d = satThuong(c.atk, m.def) * (cm ? 1 + c.cdmg / 100 : 1) * (1 + (E.stThem || 0)) * (1 + c.nhom[DS_KHU.indexOf(m.khu)]) * (x3 ? 3 : 1) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1);
+  const d = satThuong(c.atk, m.def) * (cm ? 1 + c.cdmg / 100 : 1) * (1 + (E.stThem || 0)) * (1 + (m.boss ? 0 : c.nhom[DS_KHU.indexOf(m.khu)])) * (x3 ? 3 : 1) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1);
   if (E.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * E.hutMau);
   m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id;
   bay(S, m.khu, m, 52 * HANG[m.hang].to, (x3 ? '×3 ' : '') + Math.round(d), x3 ? '#ff9f43' : cm ? '#ffd45a' : '#ffffff', cm || x3); return d;
@@ -66,16 +68,20 @@ export function danhThuong(S, h, m, c, R) {
   if (E.nguyen && R() < E.nguyen) { m.nguyen = L.nguyen.tg; bay(S, m.khu, m, 66 * HANG[m.hang].to, 'Nguyền rủa', '#c79bff'); }
   if (E.cuongNo && R() < E.cuongNo) { if (!(r.cuong > 0)) bao('Cuồng nộ', '#ff8a5c'); r.cuong = L.cuongNo.tg; }
   trung(S, h, m, c, R); if (E.kep && m.hp > 0) trung(S, h, m, c, R);
-  if (m.hp <= 0) haQuai(S, m, h, R);
+  if (m.hp <= 0) (m.boss ? thangBoss : haQuai)(S, m, h, R);
 }
 export function buocSan(S, h, dt, R) {
-  const r = h.r, c = chiSo(h), g = taiKhu(S, r.c), t = TINH_CACH[h.tc][2]; r.t = Math.max(0, r.t - dt);
+  const r = h.r, g = taiKhu(S, r.c); r.t = Math.max(0, r.t - dt);
   let m = g.quai.find(m => m.id === r.mt && m.hp > 0);
   if (!m || m.bam !== h.id) { const D = g.quai.filter(m => m.hp > 0), gan = D.filter(m => m.bam === h.id), tot = (gan.length ? gan : m ? [m] : D).reduce((a, b) => !a || xa(b, r) < xa(a, r) ? b : a, null); m = tot; if (tot && r.mt !== tot.id && HANG[tot.hang].mau) noi(h, tot.hang === 'thulinh' ? 'thuLinh' : 'to', R); r.mt = m?.id; }
-  if (!m) return; const gan = NGHE[h.nghe].tam < 40, tam = gan ? CHAM : NGHE[h.nghe].tam, to = HANG[m.hang].to;
+  if (m) danhMotCon(S, h, m, dt, R);
+}
+// Lại gần rồi đánh một con quái hoặc boss.
+export function danhMotCon(S, h, m, dt, R) {
+  const r = h.r, c = chiSo(h), t = TINH_CACH[h.tc][2], gan = NGHE[h.nghe].tam < 40, tam = gan ? CHAM : NGHE[h.nghe].tam, to = HANG[m.hang].to;
   if (xa(r, m) > tam * (gan ? to : 1) + 2) {
     // đánh gần thì mỗi người chọn một chỗ quanh con quái, khỏi đứng chồng lên nhau
-    const s = r.x < m.x ? -1 : 1, dich = gan ? { x: m.x + s * (CHAM - 2) * to, y: m.y + (h.id % 3 - 1) * 9 } : m;
+    const s = r.x < m.x ? -1 : 1, dich = gan ? { x: m.x + s * (CHAM - 2) * to, y: m.y + (h.id % 3 - 1) * 9 * to } : m;
     h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * (1 + (t.staD || 0))); buocToi(r, dich, c.spd * (h.sta > 0 ? 1 : HET_THE_LUC) * dt); r.buoc += dt * 9; r.chay = .12; return;
   }
   r.mat = m.x > r.x ? 1 : -1; if (r.t > 0) return;
@@ -121,6 +127,6 @@ export function buocKhu(S, dt, R = Math.random) {
   for (const k of DS_KHU) {
     const g = taiKhu(S, k), ds = dangSan(S, k); for (const m of g.quai) buocQuai(S, m, dt, R, ds.filter(h => !h.chet && h.r.st === 'san'));
     g.quai = g.quai.filter(m => m.hp > 0); for (const b of g.bay) b.t += dt; g.bay = g.bay.filter(b => b.t < .9);
-    g.sinh -= dt; if (g.sinh <= 0 && g.quai.filter(m => !RIENG.includes(m.hang)).length < Math.min(SO_QUAI.toiDa, SO_QUAI.goc + SO_QUAI.moiNguoi * ds.length)) { sinhQuai(S, R, null, k); g.sinh = SO_QUAI.moi; }
+    g.sinh -= dt; if (g.sinh <= 0 && !(S.r.boss && k === BOSS.khu) && g.quai.filter(m => !RIENG.includes(m.hang)).length < Math.min(SO_QUAI.toiDa, SO_QUAI.goc + SO_QUAI.moiNguoi * ds.length)) { sinhQuai(S, R, null, k); g.sinh = SO_QUAI.moi; }
   }
 }

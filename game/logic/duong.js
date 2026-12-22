@@ -5,7 +5,9 @@ import { HINH } from '../art/hinh.js';
 const O = 40, CO = BAN_DO.w / O, HA = BAN_DO.h / O, F = [GIENG.x, GIENG.y], q = (x, y) => [F[0] + x, F[1] + y];
 export const CONG = { x: 1400, y: 1625 };          // cổng nam, người mới đi vào từ đây
 // Cổng ra từng khu săn, điểm bên trong và bên ngoài tường: tây nam ra Rừng Sương, nam ra Đầm Lầy, đông nam ra Núi Lửa
-export const CONG_SAN = { rung: { trong: { x: 835, y: 1179 }, ngoai: { x: 640, y: 1296 } }, dam: { trong: { x: 1400, y: 1540 }, ngoai: { x: 1400, y: 1650 } }, nui: { trong: { x: 1965, y: 1179 }, ngoai: { x: 2160, y: 1296 } } };
+// Điểm qua mép giữa hai khu săn, tính trên bản đồ lớn.
+export const MEP = { 'rung/dam': { x: 2100, y: 2100 }, 'dam/nui': { x: 3500, y: 2100 }, 'rung/nui': { x: 2800, y: 1680 } };
+export const CONG_SAN = { rung: { trong: { x: 835, y: 1179 }, ngoai: { x: 640, y: 1296 } }, dam: { trong: { x: 1400, y: 1540 }, ngoai: { x: 1400, y: 1700 } }, nui: { trong: { x: 1965, y: 1179 }, ngoai: { x: 2160, y: 1296 } } };
 // Đường đá, khớp hình nền (AX và ST2 trong tools/art/nen-thitran.js).
 const DUONG_DA = [
   [F, q(-784, -470)], [F, q(-784, 470)], [F, q(784, 470)], [F, q(0, 870)],

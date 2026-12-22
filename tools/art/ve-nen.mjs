@@ -21,8 +21,6 @@ const { url, vat } = await p.evaluate(([w, h, F, BLD, THAY]) => new Promise((ok,
   const g = c.getContext('2d'); g.scale(k, k); g.translate(DMX, DMT);
   buildPix(g, 0, w, h, rnd(20261), { FOUNT: F, BLD });
   spr(g, 'well', F.x, F.y + 22, ES * 1.05);
-  // nền ngoài bản đồ trùng màu nền trang, để không cần kênh trong suốt
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#14100d'; g.fillRect(0, 0, c.width, c.height);
   ok({ url: c.toDataURL("image/webp", .86), vat }); } catch (e) { loi(e); }
 })), [BAN_DO.w, BAN_DO.h, GIENG, CONG_TRINH, THAY]);
 writeFileSync(new URL('../../game/art/nen-vat.js', import.meta.url), `// Tạo tự động bởi tools/art/ve-nen.mjs, đừng sửa tay. [tên hình, x, y, lật]\nexport const VAT = [\n${vat.map(v => '  ' + JSON.stringify(v)).join(',\n')}\n];\n`);

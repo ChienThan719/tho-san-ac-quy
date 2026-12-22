@@ -75,7 +75,7 @@ export function lamLenh(S, h, lenh, R = Math.random) {
     return { ok: true, linh: p === 'tu' ? `Dạ, ${n} sẽ tự chọn khu săn hợp cấp.` : `Dạ, từ giờ ${n} săn ở ${KHU[p].ten}.` + (h.cap < KHU[p].capTu ? ` Nhưng ${n} mới cấp ${h.cap}, chỗ đó hợp từ cấp ${KHU[p].capTu}, nguy hiểm lắm ạ.` : '') };
   }
   if (ten === 've') {
-    if (!r || !(r.c !== 'tran' || laKhu(r.dich))) return { ok: false, linh: n + ' đang ở trong thị trấn rồi ạ.' };
+    if (!r || !(r.c !== 'tran' || laKhu(r.dich) || r.dich === 'boss')) return { ok: false, linh: n + ' đang ở trong thị trấn rồi ạ.' };
     r.ve = true; if (r.st === 'di') quyetDinh(S, h, R); return { ok: true, linh: 'Dạ, ' + n + ' đang về thị trấn.' };
   }
   return { ok: false, linh: 'Em chưa hiểu lệnh này ạ.' };

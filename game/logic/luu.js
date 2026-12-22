@@ -3,6 +3,7 @@ import { NGAY } from './thoigian.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
 import { TU_DEN } from '../data/thosan.js';
 import { THU_THUE, QUAI } from '../data/quai.js';
+import { BOSS } from '../data/boss.js';
 import { docThoSan, docKho } from './thosan.js';
 import { docMon } from './trangbi.js';
 import { nhipMoi } from './vangmat.js';
@@ -10,7 +11,7 @@ import { nhipMoi } from './vangmat.js';
 // thue: thuế đang cộng dồn, thueT: giây tới lần thu; dem, demTL: số quái đã hạ từng loại từ lần xét Tinh anh, Thủ lĩnh trước
 const TIEN = { thue: 0, thueT: THU_THUE, dem: [0, 0], haQuai: 0 };
 const demMoi = d => QUAI.map((_, i) => Math.floor(soDuong(d?.[i], 0))), monCu = it => it && typeof it === 'object' ? { ...it, k: 'rung', p: [it.p] } : it;
-export const PHIEN_BAN = 7;
+export const PHIEN_BAN = 8;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -20,6 +21,7 @@ export const CHUYEN_DOI = {
   4: S => ({ ...S, tinhThe: 0 }),   // Tinh thể cộng điểm
   5: S => ({ ...S, tb: [], idTb: 1, sang: { ngay: '', n: 0 }, thoSan: (Array.isArray(S.thoSan) ? S.thoSan : []).map(h => ({ ...h, tb: {} })) }),   // Đợt 5: trang bị
   6: S => ({ ...S, dem: demMoi(S.dem), demTL: demMoi(), tb: (Array.isArray(S.tb) ? S.tb : []).map(monCu), thoSan: (Array.isArray(S.thoSan) ? S.thoSan : []).map(h => h && ({ ...h, tb: Object.fromEntries(Object.entries(h.tb || {}).map(([o, it]) => [o, monCu(it)])) })) }),   // Đợt 6: ba khu, đồ cũ là đồ Rừng Sương
+  7: S => ({ ...S, bossCho: 0 }),   // boss Núi Lửa
 };
 
 export const banMoi = () => ({
@@ -28,6 +30,7 @@ export const banMoi = () => ({
   gio: 60,                       // giây trong chu kỳ ngày đêm; bắt đầu lúc trời đã sáng
   ct: Object.fromEntries(Object.keys(CONG_TRINH).filter(k => CONG_TRINH[k].coCap).map(k => [k, 0])),
   ...TIEN, dem: demMoi(), demTL: demMoi(), kho: {}, nhip: nhipMoi(),   // kho nguyên liệu, thu nhập gần đây
+  bossCho: 0,   // giây còn chờ để gọi boss
   tb: [], idTb: 1, sang: { ngay: '', n: 0 },   // trang bị trong kho, số thứ tự món, số Đá Ánh Sáng đã mua hôm nay
   thoSan: [], idMoi: 1, den: TU_DEN,   // thợ săn, số thứ tự kế tiếp, giây tới khi có người tự đến
   caiDat: { chu: 1, giamHieuUng: false },
@@ -60,7 +63,7 @@ export function docLuu(chuoi) {
   const sang = { ngay: String(S.sang?.ngay || '').slice(0, 10), n: Math.floor(soDuong(S.sang?.n, 0)) };
   delete S.r; const n = S.nhip || {}, so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Number.isFinite(v) && v > 0));
   const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl) };
-  return { ...M, ...S, tb, idTb, sang, thoSan, idMoi, den, kho: docKho(S.kho), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  return { ...M, ...S, tb, idTb, sang, thoSan, idMoi, den, kho: docKho(S.kho), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng } };
 }
 

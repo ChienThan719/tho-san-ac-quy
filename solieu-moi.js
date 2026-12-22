@@ -1172,7 +1172,7 @@ const TBLOAI={moiBac:3,
  nui:{mau:'vàng',giamSTPhan:0.25,
   giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},bac:[288,864,2592,7776,23328],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.08,0.20]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.08,0.20]}}},
   trangSuc:{chiSo:'hp',bac:[2400,7200,21600,64800,194400],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.04,0.10]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.04,0.10]}}},
-  vuKhi:{chiSo:'atk',cong:{bac:[612,1836,5508,16524,49572],phu:{crit:[0.03,0.07],aspd:[0.05,0.12]}},thu:{bac:[468,1404,4212,12636,37908],phu:{aspd:[0.05,0.12],atk:[0.05,0.12]}},tinhChatBoss:1, // mỗi vũ khí cần thêm 1 Tinh chất, rơi từ boss riêng của Núi Lửa, số liệu boss chờ duyệt
+  vuKhi:{chiSo:'atk',cong:{bac:[612,1836,5508,16524,49572],phu:{crit:[0.03,0.07],aspd:[0.05,0.12]}},thu:{bac:[468,1404,4212,12636,37908],phu:{aspd:[0.05,0.12],atk:[0.05,0.12]}},tinhChatBoss:1, // mỗi vũ khí cần thêm 1 Tinh chất, rơi từ boss riêng của Núi Lửa, số liệu ở BOSS_NUI
    dong3:{
     war:{cong:{duyNhat:true,x3:[0.03,0.08]},thu:{duyNhat:true,luonCrit:true,tranSTCrit:1.8}},
     kni:{cong:{duyNhat:true,laChan:{tiLe:[0.10,0.20],hp:0.05}},thu:{duyNhat:true,anhSangThem:0.5}},
@@ -1241,3 +1241,7 @@ const TS={sucChua:{dau:4,moiCap:2}};
 // Đợt 3 (người dùng đã chốt): quái Rừng Sương dùng chỉ số gốc trong ZONES, chưa nhân MBUF và FB của game cũ; mỗi lượt dịch vụ trả đủ giá.
 // Nâng công trình khác (dịch vụ, Thánh đàn…): nửa giá vàng Tòa thị chính + 50 nguyên liệu thường cùng bậc. Tòa thị chính chưa nâng ở thế giới đầu (chờ nguyên liệu bậc 1).
 const D3={quaiGoc:true,dichVuTraDu:true,nangCT:{vang:[1000,5000,25000,125000,625000],nguyenLieu:{loai:'thường',sl:50,bac:[1,2,3,4,5]}}};
+
+// Boss Núi Lửa rơi Tinh chất (người dùng duyệt 22/12/2026, mô tả ở mota/boss-nui-lua.md). cho, danh, nghi: giây chờ boss ra, đánh tối đa, chờ gọi lại.
+const BOSS_NUI={ten:'Quỷ Vương Nham Thạch',hp:800000,atk:1800,def:120,nhip:2,cho:60,danh:600,nghi:1800,capTu:67,nguoi:2,
+ giam:{moi:15,bao:2,he:0.6},gian:{duoi:0.3,them:0.25},thuong:{tinh:1,vang:9000,xp:45000,cuong:10,da:20,sang:0.3}};
