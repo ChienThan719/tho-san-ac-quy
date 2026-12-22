@@ -31,12 +31,12 @@ Nút chưa có trong game mới bị **gạch chéo đỏ**; bấm vào thì Lin
 | | Đầm Lầy, Núi Lửa, Ngục Sâu | Gạch chéo |
 | | Về thị trấn | Chỉ khi đang ở rừng hoặc đang đi ra rừng: về tới thị trấn thì nghỉ 30 giây rồi mới tự quyết tiếp; thiếu nhu cầu thì đi hồi ngay |
 | 📖 Học | Kỹ năng, Bí Pháp | Gạch chéo |
-| | Tính cách | Mở thẻ thợ săn |
+| | Tính cách | Mở thẻ thợ săn ở mục Tính cách |
 | 🏠 Sinh hoạt | Ăn, Vui chơi, Nghỉ ngơi, Hồi máu | Như chạm thanh nhu cầu trên thẻ; đầy rồi thì từ chối |
 | 📋 Quản lý | Góp 1.000 / 10.000 / 100.000 / 1.000.000 | Vàng thị trấn cho người này; phần trả nợ quay về thị trấn; thiếu vàng thì nút mờ [cũ] |
 | | Xóa nợ | Chỉ hiện khi đang nợ; xóa hết nợ, không tốn vàng |
 | | Về Phòng chờ | Như trong thẻ |
-| | Cho rời thị trấn | Bấm 2 lần; đang khóa thì gạch chéo |
+| | Cho rời thị trấn | Bấm 2 lần; đang khóa thì gạch chéo. Người từ 20 điểm thì Linh báo sẽ nhận 1 Tinh thể cộng điểm |
 
 - Đang về Phòng chờ hoặc đang chết thì chưa nhận lệnh đi lại; Linh báo "… chưa nhận lệnh được ạ" [cũ].
 - Đang ở trong một công trình thì làm xong việc đó mới đi; Linh nói "… sau khi xong việc đang làm" [cũ].

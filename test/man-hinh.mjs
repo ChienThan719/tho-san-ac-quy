@@ -53,6 +53,7 @@ async function may(ten, viewport) {
   await thanh('5 nhóm'); assert.equal(await p.locator('#lenh [data-act^="lenh:nhom/"]').count(), 5); await chup('5i-thanh-lenh');
   await bam('lenh:nhom/do'); assert.ok(await p.locator('#lenh .cheo').count() >= 3); await bam('lenh:mua'); assert.match(await p.textContent('#lenh'), /chưa mở/); await thanh('Đồ đạc');
   await bam('lenh:nhom/'); await bam('lenh:nhom/quan'); await thanh('Quản lý'); await chup('5j-quan-ly'); await p.evaluate(() => { document.documentElement.dataset.chu = 2; }); await thanh('Quản lý, chữ lớn'); await p.evaluate(() => { document.documentElement.dataset.chu = 1; });
+  await bam('lenh:nhom/'); await bam('lenh:nhom/hoc'); await bam('lenh:tc'); assert.equal(await p.getAttribute('[data-act="thets:tinhcach"]', 'aria-pressed'), 'true'); await bam('dong:the');
   await bam('lenh:nhom/'); await bam('lenh:nhom/song'); await thanh('Sinh hoạt'); await bam('lenhthe');
   assert.ok(await p.evaluate(() => document.body.classList.contains('thets')), 'nút Thẻ phải mở thẻ'); assert.match(await p.textContent('#noidung'), /DPS/);
   await p.evaluate(id => { for (let i = 0; i < 400 && TSAQ.S.thoSan.find(h => h.id === id).r.st !== 'trong'; i++) TSAQ.tua(.2); }, id); await bam('dong:the'); await bam('tab:xaydung'); await bam('ct:food');

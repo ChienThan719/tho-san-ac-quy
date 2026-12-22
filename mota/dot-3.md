@@ -58,7 +58,7 @@ Mô phỏng 2 giờ chơi, trung bình 6 lần chạy, chưa có nguyên liệu:
 - Mỗi đòn −1 No đủ, mỗi lần bị đánh −1 Tâm trạng, đi bộ −0,5 Thể lực mỗi giây [cũ].
 - Vàng và EXP chia theo sát thương từng người gây ra. Đúng khu với cấp thì EXP ×1,25 [cũ].
 - Lên cấp cần `10 × cấp^1,7` EXP [cũ]. Mỗi cấp +1% chỉ số gốc [cũ], tối đa cấp 100.
-- Kỹ năng chưa dùng được (Đợt 6).
+- Kỹ năng chưa dùng được (Đợt 7).
 - **Chết:** linh hồn về Thánh đàn. Bậc 0: chờ 30 giây, sống lại với 20% HP, giá 90 vàng [mới], rồi đi chữa thương.
 
 ## 4. Nguyên liệu và Chợ

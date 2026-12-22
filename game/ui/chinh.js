@@ -125,7 +125,7 @@ const LENH = {
     const h = tim(S, L?.id); if (!h) return dongLenh(); const [t, p] = v.split('/');
     if (t === 'nhom') { L.nhom = p; L.hoi = false; L.linh = cauLinh(p || 'chao'); L.dap = cauDap(h, 'vui'); return veLenh(); }
     const k = lamLenh(S, h, v); L.linh = k.linh; L.dap = cauDap(h, k.ok ? 'nhan' : 'tiec'); L.hoi = !!k.hoi; luu(); thanhTren();
-    if (k.mo === 'the') return moBang('ts:' + h.id, true);
+    if (k.mo === 'the') { moBang('ts:' + h.id, true); if (k.muc) LENH.thets(k.muc); return; }
     if (k.mo === 'dong') { bao(k.linh); return dongLenh(); }
     veLenh();
   },

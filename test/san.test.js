@@ -110,5 +110,7 @@ test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán
   assert.equal(Lh.lamLenh(S, h, 'xoano', R).ok, true); assert.deepEqual([h.no, S.vang], [0, 4300]);
   // cho rời thị trấn: hỏi lại, khóa thì không được
   h.khoa = true; assert.equal(Lh.lamLenh(S, h, 'chodi/co', R).ok, false); h.khoa = false;
-  assert.ok(Lh.lamLenh(S, h, 'chodi', R).hoi); assert.equal(S.thoSan.length, 1); assert.equal(Lh.lamLenh(S, h, 'chodi/co', R).mo, 'dong'); assert.equal(S.thoSan.length, 0);
+  h.diem = Array(10).fill(1); assert.doesNotMatch(Lh.lamLenh(S, h, 'chodi', R).linh, /Tinh thể/); h.diem = Array(10).fill(2);   // từ 20 điểm thì báo được Tinh thể
+  const hoi = Lh.lamLenh(S, h, 'chodi', R); assert.ok(hoi.hoi); assert.match(hoi.linh, /Tinh thể/); assert.equal(S.thoSan.length, 1);
+  const di = Lh.lamLenh(S, h, 'chodi/co', R); assert.equal(di.mo, 'dong'); assert.match(di.linh, /Tinh thể/); assert.deepEqual([S.thoSan.length, S.tinhThe], [0, 1]);
 });

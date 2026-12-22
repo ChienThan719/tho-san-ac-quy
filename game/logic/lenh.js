@@ -3,7 +3,7 @@
 import { LINH, DAP_VUI, DAP_MET, DAP_NHAN, DAP_TIEC, QUYEN_GOP } from '../data/linh.js';
 import { NHU_CAU, PHONG_CHO } from '../data/thosan.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
-import { chiSo, goi, vePhong, choDi, quyetDinh } from './thosan.js';
+import { chiSo, goi, vePhong, choDi, quyetDinh, nhanTinhThe } from './thosan.js';
 import { coHang, nhanVang } from './kinhte.js';
 import { so } from './dinhdang.js';
 
@@ -32,11 +32,11 @@ export function nutCua(S, h, nhom, hoi) {
   }
 }
 
-// Làm một lệnh. Trả về { ok, linh: câu Linh nói, mo?: 'the' | 'dong', hoi?: true }.
+// Làm một lệnh. Trả về { ok, linh: câu Linh nói, mo?: 'the' | 'dong', muc?: mục của thẻ, hoi?: true }.
 export function lamLenh(S, h, lenh, R = Math.random) {
   const [ten, p] = lenh.split('/'), n = h.ten;
   if (CHUA[ten]) return { ok: false, tiec: true, linh: 'Ơ... mục này chưa mở ạ: ' + CHUA[ten] + '.' };
-  if (ten === 'tc') return { ok: true, mo: 'the', linh: 'Dạ, em mở thẻ của ' + n + ' nhé.' };
+  if (ten === 'tc') return { ok: true, mo: 'the', muc: 'tinhcach', linh: 'Dạ, em mở thẻ của ' + n + ' nhé.' };
   if (ten === 'gop') {
     const v = +p; if (!QUYEN_GOP.includes(v)) return { ok: false, linh: 'Mức góp không đúng ạ.' };
     if (S.vang < v) return { ok: false, linh: 'Kho vàng thị trấn không đủ rồi ạ.' };
@@ -46,8 +46,9 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   if (ten === 'xoano') { if (!(h.no > 0)) return { ok: false, linh: n + ' không còn nợ ạ.' }; const no = h.no; h.no = 0; return { ok: true, linh: `Em đã xóa nợ ${so(no)} vàng cho ${n}.` }; }
   if (ten === 'chodi') {
     if (h.khoa) return { ok: false, tiec: true, linh: n + ' đang được khóa, không cho rời đi được ạ.' };
-    if (p !== 'co') return { ok: true, hoi: true, linh: 'Hội trưởng chắc chưa? Bấm lần nữa để ' + n + ' rời thị trấn nhé.' };
-    return choDi(S, h) ? { ok: true, mo: 'dong', linh: n + ' đã rời thị trấn.' } : { ok: false, linh: 'Chưa cho đi được ạ.' };
+    const tt = nhanTinhThe(h);   // từ 20 điểm: rời đi thì được Tinh thể cộng điểm
+    if (p !== 'co') return { ok: true, hoi: true, linh: 'Hội trưởng chắc chưa? Bấm lần nữa để ' + n + ' rời thị trấn nhé.' + (tt ? ' Mình sẽ nhận 1 Tinh thể cộng điểm ạ.' : '') };
+    return choDi(S, h) ? { ok: true, mo: 'dong', linh: n + ' đã rời thị trấn' + (tt ? ', nhận 1 Tinh thể cộng điểm.' : '.') } : { ok: false, linh: 'Chưa cho đi được ạ.' };
   }
   if (h.o !== 'tran') return { ok: false, mo: 'dong', linh: n + ' không ở trong thị trấn ạ.' };
   if (h.veCho) return { ok: false, linh: n + ' đang về Phòng chờ, chưa nhận lệnh được ạ.' };
