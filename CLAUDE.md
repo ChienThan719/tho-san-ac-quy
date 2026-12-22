@@ -41,6 +41,7 @@
 
 ## Nơi đăng
 
+- **Máy người dùng trước, git sau.** Sửa và kiểm tra trong `D:\thosanacquy` trên máy người dùng (máy Cirilla), xong mới commit và đẩy lên git từ đó. Máy không kết nối được thì báo người dùng và chờ, không tự đẩy lên git trước.
 - Git: nhánh `main`, đẩy thẳng lên `main` (không tạo pull request). Chưa có GitHub Pages.
 - **Bản chơi (artifact riêng của người dùng):** slug `3af3ae43-9793-4f3d-be7e-d8127ed0a5d5`. Cuối đợt: `get_artifact` lấy version, rồi `publish_files` các file trong `game/` đã đổi, giữ nguyên đường dẫn. Khung artifact chặn service worker, tải file xuống và `alert/confirm`.
 - Game cũ vẫn giữ nguyên ở repo cũ và artifact cũ để người chơi tiếp tục chơi.
