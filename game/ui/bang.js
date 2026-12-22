@@ -50,7 +50,7 @@ function bangTTC(S, hoi) {
 function khoiNang(S, id) {
   const x = xetNang(S, id); if (!x) return ''; const nl = x.nguyenLieu;
   const vi = nl.bac > S.tg && !x.duNL ? `Nguyên liệu bậc ${nl.bac} có từ thế giới ${nl.bac}.` : x.chanTTC ? 'Không được vượt cấp Tòa thị chính. Hãy nâng Tòa thị chính trước.' : '';
-  return `<h3>Cần để lên cấp ${x.cap}</h3>${dong('Vàng', vang(`${so(S.vang)} / ${so(x.vang)}`), x.duVang ? '' : 'thieu')}${dong(`Nguyên liệu ${nl.loai} bậc ${nl.bac}`, `${so(x.co)} / ${so(nl.sl)}`, x.duNL ? '' : 'thieu')}
+  return `<h3>Cần để lên cấp ${x.cap}</h3>${dong('Vàng', vang(`${so(S.vang)} / ${so(x.vang)}`), x.duVang ? '' : 'thieu')}${dong(nl.loai === 'boss' ? VAT_PHAM.tinh.ten : `Nguyên liệu ${nl.loai} bậc ${nl.bac}`, `${so(x.co)} / ${so(nl.sl)}`, x.duNL ? '' : 'thieu')}
     <button class="nut chinh" data-act="nang:${id}" ${x.duoc ? '' : 'disabled'}>Nâng lên cấp ${x.cap}</button>${vi ? `<p class="phu">${vi}</p>` : ''}`;
 }
 function bangCho(S) {

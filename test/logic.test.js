@@ -36,6 +36,7 @@ test('Tòa thị chính giới hạn cấp và mở công trình', () => {
   assert.equal(T.gioiHanCap(S, 'food'), 0); assert.equal(T.gioiHanCap(S, 'hall'), 7); assert.equal(T.daMo(S, 'bank'), false);
   S.ct.hall = 3; assert.equal(T.gioiHanCap(S, 'food'), 3); assert.ok(T.daMo(S, 'spring')); assert.ok(!T.daMo(S, 'stele'));
   S.ct.hall = 7; assert.equal(T.gioiHanCap(S, 'food'), 5); assert.equal(T.giaNangTTC(S), null);
+  S.ct.hall = 6; S.vang = 4e7; S.kho = { 'tinh.0': 9, 'mat.5': 99 }; assert.equal(T.nang(S, 'hall'), false); S.kho['tinh.0'] = 12; assert.ok(T.nang(S, 'hall')); assert.deepEqual([S.ct.hall, S.kho], [7, { 'tinh.0': 2, 'mat.5': 99 }]);
   S.ct.hall = 6; assert.deepEqual(T.chiSo4CT(S, 'bank').map(c => c.mo), [true, true, false]);
   assert.equal(phanTram(T.giaTriChiSo(D.CHI_SO_4CT.library[0], 200)), '109,5%');
   S.ct.food = 2; assert.deepEqual(T.hangDangBan(S, 'food'), { bac: 2, gia: 810, hoi: 'No đủ', luong: 1433 });

@@ -76,13 +76,13 @@ export const CHI_SO_4CT = {
 // Chỉ số thứ 2 và thứ 3 mở khi Tòa thị chính đạt cấp này.
 export const MO_CHI_SO = [null, 6, 7];
 
-// Giá nâng Tòa thị chính, cấp 1 → 7.
+// Giá nâng Tòa thị chính, cấp 1 → 7. loai 'boss' là Tinh chất boss, không có bậc.
 export const GIA_TTC = {
   vang: [2000, 10000, 50000, 250000, 1250000, 6250000, 31250000],
   nguyenLieu: [
     { loai: 'thường', bac: 1, sl: 100 }, { loai: 'thường', bac: 2, sl: 100 }, { loai: 'thường', bac: 3, sl: 100 },
     { loai: 'thường', bac: 4, sl: 100 }, { loai: 'thường', bac: 5, sl: 100 }, { loai: 'hiếm', bac: 5, sl: 50 },
-    { loai: 'hiếm hơn', bac: 5, sl: 20 }],
+    { loai: 'boss', bac: 0, sl: 10 }],
 };
 
 // Giá nâng công trình khác, cấp 1 → 5: nửa giá vàng Tòa thị chính và 50 nguyên liệu cùng bậc.

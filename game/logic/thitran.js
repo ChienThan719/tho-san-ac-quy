@@ -27,7 +27,7 @@ export function giaNangTTC(S) {
 
 const HIEM = { 'thường': false, 'hiếm': true };
 // các ô trong kho dùng được cho một loại nguyên liệu và bậc
-const oKho = (S, { loai, bac }) => Object.keys(S.kho).filter(id => { const [k, b] = id.split('.'); return +b === bac && NGUYEN_LIEU[k] && !!NGUYEN_LIEU[k].hiem === HIEM[loai]; });
+const oKho = (S, { loai, bac }) => loai === 'boss' ? ['tinh.0'].filter(id => S.kho[id]) : Object.keys(S.kho).filter(id => { const [k, b] = id.split('.'); return +b === bac && NGUYEN_LIEU[k] && !!NGUYEN_LIEU[k].hiem === HIEM[loai]; });
 export const coNL = (S, nl) => oKho(S, nl).reduce((a, id) => a + S.kho[id], 0);
 // Công trình nâng được trong đợt này: dịch vụ và Thánh đàn; Tòa thị chính theo bảng riêng.
 export const NANG_DUOC = ['hall', 'food', 'tavern', 'inn', 'temple', 'altar'];

@@ -295,13 +295,13 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - **Giá nâng:**
     - Cấp 1–5: vàng + nguyên liệu cùng bậc.
     - Cấp 6: vàng + nguyên liệu **hiếm**.
-    - Cấp 7: vàng + nguyên liệu **hiếm hơn**.
+    - Cấp 7: vàng + **Tinh chất boss** (chốt 22/12/2026).
     - Số lượng (Claude đề xuất, người dùng giao quyền chọn):
 
       | Cấp | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
       |---|---|---|---|---|---|---|---|
       | Vàng | 2.000 | 10.000 | 50.000 | 250.000 | 1.250.000 | 6.250.000 | 31.250.000 |
-      | Nguyên liệu | 100 thường bậc 1 | 100 thường bậc 2 | 100 thường bậc 3 | 100 thường bậc 4 | 100 thường bậc 5 | 50 hiếm bậc 5 | 20 hiếm hơn bậc 5 |
+      | Nguyên liệu | 100 thường bậc 1 | 100 thường bậc 2 | 100 thường bậc 3 | 100 thường bậc 4 | 100 thường bậc 5 | 50 hiếm bậc 5 | 10 Tinh chất boss |
     - **Chốt khi làm Đợt 3:** ở thế giới đầu chưa nâng Tòa thị chính, vì nguyên liệu bậc 1 chỉ có từ thế giới sau.
   - **Giá nâng các công trình khác (cấp 1–5):** nửa giá vàng của Tòa thị chính cùng cấp (1.000 / 5.000 / 25.000 / 125.000 / 625.000) + 50 nguyên liệu thường cùng bậc.
   - **Mở công trình mới:**
