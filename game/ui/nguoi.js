@@ -5,13 +5,15 @@ import { NGHE } from '../data/thosan.js';
 const anh = new Map(), xong = new Map(), dangLam = new Map();
 const nap = k => { if (!anh.has(k)) anh.set(k, new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { anh.delete(k); loi(new Error('Không tải được hình thợ săn')); }; i.src = `art/thosan/${k}.png`; })); return anh.get(k); };
 const so = c => parseInt(c.slice(1), 16), bangMau = (m, k) => new Map(m.base.map((c, i) => [so(c), so((m.opts[k] || m.base)[i])]));
+// áo mũ Pháp sư: nhuộm tím sang chàm cho khớp chân dung; gậy và đá phép giữ nguyên
+const cham = { get: c => { const r = c >> 16, g = c >> 8 & 255, b = c & 255; return r > g * 1.15 && b > g * 1.15 ? Math.round(r * .3 + b * .12) << 16 | Math.round(b * .42) << 8 | Math.round(b * .85) : undefined; } };
 const khoaCua = h => [h.nghe, h.gt, h.da, h.toc].join('_');
 
 export function sanSang(h) {
   const k = khoaCua(h); if (dangLam.has(k)) return dangLam.get(k);
   const viec = nap(h.nghe + '_' + h.gt).then(im => {
     const L = LOP[h.nghe + '_' + h.gt], W = im.width, tao = () => { const c = document.createElement('canvas'); c.width = W; c.height = 192; return c; };
-    const o = tao(), g = o.getContext('2d'), t = tao(), tg = t.getContext('2d', { willReadFrequently: true }), da = bangMau(MAU.skin, h.da), toc = bangMau(MAU.hair, h.toc);
+    const o = tao(), g = o.getContext('2d'), t = tao(), tg = t.getContext('2d', { willReadFrequently: true }), da = bangMau(MAU.skin, h.da), toc = bangMau(MAU.hair, h.toc), ao = h.nghe === 'mag' ? cham : null;
     const lop = (ten, i, mau) => {
       const r = L[ten]?.[i] ?? -1; if (r < 0) return;
       if (!mau) { g.drawImage(im, 0, r * 192, W, 192, 0, 0, W, 192); return; }
@@ -20,8 +22,8 @@ export function sanSang(h) {
       for (let p = 0; p < a.length; p += 4) { if (!a[p + 3]) continue; const c = mau.get(a[p] << 16 | a[p + 1] << 8 | a[p + 2]); if (c !== undefined) { a[p] = c >> 16; a[p + 1] = c >> 8 & 255; a[p + 2] = c & 255; } }
       tg.putImageData(d, 0, 0); g.drawImage(t, 0, 0);
     };
-    for (const n of ['wpn0', 'helm0', 'arm0']) lop(n, 0);
-    lop('body0', 1, da); for (const n of ['pant0', 'arm0', 'belt0', 'glv0']) lop(n, 1); lop('head0', 1, da); lop('hair0', 1, toc); lop('helm0', 1); lop('wpn0', 1);
+    for (const n of ['wpn0', 'helm0', 'arm0']) lop(n, 0, n === 'wpn0' ? null : ao);
+    lop('body0', 1, da); for (const n of ['pant0', 'arm0', 'belt0', 'glv0']) lop(n, 1, ao); lop('head0', 1, da); lop('hair0', 1, toc); lop('helm0', 1, ao); lop('wpn0', 1);
     xong.set(k, o); return o;
   });
   viec.catch(() => dangLam.delete(k)); dangLam.set(k, viec); return viec;
