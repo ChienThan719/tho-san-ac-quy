@@ -22,6 +22,8 @@ Chỗ đánh boss là **miệng núi lửa ở góc trên của Núi Lửa** (ng
 - Thợ săn dưới 35% HP vẫn về chữa rồi quay lại như khi đi săn. Chết thì về Thánh đàn, sống lại rồi quay lại.
 - Dòng "sát thương lên nhóm quái" không tác dụng lên boss (luật đã có trong `GDD.md`).
 
+**Người dùng chốt giữ 800.000 máu (22/12/2026)** sau khi xem bảng dưới.
+
 Mô phỏng sau khi làm (12 trận mỗi mức, mọi công trình cấp 0). Ước tính 4 phút cho 4 người trước đây sai, vì hơn nửa trận là đi về chữa:
 
 | Đội | 800.000 máu (đang dùng) | 600.000 | 500.000 | 400.000 |
