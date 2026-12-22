@@ -347,6 +347,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     - **Giáp** có 6 loại, Rừng Sương có 2: loại công (DEF 87, dòng ATK), loại thủ (DEF 105, dòng DEF). Mũ bằng áo giáp; quần và găng tay bằng 75%.
     - **Trang sức** chia công/thủ như giáp, HP 800.
     - **Vũ khí** mỗi nghề 2 loại ở mỗi khu. Rừng Sương: ATK 276 dòng tốc đánh, ATK 192 dòng ATK, rẻ hơn (600 vàng, nguyên liệu 8/8/2). Hệ số nghề: Chiến binh 1, Hiệp sĩ 1,1, Pháp sư 1, Cung thủ 1,1, Sát thủ 0,8.
+    - **Đầm Lầy** (chốt 22/12/2026, bảng ở `mota/dot-6.md` mục 4): màu tím, mỗi món 2 dòng cố định. Giáp công DEF 174 (ATK, tốc đánh +3–8%), giáp thủ DEF 192 (DEF, HP +3–8%), trang sức HP 1.600, vũ khí ATK 552 (ATK +3–8%, mỗi đòn thêm 5–15% sát thương) và 480 (tốc đánh +3–8%, sát thương lên quái nhân +10–30%).
     - Khi rèn: dòng cố định hiện đầy đủ, dòng ngẫu nhiên hiện "????????????" đủ số dòng.
   - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1** (trừ đồ Rừng Sương). Giá trị roll theo bậc (hệ số 0,5 + 0,1 × bậc, tối đa ×1, giống cách tính dòng phụ của game cũ):
 

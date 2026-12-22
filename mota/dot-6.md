@@ -10,7 +10,7 @@ Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm
 |---|---|---|
 | A | Cách mở thế giới mới | Giữ như game cũ: thợ săn cấp 100 **thức tỉnh** ở Cây Thế Giới, đủ số người thì mở (mục 5). `GDD.md` chưa ghi phần thức tỉnh nên cần chốt. |
 | B | Boss Kẻ Giữ Cửa | **Dời sang sau Đợt 8.** Theo luật cũ boss chỉ gọi được từ W5, tức là cần 10 người thức tỉnh 5 lần. Làm bây giờ thì rất lâu nữa mới gặp (mục 6). |
-| C | Đồ của hai khu mới | Bảng ở mục 4. Hệ số khu ×1,5 và ×3 là của game cũ, dòng phụ là đề xuất. |
+| C | Đồ của hai khu mới | Đầm Lầy: **đã chốt** 22/12/2026, mục 4. Núi Lửa: chờ số. |
 
 Chia làm 2 lần: **6a** hai khu, Thủ lĩnh, đồ mới; **6b** thức tỉnh, thế giới W1–W5, nâng công trình.
 
@@ -57,28 +57,40 @@ Tỉ lệ rơi và giá bán ở Chợ như Rừng Sương [cũ]. Tên là [đ�
 
 ## 4. Trang bị hai khu mới
 
-Game cũ cho đồ khu 2 gấp 1,5 và khu 3 gấp 3 đồ khu 1, cả chỉ số lẫn giá [cũ]. Áp vào số Rừng Sương của bạn thì ra bảng này. Bậc sau vẫn gấp 3 bậc trước [mới], quần và găng 75% áo giáp, hệ số nghề giữ nguyên. **Dòng phụ là đề xuất, bạn sửa thoải mái.**
+### Đầm Lầy, màu tím
 
-| Món, bậc 0 | Rừng Sương (đã có) | Đầm Lầy, màu xanh lam | Núi Lửa, màu đỏ cam |
-|---|---|---|---|
-| Áo giáp loại công, DEF | 87 | 131 | 261 |
-| Dòng phụ | ATK +1–5% | Tốc đánh +1–5% | Sát thương chí mạng +1–5% |
-| Áo giáp loại thủ, DEF | 105 | 158 | 315 |
-| Dòng phụ | DEF +1–5% | HP +1–5% | Né tránh +1–5% |
-| Dây chuyền, Nhẫn, HP | 800 | 1.200 | 2.400 |
-| Dòng phụ | như giáp | như giáp | như giáp |
-| Vũ khí loại nhanh, ATK | 276 | 414 | 828 |
-| Dòng phụ | Tốc đánh +1–5% | Tốc đánh +1–5% | Tốc đánh +1–5% |
-| Vũ khí loại công, ATK | 192 | 288 | 576 |
-| Dòng phụ | ATK +1–5% | ATK +1–5% | ATK +1–5% |
-| Giá vũ khí nhanh / công | 900 / 600 | 1.350 / 900 | 2.700 / 1.800 |
-| Giá giáp / trang sức | 750 / 600 | 1.125 / 900 | 2.250 / 1.800 |
+Số chính và dòng phụ do người dùng chốt 22/12/2026 **[mới]**. Mỗi món có 2 dòng phụ cố định. Bậc 5 lấy bậc 4 × 3. Hệ số ô (quần, găng 75%), hệ số nghề và chất lượng như Rừng Sương.
 
-- Đủ 6 loại giáp như bạn đã chốt: mỗi khu 2 loại.
+| Món | Bậc 0 | 1 | 2 | 3 | 4 | 5 | Dòng phụ |
+|---|---|---|---|---|---|---|---|
+| Áo giáp loại công, DEF | 174 | 519 | 1.557 | 4.671 | 14.013 | 42.039 | ATK +3–8%, tốc đánh +3–8% |
+| Áo giáp loại thủ, DEF | 192 | 576 | 1.728 | 5.184 | 15.552 | 46.656 | DEF +3–8%, HP +3–8% |
+| Quần, Găng loại công, DEF | 131 | 389 | 1.168 | 3.503 | 10.510 | 31.529 | như áo giáp |
+| Quần, Găng loại thủ, DEF | 144 | 432 | 1.296 | 3.888 | 11.664 | 34.992 | như áo giáp |
+| Dây chuyền, Nhẫn, HP | 1.600 | 4.800 | 14.400 | 43.200 | 129.600 | 388.800 | như giáp cùng loại [đề xuất] |
+| Vũ khí loại công, ATK | 552 | 1.656 | 4.968 | 14.904 | 44.712 | 134.136 | ATK +3–8%; mỗi đòn gây thêm 5–15% sát thương của đòn đó |
+| Vũ khí loại thủ, ATK | 480 | 1.440 | 4.320 | 12.960 | 38.880 | 116.640 | Tốc đánh +3–8%; sát thương lên "quái nhân" +10–30% (hỏi lại là nhóm nào) |
+
+- Giá bậc 0: vũ khí 1.350, giáp 1.125, trang sức 900 [cũ, bằng 1,5 lần Rừng Sương]. Hai loại vũ khí cùng giá [đề xuất]: gặp đúng nhóm quái thì hai loại đánh ngang nhau, gặp nhóm khác thì loại thủ yếu hơn khoảng 18%.
+
+### Núi Lửa, màu đỏ cam (đề xuất, chờ người dùng ghi số)
+
+Số chính bậc 0 gấp 3 Rừng Sương, bậc sau gấp 3 bậc trước. Rừng Sương, Đầm Lầy, Núi Lửa thành khoảng ×1, ×2, ×3.
+
+| Món | Bậc 0 |
+|---|---|
+| Áo giáp loại công / thủ, DEF | 261 / 315 |
+| Dây chuyền, Nhẫn, HP | 2.400 |
+| Vũ khí 2 loại, ATK | 828 / 576 |
+| Giá vũ khí / giáp / trang sức | 2.700 / 2.250 / 1.800 [cũ] |
+
+Dòng phụ chờ người dùng ghi.
+
+### Chung
+
 - Số nguyên liệu mỗi món như Rừng Sương, dùng nguyên liệu của khu đó [đề xuất].
-- Đồ Núi Lửa bậc 0 bằng đúng đồ Rừng Sương bậc 1.
 - **Bậc 1 trở lên** (6b): giá ×3 mỗi bậc [đề xuất]; nguyên liệu cùng bậc, số lượng ×1,5 / ×2 / ×3 / ×4 / ×6 cho bậc 1 → 5 [cũ].
-- **Dòng ngẫu nhiên:** đồ Đầm Lầy và Núi Lửa từ bậc 1 có thêm 1 dòng sát thương lên một nhóm quái (18–27% ở bậc 1) [mới]; lúc rèn hiện "????????????". Mỗi món 1 dòng là [đề xuất].
+- **Dòng ngẫu nhiên theo nhóm quái** (từ bậc 1, đã ghi trong `GDD.md`): đồ Đầm Lầy đã có đủ 2 dòng cố định nên đề xuất không thêm dòng này.
 
 ## 5. Thức tỉnh và bậc thế giới (6b)
 

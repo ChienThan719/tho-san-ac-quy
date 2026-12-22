@@ -1158,7 +1158,13 @@ const TBLOAI={moiBac:3,
  rung:{mau:'xanh lá',
   giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},cong:{chinh:87,phu:{atk:[0.01,0.05]}},thu:{chinh:105,phu:{def:[0.01,0.05]}}},
   trangSuc:{chiSo:'hp',heSoO:{nek:1,ring:1,belt:1},cong:{chinh:800,phu:{atk:[0.01,0.05]}},thu:{chinh:800,phu:{def:[0.01,0.05]}}},
-  vuKhi:{chiSo:'atk',heSoNghe:{war:1,kni:1.1,mag:1,arc:1.1,ass:0.8},nhanh:{chinh:276,phu:{aspd:[0.01,0.05]}},cong:{chinh:192,phu:{atk:[0.01,0.05]},gia:600,congThuc:[8,8,2]}}}};
+  vuKhi:{chiSo:'atk',heSoNghe:{war:1,kni:1.1,mag:1,arc:1.1,ass:0.8},nhanh:{chinh:276,phu:{aspd:[0.01,0.05]}},cong:{chinh:192,phu:{atk:[0.01,0.05]},gia:600,congThuc:[8,8,2]}}},
+ // Đầm Lầy (người dùng chốt 22/12/2026): mỗi món 2 dòng cố định; bac = số chính bậc 0 → 4 đúng như người dùng ghi, bậc 5 = bậc 4 × 3. Hệ số ô, hệ số nghề, chất lượng như Rừng Sương.
+ // stThem: mỗi đòn đánh gây thêm % sát thương của đòn đó. stNhom: sát thương lên "quái nhân" (đang hỏi lại là nhóm nào).
+ dam:{mau:'tím',
+  giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},cong:{bac:[174,519,1557,4671,14013],phu:{atk:[0.03,0.08],aspd:[0.03,0.08]}},thu:{bac:[192,576,1728,5184,15552],phu:{def:[0.03,0.08],hp:[0.03,0.08]}}},
+  trangSuc:{chiSo:'hp',bac:[1600,4800,14400,43200,129600]}, // dòng phụ: người dùng chưa ghi, đề xuất như giáp
+  vuKhi:{chiSo:'atk',cong:{bac:[552,1656,4968,14904,44712],phu:{atk:[0.03,0.08],stThem:[0.05,0.15]}},thu:{bac:[480,1440,4320,12960,38880],phu:{aspd:[0.03,0.08],stNhom:[0.10,0.30]}}}}};
 
 // Công trình dịch vụ bán theo bậc 0–5 (ứng với thế giới W0–W5). Công trình phải đạt cấp n mới bán bậc n (ban đầu cấp 0).
 // Mảng 6 phần tử = bậc 0 → 5.
