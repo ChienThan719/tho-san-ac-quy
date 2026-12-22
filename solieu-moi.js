@@ -1160,11 +1160,17 @@ const TBLOAI={moiBac:3,
   trangSuc:{chiSo:'hp',heSoO:{nek:1,ring:1,belt:1},cong:{chinh:800,phu:{atk:[0.01,0.05]}},thu:{chinh:800,phu:{def:[0.01,0.05]}}},
   vuKhi:{chiSo:'atk',heSoNghe:{war:1,kni:1.1,mag:1,arc:1.1,ass:0.8},nhanh:{chinh:276,phu:{aspd:[0.01,0.05]}},cong:{chinh:192,phu:{atk:[0.01,0.05]},gia:600,congThuc:[8,8,2]}}},
  // Đầm Lầy (người dùng chốt 22/12/2026): mỗi món 2 dòng cố định; bac = số chính bậc 0 → 4 đúng như người dùng ghi, bậc 5 = bậc 4 × 3. Hệ số ô, hệ số nghề, chất lượng như Rừng Sương.
- // stThem: mỗi đòn đánh gây thêm % sát thương của đòn đó. stNhom: sát thương lên "quái nhân" (đang hỏi lại là nhóm nào).
+ // stThem: mỗi đòn đánh gây thêm % sát thương của đòn đó. stNhom: sát thương lên 1 trong 3 nhóm quái (NHOM), quay ngẫu nhiên lúc rèn.
  dam:{mau:'tím',
   giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},cong:{bac:[174,519,1557,4671,14013],phu:{atk:[0.03,0.08],aspd:[0.03,0.08]}},thu:{bac:[192,576,1728,5184,15552],phu:{def:[0.03,0.08],hp:[0.03,0.08]}}},
   trangSuc:{chiSo:'hp',bac:[1600,4800,14400,43200,129600]}, // dòng phụ: người dùng chưa ghi, đề xuất như giáp
-  vuKhi:{chiSo:'atk',cong:{bac:[552,1656,4968,14904,44712],phu:{atk:[0.03,0.08],stThem:[0.05,0.15]}},thu:{bac:[480,1440,4320,12960,38880],phu:{aspd:[0.03,0.08],stNhom:[0.10,0.30]}}}}};
+  vuKhi:{chiSo:'atk',cong:{bac:[552,1656,4968,14904,44712],phu:{atk:[0.03,0.08],stThem:[0.05,0.15]}},thu:{bac:[480,1440,4320,12960,38880],phu:{aspd:[0.03,0.08],stNhom:[0.10,0.30]}}}},
+ // Núi Lửa (người dùng chốt 22/12/2026): giáp 3 dòng cố định, hai loại cùng DEF. hutMau: hồi HP theo % sát thương gây ra. giamST: tỉ lệ để một đòn trúng mình bị giảm 25% sát thương.
+ // Trang sức: dòng như giáp, riêng hutMau và giamST còn một nửa. Vũ khí còn dòng thứ 3, người dùng sẽ ghi sau.
+ nui:{mau:'vàng',giamSTPhan:0.25,
+  giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},bac:[288,864,2592,7776,23328],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.08,0.20]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.08,0.20]}}},
+  trangSuc:{chiSo:'hp',bac:[2400,7200,21600,64800,194400],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.04,0.10]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.04,0.10]}}},
+  vuKhi:{chiSo:'atk',cong:{bac:[612,1836,5508,16524,49572],phu:{crit:[0.03,0.07],aspd:[0.05,0.12]}},thu:{bac:[468,1404,4212,12636,37908],phu:{aspd:[0.05,0.12],atk:[0.05,0.12]}}}}};
 
 // Công trình dịch vụ bán theo bậc 0–5 (ứng với thế giới W0–W5). Công trình phải đạt cấp n mới bán bậc n (ban đầu cấp 0).
 // Mảng 6 phần tử = bậc 0 → 5.

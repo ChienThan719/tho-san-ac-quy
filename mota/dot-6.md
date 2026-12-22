@@ -10,7 +10,7 @@ Ký hiệu: **[cũ]** số của game cũ, **[mới]** số đã chốt khi làm
 |---|---|---|
 | A | Cách mở thế giới mới | Giữ như game cũ: thợ săn cấp 100 **thức tỉnh** ở Cây Thế Giới, đủ số người thì mở (mục 5). `GDD.md` chưa ghi phần thức tỉnh nên cần chốt. |
 | B | Boss Kẻ Giữ Cửa | **Dời sang sau Đợt 8.** Theo luật cũ boss chỉ gọi được từ W5, tức là cần 10 người thức tỉnh 5 lần. Làm bây giờ thì rất lâu nữa mới gặp (mục 6). |
-| C | Đồ của hai khu mới | Đầm Lầy: **đã chốt** 22/12/2026, mục 4. Núi Lửa: chờ số. |
+| C | Đồ của hai khu mới | Đầm Lầy: **đã chốt** 22/12/2026, mục 4. Núi Lửa: **đã chốt**, còn dòng thứ 3 của vũ khí. |
 
 Chia làm 2 lần: **6a** hai khu, Thủ lĩnh, đồ mới; **6b** thức tỉnh, thế giới W1–W5, nâng công trình.
 
@@ -69,28 +69,35 @@ Số chính và dòng phụ do người dùng chốt 22/12/2026 **[mới]**. M�
 | Quần, Găng loại thủ, DEF | 144 | 432 | 1.296 | 3.888 | 11.664 | 34.992 | như áo giáp |
 | Dây chuyền, Nhẫn, HP | 1.600 | 4.800 | 14.400 | 43.200 | 129.600 | 388.800 | như giáp cùng loại [đề xuất] |
 | Vũ khí loại công, ATK | 552 | 1.656 | 4.968 | 14.904 | 44.712 | 134.136 | ATK +3–8%; mỗi đòn gây thêm 5–15% sát thương của đòn đó |
-| Vũ khí loại thủ, ATK | 480 | 1.440 | 4.320 | 12.960 | 38.880 | 116.640 | Tốc đánh +3–8%; sát thương lên "quái nhân" +10–30% (hỏi lại là nhóm nào) |
+| Vũ khí loại thủ, ATK | 480 | 1.440 | 4.320 | 12.960 | 38.880 | 116.640 | Tốc đánh +3–8%; sát thương lên 1 trong 3 nhóm quái +10–30%, nhóm quay ngẫu nhiên lúc rèn |
 
 - Giá bậc 0: vũ khí 1.350, giáp 1.125, trang sức 900 [cũ, bằng 1,5 lần Rừng Sương]. Hai loại vũ khí cùng giá [đề xuất]: gặp đúng nhóm quái thì hai loại đánh ngang nhau, gặp nhóm khác thì loại thủ yếu hơn khoảng 18%.
 
-### Núi Lửa, màu đỏ cam (đề xuất, chờ người dùng ghi số)
+### Núi Lửa, màu vàng
 
-Số chính bậc 0 gấp 3 Rừng Sương, bậc sau gấp 3 bậc trước. Rừng Sương, Đầm Lầy, Núi Lửa thành khoảng ×1, ×2, ×3.
+Số chính và dòng phụ do người dùng chốt 22/12/2026 **[mới]**. Giáp và trang sức có 3 dòng cố định. Bậc 5 lấy bậc 4 × 3.
 
-| Món | Bậc 0 |
-|---|---|
-| Áo giáp loại công / thủ, DEF | 261 / 315 |
-| Dây chuyền, Nhẫn, HP | 2.400 |
-| Vũ khí 2 loại, ATK | 828 / 576 |
-| Giá vũ khí / giáp / trang sức | 2.700 / 2.250 / 1.800 [cũ] |
+| Món | Bậc 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Áo giáp, cả hai loại, DEF | 288 | 864 | 2.592 | 7.776 | 23.328 | 69.984 |
+| Quần, Găng, cả hai loại, DEF | 216 | 648 | 1.944 | 5.832 | 17.496 | 52.488 |
+| Dây chuyền, Nhẫn, HP | 2.400 | 7.200 | 21.600 | 64.800 | 194.400 | 583.200 |
+| Vũ khí loại công, ATK | 612 | 1.836 | 5.508 | 16.524 | 49.572 | 148.716 |
+| Vũ khí loại thủ, ATK | 468 | 1.404 | 4.212 | 12.636 | 37.908 | 113.724 |
 
-Dòng phụ chờ người dùng ghi.
+| Dòng phụ | Loại công | Loại thủ |
+|---|---|---|
+| Giáp | ATK +5–12%, CRIT +3–7%, hút máu 8–20% | DEF +5–12%, HP +5–12%, 8–20% tỉ lệ giảm 25% sát thương phải chịu |
+| Trang sức | ATK +5–12%, CRIT +3–7%, hút máu 4–10% | DEF +5–12%, HP +5–12%, 4–10% tỉ lệ giảm 25% sát thương phải chịu |
+| Vũ khí | CRIT +3–7%, tốc đánh +5–12%, dòng thứ 3 chờ người dùng ghi | Tốc đánh +5–12%, ATK +5–12%, dòng thứ 3 chờ người dùng ghi |
+
+- Giá bậc 0: vũ khí 2.700, giáp 2.250, trang sức 1.800 [cũ, bằng 3 lần Rừng Sương].
 
 ### Chung
 
 - Số nguyên liệu mỗi món như Rừng Sương, dùng nguyên liệu của khu đó [đề xuất].
 - **Bậc 1 trở lên** (6b): giá ×3 mỗi bậc [đề xuất]; nguyên liệu cùng bậc, số lượng ×1,5 / ×2 / ×3 / ×4 / ×6 cho bậc 1 → 5 [cũ].
-- **Dòng ngẫu nhiên theo nhóm quái** (từ bậc 1, đã ghi trong `GDD.md`): đồ Đầm Lầy đã có đủ 2 dòng cố định nên đề xuất không thêm dòng này.
+- **Dòng ngẫu nhiên theo nhóm quái** (từ bậc 1, đã ghi trong `GDD.md`): đồ Đầm Lầy và Núi Lửa đã có đủ dòng theo bảng nên đề xuất không thêm dòng này.
 
 ## 5. Thức tỉnh và bậc thế giới (6b)
 
