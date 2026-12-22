@@ -1167,12 +1167,12 @@ const TBLOAI={moiBac:3,
   vuKhi:{chiSo:'atk',cong:{bac:[552,1656,4968,14904,44712],phu:{atk:[0.03,0.08],stThem:[0.05,0.15]}},thu:{bac:[480,1440,4320,12960,38880],phu:{aspd:[0.03,0.08],stNhom:[0.10,0.30]}}}},
  // Núi Lửa (người dùng chốt 22/12/2026): giáp 3 dòng cố định, hai loại cùng DEF. hutMau: hồi HP theo % sát thương gây ra. giamST: tỉ lệ để một đòn trúng mình bị giảm 25% sát thương.
  // Trang sức: dòng như giáp, riêng hutMau và giamST còn một nửa. Vũ khí có dòng thứ 3 riêng từng nghề (dong3).
- // x3: tỉ lệ đòn gây sát thương ×3. luonCrit: mọi sát thương đều chí mạng, ST CRIT tối đa 180%. laChan: tỉ lệ tạo lá chắn bằng 5% HP. anhSangThem: Ánh sáng thần đánh thêm 1 đòn 50% sát thương. kep: mọi đòn là đòn kép.
+ // x3: tỉ lệ đòn gây sát thương ×3. luonCrit: mọi sát thương đều chí mạng, ST CRIT tối đa 180%. laChan: tỉ lệ tạo lá chắn bằng 5% HP. anhSangThem: Ánh sáng thần đánh thêm 1 đòn 50% sát thương. kep: mọi đòn đánh thường là đòn kép, đòn thứ hai 100% sát thương, kỹ năng không tính.
  // nguyen: tỉ lệ nguyền rủa, quái nhận thêm 5% sát thương. loiTien: thêm lượt phóng và sát thương Lôi tiễn. cuongNo: tỉ lệ vào cuồng nộ, tốc đánh +10%. duyNhat: dòng (Duy nhất).
  nui:{mau:'vàng',giamSTPhan:0.25,
   giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},bac:[288,864,2592,7776,23328],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.08,0.20]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.08,0.20]}}},
   trangSuc:{chiSo:'hp',bac:[2400,7200,21600,64800,194400],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.04,0.10]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.04,0.10]}}},
-  vuKhi:{chiSo:'atk',cong:{bac:[612,1836,5508,16524,49572],phu:{crit:[0.03,0.07],aspd:[0.05,0.12]}},thu:{bac:[468,1404,4212,12636,37908],phu:{aspd:[0.05,0.12],atk:[0.05,0.12]}},
+  vuKhi:{chiSo:'atk',cong:{bac:[612,1836,5508,16524,49572],phu:{crit:[0.03,0.07],aspd:[0.05,0.12]}},thu:{bac:[468,1404,4212,12636,37908],phu:{aspd:[0.05,0.12],atk:[0.05,0.12]}},tinhChatBoss:1, // mỗi vũ khí cần thêm 1 Tinh chất, chỉ boss rơi; boss nào thì chưa chốt
    dong3:{
     war:{cong:{duyNhat:true,x3:[0.03,0.08]},thu:{duyNhat:true,luonCrit:true,tranSTCrit:1.8}},
     kni:{cong:{duyNhat:true,laChan:{tiLe:[0.10,0.20],hp:0.05}},thu:{duyNhat:true,anhSangThem:0.5}},

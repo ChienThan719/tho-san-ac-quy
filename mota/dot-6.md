@@ -1,4 +1,4 @@
-# Đợt 6: Đầm Lầy, Núi Lửa, bậc thế giới (chờ duyệt)
+# Đợt 6: Đầm Lầy, Núi Lửa, bậc thế giới (6a đã làm, 6b chờ duyệt)
 
 Mục tiêu: thợ săn lớn cấp thì sang khu mới, đánh quái mạnh hơn, rèn đồ mới. Đủ mạnh thì thức tỉnh và mở thế giới tiếp theo, từ đó có nguyên liệu bậc 1 để nâng Tòa thị chính và các công trình.
 
@@ -103,7 +103,9 @@ Dòng thứ 3 của vũ khí **[mới]**:
 
 - Dòng của Ánh sáng thần và Lôi tiễn chỉ có tác dụng từ Đợt 7, khi thợ săn học được kỹ năng.
 - Người dùng không ghi thời gian [đề xuất]: lá chắn 7 giây, nguyền rủa 5 giây, cuồng nộ 10 giây; kích hoạt lại thì tính lại từ đầu, không cộng dồn.
-- Đòn kép: đòn thứ hai mạnh bao nhiêu còn chờ người dùng chốt.
+- Đòn kép: đòn thứ hai gây 100% sát thương, chỉ tính đòn đánh thường, kỹ năng không tính **[mới]**.
+- Mỗi vũ khí Núi Lửa cần thêm **1 Tinh chất boss** mới rèn được **[mới]**. Boss nào rơi thì còn chờ người dùng chốt, nên hiện chưa rèn được vũ khí Núi Lửa. Phân rã không trả lại Tinh chất [đề xuất].
+- Sát thương chí mạng tối đa 180% tính trên chỉ số "Sát thương chí mạng" ở thẻ thợ săn (gốc 50%).
 
 - Giá bậc 0: vũ khí 2.700, giáp 2.250, trang sức 1.800 [cũ, bằng 3 lần Rừng Sương].
 
@@ -182,7 +184,9 @@ Vì vậy mình đề xuất dời boss sang sau Đợt 8. Nếu bạn muốn g�
 
 > Viết lời thoại bong bóng cho thợ săn trong một game idle pixel trung cổ hậu tận thế, tự sáng tác, không giống game nào. Giọng đời thường, hơi hài, tiếng Việt, mỗi câu tối đa 28 ký tự, không emoji, không nhắc tên loại vũ khí cụ thể. Viết 5 nhóm, mỗi nhóm 10 câu, đánh số 1–10: (1) lên đường vào Đầm Lầy có xác sống và hồn ma; (2) lên đường vào Núi Lửa có quỷ; (3) gặp quái Thủ lĩnh khổng lồ; (4) vừa thức tỉnh, mạnh lên nhưng phải luyện lại từ đầu; (5) thế giới mới vừa mở, quái mạnh hơn. Chỉ trả về tên nhóm và danh sách đánh số.
 
-Hình chưa có thì tạm đổi màu quái Rừng Sương để làm trước.
+Đã có đủ ảnh và thoại (22/12/2026). Nhóm thoại 4 và 5 để dành cho 6b.
+
+Mô phỏng sau khi làm 6a, 4 người chơi liên tục: người đầu tiên tới cấp 100 sau 6–11 giờ nếu có đồ +5, còn không mặc đồ thì 24 giờ mới tới cấp 80 và 2–3 người nợ nhiều.
 
 ## 10. Phần kỹ thuật và kiểm tra
 

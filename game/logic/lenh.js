@@ -6,12 +6,14 @@ import { CONG_TRINH } from '../data/congtrinh.js';
 import { chiSo, goi, vePhong, choDi, quyetDinh, nhanTinhThe } from './thosan.js';
 import { coHang, nhanVang } from './kinhte.js';
 import { dangBay } from './trangbi.js';
+import { KHU, laKhu } from '../data/quai.js';
+import { khuCua } from './san.js';
 import { so } from './dinhdang.js';
 
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
 export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
 // Nút chưa có trong game mới: lý do hiện khi bấm.
-const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc', dam: 'có ở đợt khu săn mới', nui: 'có ở đợt khu săn mới', nguc: 'Ngục Sâu chưa mở', kn: 'có ở đợt Học viện', bp: 'Bí Pháp chưa mở' };
+const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc', nguc: 'Ngục Sâu chưa mở', kn: 'có ở đợt Học viện', bp: 'Bí Pháp chưa mở' };
 const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
 
 // Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
@@ -24,7 +26,7 @@ export function nutCua(S, h, nhom, hoi) {
   const B = (v, ten, o = {}) => ({ v, ten, lk: CHUA[v.split('/')[0]], ...o }), lui = B('nhom/', 'Quay lại', { lui: true });
   switch (nhom) {
     case 'do': return [lui, B('ban', 'Bán nguyên liệu'), B('mua', 'Mua đồ'), B('ren', 'Rèn đồ'), B('thuoc', 'Thuốc')];
-    case 'di': return [lui, B('khu/tu', 'Tự động', { chon: !h.khu }), B('khu/rung', 'Rừng Sương', { chon: h.khu === 'rung' }), B('dam', 'Đầm Lầy'), B('nui', 'Núi Lửa'), B('nguc', 'Ngục Sâu'), B('ve', 'Về thị trấn')];
+    case 'di': return [lui, B('khu/tu', 'Tự động', { chon: !h.khu }), ...Object.entries(KHU).map(([k, v]) => B('khu/' + k, v.ten, { chon: h.khu === k })), B('nguc', 'Ngục Sâu'), B('ve', 'Về thị trấn')];
     case 'hoc': return [lui, B('kn', 'Kỹ năng'), B('bp', 'Bí Pháp'), B('tc', 'Tính cách')];
     case 'song': return [lui, ...SONG.map(([k, t]) => B('song/' + k, t))];
     case 'quan': return [lui, ...QUYEN_GOP.map(v => B('gop/' + v, 'Góp ' + so(v), { tat: S.vang < v })), ...(h.no > 0 ? [B('xoano', 'Xóa nợ ' + so(h.no))] : []),
@@ -67,12 +69,13 @@ export function lamLenh(S, h, lenh, R = Math.random) {
     h.diBan = true; doiNgay(); return { ok: true, linh: `Dạ, ${n} sẽ mang đồ ra ${CONG_TRINH.market.ten}${luc}.` };
   }
   if (ten === 'khu') {
-    if (p === 'tu') { delete h.khu; return { ok: true, linh: `Dạ, ${n} sẽ tự chọn khu săn hợp cấp.` }; }
-    if (p === 'rung') { h.khu = 'rung'; return { ok: true, linh: `Dạ, từ giờ ${n} săn ở Rừng Sương.` }; }
-    return { ok: false, linh: 'Khu này chưa có ạ.' };
+    if (p !== 'tu' && !laKhu(p)) return { ok: false, linh: 'Khu này chưa có ạ.' };
+    if (p === 'tu') delete h.khu; else h.khu = p;
+    if (r?.st === 'di' && laKhu(r.dich) && r.dich !== khuCua(h)) quyetDinh(S, h, R);   // đang trên đường tới khu khác thì đổi hướng; đang săn thì tự rời khu
+    return { ok: true, linh: p === 'tu' ? `Dạ, ${n} sẽ tự chọn khu săn hợp cấp.` : `Dạ, từ giờ ${n} săn ở ${KHU[p].ten}.` + (h.cap < KHU[p].capTu ? ` Nhưng ${n} mới cấp ${h.cap}, chỗ đó hợp từ cấp ${KHU[p].capTu}, nguy hiểm lắm ạ.` : '') };
   }
   if (ten === 've') {
-    if (!r || !(r.c === 'rung' || r.dich === 'rung')) return { ok: false, linh: n + ' đang ở trong thị trấn rồi ạ.' };
+    if (!r || !(r.c !== 'tran' || laKhu(r.dich))) return { ok: false, linh: n + ' đang ở trong thị trấn rồi ạ.' };
     r.ve = true; if (r.st === 'di') quyetDinh(S, h, R); return { ok: true, linh: 'Dạ, ' + n + ' đang về thị trấn.' };
   }
   return { ok: false, linh: 'Em chưa hiểu lệnh này ạ.' };

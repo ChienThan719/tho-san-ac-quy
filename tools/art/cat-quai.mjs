@@ -1,19 +1,25 @@
-// Cắt hình Gemini (nền hồng #FF00FF): thietke/rungsuong.png (2 × 2: đứng, đánh × Sói Nhân, Trư Nhân) → game/art/quai.webp, ô 192 × 192;
-// thietke/icon-nguyenlieu.png (3 × 2, thứ tự như NGUYEN_LIEU trong data/quai.js) → game/art/icon-nguyenlieu.webp, ô 96 × 96. Chạy: node tools/art/cat-quai.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+// Cắt hình Gemini (nền hồng #FF00FF): thietke/rungsuong, damlay, nuilua (mỗi ảnh 2 × 2: đứng, đánh × 2 loài) → game/art/quai.webp, 2 cột × 6 hàng, ô 192 × 192;
+// thietke/icon-nguyenlieu (3 × 2) và icon-nguyenlieu2 (6 × 2), thứ tự như NGUYEN_LIEU trong data/quai.js → game/art/icon-nguyenlieu.webp, 6 cột × 3 hàng, ô 96 × 96. Ảnh .png hoặc .jpeg đều được. Chạy: node tools/art/cat-quai.mjs
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '../playwright.mjs';
-const goc = new URL('../../', import.meta.url), doc = t => 'data:image/png;base64,' + readFileSync(new URL('thietke/' + t + '.png', goc)).toString('base64');
+const goc = new URL('../../', import.meta.url), doc = t => { const u = ['png', 'jpeg', 'jpg'].map(d => new URL(`thietke/${t}.${d}`, goc)).find(u => existsSync(u)); return `data:image/${u.pathname.endsWith('png') ? 'png' : 'jpeg'};base64,` + readFileSync(u).toString('base64'); };
 // dùng chung hàm tách nền và thu nhỏ với cat-hinh.mjs
 const ma = readFileSync(new URL('./cat-hinh.mjs', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), i = ma.indexOf('  const K = .85'), j = ma.indexOf('  // Tìm đèn lồng');
 const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { console.error(e); process.exit(1); });
 const kq = await p.evaluate(`(async () => {${ma.slice(i, j)}
-  const luoi = async (src, cot, hang, N, khit) => {
+  // lua: hình có lửa cam, vàng: bỏ phần hồng của nền lẫn vào lửa
+  const luoi = async (src, cot, hang, N, khit, lua = () => false) => {
     const a = tachNen(await nap(src)), c = vai(cot * N, hang * N), g = c.getContext('2d'), w = Math.floor(a.w / cot), h = Math.floor(a.h / hang);
     for (let i = 0; i < cot * hang; i++) {
       let o = cat(a, i % cot * w, Math.floor(i / cot) * h, w, h), t = N / w; if (khit) { o = cat(o, ...vien(o, 60)); t = (N - 8) / Math.max(o.w, o.h); }
+      if (lua(i)) for (let q = 0; q < o.d.length; q += 4) if (o.d[q] > 120 && o.d[q + 2] > o.d[q + 1] * .75) { if (o.d[q] > 200) o.d[q + 1] = Math.max(o.d[q + 1], o.d[q + 2] * .85); o.d[q + 2] = Math.min(o.d[q + 2], o.d[q + 1] * .6); }
       o = thuNho(o, Math.round(o.w * t), Math.round(o.h * t)); g.putImageData(new ImageData(o.d, o.w, o.h), i % cot * N + (khit ? N - o.w >> 1 : 0), Math.floor(i / cot) * N + (khit ? N - o.h >> 1 : 0));
-    } return c.toDataURL('image/webp', .95);
+    } return c;
   };
-  return { 'quai.webp': await luoi(${JSON.stringify(doc('rungsuong'))}, 2, 2, 192), 'icon-nguyenlieu.webp': await luoi(${JSON.stringify(doc('icon-nguyenlieu'))}, 3, 2, 96, true) };
+  const ghep = (w, h, ds) => { const c = vai(w, h), g = c.getContext('2d'); for (const [a, x, y, ...cat] of ds) if (cat.length) g.drawImage(a, ...cat, x, y, cat[2], cat[3]); else g.drawImage(a, x, y); return c.toDataURL('image/webp', .95); };
+  const Q = [], N = 96;
+  for (const [i, src] of ${JSON.stringify(['rungsuong', 'damlay', 'nuilua'].map(doc))}.entries()) Q.push([await luoi(src, 2, 2, 192, false, () => i === 2), 0, i * 384]);
+  const a = await luoi(${JSON.stringify(doc('icon-nguyenlieu'))}, 3, 2, N, true), b = await luoi(${JSON.stringify(doc('icon-nguyenlieu2'))}, 6, 2, N, true, i => i > 5);
+  return { 'quai.webp': ghep(384, 1152, Q), 'icon-nguyenlieu.webp': ghep(6 * N, 3 * N, [[a, 0, 0, 0, 0, 3 * N, N], [a, 3 * N, 0, 0, N, 3 * N, N], [b, 0, N]]) };
 })()`);
 for (const t in kq) { const d = Buffer.from(kq[t].split(',')[1], 'base64'); writeFileSync(new URL('game/art/' + t, goc), d); console.log(t, d.length >> 10, 'KB'); } await b.close();

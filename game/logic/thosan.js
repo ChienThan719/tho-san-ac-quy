@@ -7,10 +7,10 @@ import { duongDi, cua, CONG, CONG_SAN } from './duong.js';
 import { tra, buocThue, banHang, coHang } from './kinhte.js';
 import { ghiNhip } from './vangmat.js';
 import { NGHI_TRAN } from '../data/linh.js';
-import { BAN_TG, NGUYEN_LIEU } from '../data/quai.js';
+import { BAN_TG, NGUYEN_LIEU, KHU, laKhu } from '../data/quai.js';
 import { dangBay, tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.js';
-import { MUA_TG } from '../data/trangbi.js';
-import { CONG_RUNG, choSan, buocSan, buocRung } from './san.js';
+import { MUA_TG, HIEU_LUC } from '../data/trangbi.js';
+import { choSan, buocSan, buocKhu, khuCua } from './san.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -23,15 +23,18 @@ function chiaDiem(R) {
   while (n > 0) { const k = nguyen(R, 0, 9); if (p[k] < 3) { p[k]++; n--; } }
   return p;
 }
+// db: tổng các dòng phụ, nhom: sát thương thêm lên từng nhóm quái (xem tongTB)
 // diem: hp, no đủ, tâm trạng, thể lực, atk, def, crit, st chí mạng, tốc đánh, né
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
   const E = tongTB(h), f = (k, i) => Math.round((GOC[k] * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0)));
   return { hp: f('hp', 0), sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4), def: f('def', 5),
-    crit: kep(5 + P(6) + cong('crit'), 0, 100), cdmg: 50 + 5 * P(7), aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd') + E.p.aspd)), eva: kep(5 + P(9) + cong('eva'), 0, 50), spd: TOC_DI * (1 + cong('spd')) };
+    crit: E.p.luonCrit ? 100 : kep(5 + P(6) + cong('crit') + (E.p.crit || 0) * 100, 0, 100), cdmg: E.p.luonCrit ? Math.min(HIEU_LUC.tranSTCrit, 50 + 5 * P(7)) : 50 + 5 * P(7),
+    aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (h.r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0))), eva: kep(5 + P(9) + cong('eva'), 0, 50), spd: TOC_DI * (1 + cong('spd')), db: E.p, nhom: E.n };
 }
 export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên cấp, như game cũ
-export const dps = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) / c.aspd;
+// sát thương mỗi giây khi đánh thường, chưa trừ thủ và chưa tính dòng theo nhóm quái
+export const dps = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) * (1 + (c.db.stThem || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
 export function taoThoSan(S, R = Math.random) {
   const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran', tb: {} };
   const c = chiSo(h); for (const k of NC) h[k] = c[k]; h.tui = {}; return h;
@@ -67,15 +70,16 @@ export function goi(h, k, R = Math.random) {
 }
 
 // --- từng bước ---
-const moiR = p => ({ x: p.x, y: p.y, c: 'tran', st: 'ranh', d: [], dich: null, t: 0, mat: 1, buoc: 0, danh: 0, noi: null });   // c: cảnh đang đứng, 'tran' hoặc 'rung'
+const moiR = p => ({ x: p.x, y: p.y, c: 'tran', st: 'ranh', d: [], dich: null, t: 0, mat: 1, buoc: 0, danh: 0, noi: null });   // c: cảnh đang đứng, 'tran' hoặc mã khu; khien, cuong: lá chắn và cuồng nộ từ vũ khí
 export function noi(h, k, R) { if (h.r) h.r.noi = { chu: chon(R, NGHE[h.nghe].tam > 40 ? LOI[k].filter(c => !c.startsWith('Kiếm ta')) : LOI[k]), t: 4 }; }
-// Đường đi qua hai cảnh: tới điểm có 'sang' thì hiện ra ở cảnh kia.
+// Đường đi qua các cảnh: tới điểm có 'sang' thì hiện ra ở cảnh kia. Từ khu này sang khu khác thì đi qua thị trấn.
 export function di(h, dich, toi) {
-  const r = h.r, rung = dich === 'rung'; r.st = 'di'; r.dich = dich; r.mt = null; toi ||= rung ? null : cua(dich);
+  const r = h.r, khu = laKhu(dich); r.st = 'di'; r.dich = dich; r.mt = null; toi ||= khu ? null : cua(dich);
   const lx = (h.id * 37 % 5 - 2) * 7, ly = (h.id * 53 % 7 - 3) * 4, lech = d => d.map((p, i) => i < d.length - 1 ? { ...p, x: p.x + lx, y: p.y + ly } : p);   // mỗi người đi lệch một chút
-  const { trong, ngoai } = CONG_SAN;
-  if (rung) r.d = r.c === 'rung' ? [toi] : [...lech(duongDi(r, trong)), { ...ngoai, sang: { c: 'rung', ...CONG_RUNG } }, toi];
-  else r.d = r.c === 'rung' ? [{ ...CONG_RUNG, sang: { c: 'tran', ...ngoai } }, trong, ...lech(duongDi(trong, toi))] : lech(duongDi(r, toi));
+  if (r.c === dich) { r.d = [toi]; return; }
+  const cu = r.c !== 'tran' && CONG_SAN[r.c], ra = cu ? [{ ...KHU[r.c].cong, sang: { c: 'tran', ...cu.ngoai } }, cu.trong] : [], tu = cu ? cu.trong : r;
+  if (khu) { const { trong, ngoai } = CONG_SAN[dich]; r.d = [...ra, ...lech(duongDi(tu, trong)), { ...ngoai, sang: { c: dich, ...KHU[dich].cong } }, toi]; }
+  else r.d = [...ra, ...lech(duongDi(tu, toi))];
 }
 export function quyetDinh(S, h, R = Math.random) {
   h.r.nghi = false;
@@ -89,8 +93,8 @@ export function quyetDinh(S, h, R = Math.random) {
   if (k && !h.goi && coHang(h) && !h.r.ban1) return di(h, 'market');   // về thị trấn thì ghé Chợ bán nguyên liệu trước
   if (k) { noi(h, k, R); return di(h, NHU_CAU[k].o); }
   // đang nợ mà Shop có món cho ô còn trống: đôi khi than, để người chơi biết mà góp
-  if (h.no > 0 && dangBay(S, h).some(it => !h.tb[it.o]) && R() < .4) noi(h, 'themDo', R); else if (R() < .4) noi(h, 'san', R);
-  di(h, 'rung', choSan(R));
+  if (h.no > 0 && dangBay(S, h).some(it => !h.tb[it.o]) && R() < .4) noi(h, 'themDo', R); else if (R() < .4) noi(h, { dam: 'sanDam', nui: 'sanNui' }[khuCua(h)] || 'san', R);
+  di(h, khuCua(h), choSan(R));
 }
 export function veLinhHon(S, h, R, ai) {
   h.hp = 0; h.chet = true; h.r.noi = null; delete h.goi; S.r?.tin.push(`${h.ten} gục trước ${ai}, linh hồn về Thánh đàn`); di(h, 'altar');
@@ -101,6 +105,7 @@ export function buocThoSan(S, dt, R = Math.random) {
   for (const h of trongTran(S)) {
     const r = h.r ||= moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h), t = TINH_CACH[h.tc][2];
     if (r.noi && (r.noi.t -= dt) <= 0) r.noi = null;
+    if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.cuong > 0) r.cuong -= dt;
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
     if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || h.mua != null || h.diBan || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * (1 + (t.staD || 0)));
@@ -119,13 +124,13 @@ export function buocThoSan(S, dt, R = Math.random) {
         if (h.goi === k) delete h.goi; r.st = 'ranh'; r.t = .3;
       }
     } else if (r.st === 'san') {
-      if (h.veCho || h.goi || h.mua != null || h.diBan || r.ve || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
+      if (h.veCho || h.goi || h.mua != null || h.diBan || r.ve || khuCua(h) !== r.c || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
     }
   }
 }
 function toiNoi(S, h, R) {
   const r = h.r, cap = Math.min(5, capCT(S, r.dich));
-  if (r.dich === 'rung') { r.st = 'san'; r.t = .3; r.ban1 = false; return; }
+  if (laKhu(r.dich)) { r.st = 'san'; r.t = .3; r.ban1 = false; return; }
   if (r.dich === 'market') { r.st = 'trong'; r.tg = r.t = BAN_TG; r.ban1 = true; delete h.diBan; return; }
   if (r.dich === 'eq') { r.st = 'trong'; r.tg = r.t = MUA_TG; return; }
   if (r.dich === 'hall' && h.veCho) { delete h.veCho; if (h.mua != null) nhanMon(S, h, chiSo); h.o = 'cho'; delete h.r; return; }
@@ -134,9 +139,9 @@ function toiNoi(S, h, R) {
   const no = h.no || 0; tra(S, h, GIA_DICH_VU[cap]); if ((h.no || 0) > no && !dan) noi(h, 'no', R);
   r.st = 'trong'; r.tg = r.t = dan ? THANH_DAN.tg[cap] : DICH_VU_TG; r.hoi = dan ? THANH_DAN.hp[cap] : v.luong[cap];
 }
-// Cả thị trấn và khu rừng, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
+// Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocRung(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; return choTrong(S) ? nhan(S, R) : null;
 }
 
@@ -146,8 +151,8 @@ export function trangThai(h) {
   if (h.chet) return r?.st === 'trong' ? 'Đang hồi sinh, ' + giay() : 'Linh hồn đang về Thánh đàn';
   if (r?.nghi) return 'Đang nghỉ ở thị trấn';
   if (!r || r.st === 'ranh') return 'Đang nghĩ xem làm gì';
-  if (r.st === 'di') return r.dich === 'hall' ? (h.veCho ? 'Đang về Phòng chờ' : 'Đang về thị trấn') : r.dich === 'rung' ? 'Đang tới Rừng Sương' : 'Đang tới ' + CONG_TRINH[r.dich].ten;
-  if (r.st === 'san') return 'Đang săn ở Rừng Sương';
+  if (r.st === 'di') return r.dich === 'hall' ? (h.veCho ? 'Đang về Phòng chờ' : 'Đang về thị trấn') : laKhu(r.dich) ? 'Đang tới ' + KHU[r.dich].ten : 'Đang tới ' + CONG_TRINH[r.dich].ten;
+  if (r.st === 'san') return 'Đang săn ở ' + KHU[r.c].ten;
   if (r.dich === 'market') return 'Đang bán nguyên liệu ở Chợ';
   if (r.dich === 'eq') return 'Đang nhận đồ ở Shop trang bị';
   return `${NHU_CAU[viecTai(r.dich)].viec}, ${giay()}`;
@@ -161,7 +166,7 @@ export function docThoSan(h, co = new Set()) {
   if (!h || !Number.isInteger(h.id) || !Object.hasOwn(NGHE, h.nghe) || !TINH_CACH[h.tc] || !Array.isArray(h.diem) || h.diem.length !== 10 || !h.diem.every(d => Number.isInteger(d) && d >= 0 && d <= TINH_THE.max)) return null;
   const o = { id: h.id, ten: TEN.includes(h.ten) ? h.ten : TEN[0], gt: h.gt === 'female' ? 'female' : 'male', nghe: h.nghe, tc: h.tc, diem: h.diem, cap: Number.isInteger(h.cap) ? kep(h.cap, 1, CAP_MAX) : 1, xp: duong(h.xp),
     vang: duong(h.vang), no: Math.floor(duong(h.no)), ha: Math.floor(duong(h.ha)), da: DA.includes(h.da) ? h.da : DA[0], toc: TOC.includes(h.toc) ? h.toc : TOC[0], o: h.o === 'cho' ? 'cho' : 'tran' };
-  if (h.khoa === true) o.khoa = true; if (h.khu === 'rung') o.khu = 'rung'; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
+  if (h.khoa === true) o.khoa = true; if (typeof h.khu === 'string' && laKhu(h.khu)) o.khu = h.khu; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   o.tb = {}; for (const k of Object.keys(h.tb && typeof h.tb === 'object' ? h.tb : {})) { const it = docMon(h.tb[k], co); if (it && it.o === k && (k !== 'wpn' || it.n === o.nghe)) o.tb[k] = it; }
   if (Number.isInteger(h.mua) && o.o === 'tran') o.mua = h.mua;
   const c = chiSo(o); for (const k of NC) o[k] = Number.isFinite(h[k]) ? kep(h[k], k === 'hp' ? 1 : 0, c[k]) : c[k];

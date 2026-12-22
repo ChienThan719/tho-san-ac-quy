@@ -16,11 +16,27 @@ const doc = (f, ten) => { const s = '\n' + readFileSync(new URL('../' + f, impor
 const rnd = (s = 7) => () => (s = s * 16807 % 2147483647) / 2147483647;
 const doi = (n, R) => { const S = banMoi(); S.da = 1e4; for (let i = 0; i < n; i++) T.trieuHoi(S, 1, R); return S; };
 
-test('số liệu quái khớp game cũ và số mới', () => {
-  const { ZONES: [z], MT, AGR, MCD, VRP } = doc('solieu-cu.js', ['ZONES', 'MT', 'AGR', 'MCD', 'VRP']), { ZNHOM } = doc('solieu-moi.js', ['ZNHOM']), r = Q.RUNG;
-  assert.deepEqual([r.hp, r.atk, r.def, r.xp, r.vang, r.thue], [z.hp, z.atk, z.def, z.xp, z.g, z.tax]); assert.deepEqual(Q.QUAI, ZNHOM[0].quai);
-  const t = Q.HANG.tinhanh, m = MT[1]; assert.deepEqual([t.hp, t.atk, t.xp, t.vang, t.thue, t.to], [m.hp, m.atk, m.xp, m.g, m.tx, m.sz]);
+test('số liệu quái ba khu khớp game cũ và số mới', () => {
+  const { ZONES, MT, AGR, MCD, VRP } = doc('solieu-cu.js', ['ZONES', 'MT', 'AGR', 'MCD', 'VRP']), { ZNHOM } = doc('solieu-moi.js', ['ZNHOM']);
+  Q.DS_KHU.forEach((k, i) => { const r = Q.KHU[k], z = ZONES[i]; assert.deepEqual([r.ten, r.hp, r.atk, r.def, r.xp, r.vang, r.thue], [z.n, z.hp, z.atk, z.def, z.xp, z.g, z.tax]); }); assert.deepEqual(Q.QUAI, ZNHOM.flatMap(z => z.quai));
+  for (const [t, m] of [[Q.HANG.tinhanh, MT[1]], [Q.HANG.thulinh, MT[2]]]) assert.deepEqual([t.hp, t.atk, t.xp, t.vang, t.thue, t.to], [m.hp, m.atk, m.xp, m.g, m.tx, m.sz]);
   assert.deepEqual([Q.HANG.xanh.hp, Q.HANG.xanh.xp, Q.HANG.do.hp, Q.HANG.do.xp], [5, 1, 15, 5]); assert.deepEqual([Q.TAM_QUAI, Q.NHIP_QUAI, Q.TI_LE_BIEN_DI], [AGR, MCD, VRP]);
+});
+
+test('khu săn: chọn theo cấp hoặc theo lệnh, đi qua thị trấn khi đổi khu, EXP theo khu', () => {
+  assert.deepEqual([1, 33, 34, 66, 67, 100].map(Q.khuTheoCap), ['rung', 'rung', 'dam', 'dam', 'nui', 'nui']);
+  assert.deepEqual([N.heSoEXP(10, 'rung'), N.heSoEXP(10, 'nui'), N.heSoEXP(40, 'rung'), N.heSoEXP(100, 'nui')], [1.25, 1, .75, 1.25]);
+  const R = rnd(3), S = doi(1, R), h = S.thoSan[0]; S.den = 1e9; h.cap = 34; const day = () => { const c = T.chiSo(h); for (const k of NC) h[k] = c[k]; };
+  const toi = k => { let i = 0; const qua = []; while (!(h.r.st === 'san' && h.r.c === k) && i++ < 3000) { day(); T.buocTran(S, .1, R); if (qua.at(-1) !== h.r.c) qua.push(h.r.c); } assert.ok(i < 3000, 'không tới được ' + k); return qua; };
+  toi('dam'); assert.equal(T.trangThai(h), 'Đang săn ở Đầm Lầy'); h.khu = 'nui'; assert.deepEqual(toi('nui').slice(-3), ['dam', 'tran', 'nui']); delete h.khu; h.cap = 1; assert.deepEqual(toi('rung').slice(-3), ['nui', 'tran', 'rung']);
+  for (const k of Q.DS_KHU) assert.ok(S.r[k].quai.length && S.r[k].quai.every(m => Q.khuCuaQuai(m.loai) === k));
+});
+
+test('Thủ lĩnh: hạ 100 con cùng loại thì 30% ra, mỗi khu một con, rơi đồ chắc chắn', () => {
+  const R = rnd(6), S = banMoi(); let n = 0; for (let i = 0; i < 3000; i++) { S.demTL[2] = S.demTL[3] = 100; const m = N.sinhQuai(S, R, null, 'dam'); if (m.hang === 'thulinh') { n++; assert.deepEqual([m.mhp, m.atk], [185000, 780]); } S.r.dam.quai.length = 0; } assert.ok(Math.abs(n - 900) < 90, n);
+  S.r.dam.quai = [{ hang: 'thulinh' }]; for (let i = 0; i < 100; i++) { S.demTL.fill(100); assert.notEqual(N.sinhQuai(S, R, null, 'dam').hang, 'thulinh'); }
+  const D = doi(1, R), h = D.thoSan[0], m = N.sinhQuai(D, R, { loai: 4, hang: 'thulinh' }); m.st = { [h.id]: 1 }; h.tc = 0; h.vang = h.no = 0; h.tui = {}; N.haQuai(D, m, h, R);
+  assert.deepEqual([h.vang, D.thue, h.tui['sung.0'], h.tui['than.0'], h.tui['matlua.0'], D.dem[4], D.demTL[4]], [4500, 180, 10, 10, 5, 1, 1]); assert.ok(h.tui['cuong.0'] >= 3 && h.tui['cuong.0'] <= 5);
 });
 
 test('hạ quái: chia theo sát thương, trừ nợ trước, lên cấp, thuế thu mỗi 60 giây', () => {
@@ -39,13 +55,13 @@ test('thiếu tiền thì ghi nợ thêm 10%', () => {
 
 test('quái: Tinh anh sau 10 con cùng loại, tỉ lệ Biến dị, ban đêm mạnh hơn', () => {
   const R = rnd(5), S = banMoi(), n = { thuong: 0, tinhanh: 0, xanh: 0, do: 0 };
-  for (let i = 0; i < 40000; i++) { n[N.sinhQuai(S, R).hang]++; S.r.quai.length = 0; } assert.equal(n.tinhanh, 0); assert.ok(Math.abs(n.xanh - 200) < 45 && Math.abs(n.do - 200) < 45, JSON.stringify(n));
-  let ta = 0; for (let i = 0; i < 2000; i++) { S.dem = [10, 10]; if (N.sinhQuai(S, R).hang === 'tinhanh') ta++; S.r.quai.length = 0; } assert.ok(Math.abs(ta - 1000) < 80, ta);
+  for (let i = 0; i < 40000; i++) { n[N.sinhQuai(S, R).hang]++; S.r.rung.quai.length = 0; } assert.equal(n.tinhanh, 0); assert.ok(Math.abs(n.xanh - 200) < 45 && Math.abs(n.do - 200) < 45, JSON.stringify(n));
+  let ta = 0; for (let i = 0; i < 2000; i++) { S.dem[0] = S.dem[1] = 10; if (N.sinhQuai(S, R).hang === 'tinhanh') ta++; S.r.rung.quai.length = 0; } assert.ok(Math.abs(ta - 1000) < 80, ta);
   S.gio = 1000; assert.equal(N.sinhQuai(S, R, { loai: 0, hang: 'thuong' }).hp, 1680);
 });
 
 test('nguyên liệu: tỉ lệ rơi, bán ở Chợ, thị trấn hết vàng thì giữ lại', () => {
-  const { MAT } = doc('solieu-cu.js', ['MAT']); assert.equal(MAT[0].length, Q.QUAI.length);
+  const { MAT } = doc('solieu-cu.js', ['MAT']); assert.equal(MAT.flat().length, Q.QUAI.length); assert.ok(Q.QUAI.every((_, i) => Object.values(Q.NGUYEN_LIEU).filter(v => v.quai === i).map(v => !!v.hiem).join() === 'false,false,true'));
   const R = rnd(4), S = doi(1, R), h = S.thoSan[0], m = { loai: 0, hang: 'thuong' }; S.gio = 100;
   for (let i = 0; i < 20000; i++) N.roiDo(S, m, h, R); assert.ok(Math.abs(h.tui['long.0'] - 6000) < 250 && Math.abs(h.tui['mat.0'] - 1000) < 120, JSON.stringify(h.tui)); assert.equal(h.tui['da.0'], undefined);
   h.tui = {}; N.roiDo(S, { loai: 1, hang: 'tinhanh' }, h, R); assert.ok(h.tui['da.0'] >= 3 && h.tui['da.0'] <= 5 && h.tui['khuyen.0'] >= 1);
@@ -76,7 +92,7 @@ test('một giờ chơi: lên cấp, thị trấn có tiền, không ai kẹt, q
   for (const n of [1, 4]) {
     const R = rnd(11 + n), S = doi(n, R); S.den = 1e9; const lauSan = new Map(); let chet = 0;
     for (let t = 0; t < 3600; t += .2) { const c = S.thoSan.filter(h => h.chet).length; T.buocTran(S, .2, R); chet += Math.max(0, S.thoSan.filter(h => h.chet).length - c); S.gio = (S.gio + .2) % 1200;
-      assert.ok(S.r.quai.length <= 20); for (const h of S.thoSan) { if (h.r.st === 'san') { lauSan.set(h.id, t); assert.ok(N.trongBai(h.r) || Math.hypot(h.r.x - 1000, h.r.y - 600) < 700); } assert.ok(t - (lauSan.get(h.id) ?? t) < 400, h.ten + ' kẹt'); for (const k of NC) assert.ok(h[k] >= 0); } }
+      assert.ok(S.r.rung.quai.length <= 21); for (const h of S.thoSan) { if (h.r.st === 'san') { lauSan.set(h.id, t); assert.ok(N.trongBai(h.r) || Math.hypot(h.r.x - 1000, h.r.y - 600) < 700); } assert.ok(t - (lauSan.get(h.id) ?? t) < 400, h.ten + ' kẹt'); for (const k of NC) assert.ok(h[k] >= 0); } }
     const ds = S.thoSan; if (process.env.IN) console.log(n, 'người: hạ', S.haQuai, 'cấp', ds.map(h => h.cap).join(), 'vàng', ds.map(h => h.vang).join(), 'nợ', ds.map(h => h.no).join(), 'kho', JSON.stringify(S.kho), 'chết', chet, 'thị trấn +', Math.round(S.vang - 500), 'đá', S.da);
     assert.ok(ds.every(h => h.cap >= 8), ds.map(h => h.cap).join()); assert.ok(S.vang > 500 + 500 * n);
   }
@@ -89,7 +105,7 @@ test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán
   const R = rnd(11), S = doi(1, R), h = S.thoSan[0];
   // nút chưa có: không làm gì, thợ săn đáp câu tiếc
   assert.match(Lh.lamLenh(S, h, 'mua', R).linh, /Kho chưa có/); assert.equal(Lh.lamLenh(S, h, 'ren', R).mo, 'ren');
-  for (const v of ['thuoc', 'dam', 'nui', 'nguc', 'kn', 'bp']) { const k = Lh.lamLenh(S, h, v, R); assert.equal(k.ok, false); assert.ok(k.tiec); }
+  for (const v of ['thuoc', 'nguc', 'kn', 'bp']) { const k = Lh.lamLenh(S, h, v, R); assert.equal(k.ok, false); assert.ok(k.tiec); }
   assert.ok(Lh.nutCua(S, h, 'do').find(b => b.v === 'thuoc').lk); assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'ban').lk);
   assert.ok(D.DAP_TIEC.includes(Lh.cauDap(h, 'tiec', R))); h.mood = 0; assert.ok(D.DAP_MET.includes(Lh.cauDap(h, 'nhan', R))); h.mood = T.chiSo(h).mood;
   // sinh hoạt: đầy thì từ chối, thiếu thì đi
@@ -103,7 +119,7 @@ test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán
   const nl = Object.keys(NGUYEN_LIEU)[0] + '.0'; h.tui = {}; assert.equal(Lh.lamLenh(S, h, 'ban', R).ok, false);
   h.tui = { [nl]: 3 }; S.vang = 1e5; assert.equal(Lh.lamLenh(S, h, 'ban', R).ok, true); i = 0; while (!S.kho[nl] && i++ < 3000) T.buocTran(S, .1, R); assert.equal(S.kho[nl], 3); assert.ok(!h.diBan);
   // khu săn được lưu
-  Lh.lamLenh(S, h, 'khu/rung', R); assert.equal(T.docThoSan(JSON.parse(JSON.stringify(h))).khu, 'rung'); Lh.lamLenh(S, h, 'khu/tu', R); assert.equal(h.khu, undefined);
+  Lh.lamLenh(S, h, 'khu/rung', R); assert.equal(T.docThoSan(JSON.parse(JSON.stringify(h))).khu, 'rung'); h.cap = 5; assert.match(Lh.lamLenh(S, h, 'khu/nui', R).linh, /nguy hiểm/); assert.equal(T.docThoSan(JSON.parse(JSON.stringify(h))).khu, 'nui'); assert.equal(Lh.lamLenh(S, h, 'khu/xyz', R).ok, false); assert.doesNotMatch(Lh.lamLenh(S, h, 'khu/tu', R).linh, /nguy hiểm/); assert.equal(h.khu, undefined);
   // quyên góp: phần trả nợ quay về thị trấn; xóa nợ; thiếu vàng thì nút mờ
   S.vang = 5000; h.no = 300; const v0 = h.vang; assert.equal(Lh.lamLenh(S, h, 'gop/1000', R).ok, true); assert.deepEqual([S.vang, h.no, h.vang - v0], [4300, 0, 700]);
   assert.equal(Lh.lamLenh(S, h, 'gop/10000', R).ok, false); assert.ok(Lh.nutCua(S, h, 'quan').find(b => b.v === 'gop/10000').tat);

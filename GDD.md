@@ -348,7 +348,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     - **Trang sức** chia công/thủ như giáp, HP 800.
     - **Vũ khí** mỗi nghề 2 loại ở mỗi khu. Rừng Sương: ATK 276 dòng tốc đánh, ATK 192 dòng ATK, rẻ hơn (600 vàng, nguyên liệu 8/8/2). Hệ số nghề: Chiến binh 1, Hiệp sĩ 1,1, Pháp sư 1, Cung thủ 1,1, Sát thủ 0,8.
     - **Đầm Lầy** (chốt 22/12/2026, bảng ở `mota/dot-6.md` mục 4): màu tím, mỗi món 2 dòng cố định. Giáp công DEF 174 (ATK, tốc đánh +3–8%), giáp thủ DEF 192 (DEF, HP +3–8%), trang sức HP 1.600, vũ khí ATK 552 (ATK +3–8%, mỗi đòn thêm 5–15% sát thương) và 480 (tốc đánh +3–8%, sát thương lên 1 trong 3 nhóm quái +10–30%, quay lúc rèn).
-    - **Núi Lửa** (chốt 22/12/2026, cùng bảng): màu vàng, giáp và trang sức 3 dòng cố định. Giáp DEF 288 cả hai loại: công (ATK +5–12%, CRIT +3–7%, hút máu 8–20%), thủ (DEF, HP +5–12%, 8–20% tỉ lệ giảm 25% sát thương phải chịu). Trang sức HP 2.400, hút máu và tỉ lệ giảm sát thương còn một nửa. Vũ khí ATK 612 (CRIT +3–7%, tốc đánh +5–12%) và 468 (tốc đánh, ATK +5–12%), thêm dòng thứ 3 riêng từng nghề.
+    - **Núi Lửa** (chốt 22/12/2026, cùng bảng): màu vàng, giáp và trang sức 3 dòng cố định. Giáp DEF 288 cả hai loại: công (ATK +5–12%, CRIT +3–7%, hút máu 8–20%), thủ (DEF, HP +5–12%, 8–20% tỉ lệ giảm 25% sát thương phải chịu). Trang sức HP 2.400, hút máu và tỉ lệ giảm sát thương còn một nửa. Vũ khí ATK 612 (CRIT +3–7%, tốc đánh +5–12%) và 468 (tốc đánh, ATK +5–12%), thêm dòng thứ 3 riêng từng nghề. Đòn kép của Cung thủ: đòn thứ hai 100% sát thương, chỉ tính đòn đánh thường. Mỗi vũ khí Núi Lửa cần thêm 1 Tinh chất, chỉ boss rơi (boss nào thì chưa chốt).
     - Khi rèn: dòng cố định hiện đầy đủ, dòng ngẫu nhiên hiện "????????????" đủ số dòng.
   - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1** (trừ đồ Rừng Sương). Giá trị roll theo bậc (hệ số 0,5 + 0,1 × bậc, tối đa ×1, giống cách tính dòng phụ của game cũ):
 
@@ -465,7 +465,7 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 3. **Săn quái (xong 22/12/2026, chi tiết ở `mota/dot-3.md`):** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thưởng săn quái, nâng công trình.
 4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
-6. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa. Bản mô tả chờ duyệt: `mota/dot-6.md`.
+6. **Đầm Lầy, Núi Lửa, bậc thế giới.** 6a (hai khu, Thủ lĩnh, đồ mới) đã làm 22/12/2026; 6b (thức tỉnh, bậc thế giới) chờ duyệt. Boss Kẻ Giữ Cửa. Mô tả: `mota/dot-6.md`.
 7. **Học viện:** kỹ năng, nghề 2.
 8. **Ngục Sâu.** Nghề 3, Bí Pháp.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

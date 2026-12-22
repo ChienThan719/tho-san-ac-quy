@@ -3,32 +3,78 @@ export const VU_KHI = { war: 'Kiếm', arc: 'Cung', mag: 'Trượng', kni: 'Khi�
 export const O_TB = { wpn: 'Vũ khí', arm: 'Áo giáp', pant: 'Quần', glv: 'Găng tay', nek: 'Dây chuyền', ring: 'Nhẫn' };   // Mũ và Đai chờ boss, Ngục Sâu
 export const NHOM_TB = { wpn: ['Vũ khí', ['wpn']], giap: ['Giáp', ['arm', 'pant', 'glv']], suc: ['Trang sức', ['nek', 'ring']] };
 export const nhomCua = o => Object.keys(NHOM_TB).find(k => NHOM_TB[k][1].includes(o));
-export const TEN_CS = { atk: 'ATK', def: 'DEF', hp: 'HP', aspd: 'tốc đánh' };
-// Loại đồ Rừng Sương theo nhóm. cs: chỉ số chính, so: giá trị bậc 0 món Thường (mỗi bậc ×3), phu: dòng phụ cố định, nl: loài cho nguyên liệu (0 sói, 1 heo), gia và ct: giá và công thức riêng nếu khác GIA_TB, CONG_THUC
+export const TEN_CS = { atk: 'ATK', def: 'DEF', hp: 'HP' };
+// Ba khu đồ. mau: màu khung, gia: hệ số giá so với Rừng Sương, them: nguyên liệu thêm cho vũ khí.
+export const KHU_TB = { rung: { ten: 'Rừng Sương', mau: '#4fae5a', gia: 1 }, dam: { ten: 'Đầm Lầy', mau: '#a56ae0', gia: 1.5 }, nui: { ten: 'Núi Lửa', mau: '#e6b93c', gia: 3, themVK: ['tinh', 1] } };
+// Loại đồ theo khu và nhóm. cs: chỉ số chính; so: giá trị bậc 0 món Thường (mỗi bậc ×3) hoặc bac: giá trị bậc 0 → 4 (bậc 5 = bậc 4 × 3);
+// phu: các dòng phụ cố định [dòng, thấp nhất, cao nhất]; nl: loài thứ mấy của khu cho nguyên liệu; gia và ct: giá và công thức riêng nếu khác GIA_TB, CONG_THUC
+const CONG = { ten: 'Công', nl: 0 }, THU = { ten: 'Thủ', nl: 1 };
 export const LOAI = {
-  wpn: { nhanh: { ten: 'Tốc đánh', cs: 'atk', so: 276, phu: 'aspd', nl: 0 }, cong: { ten: 'Công', cs: 'atk', so: 192, phu: 'atk', nl: 1, gia: 600, ct: [8, 8, 2] } },
-  giap: { cong: { ten: 'Công', cs: 'def', so: 87, phu: 'atk', nl: 0 }, thu: { ten: 'Thủ', cs: 'def', so: 105, phu: 'def', nl: 1 } },
-  suc: { cong: { ten: 'Công', cs: 'hp', so: 800, phu: 'atk', nl: 0 }, thu: { ten: 'Thủ', cs: 'hp', so: 800, phu: 'def', nl: 1 } },
+  rung: {
+    wpn: { nhanh: { ten: 'Tốc đánh', cs: 'atk', so: 276, phu: [['aspd', 1, 5]], nl: 0 }, cong: { ten: 'Công', cs: 'atk', so: 192, phu: [['atk', 1, 5]], nl: 1, gia: 600, ct: [8, 8, 2] } },
+    giap: { cong: { ...CONG, cs: 'def', so: 87, phu: [['atk', 1, 5]] }, thu: { ...THU, cs: 'def', so: 105, phu: [['def', 1, 5]] } },
+    suc: { cong: { ...CONG, cs: 'hp', so: 800, phu: [['atk', 1, 5]] }, thu: { ...THU, cs: 'hp', so: 800, phu: [['def', 1, 5]] } },
+  },
+  dam: {
+    wpn: { cong: { ...CONG, cs: 'atk', bac: [552, 1656, 4968, 14904, 44712], phu: [['atk', 3, 8], ['stThem', 5, 15]] }, thu: { ...THU, cs: 'atk', bac: [480, 1440, 4320, 12960, 38880], phu: [['aspd', 3, 8], ['stNhom', 10, 30]] } },
+    giap: { cong: { ...CONG, cs: 'def', bac: [174, 519, 1557, 4671, 14013], phu: [['atk', 3, 8], ['aspd', 3, 8]] }, thu: { ...THU, cs: 'def', bac: [192, 576, 1728, 5184, 15552], phu: [['def', 3, 8], ['hp', 3, 8]] } },
+    suc: { cong: { ...CONG, cs: 'hp', bac: [1600, 4800, 14400, 43200, 129600], phu: [['atk', 3, 8], ['aspd', 3, 8]] }, thu: { ...THU, cs: 'hp', bac: [1600, 4800, 14400, 43200, 129600], phu: [['def', 3, 8], ['hp', 3, 8]] } },
+  },
+  nui: {
+    wpn: { cong: { ...CONG, cs: 'atk', bac: [612, 1836, 5508, 16524, 49572], phu: [['crit', 3, 7], ['aspd', 5, 12]] }, thu: { ...THU, cs: 'atk', bac: [468, 1404, 4212, 12636, 37908], phu: [['aspd', 5, 12], ['atk', 5, 12]] } },
+    giap: { cong: { ...CONG, cs: 'def', bac: [288, 864, 2592, 7776, 23328], phu: [['atk', 5, 12], ['crit', 3, 7], ['hutMau', 8, 20]] }, thu: { ...THU, cs: 'def', bac: [288, 864, 2592, 7776, 23328], phu: [['def', 5, 12], ['hp', 5, 12], ['giamST', 8, 20]] } },
+    suc: { cong: { ...CONG, cs: 'hp', bac: [2400, 7200, 21600, 64800, 194400], phu: [['atk', 5, 12], ['crit', 3, 7], ['hutMau', 4, 10]] }, thu: { ...THU, cs: 'hp', bac: [2400, 7200, 21600, 64800, 194400], phu: [['def', 5, 12], ['hp', 5, 12], ['giamST', 4, 10]] } },
+  },
 };
-export const PHU = [1, 5];                                             // % của dòng phụ, mọi bậc
+// Dòng thứ 3 của vũ khí Núi Lửa theo nghề. Dòng không có số (0, 0) chỉ là có hay không.
+export const DONG3 = {
+  war: { cong: [['x3', 3, 8]], thu: [['luonCrit', 0, 0]] }, kni: { cong: [['laChan', 10, 20]], thu: [['anhSang', 0, 0]] }, arc: { cong: [['atk', 15, 30]], thu: [['kep', 0, 0]] },
+  mag: { cong: [['nguyen', 10, 20]], thu: [['loiLuot', 1, 2], ['loiST', 5, 15]] }, ass: { cong: [['x3', 3, 8]], thu: [['cuongNo', 7, 14]] },
+};
+export const NHOM_QUAI = ['Thú nhân', 'Xác sống', 'Ác quỷ'];          // dòng stNhom, quay lúc rèn; cùng thứ tự với KHU trong data/quai.js
+export const HIEU_LUC = { giamST: .25, tranSTCrit: 180, laChan: { hp: .05, tg: 7 }, nguyen: { them: .05, tg: 5 }, cuongNo: { aspd: .1, tg: 10 } };   // tg: giây; kích hoạt lại thì tính lại từ đầu
+const DUY = '(Duy nhất) ';
+// Chữ của từng dòng; v là số đã viết sẵn ("5" hoặc "3–8"), nh: tên nhóm quái
+export const DONG = {
+  atk: v => `+${v}% tổng ATK`, def: v => `+${v}% tổng DEF`, hp: v => `+${v}% tổng HP`, aspd: v => `+${v}% tốc đánh`, crit: v => `+${v}% chí mạng`,
+  stThem: v => `Mỗi đòn gây thêm ${v}% sát thương`, stNhom: (v, nh) => `+${v}% sát thương lên ${nh || '1 trong 3 nhóm quái, quay lúc rèn'}`, hutMau: v => `Hút máu ${v}% sát thương gây ra`, giamST: v => `${v}% tỉ lệ giảm 25% sát thương phải chịu`,
+  x3: v => `${DUY}${v}% tỉ lệ gây sát thương ×3`, luonCrit: () => DUY + 'Mọi sát thương đều chí mạng, sát thương chí mạng tối đa 180%', laChan: v => `${DUY}Khi tấn công có ${v}% tạo lá chắn bằng 5% HP trong 7 giây`,
+  anhSang: () => DUY + 'Ánh sáng thần đánh thêm 1 đòn gây 50% sát thương', kep: () => DUY + 'Mọi đòn đánh thường đều là đòn kép', nguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: quái nhận thêm 5% sát thương trong 5 giây`,
+  loiLuot: v => `${DUY}Lôi tiễn thêm ${v} lượt phóng`, loiST: v => `${DUY}Sát thương Lôi tiễn +${v}%`, cuongNo: v => `${DUY}Khi tấn công có ${v}% vào cuồng nộ: tốc đánh +10% trong 10 giây`,
+};
+export const DONG_CHO = ['anhSang', 'loiLuot', 'loiST'], KHONG_TANG = ['loiLuot'];   // chờ Học viện mới có tác dụng; không tăng theo cường hóa
 export const HE_SO_O = { pant: .75, glv: .75 }, HE_SO_NGHE = { war: 1, kni: 1.1, mag: 1, arc: 1.1, ass: .8 }, MOI_BAC = 3;
 export const GIA_TB = { wpn: 900, arm: 750, pant: 750, glv: 750, nek: 600, ring: 600 };   // vàng, bậc 0 món Thường
 // Nguyên liệu: [thường 1, thường 2, hiếm] của loài trong LOAI
 export const CONG_THUC = { wpn: [12, 12, 4], arm: [12, 10, 3], pant: [10, 10, 3], glv: [10, 8, 2], nek: [10, 10, 3], ring: [10, 8, 2] };
-export const NL_LOAI = [['long', 'nanh', 'mat'], ['da', 'nga', 'khuyen']];
+export const NL_LOAI = { rung: [['long', 'nanh', 'mat'], ['da', 'nga', 'khuyen']], dam: [['vai', 'xuong', 'tim'], ['tro', 'xich', 'den']], nui: [['sung', 'than', 'matlua'], ['vay', 'danong', 'loi']] };
 // Chất lượng: [tên, hệ số chỉ số và giá, màu, % ra]
 export const CHAT = [['Rất kém', .75, '#8a9199', 10], ['Kém', .9, '#b9c0c7', 20], ['Thường', 1, '#3fae4f', 45], ['Hiếm', 1.1, '#5a9cf0', 20], ['Tuyệt phẩm', 1.25, '#c07aec', 5]];
-export const MAU_KHU = '#4fae5a';                                      // đồ Rừng Sương màu xanh lá
 // Tên món (tự đặt): đuôi theo ô và loại, rồi một câu mô tả
-export const TEN_MON = {
+export const TEN_MON = { rung: {
   wpn: { nhanh: ['Nanh Sói', 'Gọn tay, vung nhanh hơn cả sói vồ mồi.'], cong: ['Ngà Heo', 'Gắn ngà trư nhân. Hơi thô nhưng đánh đau.'] },
   arm: { cong: ['Áo Lông Sói', 'Nhẹ và ấm, hợp với người thích ra tay trước.'], thu: ['Áo Da Heo', 'Da trư nhân ép nhiều lớp, húc không thủng.'] },
   pant: { cong: ['Quần Lông Sói', 'Chạy xuyên bụi gai cũng không vướng.'], thu: ['Quần Da Heo', 'Dày cộm. Ngồi đâu cũng êm.'] },
   glv: { cong: ['Găng Vuốt Sói', 'Đầu ngón gắn vuốt, đừng gãi đầu khi đeo.'], thu: ['Găng Da Heo', 'Đỡ một nhát búa mà tay chỉ hơi tê.'] },
   nek: { cong: ['Chuỗi Nanh Sói', 'Mỗi chiếc nanh là một đêm mất ngủ.'], thu: ['Chuỗi Ngà Heo', 'Nặng cổ, nhưng đeo vào thấy vững dạ.'] },
   ring: { cong: ['Nhẫn Mắt Sói', 'Trong tối, viên đá như đang nhìn lại bạn.'], thu: ['Nhẫn Khuyên Đồng', 'Từng nằm trên mũi trư nhân. Đã rửa kỹ.'] },
-};
+}, dam: {
+  wpn: { cong: ['Xương Mục', 'Mài từ xương dưới đầm. Đánh trúng là lạnh buốt.'], thu: ['Xích Hồn', 'Quấn xích của hồn ma, tự biết tìm kẻ nó ghét.'] },
+  arm: { cong: ['Áo Vải Liệm', 'Khâu lại từ vải liệm. Đừng hỏi của ai.'], thu: ['Áo Xích Gỉ', 'Gỉ thật, nhưng chưa ai đâm thủng.'] },
+  pant: { cong: ['Quần Vải Liệm', 'Nhẹ như không mặc gì. Hơi lạnh.'], thu: ['Quần Xích Gỉ', 'Đi tới đâu kêu loảng xoảng tới đó.'] },
+  glv: { cong: ['Găng Xương Khô', 'Năm ngón xương ốp ngoài năm ngón tay.'], thu: ['Găng Tro Hồn', 'Nắm tay lại là thấy khói xám bay ra.'] },
+  nek: { cong: ['Chuỗi Tim Khô', 'Thỉnh thoảng nó vẫn đập một nhịp.'], thu: ['Chuỗi Đèn Hồn', 'Đốm sáng xanh bên trong không bao giờ tắt.'] },
+  ring: { cong: ['Nhẫn Đốt Xương', 'Vừa khít ngón tay. Hơi đáng ngờ.'], thu: ['Nhẫn Mắt Xích', 'Một mắt xích gỉ, bẻ cong lại thành nhẫn.'] },
+}, nui: {
+  wpn: { cong: ['Sừng Lửa', 'Cán bọc da, vì phần còn lại nóng bỏng tay.'], thu: ['Lõi Dung Nham', 'Cắm xuống tuyết là tuyết sôi lên.'] },
+  arm: { cong: ['Áo Than Quỷ', 'Càng đánh hăng, áo càng đỏ rực.'], thu: ['Áo Vảy Dung Nham', 'Từng lớp đá đen, khe nứt còn âm ỉ cháy.'] },
+  pant: { cong: ['Quần Than Quỷ', 'Mùa đông mặc thì không gì bằng.'], thu: ['Quần Vảy Dung Nham', 'Nặng như đá, vì đúng là đá.'] },
+  glv: { cong: ['Găng Vuốt Quỷ', 'Cào một cái, để lại năm vệt cháy.'], thu: ['Găng Đá Nóng', 'Bắt tay ai cũng làm người ta giật mình.'] },
+  nek: { cong: ['Chuỗi Sừng Cháy', 'Mùi khét nhẹ, lâu rồi cũng quen.'], thu: ['Chuỗi Lõi Đá', 'Ấm áp trước ngực, như có thêm một trái tim.'] },
+  ring: { cong: ['Nhẫn Mắt Lửa', 'Con mắt trên nhẫn vẫn đảo quanh tìm mồi.'], thu: ['Nhẫn Vảy Đen', 'Một chiếc vảy nhỏ, cứng hơn cả búa thợ rèn.'] },
+} };
 export const THU_TRUOC = ['war', 'kni'];                               // nghề hợp giáp và trang sức loại Thủ; ba nghề kia hợp loại Công
+export const VK_HOP = { rung: { '': 'nhanh' }, dam: { '': 'cong' }, nui: { '': 'cong', war: 'thu', arc: 'thu' } };   // loại vũ khí nên dùng, '' là mặc định
 
 // --- cường hóa ---
 export const CH = { max: 20, tut: 10, sang: .1 };                      // từ +tut trở lên mà trượt thì tụt 1 cấp; sang: Đá Ánh Sáng cộng thẳng tỉ lệ
@@ -38,6 +84,6 @@ export const nhanChinh = en => 1 + .08 * Math.min(10, en) + .2 * Math.max(0, en 
 export const nhanPhu = en => en >= 20 ? 1.8 : en >= 15 ? 1.65 : en >= 10 ? 1.5 : en >= 5 ? 1.2 : 1;
 export const GIA_CH = .15;                                             // giá bán lại +15% mỗi cấp
 // Vật phẩm nằm chung kho với nguyên liệu, ghi là 'cuong.0', 'sang.0'
-export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' } };
-export const ROI_DA = { thuong: [.01, .002], do: [.01, .002], xanh: [.01, .1], tinhanh: [.25, .03] };   // [đá cường hóa, đá ánh sáng]; Tinh anh có nửa số lần ra 2 viên
+export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Chỉ boss mới rơi ra; boss chưa mở.' } };
+export const ROI_DA = { thuong: [.01, .002, 1, 1], do: [.01, .002, 1, 1], xanh: [.01, .1, 1, 1], tinhanh: [.25, .03, 1, 2], thulinh: [1, .2, 3, 5] };   // [tỉ lệ đá cường hóa, tỉ lệ đá ánh sáng, số đá cường hóa ít nhất, nhiều nhất]
 export const SHOP_SANG = { gia: 5000, moiNgay: 10 }, MUA_TG = 1.5;     // giây đứng mua ở Shop
