@@ -38,17 +38,34 @@ Mua bằng tiền mặt thì gần như không ai có đồ. Mua chịu tới 3.
 | Ô | Chỉ số [cũ] | Giá mua [cũ] | Lông sói | Da trư nhân | Nanh sói | Ngà trư nhân | Mắt sói đêm | Khuyên mũi cổ |
 |---|---|---|---|---|---|---|---|---|
 | Vũ khí | ATK +100 | 900 | 6 | 6 | 6 | 6 | 2 | 2 |
-| Giáp | DEF +50 | 750 | 6 | 6 | 5 | 5 | 2 | 1 |
-| Quần | DEF +50 | 750 | 5 | 5 | 5 | 5 | 1 | 2 |
-| Găng tay | DEF +50 | 750 | 5 | 5 | 4 | 4 | 1 | 1 |
 | Dây chuyền | HP +800 | 600 | 5 | 5 | 5 | 5 | 2 | 1 |
 | Nhẫn | HP +800 | 600 | 5 | 5 | 4 | 4 | 1 | 1 |
 
 - Công thức là số của game cũ, ghép vào nguyên liệu mới.
 - Vũ khí theo nghề [cũ]: Chiến binh Kiếm, Cung thủ Cung, Pháp sư Trượng, Hiệp sĩ Khiên, Sát thủ Thương.
 - **Mũ và Đai chưa có.** Game cũ chỉ cho rơi từ boss và Ngục Sâu, nên hai ô này để trống tới đợt đó.
-- Mỗi bậc sau gấp đôi chỉ số và giá [cũ]. Đợt 5 chỉ có bậc 0, bậc 1 trở lên đi cùng Đợt 6.
-- Đủ 6 món loại Thường, thợ săn cấp 1 chưa cộng điểm nào: ATK 150 → 250, DEF 150 → 300, HP 5.000 → 6.600.
+- Vũ khí và trang sức: mỗi bậc sau gấp đôi chỉ số và giá [cũ]. Đợt 5 chỉ có bậc 0, bậc 1 trở lên đi cùng Đợt 6.
+
+**Giáp chia theo loại [mới].** Nhóm giáp gồm áo giáp, quần, găng tay (và mũ khi có). Tất cả có 6 loại, Rừng Sương có 2: **loại công** và **loại thủ**. Bốn loại kia chờ khu sau. Giáp Rừng Sương có màu xanh lá.
+
+Chỉ số chính (DEF) của mỗi món, bậc sau gấp 3 bậc trước:
+
+| Bậc | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Loại công | 87 | 261 | 783 | 2.349 | 7.047 |
+| Loại thủ | 105 | 315 | 945 | 2.835 | 8.505 |
+
+- Dòng phụ cố định theo loại, mọi bậc đều chỉ ra dòng này: loại công **+1–5% tổng ATK**, loại thủ **+1–5% tổng DEF**.
+- Hiểu "chỉ số chính" của cả hai loại là DEF: chờ người dùng xác nhận.
+- Nguyên liệu [đề xuất]: loại công rèn từ đồ Sói Nhân, loại thủ từ đồ Trư Nhân. Tổng số cái giữ như công thức cũ:
+
+| Món | Giá mua [cũ] | Lông sói / Da trư nhân | Nanh sói / Ngà trư nhân | Mắt sói đêm / Khuyên mũi cổ |
+|---|---|---|---|---|
+| Áo giáp | 750 | 12 | 10 | 3 |
+| Quần | 750 | 10 | 10 | 3 |
+| Găng tay | 750 | 10 | 8 | 2 |
+
+- Chọn loại khi tự mua [đề xuất]: Chiến binh, Hiệp sĩ ưu tiên loại thủ; Cung thủ, Pháp sư, Sát thủ ưu tiên loại công.
 
 **Chất lượng**, quay ngẫu nhiên lúc rèn, nhân cả chỉ số lẫn giá [cũ]:
 
@@ -57,19 +74,18 @@ Mua bằng tiền mặt thì gần như không ai có đồ. Mua chịu tới 3.
 | Tỉ lệ | 10% | 20% | 45% | 20% | 5% |
 | Hệ số | ×0,75 | ×0,9 | ×1 | ×1,1 | ×1,25 |
 
-**Dòng phụ:** món bậc 0 có 1 dòng, giá trị bằng một nửa khoảng gốc [cũ]:
+**Dòng phụ của vũ khí và trang sức** (chờ người dùng chốt có chia loại không): món bậc 0 có 1 dòng, giá trị bằng một nửa khoảng gốc [cũ]:
 
 | Có ở | Dòng (khoảng ở bậc 0) |
 |---|---|
-| Mọi ô | ATK 7,5–15%, Tốc đánh 5–10%, CRIT 5–7,5%, ST CRIT 15–17,5%, Né tránh 5–7,5%, Hút máu 5–10% |
+| Cả hai | ATK 7,5–15%, Tốc đánh 5–10%, CRIT 5–7,5%, ST CRIT 15–17,5%, Né tránh 5–7,5%, Hút máu 5–10% |
 | Vũ khí | Đòn kế tiếp ×3 7,5–12,5%, Sát thương lên quái thường 10–15%, Bỏ qua DEF quái 17,5–25% |
-| Giáp và trang sức | HP 7,5–12,5%, DEF 7,5–12,5%, Tỉ lệ giảm 25% sát thương 7,5–10%, Tốc chạy 5–10%, Giảm hao No đủ / Tâm trạng / Thể lực 5–10% |
-| Chỉ giáp | Hồi HP mỗi 10 giây 5–10%, Phản sát thương 10–20% |
-| Chỉ trang sức | Vàng nhận thêm 5–10%, Kinh nghiệm nhận thêm 5–10% |
+| Trang sức | HP 7,5–12,5%, DEF 7,5–12,5%, Tỉ lệ giảm 25% sát thương 7,5–10%, Tốc chạy 5–10%, Giảm hao No đủ / Tâm trạng / Thể lực 5–10% |
+| | Vàng nhận thêm 5–10%, Kinh nghiệm nhận thêm 5–10% |
 
 - Số thực tế làm tròn thành số nguyên như game cũ.
 - Tạm chưa cho ra (câu D): Sát thương lên boss, Giảm sát thương từ boss, Tỉ lệ biến hình, Giảm hồi chiêu, Sát thương kỹ năng.
-- Dòng sát thương theo nhóm quái [mới] chỉ có từ bậc 1.
+- Dòng sát thương theo nhóm quái [mới] chỉ có từ bậc 1, và không ra trên giáp Rừng Sương.
 
 ## 3. Thợ săn mua đồ
 
@@ -147,6 +163,6 @@ Chưa có hình thì tạm dùng icon CC0 của game cũ, nên không phải ch�
 - `data/trangbi.js` (số liệu), `logic/trangbi.js` (rèn, cộng chỉ số, mua, cường hóa, phân rã), `ui/bangtrangbi.js` (Lò rèn, Shop, Kho). `chiSo` cộng thêm đồ đang mặc.
 - Bản lưu tăng một phiên bản, bản cũ tự chuyển: chưa ai có đồ, Kho giữ nguyên.
 - Test logic: số liệu khớp game cũ, công thức, chất lượng, cộng chỉ số, mua chịu và hạn nợ, giữ chỗ, cường hóa đủ các mốc, tụt cấp, phân rã, chuyển bản lưu.
-- Chạy lại mô phỏng 3 giờ sau khi làm xong, so với bảng ở mục 0.
+- Bảng ở mục 0 tính với giáp số cũ. Chạy lại mô phỏng 3 giờ sau khi làm xong, so với bảng ở mục 0.
 - Test màn hình: điện thoại, iPad ngang, iPad dọc.
 - Chia làm 2 lần đăng: **5a** rèn, Kho, mua, mặc, hiện trên bản đồ; **5b** cường hóa, đá, phân rã, lệnh của Linh.

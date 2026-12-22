@@ -1151,6 +1151,12 @@ const ZNHOM=[ // theo thứ tự khu: Rừng Sương, Đầm Lầy, Núi Lửa
 // Khoảng roll = bac5 × hệ số theo bậc (0,5 + 0,1 × bậc, tối đa 1).
 const SUBNHOM={nhom:['thu','xac','quy'],tuBac:1,oTrangBi:'mọi ô',bac5:[0.30,0.45],heSo:{1:0.6,2:0.7,3:0.8,4:0.9,5:1,6:1}};
 
+// Giáp (mũ, áo giáp, quần, găng tay) chia theo loại, tất cả 6 loại; Rừng Sương có 2. chinh: chỉ số chính mỗi món, bậc 0 → 4 (×3 mỗi bậc).
+// phu: dòng phụ duy nhất ở mọi bậc, % trên tổng chỉ số.
+const GIAPLOAI={
+ rungCong:{khu:0,mau:'xanh',chinh:[87,261,783,2349,7047], phu:{atk:[0.01,0.05]}},
+ rungThu: {khu:0,mau:'xanh',chinh:[105,315,945,2835,8505],phu:{def:[0.01,0.05]}}};
+
 // Công trình dịch vụ bán theo bậc 0–5 (ứng với thế giới W0–W5). Công trình phải đạt cấp n mới bán bậc n (ban đầu cấp 0).
 // Mảng 6 phần tử = bậc 0 → 5.
 const DVGIA=[90,270,810,2430,7290,21870]; // vàng, chung cho mọi món

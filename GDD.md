@@ -343,7 +343,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`.
 - **Chế tạo:** theo bậc, công thức tăng theo bậc (`RC`, `RCT`). Mỗi bậc chế được 2 loại thường và 1 loại hiếm.
 - **Chất lượng và dòng phụ** (`QL`, `SUBW/SUBR/SUBK`, `NSUB`): dòng phụ theo từng ô. Có khóa dòng và roll giá trị bằng đá quý. Có "Đổi 1 dòng".
-  - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1**. Giá trị roll theo bậc (hệ số 0,5 + 0,1 × bậc, tối đa ×1, giống cách tính dòng phụ của game cũ):
+  - **Giáp chia theo loại (chốt 22/12/2026):** nhóm giáp (mũ, áo giáp, quần, găng tay) có 6 loại. Rừng Sương có 2 loại, màu xanh: loại công và loại thủ; bốn loại kia chờ khu sau. Chỉ số chính mỗi món theo bậc 0 → 4: loại công 87 / 261 / 783 / 2.349 / 7.047, loại thủ 105 / 315 / 945 / 2.835 / 8.505. Dòng phụ mọi bậc chỉ ra +1–5% tổng ATK (loại công) hoặc +1–5% tổng DEF (loại thủ).
+  - **Dòng phụ mới theo nhóm quái:** +% sát thương lên Thú nhân, Xác sống hoặc Ác quỷ (mỗi dòng 1 nhóm). Có trên **mọi ô trang bị, từ bậc 1** (trừ giáp Rừng Sương). Giá trị roll theo bậc (hệ số 0,5 + 0,1 × bậc, tối đa ×1, giống cách tính dòng phụ của game cũ):
 
     | Bậc | Hệ số | Khoảng roll |
     |---|---|---|
