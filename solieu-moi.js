@@ -1172,7 +1172,7 @@ const TBLOAI={moiBac:3,
  nui:{mau:'vàng',giamSTPhan:0.25,
   giap:{chiSo:'def',heSoO:{arm:1,helm:1,pant:0.75,glv:0.75},bac:[288,864,2592,7776,23328],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.08,0.20]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.08,0.20]}}},
   trangSuc:{chiSo:'hp',bac:[2400,7200,21600,64800,194400],cong:{phu:{atk:[0.05,0.12],crit:[0.03,0.07],hutMau:[0.04,0.10]}},thu:{phu:{def:[0.05,0.12],hp:[0.05,0.12],giamST:[0.04,0.10]}}},
-  vuKhi:{chiSo:'atk',cong:{bac:[612,1836,5508,16524,49572],phu:{crit:[0.03,0.07],aspd:[0.05,0.12]}},thu:{bac:[468,1404,4212,12636,37908],phu:{aspd:[0.05,0.12],atk:[0.05,0.12]}},tinhChatBoss:1, // mỗi vũ khí cần thêm 1 Tinh chất, chỉ boss rơi; boss nào thì chưa chốt
+  vuKhi:{chiSo:'atk',cong:{bac:[612,1836,5508,16524,49572],phu:{crit:[0.03,0.07],aspd:[0.05,0.12]}},thu:{bac:[468,1404,4212,12636,37908],phu:{aspd:[0.05,0.12],atk:[0.05,0.12]}},tinhChatBoss:1, // mỗi vũ khí cần thêm 1 Tinh chất, rơi từ boss riêng của Núi Lửa, số liệu boss chờ duyệt
    dong3:{
     war:{cong:{duyNhat:true,x3:[0.03,0.08]},thu:{duyNhat:true,luonCrit:true,tranSTCrit:1.8}},
     kni:{cong:{duyNhat:true,laChan:{tiLe:[0.10,0.20],hp:0.05}},thu:{duyNhat:true,anhSangThem:0.5}},
