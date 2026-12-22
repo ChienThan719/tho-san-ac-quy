@@ -112,7 +112,7 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Giấy phép:** SIL Open Font License 1.1
 - **Nguồn:** fonts.google.com
 
-## 18 công trình, icon ứng dụng và 12 icon giao diện
+## 18 công trình, 10 chân dung thợ săn, icon ứng dụng và 12 icon giao diện
 
 - **Tác giả:** Chủ dự án tạo bằng Google Gemini cho game này
 - **Giấy phép:** dùng riêng cho game này, phi thương mại

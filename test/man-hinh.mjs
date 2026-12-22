@@ -35,7 +35,7 @@ async function may(ten, viewport) {
   await bam('trieuhoi:10'); assert.equal(await p.textContent('#da'), '160'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 10); await tran('Triệu hồi');
   await p.evaluate(() => TSAQ.tua(25)); await bam('tab:thosan'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 4); await chup('5-tho-san'); await tran('Thợ săn');
   await bam('muc:cho'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 6); await p.locator('[data-act^="ts:"]').first().click(); assert.ok(await p.locator('[data-act^="vaotran:"]').isDisabled());
-  await bam('ve'); await bam('muc:tran'); await p.locator('[data-act^="ts:"]').first().click(); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
+  await bam('ve'); await bam('muc:tran'); await p.locator('[data-act^="ts:"]').first().click(); await p.waitForFunction(() => document.querySelector('.tsdau img').naturalWidth === 400); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
   // gọi đi ăn rồi xem trên bản đồ; bấm vào người trên bản đồ thì mở lại trang người đó
   const id = await p.evaluate(() => { const h = TSAQ.S.thoSan.find(h => document.querySelector(`[data-act="xem:${h.id}"]`)); h.sat = 20; return h.id; });
   await bam(`goi:${id}/sat`); assert.match(await p.textContent('#bao'), /sẽ tới Quán ăn/); await bam('xem:' + id); await chup('5c-xem');

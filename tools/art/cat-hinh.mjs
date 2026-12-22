@@ -1,5 +1,6 @@
 // Tạo hình công trình và icon từ ảnh Gemini trong thietke/ (nền hồng #FF00FF).
-// Ra: game/art/congtrinh.webp, hinh.js, icon.webp, app-*.png. Chạy: node tools/art/cat-hinh.mjs (cần Playwright)
+// Ra: game/art/congtrinh.webp, hinh.js, icon.webp, app-*.png, chandung/*.webp. Chạy: node tools/art/cat-hinh.mjs (cần Playwright)
+// Chỉ làm lại chân dung thợ săn (thietke/ts-<nghề>-<nam|nu>.png): node tools/art/cat-hinh.mjs thosan
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '../playwright.mjs';
 const goc = new URL('../../', import.meta.url), doc = t => 'data:image/png;base64,' + readFileSync(new URL('thietke/' + t + '.png', goc)).toString('base64');
@@ -20,9 +21,11 @@ const GEMINI = {
 const KHOA = ['bank', 'library', 'spring', 'stele'];   // có thêm bản xám khi chưa mở
 const TEN_ICON = ['vang', 'da', 'ngay', 'dem', 'thosan', 'xaydung', 'kho', 'caidat', 'nguyenlieu', 'khoa', 'nangcap', 'thitran'];
 
+const CHI_THO_SAN = process.argv[2] === 'thosan', NGUOI = {};
+for (const n of ['war', 'arc', 'mag', 'kni', 'ass']) for (const [g, f] of [['male', 'nam'], ['female', 'nu']]) NGUOI[n + '_' + g] = doc(`ts-${n}-${f}`);
 const b = await chromium.launch(), p = await b.newPage();
 p.on('pageerror', e => { console.error(e); process.exit(1); });
-const kq = await p.evaluate(async ({ GEMINI, KHOA, anh, icon, app }) => {
+const kq = await p.evaluate(async ({ GEMINI, KHOA, anh, icon, app, NGUOI, CHI_THO_SAN }) => {
   const K = .85 * .92, kep = (v, a, c) => v < a ? a : v > c ? c : v;   // 1 điểm ảnh = K đơn vị bản đồ
   const vai = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const nap = async src => { const i = new Image(); i.src = src; await i.decode(); const c = vai(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0); return { w: i.width, h: i.height, d: g.getImageData(0, 0, i.width, i.height).data }; };
@@ -64,6 +67,9 @@ const kq = await p.evaluate(async ({ GEMINI, KHOA, anh, icon, app }) => {
     }
     return out.sort((a, b) => b[2] - a[2]).slice(0, 12);
   }
+  // chân dung toàn thân: giữ nguyên khung ảnh để mọi người đứng cùng chỗ, cùng cỡ
+  const CD = {}; for (const n in NGUOI) { const a = tachNen(await nap(NGUOI[n])), o = thuNho(a, 400, Math.round(a.h * 400 / a.w)), c = vai(o.w, o.h); c.getContext('2d').putImageData(new ImageData(o.d, o.w, o.h), 0, 0); CD[n] = c.toDataURL('image/webp', .9); }
+  if (CHI_THO_SAN) return { CD };
   const tron = (v, n = 1) => Math.round(v * n) / n, H = [], HU = {};
   for (const [id, [f, rong, chan, lat, khoi = []]] of Object.entries(GEMINI)) {
     const a = tachNen(await nap(anh[f]));
@@ -87,9 +93,11 @@ const kq = await p.evaluate(async ({ GEMINI, KHOA, anh, icon, app }) => {
   }
   const ap = await nap(app), APP = {};
   for (const n of [180, 192, 512]) { const o = thuNho(ap, n, n); for (let i = 0; i < o.d.length; i++) if (i % 4 < 3) o.d[i] /= 1.06; const q = vai(n, n); q.getContext('2d').putImageData(new ImageData(o.d, n, n), 0, 0); APP[n] = q.toDataURL('image/png'); }
-  return { sheet: c.toDataURL('image/webp', .93), HINH, HU, icon: ci.toDataURL('image/webp', 1), APP };
-}, { GEMINI, KHOA, anh: Object.fromEntries(Object.values(GEMINI).map(([f]) => [f, doc(f)])), icon: doc('icon-giaodien'), app: doc('icon-app') });
+  return { sheet: c.toDataURL('image/webp', .93), HINH, HU, icon: ci.toDataURL('image/webp', 1), APP, CD };
+}, { GEMINI, KHOA, anh: Object.fromEntries(Object.values(GEMINI).map(([f]) => [f, doc(f)])), icon: doc('icon-giaodien'), app: doc('icon-app'), NGUOI, CHI_THO_SAN });
 await b.close();
+for (const n in kq.CD) ghi(`chandung/${n}.webp`, kq.CD[n]);
+if (CHI_THO_SAN) process.exit();
 ghi('congtrinh.webp', kq.sheet); ghi('icon.webp', kq.icon); for (const n in kq.APP) ghi(`app-${n}.png`, kq.APP[n]);
 writeFileSync(new URL('game/art/hinh.js', goc), `// Tạo tự động bởi tools/art/cat-hinh.mjs, đừng sửa tay.
 // tên: [x, y, rộng, cao, tỉ lệ, neo x, neo y]

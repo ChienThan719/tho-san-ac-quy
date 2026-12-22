@@ -6,9 +6,10 @@ import { icon } from './icon.js';
 
 const dong = (a, b) => `<div class="dong"><span>${a}</span><b>${b}</b></div>`;
 const xep = ds => [...ds].sort((a, b) => tongDiem(b) - tongDiem(a) || a.id - b.id);
+const chanDung = h => `art/chandung/${h.nghe}_${h.gt}.webp`;
 const the = h => {
   const [, bac, mau] = BAC[bacCua(h)];
-  return `<button class="tsthe" data-act="ts:${h.id}" data-h="${h.id}" style="--bac:${mau}"><canvas data-nguoi="${h.id}" width="96" height="96"></canvas>
+  return `<button class="tsthe" data-act="ts:${h.id}" data-h="${h.id}" style="--bac:${mau}"><span class="banthan" style="background-image:url(${chanDung(h)})"></span>
     <b>${h.ten}</b><small class="bac">${bac}</small><small>${NGHE[h.nghe].ten}</small><span class="bon">${NC.map(k => `<i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i>`).join('')}</span><small class="tt" data-tt></small></button>`;
 };
 const luoi = ds => `<div class="tsluoi">${xep(ds).map(the).join('')}</div>`;
@@ -32,8 +33,8 @@ export function khoiTrieuHoi(S, moi) {
 export function bangMotNguoi(S, h, { hoi } = {}) {
   const c = chiSo(h), [, bac, mau] = BAC[bacCua(h)], t = TINH_CACH[h.tc], tran = h.o === 'tran', day = trongTran(S).length >= sucChua(S);
   const giay = v => (Math.round(v * 100) / 100).toString().replace('.', ',') + ' giây';
-  return { ten: h.ten, html: `<div data-h="${h.id}"><div class="tsdau" style="--bac:${mau}"><canvas data-nguoi="${h.id}" data-kieu="than" width="156" height="162"></canvas>
-      <div><p class="bacto">${bac}</p><p>${NGHE[h.nghe].ten} · cấp ${h.cap}</p><p class="phu" data-tt></p><p>${icon('vang')} ${so(h.vang)}</p></div></div>
+  return { ten: h.ten, html: `<div data-h="${h.id}"><div class="tsdau" style="--bac:${mau}"><img src="${chanDung(h)}" width="400" height="600" alt="">
+      <div><p class="bacto">${bac}</p><p>${NGHE[h.nghe].ten} · cấp ${h.cap}</p><p class="phu" data-tt></p><p>${icon('vang')} ${so(h.vang)}</p><p class="trenbando"><canvas data-nguoi="${h.id}" data-kieu="than" width="104" height="108"></canvas><small>Trên bản đồ</small></p></div></div>
     ${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` : ''}
     <h3>Nhu cầu</h3>${NC.map(k => `<div class="nc"><span>${NHU_CAU[k].ten}</span><span class="thanh"><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i></span><b data-so="${k}"></b></div>`).join('')}
     ${tran && !h.veCho ? `<div class="bonnut">${NC.map(k => `<button class="nut" data-act="goi:${h.id}/${k}">${NHU_CAU[k].goi}</button>`).join('')}</div>` : ''}</div>
