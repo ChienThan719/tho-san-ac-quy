@@ -35,12 +35,13 @@ async function may(ten, viewport) {
   await bam('trieuhoi:10'); assert.equal(await p.textContent('#da'), '160'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 10); await tran('Triệu hồi');
   await p.evaluate(() => TSAQ.tua(25)); await bam('tab:thosan'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 4); await chup('5-tho-san'); await tran('Thợ săn');
   await bam('muc:cho'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 6); await p.locator('[data-act^="ts:"]').first().click(); assert.ok(await p.locator('[data-act^="vaotran:"]').isDisabled());
-  await bam('ve'); await bam('muc:tran'); await p.locator('[data-act^="ts:"]').first().click(); await p.waitForFunction(() => document.querySelector('.tsdau img').naturalWidth === 400); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
+  await bam('ve'); await bam('muc:tran'); await p.locator('[data-act^="ts:"]').first().click(); await p.waitForFunction(() => document.querySelector('.dai img').naturalWidth === 400); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
+  await bam('odo:wpn'); assert.match(await p.textContent('#bao'), /Vũ khí/); await bam('thets:kynang'); assert.equal(await p.locator('.kn').count(), 3); await chup('5f-ky-nang'); await tran('Kỹ năng'); await bam('thets:quanly'); await p.locator('[data-act^="chodi:"]').click(); assert.equal(await p.locator('[data-act^="chodi:"]').count(), 2); await tran('Quản lý'); await p.locator('[data-act$="/khong"]').click(); await bam('thets:chiso');
   // gọi đi ăn rồi xem trên bản đồ; bấm vào người trên bản đồ thì mở lại trang người đó
   const id = await p.evaluate(() => { const h = TSAQ.S.thoSan.find(h => document.querySelector(`[data-act="xem:${h.id}"]`)); h.sat = 20; return h.id; });
   await bam(`goi:${id}/sat`); assert.match(await p.textContent('#bao'), /sẽ tới Quán ăn/); await bam('xem:' + id); await chup('5c-xem');
   const [hx, hy] = await p.evaluate(id => { const r = TSAQ.S.thoSan.find(h => h.id === id).r; return TSAQ.raMan(r.x, r.y - 16); }, id); await p.mouse.click(hx, hy); assert.match(await p.textContent('#noidung'), /Tính cách/);
-  await p.evaluate(id => { for (let i = 0; i < 400 && TSAQ.S.thoSan.find(h => h.id === id).r.st !== 'trong'; i++) TSAQ.tua(.2); }, id); await bam('dong'); await bam('tab:xaydung'); await bam('ct:food');
+  await p.evaluate(id => { for (let i = 0; i < 400 && TSAQ.S.thoSan.find(h => h.id === id).r.st !== 'trong'; i++) TSAQ.tua(.2); }, id); await bam('dong:the'); await bam('tab:xaydung'); await bam('ct:food');
   assert.notEqual(await p.textContent('[data-song="trong:food"]'), 'Chưa có ai'); await chup('5d-quan-an'); await tran('Quán ăn có khách');
   await bam('ve'); await bam('tab:thosan'); await bam('tab:thosan'); await p.evaluate(() => TSAQ.tua(60)); await p.evaluate(() => { const c = TSAQ.S.thoSan.length; if (c !== 10) throw Error('mất người'); }); await chup('5e-tap');
   // cài đặt, sao lưu rồi khôi phục

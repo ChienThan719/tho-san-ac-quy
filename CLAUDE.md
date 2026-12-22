@@ -34,7 +34,7 @@
 
 - `game/`: toàn bộ bản chạy, không cần build. `data/` số liệu, `logic/` luật chơi (hàm thuần, không đụng giao diện), `ui/` vẽ và bảng, `art/` hình.
 - `game/art/*`, `game/data/nguon.js` và `CREDITS.md` do công cụ tạo, **không sửa tay**: `node tools/art/cat-hinh.mjs` (công trình, icon), `node tools/art/ve-nen.mjs` (nền; chạy lại khi đổi chỗ công trình), `python3 tools/art/ghi-nguon.py` (ghi nguồn).
-- Hình công trình Gemini nằm ở `thietke/`; bảng `GEMINI` trong `cat-hinh.mjs` đặt cỡ, lật gương và chỗ khói. Đèn đêm được dò tự động. Thêm hoặc thay ảnh xong thì chạy `cat-hinh.mjs`, đổi cỡ hay vị trí thì chạy thêm `ve-nen.mjs`.
+- Hình công trình Gemini nằm ở `thietke/`; bảng `GEMINI` trong `cat-hinh.mjs` đặt cỡ, lật gương và chỗ khói. Đèn đêm được dò tự động. Thêm hoặc thay ảnh xong thì chạy `cat-hinh.mjs`, đổi cỡ hay vị trí thì chạy thêm `ve-nen.mjs`. 8 đồ trang trí (giếng, lều, tháp canh…) cũng ở bảng `GEMINI`; `ve-nen.mjs` ghi chỗ đứng ra `game/art/nen-vat.js`, bản đồ vẽ chúng xen với công trình.
 - Icon Gemini: lưu `thietke/icon-app.png` và `thietke/icon-giaodien.png` (lưới 4 × 3, thứ tự ở `TEN_ICON` trong `cat-hinh.mjs`) rồi chạy `cat-hinh.mjs`.
 - Chân dung thợ săn Gemini: `thietke/ts-<nghề>-<nam|nu>.png` → `game/art/chandung/`, dùng trong thẻ và danh sách. Thay hình thì chạy `node tools/art/cat-hinh.mjs thosan`.
 - Hình thợ săn trên bản đồ (`game/art/thosan/`, `game/art/thosan.js`) trích nguyên từ game cũ; `ui/nguoi.js` ghép lớp và đổi màu. Trạng thái lúc chạy của thợ săn nằm ở `h.r`, không vào bản lưu. Đường đá trong `logic/duong.js` phải khớp `nen-thitran.js`.

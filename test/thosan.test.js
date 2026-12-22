@@ -15,7 +15,9 @@ const rnd = (s = 7) => () => (s = s * 16807 % 2147483647) / 2147483647;
 const chay = (S, giay, R, moi = () => {}, buoc = .1) => { for (let t = 0; t < giay; t += buoc) { T.buocTran(S, buoc, R); moi(); } };
 
 test('số liệu thợ săn khớp game cũ và số mới', () => {
-  const C = doc('solieu-cu.js', ['BASE', 'CLS', 'TRAITS', 'TIERS', 'NAMES', 'SKN', 'HCK', 'HNF', 'NEEDB']), { TS: M } = doc('solieu-moi.js', ['TS']);
+  const C = doc('solieu-cu.js', ['BASE', 'CLS', 'TRAITS', 'TIERS', 'NAMES', 'SKN', 'HCK', 'HNF', 'NEEDB', 'SLOTS']), { TS: M, SK } = doc('solieu-moi.js', ['TS', 'SK']);
+  assert.deepEqual(Object.entries(D.O_DO), C.SLOTS); for (const k in SK) assert.deepEqual(D.KY_NANG[k].map(x => x.slice(0, 2)), SK[k].map(x => [x.n, x.loai]));
+  assert.deepEqual([1, 2, 40].map(T.canEXP), [10, 32, 5291]);
   assert.deepEqual(D.GOC, C.BASE); assert.deepEqual(D.TINH_CACH, C.TRAITS); assert.deepEqual(D.TEN, C.NAMES); assert.deepEqual(D.DA, C.SKN); assert.deepEqual(D.TOC, C.HCK);
   assert.deepEqual(D.BAC.map(b => b.slice(0, 2)), C.TIERS.map(b => b.slice(0, 2)));
   for (const k in C.CLS) assert.deepEqual([D.NGHE[k].ten, D.NGHE[k].b, D.NGHE[k].khung], [C.CLS[k].n, C.CLS[k].b, C.HNF[k]]);

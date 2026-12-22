@@ -23,6 +23,8 @@ export function chiSo(h) {
   return { hp: f('hp', 0), sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4), def: f('def', 5),
     crit: kep(5 + P(6) + cong('crit'), 0, 100), cdmg: 50 + 5 * P(7), aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd'))), eva: kep(5 + P(9) + cong('eva'), 0, 50), spd: TOC_DI * (1 + cong('spd')) };
 }
+export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên cấp, như game cũ
+export const dps = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) / c.aspd;
 export function taoThoSan(S, R = Math.random) {
   const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, vang: VANG_DAU, da: chon(R, DA), toc: chon(R, TOC), o: 'tran' };
   const c = chiSo(h); for (const k of NC) h[k] = c[k]; return h;

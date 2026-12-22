@@ -20,6 +20,15 @@ export const TINH_CACH = [
   ['Mắt thâm', 0, { staD: .2 }, 'Thể lực tiêu hao +20%'], ['Thừa cân', 0, { satD: .2 }, 'No đủ tiêu hao +20%'], ['Bi quan', 0, { moodD: .2 }, 'Tâm trạng tiêu hao +20%'],
 ];
 export const TEN = ['An', 'Bình', 'Châu', 'Dũng', 'Giang', 'Hà', 'Khoa', 'Lam', 'Minh', 'Ngân', 'Phong', 'Quân', 'Sơn', 'Tâm', 'Uyên', 'Vy', 'Yến', 'Khải', 'Linh', 'Tú', 'Hải', 'Nhi', 'Đạt', 'Thảo', 'Kiên', 'Mai', 'Trung', 'Hưng', 'Ly', 'Nam', 'Oanh', 'Phúc', 'Quế', 'Thắng', 'Vũ', 'Xuân'];
+// Ô trang bị (SLOTS trong solieu-cu.js) và 3 kỹ năng mỗi nghề (SK trong solieu-moi.js). Mới hiện ra để xem; dùng được từ các đợt sau.
+export const O_DO = { wpn: 'Vũ khí', helm: 'Mũ', arm: 'Giáp', pant: 'Quần', glv: 'Găng tay', nek: 'Dây chuyền', ring: 'Nhẫn', belt: 'Đai' };
+export const KY_NANG = {
+  war: [['Cuồng nộ', 'chủ động', 'Hồi 15 → 10,9 giây. Tốc đánh ×2,38 → ×4 trong 10 → 15 giây, sát thương đòn thường +10% → +100%.'], ['Thét xông trận', 'chủ động', 'Hồi 16 → 11,7 giây. Trong 7 giây, mỗi đòn có 18% → 30% tỉ lệ làm choáng 3 giây.'], ['Khát Máu', 'bị động', 'Đòn thường hồi HP bằng 2% → 6% sát thương. Khi HP dưới 50%, ATK +10% → 30%.']],
+  arc: [['Bắn liên thanh', 'chủ động', 'Hồi 6 → 4,5 giây. Bắn 4 → 13 phát, mỗi phát 143% → 134% ATK.'], ['Tránh né', 'chủ động', 'Hồi 16 → 12,1 giây. Né tránh +20% → +32% trong 7 giây.'], ['Thiện Xạ', 'bị động', 'Đòn thường có 10% → 25% bắn thêm 1 mũi tên 100% ATK. Tầm đánh +10 → +30.']],
+  mag: [['Lôi tiễn', 'chủ động', 'Hồi 6 → 5,4 giây. Đánh diện rộng 1 → 5 lần, mỗi lần 300% → 240% ATK.'], ['Giáp băng', 'chủ động', 'Hồi 16 → 14,4 giây. Trong 7 giây, kẻ đánh trúng bị giảm tốc đánh 30% → 50% trong 5 giây.'], ['Ma Lực', 'bị động', 'Sát thương kỹ năng +10% → 40%. Quái đang bị giảm tốc đánh nhận thêm 10% → 20% sát thương.']],
+  kni: [['Ánh sáng thần', 'chủ động', 'Hồi 8 → 5,7 giây. Đánh diện rộng 430% → 1.600% ATK.'], ['Lá chắn', 'chủ động', 'Hồi 16 → 11,4 giây. DEF +36% → +60% trong 7 giây.'], ['Kiên Thủ', 'bị động', 'HP +10% → 30%. 10% → 20% cơ hội chặn một nửa sát thương của một đòn.']],
+  ass: [['Chém vòng cung', 'chủ động', 'Hồi 6 giây. Đánh diện rộng 300% → 1.200% DPS.'], ['Tập trung', 'chủ động', 'Hồi 16 → 10,8 giây. CRIT +12% → +20% trong 7 giây.'], ['Sát Ý', 'bị động', 'Sát thương chí mạng +20% → 60%. Mỗi lần chí mạng, tốc đánh +3% → 6% trong 3 giây, cộng dồn 3 lần.']],
+};
 export const DA = ['light', 'light', 'amber', 'olive', 'taupe', 'bronze', 'brown'];
 export const TOC = ['black', 'dark_brown', 'chestnut', 'light_brown', 'blonde', 'platinum', 'red', 'ginger', 'gray', 'navy'];
 

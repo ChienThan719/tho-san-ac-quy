@@ -17,6 +17,8 @@ const GEMINI = {
   eq: ['shoptrangbi', 220, .82, false, [[427, 176, 'g', 395, 560]]], smith: ['loren', 225, .84, false, [[615, 116, 'd', 560, 860]]],
   market: ['cho', 245, .80], aca: ['hocvien', 215, .86], train: ['tapluyen', 300, .80, true],
   bank: ['nganhang', 225, .82, true], library: ['thuvien', 205, .86, true], spring: ['suoinuoc', 215, .76], stele: ['biada', 180, .84],
+  // đồ trang trí; chỗ đứng do ve-nen.mjs ghi ra game/art/nen-vat.js
+  gieng: ['gieng', 88, .82], leu1: ['leu-1', 132, .8], leu2: ['leu-2', 145, .78], coixay: ['coixay', 130, .88], kholua: ['kholua', 100, .86], thapcanh: ['thapcanh', 78, .9], gianmo: ['gianmo', 150, .72], xekeo: ['xekeo', 88, .78],
 };
 const KHOA = ['bank', 'library', 'spring', 'stele'];   // có thêm bản xám khi chưa mở
 const TEN_ICON = ['vang', 'da', 'ngay', 'dem', 'thosan', 'xaydung', 'kho', 'caidat', 'nguyenlieu', 'khoa', 'nangcap', 'thitran'];

@@ -1,6 +1,7 @@
 // Bản đồ thị trấn trên canvas: kéo, chụm để phóng, bấm vào công trình.
 import { BAN_DO, CONG_TRINH } from '../data/congtrinh.js';
 import { HINH, HIEU_UNG } from '../art/hinh.js';
+import { VAT } from '../art/nen-vat.js';
 import { capCT, daMo } from '../logic/thitran.js';
 import { doToi } from '../logic/thoigian.js';
 import { trongTran, chiSo, dangTrong } from '../logic/thosan.js';
@@ -12,6 +13,7 @@ import { hinhNguoi, khung } from './nguoi.js';
 const LE = { x: 80, y: 130 }, NEN_RONG = BAN_DO.w + 160, NEN_CAO = BAN_DO.h + 210;
 const PHONG_MAX = 2.4;
 const TT = Object.entries(CONG_TRINH).map(([id, c]) => ({ id, ...c })).sort((a, b) => a.y - b.y);
+const VE = [...TT, ...VAT.map(([id, x, y, lat]) => ({ id, x, y, lat, vat: true }))].sort((a, b) => a.y - b.y);   // công trình lẫn đồ trang trí, xa vẽ trước
 
 const taiAnh = src => new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => loi(new Error('Không tải được hình ' + src)); i.src = src; });
 
@@ -44,6 +46,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe }
 
   // --- vẽ ---
   const ve1 = (ten, x, y, k = 1) => { const r = HINH[ten], s = r[4] * k; g.drawImage(hinh, r[0], r[1], r[2], r[3], x - r[5] * s, y - r[6] * s, r[2] * s, r[3] * s); };
+  const veVat = c => { if (!c.lat) return ve1(c.id, c.x, c.y); g.save(); g.translate(c.x, c.y); g.scale(-1, 1); ve1(c.id, 0, 0); g.restore(); };
   const hop = c => { const r = HINH[c.id], s = r[4]; return { x: c.x - r[5] * s, y: c.y - r[6] * s, w: r[2] * s, h: r[3] * s }; };
 
   function hieuUng(c, T, tinh) {
@@ -93,10 +96,10 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe }
     const d = doToi(S.gio); if (d <= 0) return;
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = d; g.fillStyle = '#5a6396'; g.fillRect(-LE.x - 2000, -LE.y - 2000, NEN_RONG + 4000, NEN_CAO + 4000);
     g.globalCompositeOperation = 'lighter';
-    for (const c of TT) {
-      if (!daMo(S, c.id)) continue;
+    for (const c of VE) {
+      if (!c.vat && !daMo(S, c.id)) continue; const lat = c.lat ? -1 : 1;
       const e = HIEU_UNG[c.id] || {}, L = [...(e.sang || []), ...(e.lua || []).map(l => [l[0], l[1] - 14, 60 * l[2] + 30, 'v'])];
-      for (const [x, y, r, mau] of L) { const n = tinh ? 1 : 1 + .08 * Math.sin(T * 7 + x) + .05 * Math.sin(T * 3.1 + y), R = r * 1.5 * n; g.globalAlpha = d * .62; g.drawImage(quang[mau], c.x + x - R, c.y + y - R, R * 2, R * 2); }
+      for (const [x, y, r, mau] of L) { const n = tinh ? 1 : 1 + .08 * Math.sin(T * 7 + x) + .05 * Math.sin(T * 3.1 + y), R = r * 1.5 * n; g.globalAlpha = d * .62; g.drawImage(quang[mau], c.x + x * lat - R, c.y + y - R, R * 2, R * 2); }
     }
     for (const [x, y] of [[-178, -40], [178, -40], [-178, 70], [178, 70]]) { g.globalAlpha = d * .7; g.drawImage(quang.v, 1400 + x - 60, 840 + y - 92, 120, 120); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
@@ -137,8 +140,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe }
     g.imageSmoothingEnabled = cam.z * dpr < 1.3; g.imageSmoothingQuality = 'medium';
     g.drawImage(nen, -LE.x, -LE.y, NEN_RONG, NEN_CAO);
     let iN = 0; const veToi = y => { while (iN < N.length && N[iN].r.y < y) veTS(N[iN++], T, tinh); };
-    for (const c of TT) {
-      veToi(c.y);
+    for (const c of VE) {
+      veToi(c.y); if (c.vat) { veVat(c); continue; }
       if (c.id === chon) { g.strokeStyle = '#e9b44c'; g.lineWidth = 3 / cam.z; g.globalAlpha = .55 + (tinh ? .3 : .3 * Math.sin(T * 4)); const b = hop(c); g.beginPath(); g.ellipse(c.x, c.y + 4, Math.max(60, b.w * .52), Math.max(26, b.w * .2), 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
       const mo = daMo(S, c.id);
       if (!mo) g.globalAlpha = .85;
