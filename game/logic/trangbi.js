@@ -1,29 +1,31 @@
 // Trang bị: rèn, cộng chỉ số, mua, góp, cường hóa, phân rã. Không đụng giao diện.
-// Một món: { id, k: khu, o: ô, l: loại, n?: nghề (vũ khí), b: bậc, q: chất lượng, p: [số của từng dòng phụ], nh?: nhóm quái của dòng stNhom, en: cường hóa, khoa?, moi?, và th, pt, ta, tm của logic/nangdo.js }. Trong kho ở S.tb, đang mặc ở h.tb[ô].
+// Một món: { id, k: khu, o: ô, l: loại, n?: nghề (vũ khí), b: bậc, q: chất lượng, p: [số của từng dòng phụ], nh?: nhóm quái của dòng stNhom, en: cường hóa, khoa?, moi?, d?: tên từng dòng nếu dòng ngẫu nhiên, dq và dd của logic/doidong.js, và th, pt, ta, tm của logic/nangdo.js }. Trong kho ở S.tb, đang mặc ở h.tb[ô].
 // h.mua: id món đã trả tiền, đang tới Shop lấy; món đó vẫn nằm trong S.tb.
-import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG6, DONG, KHONG_TANG, NHOM_QUAI, VK_HOP, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NHAN_CT, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM } from '../data/trangbi.js';
+import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG6, DONG, KHONG_TANG, NHOM_QUAI, VK_HOP, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NHAN_CT, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM, KHO_DONG, SO_DONG6 } from '../data/trangbi.js';
 import { tra, nhanVang } from './kinhte.js';
 import { soLe } from './dinhdang.js';
 import { nhanPT, congNang, chuNang, docNang } from './nangdo.js';
 
 export const loaiCua = it => LOAI[it.k][nhomCua(it.o)][it.l];
-export const dongCua = it => [...loaiCua(it).phu, ...(it.k === 'nui' && it.o === 'wpn' ? DONG3[it.n][it.l] : it.k === 'thu' ? DONG6[it.n] : [])];   // [dòng, thấp nhất, cao nhất]
+export const dongCua = it => loaiCua(it).kho ? (it.d || []).map(d => [d, ...KHO_DONG[d]]) : [...loaiCua(it).phu, ...(it.k === 'nui' && it.o === 'wpn' ? DONG3[it.n][it.l] : it.k === 'thu' ? DONG6[it.n] : [])];   // [dòng, thấp nhất, cao nhất]
+export const quaySo = ([, a, b], R) => a + Math.floor(R() * (b - a + 1));
+function quayTen(R) { const kho = Object.keys(KHO_DONG); return Array.from({ length: SO_DONG6 }, () => kho.splice(Math.floor(R() * kho.length), 1)[0]); }
 export const tenMon = it => (it.en ? `+${it.en} ` : '') + (it.o === 'wpn' ? VU_KHI[it.n] + ' ' : '') + TEN_MON[it.k][it.o][it.l][0];
-const soBac = ({ so, bac }, b) => bac ? bac[Math.min(b, 4)] * MOI_BAC ** Math.max(0, b - 4) : so * MOI_BAC ** b;
+const soBac = ({ so, bac, mot }, b) => mot ? mot : bac ? bac[Math.min(b, 4)] * MOI_BAC ** Math.max(0, b - 4) : so * MOI_BAC ** b;
 const goc = it => Math.round(+((loaiCua(it).nghe ? loaiCua(it).nghe[it.n] : soBac(loaiCua(it), it.b) * (HE_SO_O[it.o] || 1) * (it.o === 'wpn' ? HE_SO_NGHE[it.n] : 1)) * CHAT[it.q][1]).toFixed(6));
 export const chinh = (it, en = it.en) => Math.round(+(goc(it) * nhanChinh(en) * nhanPT(it)).toFixed(6));
 // Số của dòng phụ thứ i sau cường hóa
 export const phu = (it, i = 0, en = it.en) => +(it.p[i] * (KHONG_TANG.includes(dongCua(it)[i][0]) ? 1 : nhanPhu(en))).toFixed(2);
 // Chữ các dòng: của một món, và của một công thức chưa rèn (khoảng có thể ra)
 export const chuDong = it => [...dongCua(it).map(([d], i) => DONG[d](soLe(phu(it, i)), NHOM_QUAI[it.nh])), ...chuNang(it)];
-export const chuDongRen = it => dongCua(it).map(([d, a, b]) => DONG[d](a + '–' + b));
+export const chuDongRen = it => loaiCua(it).kho ? Array(SO_DONG6).fill('????????????') : dongCua(it).map(([d, a, b]) => DONG[d](a + '–' + b));
 export const giaTB = it => Math.round(+((loaiCua(it).gia || GIA_TB[it.o]) * KHU_TB[it.k].gia * CHAT[it.q][1] * (1 + GIA_CH * it.en) * MOI_BAC ** it.b).toFixed(6));
 // Tổng cộng từ đồ đang mặc: c = cộng thẳng; p = tổng từng dòng phụ, phần trăm viết thành 0,05 (loiLuot là số lượt, dòng không có số là 1); n = sát thương thêm lên từng nhóm quái
 export function tongTB(h) {
   const T = { c: { atk: 0, def: 0, hp: 0 }, p: {}, n: [0, 0, 0] };
   for (const o in h.tb) {
     const it = h.tb[o]; T.c[loaiCua(it).cs] += chinh(it);
-    dongCua(it).forEach(([d, , b], i) => { const v = b ? d === 'loiLuot' ? phu(it, i) : phu(it, i) / 100 : 1; if (d === 'stNhom') T.n[it.nh] += v; else T.p[d] = (T.p[d] || 0) + v; });
+    dongCua(it).forEach(([d, , b], i) => { const v = b ? d === 'loiLuot' ? phu(it, i) : phu(it, i) / 100 : 1; if (d === 'stNhom') T.n[it.nh] += v; else if (d.startsWith('nhom')) T.n[+d[4]] += v; else T.p[d] = (T.p[d] || 0) + v; });
   } congNang(h, T.p); return T;
 }
 
@@ -38,7 +40,7 @@ export function ren(S, k, o, l, n, sl = 1, R = Math.random, b = 0) {
   for (const [x, c] of canRen(k, o, l, b)) bot(S, x, c * sl);
   return Array.from({ length: sl }, () => {
     let r = R() * 100, q = 0; while (q < CHAT.length - 1 && r >= CHAT[q][3]) r -= CHAT[q++][3];
-    const it = { id: S.idTb++, k, o, l, ...(o === 'wpn' ? { n } : {}), b, q, p: [], en: 0, moi: true }; for (const [d, a, z] of dongCua(it)) { it.p.push(a + Math.floor(R() * (z - a + 1))); if (d === 'stNhom') it.nh = Math.floor(R() * NHOM_QUAI.length); }
+    const it = { id: S.idTb++, k, o, l, ...(o === 'wpn' ? { n } : {}), b, q, p: [], en: 0, moi: true }; if (loaiCua(it).kho) it.d = quayTen(R); for (const x of dongCua(it)) { it.p.push(quaySo(x, R)); if (x[0] === 'stNhom') it.nh = Math.floor(R() * NHOM_QUAI.length); }
     S.tb.push(it); return it;
   });
 }
@@ -46,7 +48,7 @@ export function ren(S, k, o, l, n, sl = 1, R = Math.random, b = 0) {
 // --- mua và mặc ---
 export const nguoiMua = (S, it) => S.thoSan.find(h => h.mua === it.id);
 export const hopNghe = (h, it) => it.o !== 'wpn' || it.n === h.nghe;
-export const loaiHop = (h, it) => it.o === 'wpn' ? it.l === (VK_HOP[it.k][h.nghe] || VK_HOP[it.k]['']) : (it.l === 'thu') === THU_TRUOC.includes(h.nghe);
+export const loaiHop = (h, it) => it.o === 'wpn' ? it.l === (VK_HOP[it.k][h.nghe] || VK_HOP[it.k]['']) : it.l === 'tuy' || (it.l === 'thu') === THU_TRUOC.includes(h.nghe);
 export const dangBay = (S, h, nhom) => S.tb.filter(it => !it.khoa && hopNghe(h, it) && (!nhom || NHOM_TB[nhom][1].includes(it.o)) && (!nguoiMua(S, it) || h.mua === it.id));
 // Lý do chưa ra lệnh mua được, '' là được. Không xét tiền.
 export function chanMua(S, h, it) {
@@ -101,6 +103,9 @@ export function docMon(x, co) {
   if (!x || !Number.isInteger(x.id) || x.id < 1 || co.has(x.id) || !Object.hasOwn(KHU_TB, x.k) || !Object.hasOwn(TEN_MON[x.k], x.o) || !Object.hasOwn(TEN_MON[x.k][x.o], x.l) || x.o === 'wpn' && !Object.hasOwn(VU_KHI, x.n)) return null;
   const so = (v, a, b, m) => Number.isInteger(v) && v >= a && v <= b ? v : m; co.add(x.id);
   const it = { id: x.id, k: x.k, o: x.o, l: x.l, ...(x.o === 'wpn' ? { n: x.n } : {}), b: KHU_TB[x.k].bac ?? so(x.b, 0, 5, 0), q: so(x.q, 0, CHAT.length - 1, 2), p: [], en: so(x.en, 0, CH.max, 0) };
-  dongCua(it).forEach(([d, a, b], i) => { it.p.push(so(x.p?.[i], a, b, a)); if (d === 'stNhom') it.nh = so(x.nh, 0, NHOM_QUAI.length - 1, 0); }); if (x.khoa === true) it.khoa = true; if (x.moi === true) it.moi = true; docNang(x, it); return it;
+  if (loaiCua(it).kho) { const ds = [...new Set(Array.isArray(x.d) ? x.d.filter(d => typeof d === 'string' && Object.hasOwn(KHO_DONG, d)) : [])]; it.d = (ds.length === SO_DONG6 && x.d.length === SO_DONG6 ? ds : [...ds, ...Object.keys(KHO_DONG).filter(d => !ds.includes(d))]).slice(0, SO_DONG6); }
+  dongCua(it).forEach(([d, a, b], i) => { it.p.push(so(x.p?.[i], a, b, a)); if (d === 'stNhom') it.nh = so(x.nh, 0, NHOM_QUAI.length - 1, 0); }); if (x.khoa === true) it.khoa = true; if (x.moi === true) it.moi = true; docNang(x, it);
+  if (it.b >= 6 && Number.isInteger(x.dq) && x.dq >= 0 && x.dq < it.q) it.dq = x.dq; const m = x.dd; if (it.d && m && it.d[m.i] && typeof m.d === 'string' && Object.hasOwn(KHO_DONG, m.d) && !it.d.includes(m.d)) it.dd = { i: m.i, d: m.d, p: so(m.p, ...KHO_DONG[m.d], KHO_DONG[m.d][0]) };
+  return it;
 }
 export const laVatPham = k => Object.hasOwn(VAT_PHAM, k);

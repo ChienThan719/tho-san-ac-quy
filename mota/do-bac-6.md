@@ -1,6 +1,6 @@
 # Đồ bậc 6
 
-Vũ khí thường (mục 1) đã làm. Vũ khí đặc biệt (mục 2) có số, chưa làm. Giáp và trang sức (mục 3) đã có số chính và kho dòng, chưa làm.
+Vũ khí thường (mục 1) đã làm. Vũ khí đặc biệt (mục 2) có số, chưa làm. Giáp và trang sức (mục 3) đã làm.
 
 ## 1. Vũ khí thường (đã làm)
 
@@ -41,26 +41,32 @@ Dòng: CRIT DMG +50–80%; tổng ATK +15–28%; (Duy nhất) bỏ qua 35–55% 
 
 Hiệu ứng của trạng thái gắn với nghề 2 và nghề 3 nên chờ Đợt 7 và Đợt 8. Tên và hiệu ứng chưa chốt.
 
-## 3. Giáp và trang sức (chưa làm)
+## 3. Giáp và trang sức (đã làm)
 
-**Đã chốt 22/12/2026.** Số chính là món Thường ở +0: áo giáp 75.925 DEF, găng và quần 75% (56.944), nhẫn và dây chuyền 768.711 HP mỗi món. Dòng phụ quay ngẫu nhiên từ kho dưới đây (%):
+Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là món Thường ở +0: áo giáp 75.925 DEF, găng và quần 75% (56.944), nhẫn và dây chuyền 768.711 HP mỗi món.
 
-| Nhóm | Dòng |
+- **Dòng phụ:** 5 dòng khác nhau, quay ngẫu nhiên từ kho 18 dòng dưới đây. Lúc rèn hiện "????????????". Nhiều món cùng dòng thì cộng dồn, và tăng theo cường hóa như dòng thường (tối đa ×1,5 ở +20).
+
+| Dòng | % ở +0 |
 |---|---|
-| Cả giáp và trang sức | ATK, DEF, HP 17–30 · tốc đánh 10–20 · CRIT 10–15 · CRIT DMG 30–35 · hút máu 10–20 · né tránh 10–15 · tỉ lệ giảm 25% sát thương 15–20 · tốc chạy 10–20 · giảm hao tâm trạng, no đủ, thể lực 10–20 · sát thương lên boss 30–45 · sát thương lên Thú nhân, Xác sống, Ác quỷ 30–45 (ba dòng riêng) · vàng nhận thêm 10–20 |
-| Chỉ giáp | Hồi HP mỗi 10 giây 10–20 · phản sát thương 20–40 · giảm sát thương từ boss 10–20 |
-| Chỉ trang sức | Kinh nghiệm nhận thêm 10–20 |
-| Chờ Học viện (trang sức) | Giảm hồi chiêu 5–10 · sát thương kỹ năng 20–35 |
+| ATK, DEF, HP | 17–30 |
+| Tốc đánh, hút máu, tốc chạy, vàng nhận được, giảm hao tâm trạng, giảm hao no đủ, giảm hao thể lực | 10–20 |
+| CRIT, né tránh | 10–15 |
+| CRIT DMG | 30–35 |
+| Tỉ lệ giảm 25% sát thương phải chịu | 15–20 |
+| Sát thương lên boss; lên Thú nhân; lên Xác sống; lên Ác quỷ (bốn dòng riêng) | 30–45 |
 
-**Đề xuất, chờ người dùng duyệt:**
+- **Đã bỏ** (người dùng chốt): hồi HP, phản sát thương, giảm sát thương từ boss, kinh nghiệm. Giảm hồi chiêu và sát thương kỹ năng chờ Học viện.
+- **Nguyên liệu:** giáp 5 Thạch Tinh Cự Thú, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp; trang sức 5 Độc Tinh Cự Thú và 150 mỗi loại trong 6 tinh chất quái. Giá món Thường: giáp 1.640.250, trang sức 1.312.200 vàng. Phát triển dùng tinh chất Ma Giáp.
+- **Giới hạn chung:** né tối đa 50%, chí mạng tối đa 100%, mức hao không xuống dưới 0.
 
-- Mỗi món 5 dòng, không trùng nhau trong một món.
-- Sát thương lên boss và lên từng loại quái là (Duy nhất): nhiều món cùng dòng thì chỉ tính món cao nhất, không tăng theo cường hóa.
-- Đổi 1 dòng thành dòng ngẫu nhiên khác trong kho: 40 đá quý (giá game cũ cho đồ bậc 5).
-- Nguyên liệu: giáp 5 Thạch Tinh Cự Thú, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp; trang sức 5 Độc Tinh Cự Thú và 150 mỗi loại trong 6 tinh chất quái.
-- Giá món Thường: giáp 1.640.250, trang sức 1.312.200 vàng.
+**Đổi bằng đá quý** (Lò rèn, Nâng trang bị, Đổi dòng; cho mọi đồ bậc 6 đang mặc, giá như game cũ):
 
-**Ước tính** (cấp 100, vũ khí bậc 6, tất cả +20, dòng giữa khoảng, so với bộ Núi Lửa bậc 5 +20 tốt nhất): dòng ngẫu nhiên thì sát thương ×1,2–1,8 và chịu đòn ×1,5. Cả 5 món đủ dòng tấn công thì sát thương lên boss ×22–32 nếu dòng boss cộng dồn, ×8–12 nếu là (Duy nhất).
+| Việc | Đá quý | Luật |
+|---|---|---|
+| Đổi 1 dòng | 40 | Chỉ giáp, trang sức. Ra dòng khác chưa có trên món, xem rồi chọn giữ hay lấy |
+| Đổi chất lượng | 70 | Ra đều 1 trong 5 mức. Kém hơn thì được giữ mức cũ |
+| Quay lại % các dòng | 70, mỗi dòng khóa thêm 50% | Dòng khóa giữ nguyên số, dòng khác lấy luôn số mới |
 
 ## 4. Còn chờ
 

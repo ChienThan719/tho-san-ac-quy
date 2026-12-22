@@ -60,7 +60,7 @@ function khoiDiem(S, h) {
 }
 
 // Hiệu ứng từ dòng phụ trang bị, ngoài các chỉ số đã có ở trên; không có thì không hiện.
-const HIEN = ['stThem', 'hutMau', 'giamST', 'x3', 'luonCrit', 'laChan', 'kep', 'nguyen', 'cuongNo', 'xuyen', 'stQuai', 'auraDoc', 'muaDoc', 'lanNguyen', 'nanhDoc'];
+const HIEN = ['stThem', 'hutMau', 'giamST', 'x3', 'luonCrit', 'laChan', 'kep', 'nguyen', 'cuongNo', 'xuyen', 'stQuai', 'stBoss', 'gold', 'spd', 'satD', 'moodD', 'staD', 'auraDoc', 'muaDoc', 'lanNguyen', 'nanhDoc'];
 const hieuUng = c => { const ds = [...HIEN.filter(d => c.db[d]).map(d => DONG[d](soLe(c.db[d] * 100))), ...c.nhom.flatMap((v, i) => v ? [DONG.stNhom(soLe(v * 100), NHOM_QUAI[i])] : [])]; return ds.length ? `<div class="dongphu">${ds.map(t => `<p>◆ ${t}</p>`).join('')}</div>` : ''; };
 // Thẻ một người. Mỗi mục: [tên, icon trong odo.js]
 const THE = { chiso: ['Chỉ số', 'giay'], tinhcach: ['Tính cách', 'cuon'], kynang: ['Kỹ năng', 'sach'], thucung: ['Thú cưng', 'pet'], quanly: ['Quản lý', 'tui'] };

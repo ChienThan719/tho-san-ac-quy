@@ -1,12 +1,12 @@
 // Tăng bậc, cường hóa Thần, phát triển, tiềm ẩn cho món đang mặc. Thợ săn đang mặc trả vàng, lần sau đắt hơn lần trước.
 // Trên món: th = Thần 1–5, pt = số lần phát triển, ta = dòng tiềm ẩn, tm = dòng vừa tẩy ra đang chờ chọn.
-import { TANG_BAC, THAN, PHAT_TRIEN, TIEM_AN, DONG_TA, LA_MA } from '../data/nangdo.js';
+import { TANG_BAC, THAN, PHAT_TRIEN, TIEM_AN, DONG_TA, LA_MA, DOI } from '../data/nangdo.js';
 import { nhomCua, MOI_BAC, LOAI } from '../data/trangbi.js';
 import { DS_KHU, TINH_CHAT } from '../data/quai.js';
 import { tra } from './kinhte.js';
 import { bacTG, BAC_MAX } from '../data/thegioi.js';
 
-export const viecDuoc = it => it.b < BAC_MAX ? ['bac', 'than'] : ['than', 'pt', 'ta'];
+export const viecDuoc = it => it.b < BAC_MAX ? ['bac', 'than'] : ['than', 'pt', 'ta', ...(it.b >= DOI.tuBac ? ['doi'] : [])];   // doi: logic/doidong.js
 // dung: có dùng vật phẩm tăng tỉ lệ không. Trả về { can: [[vật phẩm, số]], them: vật phẩm tăng tỉ lệ, vang, tiLe, chan: lý do chưa làm được (không xét vàng), '' là được }
 export function xetNang(S, h, it, viec, dung) {
   const X = { bac: xBac, than: xThan, pt: xPT, ta: xTA }[viec](S, it), them = X.them && dung ? [X.them] : []; let chan = X.chan || '';

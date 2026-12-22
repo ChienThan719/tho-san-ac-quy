@@ -9,6 +9,8 @@ export const THAN = { tuEn: 20, tinhThe: 5, tiLe: [.5, .4, .3, .2, .1], daThan: 
 export const PHAT_TRIEN = { tuBac: 5, max: 4, tc: [100, 200, 300, 400], hiem: [1, 2, 3, 4], nl: { wpn: 'huyettinh', giap: 'thachtinh', suc: 'doctinh' }, he: 1.3, vang: [1e6, 2e6, 3e6, 4e6] };
 // Tiềm ẩn: đồ bậc 5. Thành công ra 1 trong 5 dòng; mức tính theo số món đang mặc có cùng dòng (moc). tinh: số Tinh chất hư không để chắc chắn thành công
 export const TIEM_AN = { tuBac: 5, da: 2, tiLe: .3, tinh: 1, vang: 500000, moc: [2, 4, 6] };
+// Đổi dòng cho đồ bậc 6, trả bằng đá quý, giá như game cũ. dong: đổi 1 dòng (chỉ đồ dòng ngẫu nhiên), chat: đổi chất lượng, phanTram: quay lại % các dòng, mỗi dòng khóa thêm khoa
+export const DOI = { tuBac: 6, dong: 40, chat: 70, phanTram: 70, khoa: .5 };
 export const DONG_TA = {
   hySinh: { ten: 'Hy Sinh', so: [.05, .1, .15], ta: v => `Khi bị đánh có ${v}% miễn nhiễm trong 1 giây` },
   congLy: { ten: 'Công Lý', so: [.1, .2, .3], ta: v => `+${v}% sát thương lên quái` },

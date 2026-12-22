@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import * as D from '../game/data/trangbi.js';
 import * as B from '../game/logic/trangbi.js';
 import * as T from '../game/logic/thosan.js';
-import { roiDo, sinhQuai, danhThuong, danhMotCon, trungDon, satThuong } from '../game/logic/san.js';
+import { roiDo, sinhQuai, danhThuong, danhMotCon, trungDon, satThuong, heVangRieng } from '../game/logic/san.js';
 import { soLe } from '../game/logic/dinhdang.js';
 import { HANG } from '../game/data/quai.js';
 import { banMoi, docLuu, chuoiLuu } from '../game/logic/luu.js';
@@ -96,7 +96,7 @@ test('vũ khí bậc 6: số liệu, rèn, bản lưu, phát triển, chiêu t�
   assert.deepEqual(J([...Object.keys(M.he).map(k => H[k].he), H.auraDoc.tg, H.auraDoc.nhip, H.auraDoc.def]), J([...Object.values(M.he), M.aura.tg, M.aura.nhip, M.aura.def])); assert.deepEqual([B.giaTB(W('war')), B.chinh(W('kni')), B.chinh({ ...W('war'), en: 20 })], [M.gia, 186098, 491280]);
   const [S, h] = mot(); S.kho = { 'huyettinh.0': 9, 'cuongthu.0': 600, 'oanhon.0': 600, 'mahoa.0': 700 }; assert.equal(B.ren(S, 'thu', 'wpn', 'cong', 'arc', 2).length, 0); const [it] = B.ren(S, 'thu', 'wpn', 'cong', 'arc', 1, rnd(3), 2); assert.deepEqual([it.b, it.p.length, S.kho['huyettinh.0']], [6, 5, 4]); assert.equal(B.ren(S, 'thu', 'arm', 'cong', '', 1).length, 0);
   assert.deepEqual(docLuu(chuoiLuu(S)).tb[0], it); assert.deepEqual(B.phanRa(S, [it.id]).nl, { 'huyettinh.0': 2, 'cuongthu.0': 150, 'oanhon.0': 150, 'mahoa.0': 150 });
-  h.tb.wpn = W('war'); assert.deepEqual([N.viecDuoc(h.tb.wpn), N.xetNang(S, h, h.tb.wpn, 'pt').can], [['than', 'pt', 'ta'], [['mahoa.0', 100], ['huyettinh.0', 1]]]);
+  h.tb.wpn = W('war'); assert.deepEqual([N.viecDuoc(h.tb.wpn), N.xetNang(S, h, h.tb.wpn, 'pt').can], [['than', 'pt', 'ta', 'doi'], [['mahoa.0', 100], ['huyettinh.0', 1]]]);
   // chiêu: quay số 0 là kích hoạt; h.tc 0 và điểm 0 để số tròn
   S.gio = 100; S.tg = 0; h.diem = Array(10).fill(0); h.tc = 0; h.r = { c: 'dam', st: 'san', x: 1000, y: 600 }; const khong = () => .999, gan = (a, b, t) => assert.ok(Math.abs(a / b - 1) < 1e-6, t + ' ' + a + ' ' + b);
   for (const boss of [false, true]) { h.nghe = 'war'; h.tb = { wpn: W('war') }; const c = T.chiSo(h), m = Object.assign(sinhQuai(S, () => .5, { loai: 2, hang: 'tinhanh' }), { hp: 1e12, boss }); danhThuong(S, h, m, c, khong); assert.equal(c.cdmg, 90); gan(1e12 - m.hp, c.atk * satThuong(1, m.def * .5) * (boss ? 1 : 1.35), 'bỏ qua DEF, sát thương lên quái, boss ' + boss); }
@@ -107,6 +107,28 @@ test('vũ khí bậc 6: số liệu, rèn, bản lưu, phát triển, chiêu t�
   { h.nghe = 'arc'; h.tb = { wpn: W('arc') }; const c = T.chiSo(h), ds = [0, 1, 2].map(i => Object.assign(sinhQuai(S, () => .5, { loai: 2, hang: 'thuong' }), { x: 1000 + i * 30, y: 600, hp: 1 })), ha = h.ha; S.r.dam.quai = ds; danhThuong(S, h, ds[0], { ...c, db: { ...c.db, muaDoc: 1 } }, () => .5); assert.equal(h.ha - ha, 3); }
   // Aura độc: DEF gấp đôi, cứ 2 giây đánh quanh mình một lần
   { h.nghe = 'kni'; h.tb = { wpn: W('kni') }; h.r.aura = null; const c = T.chiSo(h), m = Object.assign(sinhQuai(S, () => .5, { loai: 2, hang: 'tinhanh' }), { x: 1030, y: 600, hp: 1e12 }); S.r.dam.quai = [m]; danhThuong(S, h, m, { ...c, db: { ...c.db, auraDoc: 1 } }, khong); assert.equal(h.r.aura.t, 7); assert.equal(T.chiSo(h).def, c.def * 2); h.r.t = 99; const truoc = m.hp; for (let i = 0; i < 41; i++) danhMotCon(S, h, m, .1, khong); gan(truoc - m.hp, 2 * 4 * T.dpsThuong(c) * satThuong(1, m.def * .5) * 1.35, 'aura'); }
+});
+
+test('giáp, trang sức bậc 6: số liệu, rèn, bản lưu, tác dụng, đổi dòng', async () => {
+  const { TB6: M, DOI } = doc('solieu-moi.js', ['TB6', 'DOI']), J = x => JSON.parse(JSON.stringify(x)), G = D.LOAI.thu.giap.tuy, C = D.LOAI.thu.suc.tuy, DD = await import('../game/logic/doidong.js'), N = await import('../game/logic/nangdo.js'), nl = o => Object.entries(o).map(([k, n]) => [k + '.0', n]);
+  assert.deepEqual(J([D.KHO_DONG, D.SO_DONG6, G.mot, C.mot, G.can, C.can, (await import("../game/data/nangdo.js")).DOI]), J([M.kho, M.soDong, M.giap.arm, M.trangSuc.so, nl(M.nlGiap), nl(M.nlTrangSuc), DOI]));
+  const m6 = (o, d, x = {}) => ({ id: 60 + Object.keys(D.O_TB).indexOf(o), k: 'thu', o, l: 'tuy', b: 6, q: 2, en: 0, d, p: d.map(k => D.KHO_DONG[k][1]), ...x }), nam = ['atk', 'def', 'hp', 'aspd', 'crit'];
+  assert.deepEqual(['arm', 'pant', 'glv', 'nek', 'ring'].map(o => B.chinh(m6(o, nam))), [75925, 56944, 56944, 768711, 768711]); assert.deepEqual([B.giaTB(m6('arm', nam)), B.giaTB(m6('ring', nam))], [M.gia.giap, M.gia.trangSuc]); assert.deepEqual(B.chuDongRen({ k: 'thu', o: 'arm', l: 'tuy' }), Array(5).fill('????????????'));
+  // rèn: 5 dòng khác nhau, trong khoảng, dòng nào cũng ra đều
+  const [S, h] = mot(), R = rnd(8); S.kho = { 'thachtinh.0': 5000, 'thietbi.0': 3e5, 'tukhi.0': 3e5, 'magiap.0': 3e5 }; const ds = B.ren(S, 'thu', 'arm', 'tuy', '', 1000, R), dem = {}; assert.deepEqual(S.kho, {});
+  for (const it of ds) { assert.equal(new Set(it.d).size, 5); it.d.forEach((d, i) => { dem[d] = (dem[d] || 0) + 1; const [a, b] = D.KHO_DONG[d]; assert.ok(it.p[i] >= a && it.p[i] <= b); }); } assert.equal(Object.keys(dem).length, 18); for (const d in dem) assert.ok(Math.abs(dem[d] - 5000 / 18) < 60, d + dem[d]);
+  S.tb = [{ ...ds[0], q: 3, dq: 1, dd: { i: 2, d: Object.keys(D.KHO_DONG).find(d => !ds[0].d.includes(d)), p: 99 } }, { ...ds[1], d: ['atk', 'atk', 'x', 5] }]; const [a, b] = docLuu(chuoiLuu(S)).tb; assert.deepEqual([a.d, a.p, a.dq, a.dd.i, a.dd.p], [ds[0].d, ds[0].p, 1, 2, D.KHO_DONG[a.dd.d][0]]); assert.equal(new Set(b.d).size, 5);
+  // tác dụng: hai món cùng dòng cộng dồn
+  h.tc = 0; h.diem = Array(10).fill(0); S.gio = 100; h.tb = {}; const goc = T.chiSo(h), DS = ['stBoss', 'nhom1', 'gold', 'satD', 'spd']; h.tb = { arm: m6('arm', DS), ring: m6('ring', DS) }; const c = T.chiSo(h), gan = (x, y, t) => assert.ok(Math.abs(x / y - 1) < 1e-6, t + ' ' + x + ' ' + y);
+  gan(c.spd / goc.spd, 1.4, 'tốc chạy'); assert.ok(Math.abs(T.hao(h, c, 'satD') - .6) < 1e-9); assert.ok(Math.abs(heVangRieng(h) - 1.4) < 1e-9); h.r = { c: 'dam', st: 'san', x: 1000, y: 600 };
+  const con = x => Object.assign(sinhQuai(S, () => .5, { loai: 2, hang: 'tinhanh' }), { hp: 1e12, ...x }), st = m => { danhThuong(S, h, m, c, () => .999); return (1e12 - m.hp) / satThuong(c.atk, m.def); }; gan(st(con()), 1.9, 'đúng nhóm quái'); gan(st(con({ boss: true, loai: -1 })), 1.9, 'boss');
+  h.tb.nek = m6('nek', ['eva', 'moodD', 'staD', 'hutMau', 'giamST'], { p: [15, 90, 200, 20, 20] }); assert.equal(T.hao(h, T.chiSo(h), 'staD'), 0); assert.equal(T.chiSo(h).eva, goc.eva + 15);
+  // đổi chất lượng, quay lại %, đổi 1 dòng: chỉ đồ bậc 6 đang mặc, trả đá quý, HP giữ nguyên phần trăm
+  const it = h.tb.ring; h.hp = T.chiSo(h).hp / 2; S.da = 1000; assert.equal(DD.doiChat(S, h, ds[2], T.chiSo), null); assert.equal(DD.doiChat(S, h, it, T.chiSo, () => 0), 0); assert.deepEqual([it.q, it.dq, S.da], [2, 0, 930]); assert.equal(DD.doiChat(S, h, it, T.chiSo), null); DD.chonChat(h, it, false, T.chiSo); assert.deepEqual([it.q, it.dq], [2, undefined]);
+  DD.doiChat(S, h, it, T.chiSo, () => .99); assert.equal(it.q, 4); gan(h.hp / T.chiSo(h).hp, .5, 'phần trăm HP'); assert.equal(DD.doiChat(S, h, it, T.chiSo), null); assert.equal(S.da, 860);
+  assert.ok(DD.quayDong(S, h, it, [0, 1], T.chiSo, () => 0)); assert.deepEqual([it.p, S.da], [[45, 45, 10, 10, 10], 720]); assert.ok(!DD.quayDong(S, h, it, [0, 1, 2, 3, 4], T.chiSo)); 
+  const dd = DD.doiDong(S, h, it, 3, () => 0); assert.deepEqual([dd, S.da], [{ i: 3, d: 'atk', p: 17 }, 680]); assert.equal(DD.doiDong(S, h, it, 0), null); DD.chonDong(h, it, true, T.chiSo); assert.deepEqual([it.d[3], it.p[3], it.dd], ['atk', 17, undefined]); S.da = 39; assert.equal(DD.doiDong(S, h, it, 0), null);
+  h.tb.wpn = monMoi('thu', 'wpn', 'cong', { b: 6 }); S.da = 500; assert.equal(DD.doiDong(S, h, h.tb.wpn, 0), null); assert.ok(DD.quayDong(S, h, h.tb.wpn, [], T.chiSo, () => 0)); assert.equal(h.tb.wpn.p[0], 25); assert.deepEqual(N.xetNang(S, h, h.tb.arm, 'pt').can, [['magiap.0', 100], ['thachtinh.0', 1]]);
 });
 
 test('phân rã trả nửa nguyên liệu và nửa đá; đồ khóa và đồ tốt không bị chọn', () => {

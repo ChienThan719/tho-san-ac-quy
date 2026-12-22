@@ -37,8 +37,10 @@ export function chiSo(h) {
   const A = h.sao || 0, E = tongTB(h), f = (k, i) => Math.round((GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0)));
   return { hp: f('hp', 0), sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4), def: f('def', 5) * (h.r?.aura ? 1 + HIEU_LUC.auraDoc.def : 1),
     crit: E.p.luonCrit ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100, 0, 100), cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100),
-    aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (h.r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0))), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva'), 0, 50), spd: TOC_DI * (1 + cong('spd')), db: E.p, nhom: E.n };
+    aspd: Math.max(.25, 2.5 / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (h.r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0))), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100, 0, 50), spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0)), db: E.p, nhom: E.n };
 }
+// Mức hao no đủ, tâm trạng, thể lực (satD, moodD, staD): tính cách và dòng phụ, không xuống dưới 0
+export const hao = (h, c, k) => Math.max(0, 1 + (TINH_CACH[h.tc][2][k] || 0) - (c.db[k] || 0));
 export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên cấp, như game cũ
 // sát thương mỗi giây khi đánh thường, chưa trừ thủ và chưa tính dòng theo nhóm quái
 export const dpsThuong = c => c.atk * (1 + c.crit / 100 * c.cdmg / 100) * (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
@@ -126,12 +128,12 @@ const viecTai = o => NC.find(k => NHU_CAU[k].o === o);
 
 export function buocThoSan(S, dt, R = Math.random) {
   for (const h of trongTran(S)) {
-    const r = h.r ||= h.viec ? { ...moiR(cua(h.viec.o)), st: 'trong', dich: h.viec.o, t: h.viec.t, tg: h.viec.t } : moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h), t = TINH_CACH[h.tc][2];
+    const r = h.r ||= h.viec ? { ...moiR(cua(h.viec.o)), st: 'trong', dich: h.viec.o, t: h.viec.t, tg: h.viec.t } : moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h);
     if (r.noi && (r.noi.t -= dt) <= 0) r.noi = null;
     if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.aura && (r.aura.t -= dt) <= 0) r.aura = null; for (const k of ['cuong', 'mien', 'tamLinh']) if (r[k] > 0) r[k] -= dt;
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
     if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || h.mua != null || h.diBan || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
-      if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * (1 + (t.staD || 0)));
+      if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD'));
       let s = c.spd * (r.c === 'tran' || h.chet ? DI_THI_TRAN : 1) * (h.sta > 0 || h.chet ? 1 : HET_THE_LUC) * dt; r.buoc += dt * 9;
       while (s > 0 && r.d.length) {
         const p = r.d[0], dx = p.x - r.x, dy = p.y - r.y, d = Math.hypot(dx, dy); if (Math.abs(dx) > .5) r.mat = dx > 0 ? 1 : -1;

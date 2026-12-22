@@ -419,7 +419,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Bí cảnh, boss tuần Cự Thú Nuốt Trăng** (trước gọi là boss thế giới, đổi tên 22/12/2026): từ thế giới 6, bản đồ riêng, máu 500 triệu × hệ số thế giới, giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.
 - ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài (chưa nhân tỉ lệ rơi theo thế giới): quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
 - ✅ **Vũ khí bậc 6 thường** (chốt 22/12/2026, `mota/do-bac-6.md`): mỗi nghề một cây, 4 dòng chung và 1 dòng (Duy nhất) theo nghề. Rèn bằng 5 Huyết Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa; giá 1.968.300 vàng.
-- ◻ **Vũ khí đặc biệt** (Nguyệt Tinh Cự Thú): đã có số, trạng thái riêng chờ nghề 2 và nghề 3. **Giáp, trang sức bậc 6:** đã chốt số chính (áo 75.925 DEF, găng và quần 75%, nhẫn và dây chuyền 768.711 HP) và kho dòng ngẫu nhiên (`TB6` trong `solieu-moi.js`), chưa làm.
+- ◻ **Vũ khí đặc biệt** (Nguyệt Tinh Cự Thú): đã có số, trạng thái riêng chờ nghề 2 và nghề 3. **Giáp, trang sức bậc 6:** ✅ đã làm (áo 75.925 DEF, găng và quần 75%, nhẫn và dây chuyền 768.711 HP) mỗi món 5 dòng ngẫu nhiên từ kho 18 dòng (`TB6` trong `solieu-moi.js`), cùng dòng thì cộng dồn. Đổi 1 dòng, đổi chất lượng, quay lại % bằng đá quý (`DOI`) cho đồ bậc 6.
 - ◻ **Hư Không:** một bản đồ riêng.
 - ◻ **Đấu Trường** (`AT*`): 3 đấu 3 với đội AI, 5 lượt mỗi ngày.
 

@@ -1275,11 +1275,14 @@ const VK6={atk:{war:163760,kni:186098,arc:148878,mag:171210,ass:171210},chung:{c
  rieng:{war:{x3:[15,30]},kni:{auraDoc:[15,25]},arc:{muaDoc:[25,35]},mag:{lanNguyen:[5,15]},ass:{nanhDoc:[15,25]}},he:{auraDoc:4,muaDoc:4,lanNguyen:8,nanhDoc:10},aura:{tg:7,nhip:2,def:1},
  nl:{huyettinh:5,cuongthu:300,oanhon:300,mahoa:300},gia:1968300};
 
-// Giáp và trang sức bậc 6 (người dùng chốt số chính và kho dòng 22/12/2026, chưa làm; số dòng mỗi món, đổi dòng, giá còn chờ, xem mota/do-bac-6.md).
+// Giáp và trang sức bậc 6 (người dùng chốt số chính và kho dòng 22/12/2026; mỗi món 5 dòng khác nhau, nhiều món cùng dòng thì cộng dồn).
 // Số chính là món Thường ở +0. Dòng phụ quay ngẫu nhiên từ kho, đơn vị %, lấy từ SB game cũ, riêng atk, def, hp đổi thành 17–30.
 const TB6={giap:{cs:'def',arm:75925,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:768711},
- chung:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],ls:[10,20],eva:[10,15],dr:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],boss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
- riengGiap:{rgn:[10,20],thn:[20,40],bdr:[10,20]},riengTrangSuc:{xp:[10,20]},choHocVien:{cdr:[5,10],skd:[20,35]}};
+ soDong:5,kho:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],hutMau:[10,20],eva:[10,15],giamST:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],stBoss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
+ choHocVien:{cdr:[5,10],skd:[20,35]},
+ nlGiap:{thachtinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{doctinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150},gia:{giap:1640250,trangSuc:1312200}};
+// Đổi dòng đồ bậc 6, trả bằng đá quý, giá như game cũ (swC, qrC, idCost): đổi 1 dòng, đổi chất lượng, quay lại % (mỗi dòng khóa thêm 50%).
+const DOI={tuBac:6,dong:40,chat:70,phanTram:70,khoa:0.5};
 
 // Bí cảnh, boss tuần Cự Thú Nuốt Trăng (người dùng chốt máu, rương, 4 trạng thái 22/12/2026; công đo để đội đồ Núi Lửa +20 trụ khoảng 3 phút; mô tả ở mota/bi-canh.md)
 const BI_CANH={hp:500e6,atk:9e6,def:120,doi:4,danh:180,nghi:1800,nhip:6,bao:1.5,tam:130,ruong:10,haRuong:5,haDa:100,qua:{nl:[3,5],da:[5,10],tthe:1,nangcap:1},
