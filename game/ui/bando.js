@@ -81,14 +81,15 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.save(); if (h.chet) g.globalAlpha = tinh ? .5 : .45 + .12 * Math.sin(T * 3); g.translate(r.x, r.y - (h.chet ? 8 : 0)); g.scale(r.mat * KN, KN); g.imageSmoothingEnabled = false; g.drawImage(o, i * 64, j * 64, 64, 64, -32, -61, 64, 64); g.restore();
   }
   // --- quái --- CQ: đơn vị bản đồ cho mỗi điểm ảnh; CHAN: chỗ chân đứng trong từng ô
-  const CQ = .42, CHAN = [[[90, 182], [84, 182]], [[88, 184], [84, 184]], [[80, 182], [76, 181]], [[88, 184], [86, 184]], [[90, 184], [82, 184]], [[89, 185], [80, 185]]];
-  // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím
-  const hinhDe = document.createElement('canvas'); { hinhDe.width = 384; hinhDe.height = 384; const x = hinhDe.getContext('2d'), v = () => x.drawImage(hinhQuai, 0, 768, 384, 384, 0, 0, 384, 384); v(); x.globalCompositeOperation = 'color'; x.globalAlpha = .7; x.fillStyle = '#6b4a9e'; x.fillRect(0, 0, 384, 384); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; v(); }
+  const CQ = .42, CHAN = [[[90, 182], [84, 182]], [[88, 184], [84, 184]], [[80, 182], [76, 181]], [[88, 184], [86, 184]], [[90, 184], [82, 184]], [[89, 185], [80, 185]], ...Array(3).fill([[92, 184], [88, 184]])];
+  const nhuom = (hang, n, mau) => { const c = document.createElement('canvas'); c.width = 384; c.height = 192 * n; const x = c.getContext('2d'), v = () => x.drawImage(hinhQuai, 0, hang * 192, 384, c.height, 0, 0, 384, c.height); v(); x.globalCompositeOperation = 'color'; x.globalAlpha = .7; x.fillStyle = mau; x.fillRect(0, 0, 384, c.height); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; v(); return c; };
+  // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím. Loài 6–8: có thietke/quai-moi thì nằm ở hàng 6–8 của quai.webp, chưa có thì nhuộm tạm loài cũ
+  const hinhDe = nhuom(4, 2, '#6b4a9e'), quaiTam = hinhQuai.height > 1152 ? null : [[0, '#e08a2c'], [2, '#cfd8e6'], [4, '#4a5a86']].map(([h, m]) => nhuom(h, 1, m));
   function veQuai(m, T, tinh) {
     const H = HANG[m.hang], k = .95 * H.to, nhun = tinh || !m.buoc ? 0 : Math.abs(Math.sin(m.buoc)) * 2.5, cot = m.danh > 0 ? 1 : 0, lao = m.danh > .25 ? 5 : 0;
     if (H.mau) { g.globalAlpha = .5; g.fillStyle = H.mau; g.beginPath(); g.ellipse(m.x, m.y, 24 * H.to, 10 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = H.mau; g.lineWidth = 2; g.stroke(); }
     g.fillStyle = '#0006'; g.beginPath(); g.ellipse(m.x, m.y, 17 * H.to, 6 * H.to, 0, 0, 7); g.fill();
-    const [ax, ay] = CHAN[m.loai][cot], ve = () => g.drawImage(m.de ? hinhDe : hinhQuai, cot * 192, (m.de ? m.loai - 4 : m.loai) * 192, 192, 192, -ax * CQ, -ay * CQ, 192 * CQ, 192 * CQ);
+    const doi = !m.de && m.loai > 5 && quaiTam, [ax, ay] = CHAN[doi ? [0, 2, 4][m.loai - 6] : m.loai][cot], ve = () => g.drawImage(m.de ? hinhDe : doi ? doi[m.loai - 6] : hinhQuai, cot * 192, (m.de ? m.loai - 4 : doi ? 0 : m.loai) * 192, 192, 192, -ax * CQ, -ay * CQ, 192 * CQ, 192 * CQ);
     g.save(); g.translate(m.x + m.mat * lao, m.y - nhun); g.scale(m.mat * k, k); g.imageSmoothingEnabled = true; ve();
     if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .6; ve(); } g.restore();
   }

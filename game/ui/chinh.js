@@ -15,7 +15,7 @@ import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
 import { nau } from '../logic/bep.js';
-import { nangDo, chonTA } from '../logic/nangdo.js';
+import { nangDo, chonTA, xetNang } from '../logic/nangdo.js';
 import { DONG_TA, LA_MA } from '../data/nangdo.js';
 import { BEP } from '../data/bep.js';
 import { viecTG, duViec, moTG } from '../logic/thegioi.js';
@@ -152,7 +152,8 @@ const LENH = {
   cuong: v => { const [hid, o] = v.split('/'), h = tim(S, hid), it = h?.tb[o], k = it && TB.cuongHoa(S, h, it, U.sang, chiSo); if (k) { if (!S.kho['sang.0']) U.sang = false; luu(); thanhTren(); noi(h, k.duoc ? 'chDuoc' : 'chTruot', Math.random); const cau = h.r?.noi ? ` ${h.ten}: “${h.r.noi.chu}”` : ''; bao((k.duoc ? `Thành công! ${TB.tenMon(it)}.` : k.sau < k.truoc ? `Trượt, tụt xuống +${k.sau}.` : 'Trượt, món giữ nguyên cấp.') + cau); } veBang(true); },
   gopcuong: v => { const [hid, o] = v.split('/'), h = tim(S, hid), it = h?.tb[o]; if (it && !TB.chanCH(S, h, it, U.sang) && TB.gopDu(S, h, TB.canCH(it, U.sang).vang)) LENH.cuong(v); else veBang(true); },
   viecnang: k => { U.viec = k; U.them = false; veBang(true); }, themnang: () => { U.them = !U.them; veBang(true); },
-  nangdo: x => { const [hid, o, v] = x.split('/'), h = tim(S, hid), it = h?.tb[o], k = it && nangDo(S, h, it, v, U.them, chiSo); if (k) { luu(); noi(h, k.duoc ? 'chDuoc' : 'chTruot', Math.random); bao(!k.duoc ? 'Trượt, món giữ nguyên.' : v === 'bac' ? `Thành công! Món đã lên bậc ${it.b}` : v === 'than' ? `Thành công! Đã đạt Thần ${LA_MA[it.th - 1]}` : v === 'pt' ? `Đã phát triển ${it.pt} lần` : `Tẩy ra dòng ${DONG_TA[it.tm || it.ta].ten}`); } veBang(true); },
+  nangdo: x => { const [hid, o, v] = x.split('/'), h = tim(S, hid), it = h?.tb[o], k = it && nangDo(S, h, it, v, U.them, chiSo); if (k) { luu(); thanhTren(); noi(h, k.duoc ? 'chDuoc' : 'chTruot', Math.random); bao(!k.duoc ? 'Trượt, món giữ nguyên.' : v === 'bac' ? `Thành công! Món đã lên bậc ${it.b}` : v === 'than' ? `Thành công! Đã đạt Thần ${LA_MA[it.th - 1]}` : v === 'pt' ? `Đã phát triển ${it.pt} lần` : `Tẩy ra dòng ${DONG_TA[it.tm || it.ta].ten}`); } veBang(true); },
+  gopnangdo: x => { const [hid, o, v] = x.split('/'), h = tim(S, hid), it = h?.tb[o], k = it && xetNang(S, h, it, v, U.them); if (k && !k.chan && TB.gopDu(S, h, k.vang)) LENH.nangdo(x); else veBang(true); },
   chonta: x => { const [hid, o, m] = x.split('/'), h = tim(S, hid); if (h && chonTA(h, h.tb[o], m === 'moi', chiSo)) luu(); veBang(true); },
   thao: v => { const [hid, o] = v.split('/'), h = tim(S, hid); if (TB.thao(S, h, o, chiSo)) { luu(); LENH.ve(); bao('Đã tháo về Kho'); } },
   muasang: () => { if (TB.muaSang(S, homNay())) { luu(); thanhTren(); bao('Đã mua 1 Đá Ánh Sáng'); } veBang(true); },

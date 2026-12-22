@@ -1,24 +1,25 @@
-// Tăng bậc, cường hóa Thần, phát triển, tiềm ẩn cho món đang mặc. Không tốn vàng.
+// Tăng bậc, cường hóa Thần, phát triển, tiềm ẩn cho món đang mặc. Thợ săn đang mặc trả vàng, lần sau đắt hơn lần trước.
 // Trên món: th = Thần 1–5, pt = số lần phát triển, ta = dòng tiềm ẩn, tm = dòng vừa tẩy ra đang chờ chọn.
 import { TANG_BAC, THAN, PHAT_TRIEN, TIEM_AN, DONG_TA, LA_MA } from '../data/nangdo.js';
-import { nhomCua } from '../data/trangbi.js';
+import { nhomCua, MOI_BAC } from '../data/trangbi.js';
+import { tra } from './kinhte.js';
 import { bacTG, BAC_MAX } from '../data/thegioi.js';
 
 export const viecDuoc = it => it.b < BAC_MAX ? ['bac', 'than'] : ['than', 'pt', 'ta'];
-// dung: có dùng vật phẩm tăng tỉ lệ không. Trả về { can: [[vật phẩm, số]], them: vật phẩm tăng tỉ lệ, tiLe, chan: lý do chưa làm được, '' là được }
+// dung: có dùng vật phẩm tăng tỉ lệ không. Trả về { can: [[vật phẩm, số]], them: vật phẩm tăng tỉ lệ, vang, tiLe, chan: lý do chưa làm được (không xét vàng), '' là được }
 export function xetNang(S, h, it, viec, dung) {
   const X = { bac: xBac, than: xThan, pt: xPT, ta: xTA }[viec](S, it), them = X.them && dung ? [X.them] : []; let chan = X.chan || '';
   if (!it || h.tb[it.o] !== it) chan = 'Phải có người mặc trước'; const can = [...X.can, ...them];
   if (!chan && can.some(([k, n]) => (S.kho[k] || 0) < n)) chan = 'Thiếu vật phẩm';
   return { ...X, can, chan, tiLe: Math.min(1, X.tiLe + (them.length ? X.cong : 0)) };
 }
-const xBac = (S, it) => it.b >= BAC_MAX ? { can: [], tiLe: 0, chan: 'Đã đạt bậc cao nhất' } : { can: [['nangcap.0', TANG_BAC.da[it.b]]], them: ['bong.0', 1], cong: TANG_BAC.them, tiLe: TANG_BAC.tiLe[it.b], chan: it.b >= bacTG(S) ? `Cần mở thế giới ${it.b + 1}` : '' };
-const xThan = (S, it) => { const n = it.th || 0; return n >= THAN.tiLe.length ? { can: [], tiLe: 0, chan: 'Đã đạt Thần V' } : { can: [['tthe.0', THAN.tinhThe]], them: ['dathan.' + n, THAN.daThan], cong: THAN.them, tiLe: THAN.tiLe[n], chan: it.en < THAN.tuEn ? `Cần cường hóa +${THAN.tuEn}` : '' }; };
-const xPT = (S, it) => ({ can: [[PHAT_TRIEN.nl, PHAT_TRIEN.sl]], tiLe: 1, chan: it.b < PHAT_TRIEN.tuBac ? 'Cần đồ bậc 5' : (it.pt || 0) >= PHAT_TRIEN.max ? 'Đã phát triển hết' : '' });
-const xTA = (S, it) => ({ can: [['hyvong.0', TIEM_AN.da]], them: ['hukhong.0', TIEM_AN.tinh], cong: 1, tiLe: TIEM_AN.tiLe, chan: it.b < TIEM_AN.tuBac ? 'Cần đồ bậc 5' : it.tm ? 'Chọn dòng vừa tẩy trước' : '' });
-// Trả về { duoc } hoặc null nếu chưa làm được. Trượt chỉ mất vật phẩm. Giữ nguyên phần trăm HP.
+const xBac = (S, it) => it.b >= BAC_MAX ? { can: [], tiLe: 0, chan: 'Đã đạt bậc cao nhất' } : { can: [['nangcap.0', TANG_BAC.da[it.b]]], them: ['bong.0', 1], cong: TANG_BAC.them, vang: TANG_BAC.vang[it.b], tiLe: TANG_BAC.tiLe[it.b], chan: it.b >= bacTG(S) ? `Cần mở thế giới ${it.b + 1}` : '' };
+const xThan = (S, it) => { const n = it.th || 0; return n >= THAN.tiLe.length ? { can: [], tiLe: 0, chan: 'Đã đạt Thần V' } : { can: [['tthe.0', THAN.tinhThe]], them: ['dathan.' + n, THAN.daThan], cong: THAN.them, vang: THAN.vang[n] * MOI_BAC ** it.b, tiLe: THAN.tiLe[n], chan: it.en < THAN.tuEn ? `Cần cường hóa +${THAN.tuEn}` : '' }; };
+const xPT = (S, it) => ({ can: [[PHAT_TRIEN.nl, PHAT_TRIEN.sl]], vang: PHAT_TRIEN.vang[it.pt || 0], tiLe: 1, chan: it.b < PHAT_TRIEN.tuBac ? 'Cần đồ bậc 5' : (it.pt || 0) >= PHAT_TRIEN.max ? 'Đã phát triển hết' : '' });
+const xTA = (S, it) => ({ can: [['hyvong.0', TIEM_AN.da]], them: ['hukhong.0', TIEM_AN.tinh], cong: 1, vang: TIEM_AN.vang, tiLe: TIEM_AN.tiLe, chan: it.b < TIEM_AN.tuBac ? 'Cần đồ bậc 5' : it.tm ? 'Chọn dòng vừa tẩy trước' : '' });
+// Trả về { duoc } hoặc null nếu chưa làm được. Trượt chỉ mất vật phẩm và vàng. Giữ nguyên phần trăm HP.
 export function nangDo(S, h, it, viec, dung, chiSo, R = Math.random) {
-  const x = xetNang(S, h, it, viec, dung); if (x.chan) return null; for (const [k, n] of x.can) if (!(S.kho[k] -= n)) delete S.kho[k];
+  const x = xetNang(S, h, it, viec, dung); if (x.chan || h.vang < x.vang) return null; tra(S, h, x.vang); for (const [k, n] of x.can) if (!(S.kho[k] -= n)) delete S.kho[k];
   if (R() >= x.tiLe) return { duoc: false }; const k = h.hp / chiSo(h).hp;
   if (viec === 'bac') it.b++; else if (viec === 'than') it.th = (it.th || 0) + 1; else if (viec === 'pt') it.pt = (it.pt || 0) + 1;
   else { const ds = Object.keys(DONG_TA), d = ds[Math.floor(R() * ds.length)]; if (it.ta) it.tm = d; else it.ta = d; }

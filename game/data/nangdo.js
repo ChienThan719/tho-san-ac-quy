@@ -2,13 +2,13 @@
 // Vật phẩm ghi là 'tên.bậc' trong S.kho; dathan.0 → dathan.4 là Đá Thần I → V.
 export const LA_MA = ['I', 'II', 'III', 'IV', 'V'];
 // da: số Đá Nâng Cấp, tiLe: tỉ lệ từ bậc 0 → 5; them: 1 Đá Bóng Tối cộng thẳng vào tỉ lệ
-export const TANG_BAC = { da: [1, 2, 4, 6, 10], tiLe: [.9, .7, .5, .35, .2], them: .05 };
-// Thần I → V. so: tác dụng của mỗi món theo nhóm đồ (vũ khí: tổng sát thương, giáp: giảm sát thương phải chịu, trang sức: HP); them: 5 Đá Thần đúng bậc cộng thẳng vào tỉ lệ
-export const THAN = { tuEn: 20, tinhThe: 5, tiLe: [.5, .4, .3, .2, .1], daThan: 5, them: .05, so: { wpn: [.08, .1, .12, .14, .16], giap: [.012, .015, .018, .021, .024], suc: [.08, .1, .12, .14, .16] } };
+export const TANG_BAC = { da: [1, 2, 4, 6, 10], tiLe: [.9, .7, .5, .35, .2], them: .05, vang: [2000, 8000, 30000, 100000, 300000] };
+// Thần I → V. vang: giá với đồ bậc 0, mỗi bậc đồ ×3; so: tác dụng của mỗi món theo nhóm đồ (vũ khí: tổng sát thương, giáp: giảm sát thương phải chịu, trang sức: HP); them: 5 Đá Thần đúng bậc cộng thẳng vào tỉ lệ
+export const THAN = { tuEn: 20, tinhThe: 5, tiLe: [.5, .4, .3, .2, .1], daThan: 5, them: .05, vang: [1200, 1800, 2700, 4050, 6075], so: { wpn: [.08, .1, .12, .14, .16], giap: [.012, .015, .018, .021, .024], suc: [.08, .1, .12, .14, .16] } };
 // Phát triển: đồ từ bậc 5, luôn thành công, mỗi lần chỉ số chính đang có ×1,3. Nguyên liệu và số lượng là tạm thời.
-export const PHAT_TRIEN = { tuBac: 5, max: 4, nl: 'tinh.0', sl: 10, he: 1.3 };
+export const PHAT_TRIEN = { tuBac: 5, max: 4, nl: 'tinh.0', sl: 10, he: 1.3, vang: [1e6, 2e6, 3e6, 4e6] };
 // Tiềm ẩn: đồ bậc 5. Thành công ra 1 trong 5 dòng; mức tính theo số món đang mặc có cùng dòng (moc). tinh: số Tinh chất hư không để chắc chắn thành công
-export const TIEM_AN = { tuBac: 5, da: 2, tiLe: .3, tinh: 1, moc: [2, 4, 6] };
+export const TIEM_AN = { tuBac: 5, da: 2, tiLe: .3, tinh: 1, vang: 500000, moc: [2, 4, 6] };
 export const DONG_TA = {
   hySinh: { ten: 'Hy Sinh', so: [.05, .1, .15], ta: v => `Khi bị đánh có ${v}% miễn nhiễm trong 1 giây` },
   congLy: { ten: 'Công Lý', so: [.1, .2, .3], ta: v => `+${v}% sát thương lên quái` },

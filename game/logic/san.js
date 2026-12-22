@@ -1,5 +1,5 @@
 // Ba khu săn: quái, đánh nhau, phần thưởng. Quái nằm trong S.r nên không vào bản lưu.
-import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI } from '../data/quai.js';
+import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI, TG_QUAI_MOI, QUAI_MOI, nhomQuai, TINH_CHAT, ROI_TC } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { ROI_DA, HIEU_LUC, tenVP } from '../data/trangbi.js';
 import { heTG, THUC_TINH } from '../data/thegioi.js';
@@ -29,7 +29,7 @@ export const tenQuai = m => m.ten ? m.ten : (m.hang === 'thuong' ? '' : HANG[m.h
 
 // --- quái ---
 export function sinhQuai(S, R = Math.random, ep, khu = ep ? khuCuaQuai(ep.loai) : 'rung') {
-  const g = taiKhu(S, khu), K = KHU[khu], loai = ep?.loai ?? DS_KHU.indexOf(khu) * 2 + (R() < .5 ? 0 : 1), con = k => g.quai.filter(m => m.hang === k).length; let hang = ep?.hang || 'thuong';
+  const g = taiKhu(S, khu), K = KHU[khu], loai = ep?.loai ?? (S.tg >= TG_QUAI_MOI ? QUAI_MOI + Math.floor(R() * 3) : DS_KHU.indexOf(khu) * 2 + (R() < .5 ? 0 : 1)), con = k => g.quai.filter(m => m.hang === k).length; let hang = ep?.hang || 'thuong';
   if (!ep) for (const [dem, L, k] of [[S.demTL, THU_LINH, 'thulinh'], [S.dem, TINH_ANH, 'tinhanh']]) if (hang === 'thuong' && dem[loai] >= L.moi) { dem[loai] = 0; if (R() < L.tiLe && con(k) < L.toiDa) hang = k; }
   if (!ep && hang === 'thuong') { const x = R(); hang = x < TI_LE_BIEN_DI ? 'xanh' : x < 2 * TI_LE_BIEN_DI ? 'do' : 'thuong'; }
   const H = HANG[hang], bac = heTG(S), n = (laDem(S.gio) ? DEM : 1) * bac, hp = Math.round(K.hp * H.hp * n), p = choSan(R, khu);
@@ -60,7 +60,7 @@ function buocQuai(S, m, dt, R, ds) {
 // Một cú trúng quái: chí mạng, dòng phụ trang bị, hút máu. Trả về sát thương gây ra.
 function trung(S, h, m, c, R) {
   const E = c.db, cm = E.luonCrit || R() * 100 < c.crit, x3 = E.x3 && R() < E.x3;
-  const d = satThuong(c.atk, m.def) * (cm ? 1 + c.cdmg / 100 : 1) * (1 + (E.stThem || 0)) * (1 + (m.boss || m.de ? 0 : c.nhom[DS_KHU.indexOf(m.khu)])) * (x3 ? 3 : 1) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1);
+  const d = satThuong(c.atk, m.def) * (cm ? 1 + c.cdmg / 100 : 1) * (1 + (E.stThem || 0)) * (1 + (m.boss || m.de ? 0 : c.nhom[nhomQuai(m.loai)])) * (x3 ? 3 : 1) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1);
   if (cm && E.tamLinh && !(h.r.tamLinh > 0) && R() < E.tamLinh) { h.r.tamLinh = HIEU_TA.tamLinh.cho; h.hp = Math.min(c.hp, h.hp + c.hp * HIEU_TA.tamLinh.hp); bay(S, m.khu, h.r, 66, 'Tâm Linh', '#8df0b0'); }
   if (E.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * E.hutMau);
   m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id;
@@ -101,17 +101,18 @@ export function nhanEXP(S, h, x) {
 }
 // Đúng khu của cấp mình thì nhiều EXP hơn, săn ở khu thấp hơn cấp thì ít đi.
 export const heSoEXP = (cap, khu) => { const d = DS_KHU.indexOf(khuTheoCap(cap)) - DS_KHU.indexOf(khu); return d > 0 ? EXP_QUA_CAP : d < 0 ? 1 : EXP_DUNG_KHU; };
-// Người ra đòn cuối nhặt nguyên liệu; ban đêm rơi nhiều hơn.
+// Người ra đòn cuối nhặt nguyên liệu; ban đêm rơi nhiều hơn. Loài mới rơi cả 6 loại của khu cùng nhóm, mỗi loại một nửa.
 export function roiDo(S, m, h, R) {
-  const them = laDem(S.gio) ? ROI.dem : 1, T = ROI[m.hang], nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
+  const them = laDem(S.gio) ? ROI.dem : 1, T = ROI[m.hang], moi = m.loai >= QUAI_MOI, nua = moi ? .5 : 1, nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
   for (const [k, v] of Object.entries(NGUYEN_LIEU)) {
-    if (v.quai !== m.loai) continue; let n = 0;
-    if (nhieu) { const [a, b] = v.hiem ? T.hiem : T.thuong; n = Math.floor((a + Math.floor(R() * (b - a + 1))) * them + (them > 1 ? R() : 0)); }
-    else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) if (R() < (v.hiem ? ROI.hiem : ROI.thuong) * them) n++;
+    if (moi ? nhomQuai(v.quai) !== nhomQuai(m.loai) : v.quai !== m.loai) continue; let n = 0;
+    if (nhieu) { const [a, b] = v.hiem ? T.hiem : T.thuong; n = Math.floor((a + Math.floor(R() * (b - a + 1))) * them * nua + (them * nua !== 1 ? R() : 0)); }
+    else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) if (R() < (v.hiem ? ROI.hiem : ROI.thuong) * them * nua) n++;
     if (n) { const id = k + '.' + bacTG(S); h.tui[id] = (h.tui[id] || 0) + n; }
   }
+  if (moi) for (const t of TINH_CHAT[nhomQuai(m.loai)]) if (R() < ROI_TC[m.hang][0]) h.tui[t + '.0'] = (h.tui[t + '.0'] || 0) + ROI_TC[m.hang][1];
   // đá cường hóa vào túi để bán ở Chợ; Đá Ánh Sáng vào thẳng Kho
-  const [pc, ps, tu, den] = ROI_DA[m.hang], khu = khuCuaQuai(m.loai);
+  const [pc, ps, tu, den] = ROI_DA[m.hang], khu = m.khu || khuCuaQuai(m.loai);
   if (R() < pc) { const n = tu + Math.floor(R() * (den - tu + 1)); h.tui['cuong.0'] = (h.tui['cuong.0'] || 0) + n; bay(S, khu, m, 40, `+${n} đá cường hóa`, '#7fd4ff'); }
   if (R() < ps) { S.kho['sang.0'] = (S.kho['sang.0'] || 0) + 1; S.nhip.nl['sang.0'] = (S.nhip.nl['sang.0'] || 0) + 1; luc(S).tin.push(`${h.ten} nhặt được Đá Ánh Sáng`); }
   for (const [id, p] of ROI_NANG[m.hang]) if (R() < p) { S.kho[id] = (S.kho[id] || 0) + 1; S.nhip.nl[id] = (S.nhip.nl[id] || 0) + 1; if (id.startsWith('dathan')) luc(S).tin.push(`${h.ten} nhặt được ${tenVP(id)}`); else bay(S, khu, m, 58, '+1 ' + tenVP(id), '#d9b8ff'); }   // vật phẩm nâng đồ vào thẳng Kho

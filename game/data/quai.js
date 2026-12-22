@@ -12,8 +12,11 @@ export const KHU = {
 };
 export const DS_KHU = Object.keys(KHU), laKhu = k => Object.hasOwn(KHU, k);
 // Mỗi khu 2 loài, đánh số nối tiếp: 0–1 Rừng Sương, 2–3 Đầm Lầy, 4–5 Núi Lửa (cũng là hàng trong art/quai.webp).
-export const QUAI = ['Sói Nhân', 'Trư Nhân', 'Thây Ma Đầm Lầy', 'Bóng Ma', 'Quỷ Lửa', 'Quỷ Dung Nham'];
-export const khuCuaQuai = loai => DS_KHU[Math.floor(loai / 2)];
+export const QUAI = ['Sói Nhân', 'Trư Nhân', 'Thây Ma Đầm Lầy', 'Bóng Ma', 'Quỷ Lửa', 'Quỷ Dung Nham', 'Hổ Nhân', 'Kỵ Sĩ Xương', 'Quỷ Cánh Đen'];
+// Từ thế giới 6, khu nào cũng chỉ còn 3 loài cuối (6 thú nhân, 7 xác sống, 8 ác quỷ), rơi nguyên liệu của khu cùng nhóm.
+export const TG_QUAI_MOI = 6, QUAI_MOI = 6;
+export const nhomQuai = loai => loai < QUAI_MOI ? Math.floor(loai / 2) : loai - QUAI_MOI;
+export const khuCuaQuai = loai => DS_KHU[nhomQuai(loai)];
 export const khuTheoCap = cap => DS_KHU.find(k => cap <= KHU[k].capDen) || 'nui';
 // Hệ số so với quái thường. to: cỡ hình; toc: tốc chạy khi đuổi.
 export const HANG = {
@@ -43,6 +46,9 @@ export const NGUYEN_LIEU = {
   vay: { ten: 'Vảy dung nham', quai: 5 }, danong: { ten: 'Đá nóng chảy', quai: 5 }, loi: { ten: 'Lõi dung nham', quai: 5, hiem: true },
 };
 export const ROI = { thuong: .3, hiem: .05, dem: 1.3, xanh: 5, tinhanh: { thuong: [3, 5], hiem: [1, 2] }, thulinh: { thuong: [10, 10], hiem: [5, 5] } };   // xanh: số lần rơi của Biến dị Xanh
+// Tinh chất quái, chỉ rơi từ thế giới 6: mỗi loài 2 loại, một cho đồ Công, một cho đồ Thủ của khu cùng nhóm (tên ở VAT_PHAM). Trong túi và kho ghi thêm '.0'.
+export const TINH_CHAT = [['cuongthu', 'thietbi'], ['oanhon', 'tukhi'], ['mahoa', 'magiap']];
+export const ROI_TC = { thuong: [.5, 1], xanh: [.5, 1], do: [.5, 1], tinhanh: [1, 2], thulinh: [1, 10] };   // [tỉ lệ, số viên] của mỗi loại
 export const GIA_NL = { thuong: 5, hiem: 20 }, BAN_TG = 1.5;   // giá bậc 0, mỗi bậc ×2; giây đứng bán ở Chợ
 export const VANG_MAT = { tu: 60, toiDa: 8 * 3600, vang: .5, exp: .25 };
 export const LAI_NO = 1.1, THU_THUE = 60;

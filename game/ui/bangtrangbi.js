@@ -2,7 +2,7 @@
 // U là trạng thái giao diện (không lưu): { lr, viec: cách nâng đang xem, them: có dùng vật phẩm tăng tỉ lệ, khu: khu đồ ở Lò rèn, nhom, hid, o, sang, sl, kho, loc, locKhu, xep, chon, hoi, bac: bậc đang xem ở Lò rèn và Kho, ra: id các món vừa rèn }.
 import { bacTG } from '../data/thegioi.js';
 import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, TEN_MON, CHAT, VAT_PHAM, tenVP, SHOP_SANG, CH, DONG_CHO } from '../data/trangbi.js';
-import { NGUYEN_LIEU, QUAI, KHU, DS_KHU, khuCuaQuai } from '../data/quai.js';
+import { NGUYEN_LIEU, QUAI, KHU, DS_KHU, khuCuaQuai, nhomQuai, TG_QUAI_MOI, QUAI_MOI } from '../data/quai.js';
 import { NGHE } from '../data/thosan.js';
 import * as T from '../logic/trangbi.js';
 import { DONG_TA, LA_MA, PHAT_TRIEN, TIEM_AN } from '../data/nangdo.js';
@@ -64,7 +64,7 @@ function khoiCuong(S, U) {
 }
 
 const TEN_VIEC = { bac: 'Tăng bậc', than: 'Thần', pt: 'Phát triển', ta: 'Tiềm ẩn' }, NUT_VIEC = { bac: 'Tăng bậc', than: 'Cường hóa Thần', pt: 'Phát triển', ta: 'Tẩy tiềm ẩn' };
-// Tăng bậc, cường hóa Thần, phát triển, tiềm ẩn: luật ở logic/nangdo.js, không tốn vàng
+// Tăng bậc, cường hóa Thần, phát triển, tiềm ẩn: luật ở logic/nangdo.js
 function khoiNangDo(S, U, h, it, v) {
   const x = xetNang(S, h, it, v, U.them), a = `${h.id}/${it.o}`, ten = TEN_CS[T.loaiCua(it).cs], sau = m => dong(ten, `${so(T.chinh(it))} → ${so(T.chinh({ ...it, ...m }))}`); let t = '';
   if (v === 'bac' && x.can.length) t = `<h3>Lên bậc ${it.b + 1}</h3>${sau({ b: it.b + 1 })}`;
@@ -77,9 +77,9 @@ function khoiNangDo(S, U, h, it, v) {
   }
   if (!x.can.length) return t + `<p class="nhan">${x.chan}</p>`; if (x.chan && x.chan !== 'Thiếu vật phẩm') return t + `<button class="nut" disabled>${x.chan}</button>`;
   const T_ = x.them, co = T_ && (S.kho[T_[0]] || 0);
-  return t + dong('Tỉ lệ thành công', phanTram(Math.round(x.tiLe * 1000) / 1000)) + x.can.map(([k, n]) => dong(`${hinhNL(k)} ${tenVP(k)}`, `${so(n)} / ${so(S.kho[k] || 0)}`, (S.kho[k] || 0) < n ? 'thieu' : '')).join('')
-    + (T_ ? `<div class="dong"><span>${hinhNL(T_[0])} Dùng ${T_[1]} ${tenVP(T_[0])}<small>${x.cong >= 1 ? 'Chắc chắn thành công' : 'Tỉ lệ +' + phanTram(x.cong)}, đang có ${so(co)}</small></span><button class="gat" role="switch" data-act="themnang" aria-checked="${!!U.them}" aria-label="Dùng ${tenVP(T_[0])}"><i></i></button></div>` : '')
-    + (x.tiLe < 1 ? '<p class="phu">Trượt thì chỉ mất vật phẩm, món giữ nguyên.</p>' : '') + `<button class="nut chinh" data-act="nangdo:${a}/${v}" ${x.chan ? 'disabled' : ''}>${x.chan || NUT_VIEC[v]}</button>`;
+  return `<div data-h="${h.id}">` + t + dong('Tỉ lệ thành công', phanTram(Math.round(x.tiLe * 1000) / 1000)) + x.can.map(([k, n]) => dong(`${hinhNL(k)} ${tenVP(k)}`, `${so(n)} / ${so(S.kho[k] || 0)}`, (S.kho[k] || 0) < n ? 'thieu' : '')).join('')
+    + dong('Giá, ' + h.ten + ' trả', vang(x.vang)) + (T_ ? `<div class="dong"><span>${hinhNL(T_[0])} Dùng ${T_[1]} ${tenVP(T_[0])}<small>${x.cong >= 1 ? 'Chắc chắn thành công' : 'Tỉ lệ +' + phanTram(x.cong)}, đang có ${so(co)}</small></span><button class="gat" role="switch" data-act="themnang" aria-checked="${!!U.them}" aria-label="Dùng ${tenVP(T_[0])}"><i></i></button></div>` : '')
+    + (x.tiLe < 1 ? `<p class="phu">${tuiTien(h)}. Trượt thì mất vật phẩm và vàng, món giữ nguyên.</p>` : `<p class="phu">${tuiTien(h)}.</p>`) + `${nutTra(S, h, x.vang, `nangdo:${a}/${v}`, NUT_VIEC[v], x.chan)}</div>`;
 }
 
 // --- Shop ---
@@ -125,10 +125,10 @@ function khoTB(S, U) {
 }
 function khoNL(S, U, nl) {
   const ma = nl && nl.split('.')[0], v = NGUYEN_LIEU[ma], o = id => { const x = NGUYEN_LIEU[id.split('.')[0]]; return `<button class="o ${x.hiem ? 'hiem' : ''}" data-act="nl:${id}" aria-pressed="${id === nl}">${hinhNL(id)}<b>${x.ten}</b><small>${so(S.kho[id] || 0)}</small></button>`; };
-  const chiTiet = () => `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', `${QUAI[v.quai]} ở ${KHU[khuCuaQuai(v.quai)].ten}`)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}${dong('Dùng để rèn', v.quai === 0 ? 'Đồ loại Công, vũ khí loại Tốc đánh' : v.quai === 1 ? 'Đồ loại Thủ, vũ khí loại Công' : `Đồ ${KHU[khuCuaQuai(v.quai)].ten} loại ${v.quai % 2 ? 'Thủ' : 'Công'}`)}`;
-  return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
+  const chiTiet = () => `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', S.tg >= TG_QUAI_MOI ? QUAI[QUAI_MOI + nhomQuai(v.quai)] + ' ở cả ba khu' : `${QUAI[v.quai]} ở ${KHU[khuCuaQuai(v.quai)].ten}`)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}${dong('Dùng để rèn', v.quai === 0 ? 'Đồ loại Công, vũ khí loại Tốc đánh' : v.quai === 1 ? 'Đồ loại Thủ, vũ khí loại Công' : `Đồ ${KHU[khuCuaQuai(v.quai)].ten} loại ${v.quai % 2 ? 'Thủ' : 'Công'}`)}`;
+  return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (S.tg >= TG_QUAI_MOI ? '<h3>Tinh chất quái</h3>' + Object.entries(VAT_PHAM).filter(([, x]) => x.tc).map(([k, x], i) => `<div class="dong"><span>${hinhNL(k + '.0')} ${x.ten}<small>Rơi từ ${QUAI[QUAI_MOI + (i >> 1)]}. Phát triển đồ ${KHU[DS_KHU[i >> 1]].ten}.</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('') : '') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
 }
-const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id] || 0)}</b></div>`)).join('');
+const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id] || 0)}</b></div>`)).join('');
 
 // Chữ thay đổi liên tục: số vàng cần góp, nguyên liệu theo số lượng đang chọn.
 export function capNhatTB(S, U, goc) {
