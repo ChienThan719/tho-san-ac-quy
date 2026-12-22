@@ -7,7 +7,7 @@ import * as D from '../game/data/congtrinh.js';
 import { HINH } from '../game/art/hinh.js';
 import { banMoi, docLuu, taoMa, docMa, nangPhienBan } from '../game/logic/luu.js';
 import * as T from '../game/logic/thitran.js';
-import { laDem, conLai, doToi } from '../game/logic/thoigian.js';
+import { laDem, dongHo, doToi } from '../game/logic/thoigian.js';
 import { so, soGon, phanTram, phutGiay } from '../game/logic/dinhdang.js';
 
 const M = JSON.parse(vm.runInNewContext(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';JSON.stringify({DV,DVGIA,TTC,TTC4,D3})'));
@@ -53,7 +53,7 @@ test('bản lưu: sao lưu, khôi phục, bản hỏng, nâng phiên bản', () 
 
 test('ngày đêm và cách viết số', () => {
   assert.deepEqual([0, 839, 840, 1199].map(laDem), [false, false, true, true]);
-  assert.equal(conLai(800), 40); assert.equal(conLai(1000), 200);
+  assert.deepEqual([0, 420, 839.9, 840, 1020, 1199.9, 1200].map(dongHo), ['06:00', '12:00', '17:59', '18:00', '00:00', '05:59', '06:00']);
   assert.equal(doToi(400), 0); assert.equal(doToi(1000), 1); assert.equal(doToi(840), .5); assert.ok(Math.abs(doToi(1199.99) - doToi(0)) < .01);
   assert.equal(so(1234567), '1.234.567'); assert.equal(soGon(6250000), '6,25 Tr'); assert.equal(soGon(500), '500');
   assert.equal(phanTram(.0515), '5,15%'); assert.equal(phutGiay(61), '1:01');

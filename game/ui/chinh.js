@@ -1,7 +1,7 @@
 // Khởi động game: nạp bản lưu, vòng lặp, thanh trên/dưới, mở đóng bảng.
 import { banMoi, docLuu, chuoiLuu, taoMa, docMa, KHOA } from '../logic/luu.js';
-import { NGAY, laDem, conLai } from '../logic/thoigian.js';
-import { soGon, phutGiay } from '../logic/dinhdang.js';
+import { NGAY, laDem, dongHo } from '../logic/thoigian.js';
+import { soGon } from '../logic/dinhdang.js';
 import { HINH } from '../art/hinh.js';
 import { taoBanDo } from './bando.js';
 import { icon } from './icon.js';
@@ -38,7 +38,7 @@ let hen; function bao(t) { const b = $('bao'); b.textContent = t; b.classList.ad
 const cu = {}; const ghi = (id, t) => { if (cu[id] !== t) { cu[id] = t; $(id).textContent = t; } };
 function thanhTren() {
   ghi('vang', soGon(S.vang)); ghi('da', soGon(S.da));
-  const d = laDem(S.gio); ghi('buoi', d ? 'Đêm' : 'Ngày'); ghi('conlai', phutGiay(conLai(S.gio)));
+  const d = laDem(S.gio); ghi('buoi', d ? 'Đêm' : 'Ngày'); ghi('dongho', dongHo(S.gio));
   if (cu.dem !== d) { cu.dem = d; $('icbuoi').innerHTML = icon(d ? 'dem' : 'ngay'); }
 }
 

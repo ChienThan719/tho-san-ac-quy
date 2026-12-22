@@ -23,7 +23,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .the .ic { font-size: 18px; vertical-align: 0; display: block }
 #canh { pointer-events: auto; border-radius: 8px; padding: 2px } #canh button { min-height: 36px; border-radius: 6px }
 #noidung .no { margin: -4px 0 0; color: #ffb3a4; font-size: .88em }
-.buoi #conlai { color: var(--mo) }
+#dongho { min-width: 2.7em; text-align: center }
 
 #duoi { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; height: var(--duoi); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display: flex; justify-content: center; background: var(--than); border-top: 2px solid var(--vien) }
 #duoi button { flex: 1; max-width: 132px; font-weight: 700; font-size: 12.5px; line-height: 1.2; color: var(--mo); display: grid; place-content: center; justify-items: center; gap: 2px; border-top: 3px solid transparent; margin-top: -2px }
