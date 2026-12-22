@@ -41,8 +41,8 @@ export const CONG_TRINH = {
     ta: 'Mua bán nguyên liệu thợ săn mang về.' },
   aca: { ten: 'Học viện', x: 1750, y: 560, nhom: 'trangbi', coCap: true,
     ta: 'Dạy kỹ năng, mở và nâng nghề cho thợ săn.' },
-  train: { ten: 'Khu tập luyện', x: 485, y: 845, nhom: 'trangbi', coCap: false,
-    ta: 'Bãi tập với bia bắn và người rơm.' },
+  train: { ten: 'Khu tập luyện', x: 468, y: 832, nhom: 'trangbi', coCap: false,
+    ta: 'Bãi tập với bia bắn và bù nhìn phép biết đánh trả.' },
 
   bank: { ten: 'Ngân hàng', x: 1130, y: 1125, nhom: 'moi', coCap: true, capMax: 3, moO: 1,
     ta: 'Giữ của cho cả thị trấn. Giúp thợ săn kiếm được nhiều vàng và đá cường hóa hơn.' },

@@ -1,10 +1,10 @@
 // Kiểm tra bố cục trên điện thoại 390px và iPad: npm run test:man-hinh. Ảnh chụp ở test/anh/ (không commit).
-import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { moMayChu } from '../tools/may-chu.mjs';
-const { chromium } = createRequire(import.meta.url)('playwright');
-const anh = new URL('./anh/', import.meta.url).pathname; mkdirSync(anh, { recursive: true });
+import { chromium } from '../tools/playwright.mjs';
+const anh = fileURLToPath(new URL('./anh/', import.meta.url)); mkdirSync(anh, { recursive: true });
 const m = await moMayChu(0), url = `http://127.0.0.1:${m.address().port}/`, b = await chromium.launch();
 
 async function may(ten, viewport) {
@@ -30,7 +30,19 @@ async function may(ten, viewport) {
   await bam('tab:xaydung'); assert.equal(await p.locator('[data-act^="ct:"]').count(), 18); await chup('3-xay-dung'); await tran('Xây dựng');
   await bam('ct:bank'); await chup('4-ngan-hang'); await tran('Ngân hàng');
   await bam('ve'); await bam('ct:food'); await tran('Quán ăn');
-  await bam('tab:thosan'); await chup('5-sap-co');
+  // thợ săn: chưa có ai, triệu hồi 10 người, 4 người vào thị trấn
+  await bam('tab:thosan'); assert.match(await p.textContent('#noidung'), /Chưa có thợ săn/); await bam('ct:hall');
+  await bam('trieuhoi:10'); assert.equal(await p.textContent('#da'), '160'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 10); await tran('Triệu hồi');
+  await p.evaluate(() => TSAQ.tua(25)); await bam('tab:thosan'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 4); await chup('5-tho-san'); await tran('Thợ săn');
+  await bam('muc:cho'); assert.equal(await p.locator('[data-act^="ts:"]').count(), 6); await p.locator('[data-act^="ts:"]').first().click(); assert.ok(await p.locator('[data-act^="vaotran:"]').isDisabled());
+  await bam('ve'); await bam('muc:tran'); await p.locator('[data-act^="ts:"]').first().click(); await chup('5b-mot-nguoi'); await tran('Một thợ săn');
+  // gọi đi ăn rồi xem trên bản đồ; bấm vào người trên bản đồ thì mở lại trang người đó
+  const id = await p.evaluate(() => { const h = TSAQ.S.thoSan.find(h => document.querySelector(`[data-act="xem:${h.id}"]`)); h.sat = 20; return h.id; });
+  await bam(`goi:${id}/sat`); assert.match(await p.textContent('#bao'), /sẽ tới Quán ăn/); await bam('xem:' + id); await chup('5c-xem');
+  const [hx, hy] = await p.evaluate(id => { const r = TSAQ.S.thoSan.find(h => h.id === id).r; return TSAQ.raMan(r.x, r.y - 16); }, id); await p.mouse.click(hx, hy); assert.match(await p.textContent('#noidung'), /Tính cách/);
+  await p.evaluate(id => { for (let i = 0; i < 400 && TSAQ.S.thoSan.find(h => h.id === id).r.st !== 'trong'; i++) TSAQ.tua(.2); }, id); await bam('dong'); await bam('tab:xaydung'); await bam('ct:food');
+  assert.notEqual(await p.textContent('[data-song="trong:food"]'), 'Chưa có ai'); await chup('5d-quan-an'); await tran('Quán ăn có khách');
+  await bam('ve'); await bam('tab:thosan'); await bam('tab:thosan'); await p.evaluate(() => TSAQ.tua(60)); await p.evaluate(() => { const c = TSAQ.S.thoSan.length; if (c !== 10) throw Error('mất người'); }); await chup('5e-tap');
   // cài đặt, sao lưu rồi khôi phục
   await bam('tab:caidat'); await bam('chu:2'); await chup('6-cai-dat'); await tran('Cài đặt chữ lớn');
   await bam('saoluu'); const ma = await p.inputValue('#ma');
@@ -38,7 +50,7 @@ async function may(ten, viewport) {
   await p.fill('#nhapma', 'sai'); await bam('khoiphuc'); assert.match(await p.textContent('.loi'), /không phải/);
   await p.fill('#nhapma', ma); await bam('khoiphuc'); assert.equal(await p.evaluate(() => TSAQ.S.vang), 500);
   // tải lại vẫn còn cài đặt
-  await p.reload(); await p.waitForSelector('body.xong'); assert.equal(await p.evaluate(() => TSAQ.S.caiDat.chu), 2);
+  await p.reload(); await p.waitForSelector('body.xong'); assert.equal(await p.evaluate(() => TSAQ.S.caiDat.chu), 2); assert.equal(await p.evaluate(() => TSAQ.S.thoSan.length), 10);
   await bam('tab:caidat'); await bam('xoa'); await bam('xoa:co'); assert.equal(await p.evaluate(() => TSAQ.S.caiDat.chu), 1);
   await p.evaluate(() => { TSAQ.S.gio = 1000; TSAQ.S.ct.hall = 4; }); await chup('7-dem');
   assert.deepEqual(loi, [], ten); await c.close(); console.log(ten, 'ok');

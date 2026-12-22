@@ -1,9 +1,8 @@
 // Vẽ nền thị trấn ra game/art/nen-thitran.webp. Chạy: node tools/art/ve-nen.mjs (cần Playwright)
-import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { BAN_DO, GIENG, CONG_TRINH } from '../../game/data/congtrinh.js';
 import { HINH } from '../../game/art/hinh.js';
-const { chromium } = createRequire(import.meta.url)('playwright');
+import { chromium } from '../playwright.mjs';
 const goc = new URL('./goc/', import.meta.url), ma = readFileSync(new URL('./nen-thitran.js', import.meta.url), 'utf8');
 const meta = JSON.parse(readFileSync(new URL('atlas.json', goc)));
 // để phần rải đồ trang trí biết chỗ công trình chiếm

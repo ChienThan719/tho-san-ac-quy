@@ -1,10 +1,13 @@
 // Khởi động game: nạp bản lưu, vòng lặp, thanh trên/dưới, mở đóng bảng.
-import { banMoi, docLuu, taoMa, docMa, KHOA } from '../logic/luu.js';
+import { banMoi, docLuu, chuoiLuu, taoMa, docMa, KHOA } from '../logic/luu.js';
 import { NGAY, laDem, conLai } from '../logic/thoigian.js';
 import { soGon, phutGiay } from '../logic/dinhdang.js';
 import { HINH } from '../art/hinh.js';
 import { taoBanDo } from './bando.js';
 import { icon } from './icon.js';
+import { veNguoi } from './nguoi.js';
+import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
+import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangSapCo } from './bang.js';
 
 const $ = id => document.getElementById(id);
@@ -13,7 +16,7 @@ let S, bando, mo = null, tam = {}, baoLoi = false;   // mo = bảng đang mở: 
 // --- lưu ---
 function luu() {
   S.lucLuu = Date.now();
-  try { localStorage.setItem(KHOA, JSON.stringify(S)); } catch { if (!baoLoi) { baoLoi = true; bao('Máy không cho lưu game. Hãy tạo mã sao lưu ở Cài đặt.'); } }
+  try { localStorage.setItem(KHOA, chuoiLuu(S)); } catch { if (!baoLoi) { baoLoi = true; bao('Máy không cho lưu game. Hãy tạo mã sao lưu ở Cài đặt.'); } }
 }
 function nap() {
   let t = null; try { t = localStorage.getItem(KHOA); } catch { /* trình duyệt chặn lưu */ }
@@ -40,28 +43,31 @@ function thanhTren() {
 // --- bảng ---
 const NOI_DUNG = {
   xaydung: () => bangXayDung(S), caidat: () => bangCaiDat(S, tam),
-  thosan: () => bangSapCo('Thợ săn', 'Đợt sau, những thợ săn đầu tiên sẽ tới thị trấn, tự đi ăn, nghỉ và chữa thương.'),
+  thosan: () => bangThoSan(S, { muc }),
   kho: () => bangSapCo('Kho', 'Nguyên liệu và trang bị sẽ nằm ở đây khi thợ săn bắt đầu đi săn.'),
 };
-let anhCT; // ảnh công trình cho các ô trong tab Xây dựng
+let muc = 'tran', anhCT; // ảnh công trình cho các ô trong tab Xây dựng
 function veO() {
   for (const c of $('noidung').querySelectorAll('canvas[data-hinh]')) {
     const r = HINH[c.dataset.hinh], k = Math.min(c.width / r[2], c.height / r[3], 1.6), g = c.getContext('2d');
     g.drawImage(anhCT, r[0], r[1], r[2], r[3], (c.width - r[2] * k) / 2, c.height - r[3] * k, r[2] * k, r[3] * k);
   }
+  for (const c of $('noidung').querySelectorAll('canvas[data-nguoi]')) veNguoi(c, tim(S, c.dataset.nguoi), c.dataset.kieu);
+  capNhatSong(S, $('noidung'));
 }
 function veBang(giuCuon) {
   const b = $('bang'), n = $('noidung'), y = n.scrollTop, [loai, id] = (mo || '').split(':');
   document.body.classList.toggle('cobang', !!mo); b.inert = !mo;
-  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? (loai === 'ct' ? 'xaydung' : loai) : 'thitran')));
+  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', ts: 'thosan' }[loai] || loai) : 'thitran')));
   if (!mo) return;
-  const { ten, html } = loai === 'ct' ? bangCongTrinh(S, id) : NOI_DUNG[loai]();
-  $('tenbang').textContent = ten; n.innerHTML = html; n.scrollTop = giuCuon ? y : 0; $('ve').hidden = loai !== 'ct'; veO();
+  if (loai === 'ts' && !tim(S, id)) return moBang('thosan');
+  const { ten, html } = loai === 'ct' ? bangCongTrinh(S, id, tam) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : NOI_DUNG[loai]();
+  $('tenbang').textContent = ten; n.innerHTML = html; n.scrollTop = giuCuon ? y : 0; $('ve').hidden = loai !== 'ct' && loai !== 'ts'; veO();
 }
 function moBang(ten, bay) {
   if (ten !== mo) tam = {};
   const doi = ten !== mo; mo = ten; const [loai, id] = (ten || '').split(':');
-  bando.chon(loai === 'ct' ? id : null, bay); veBang(!doi);
+  bando.chon(loai === 'ct' ? id : null, bay); bando.theo(loai === 'ts' ? +id : null, bay); veBang(!doi);
 }
 const vungChe = () => !mo ? { phai: 0, duoi: 0 } : innerWidth >= 760 ? { phai: $('bang').offsetWidth, duoi: 0 } : { phai: 0, duoi: $('bang').offsetHeight };
 
@@ -71,8 +77,17 @@ function caiDat() { document.documentElement.dataset.chu = S.caiDat.chu; documen
 const LENH = {
   tab: t => moBang(t === 'thitran' || t === mo ? null : t),
   dong: () => moBang(null),
-  ve: () => moBang('xaydung'),
+  ve: () => moBang(mo.startsWith('ts') ? 'thosan' : 'xaydung'),
   ct: id => moBang('ct:' + id, true),
+  // thợ săn
+  muc: k => { muc = k; veBang(); },
+  ts: id => moBang('ts:' + id, tim(S, id)?.o === 'tran'),
+  trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); if (+n === 1) bao(k.moi[0].ten + (k.moi[0].o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ')); },
+  xem: id => { moBang(null); bando.theo(+id, true); },
+  goi: v => { const [id, k] = v.split('/'), t = goi(tim(S, id), k); if (t) bao(t); },
+  vephong: id => { const h = tim(S, id); if (vePhong(S, h)) { luu(); veBang(true); } else bao('Phòng chờ đã đầy'); },
+  vaotran: id => { const h = tim(S, id); if (vaoTran(S, h)) { luu(); veBang(true); bao(h.ten + ' đã vào thị trấn'); } },
+  chodi: v => { const [id, t] = v.split('/'), h = tim(S, id); if (t === 'co') { choDi(S, h); luu(); moBang('thosan'); bao(h.ten + ' đã rời thị trấn'); } else { tam = { hoi: t === 'hoi' }; veBang(true); } },
   chu: i => { S.caiDat.chu = +i; caiDat(); luu(); veBang(true); },
   hieuung: () => { S.caiDat.giamHieuUng = !S.caiDat.giamHieuUng; caiDat(); luu(); veBang(true); },
   saoluu: () => { tam = { ma: taoMa(S) }; veBang(true); },
@@ -93,19 +108,23 @@ async function chay() {
   for (const e of document.querySelectorAll('[data-ic]')) e.innerHTML = icon(e.dataset.ic);
   thanhTren();
   anhCT = new Image(); anhCT.src = 'art/congtrinh.webp';
-  bando = await taoBanDo($('bando'), { layS: () => S, vungChe, bamCongTrinh: id => id ? moBang('ct:' + id, true) : mo && moBang(null) });
+  bando = await taoBanDo($('bando'), { layS: () => S, vungChe, bamNguoi: id => moBang('ts:' + id, true), bamCongTrinh: id => id ? moBang('ct:' + id, true) : mo && moBang(null) });
   await Promise.all([anhCT.decode(), document.fonts.load('700 14px Nunito', 'Tòa thị chính')]);
   veBang(); document.body.classList.add('xong');
-  let truoc = performance.now(), dem = 0;
+  let truoc = performance.now(), dem = 0, song = 0, dau = '';
+  // danh sách chỉ vẽ lại khi có người đến, đi hoặc đổi chỗ
+  const dauVan = () => S.thoSan.map(h => h.id + h.o + (h.veCho ? 'v' : '')).join();
   const vong = nay => {
     const dt = Math.min(1, (nay - truoc) / 1000); truoc = nay;
     S.gio = (S.gio + dt) % NGAY; dem += dt;
     if (dem >= 10) { dem = 0; luu(); }
+    const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ')); }
+    if ((song += dt) >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else capNhatSong(S, $('noidung')); }
     thanhTren(); bando.ve(nay / 1000); requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);
   addEventListener('pagehide', luu); document.addEventListener('visibilitychange', () => { if (document.hidden) luu(); });
   // cho test màn hình
-  window.TSAQ = { get S() { return S; }, raMan: bando.raMan };
+  window.TSAQ = { get S() { return S; }, raMan: bando.raMan, tua: giay => { for (let t = 0; t < giay; t += .1) buocTran(S, .1); } };
 }
 chay().catch(e => { console.error(e); $('tai').innerHTML = '<p>Game chưa tải được. Kiểm tra mạng rồi mở lại trang.</p>'; });

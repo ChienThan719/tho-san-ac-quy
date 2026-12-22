@@ -58,6 +58,20 @@ textarea::placeholder { color: #948571 }
 .loi { color: #ffb3a4; font-weight: 700 } summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer }
 .nguon { padding-left: 18px; font-size: .88em; overflow-wrap: anywhere } .nguon li { margin-bottom: 10px }
 
+/* thợ săn */
+.nut:disabled { opacity: .5; cursor: default }
+.chon.rong { width: 100%; margin-bottom: 12px } .chon.rong button { flex: 1 }
+.tsluoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0 }
+.tsthe { padding: 8px 6px; background: var(--go2); border-radius: 10px; border-top: 3px solid var(--bac); display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: .92em }
+.tsthe canvas { width: 64px; height: 64px } .tsthe small { font-size: 12px } .bac, #noidung .bacto { color: var(--bac); font-weight: 800 }
+.tsthe .tt { min-height: 2.5em; text-align: center }
+.bon { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 5px; width: 100%; margin: 6px 0 5px }
+[data-k] { display: block; height: 6px; border-radius: 3px; background: linear-gradient(var(--mau), var(--mau)) 0 / var(--w, 0%) 100% no-repeat var(--than) }
+.tsdau { display: flex; gap: 14px; align-items: center; padding: 10px; background: var(--go2); border-radius: 10px; border-left: 4px solid var(--bac) }
+.tsdau canvas { width: 104px; height: 108px; flex: none } #noidung .tsdau p { margin: 0 0 3px } #noidung .bacto { font-size: 1.15em }
+.nc { display: grid; grid-template-columns: 5.6em 1fr 7.6em; gap: 8px; align-items: center; padding: 5px 0 } .nc b { text-align: right; font-variant-numeric: tabular-nums; font-size: .92em } .nc [data-k] { height: 11px; border-radius: 6px }
+.bonnut { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px }
+
 #bao { position: fixed; z-index: 5; left: 50%; bottom: calc(var(--duoi) + 14px); transform: translate(-50%, 20px); width: max-content; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 9px; background: var(--chu); color: #24160a; font-weight: 700; opacity: 0; pointer-events: none; transition: .2s }
 #bao.hien { opacity: 1; transform: translate(-50%, 0) }
 #tai { position: fixed; z-index: 9; inset: 0; background: #14100d; display: grid; place-content: center; text-align: center; padding: 20px; transition: opacity .4s, visibility 0s .4s }
@@ -66,6 +80,7 @@ textarea::placeholder { color: #948571 }
 @media (min-width: 760px) {
   #bang { left: auto; top: 0; height: auto; width: 392px; border: 0; border-left: 2px solid var(--vien); border-radius: 0; padding-top: env(safe-area-inset-top); transform: translateX(105%) }
   #duoi button { font-size: 13.5px }
+  .tsluoi { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
 .tinh * { transition: none !important }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }

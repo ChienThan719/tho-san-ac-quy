@@ -100,13 +100,19 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Giấy phép:** CC-BY 4.0
 - **Nguồn:** opengameart.org/content/lpc-mine
 
+## Thợ săn và trang bị: Universal LPC Spritesheet Character Generator
+
+- **Tác giả:** Benjamin K. Smith (BenCreating); Daniel Eddeland (daneeklu); DarkwallLKE; Durrani; Eliza Wyatt (ElizaWy); ElizaWy; Evert; Inboxninja; JaidynReiman; Joe White; Johannes Sjölund (wulax); Luke Mehl; Manuel Riecke (MrBeast); Matthew Krohn (makrohn); Michael Whitlock (bigbeargames); MuffinElZangano; Napsio (Vitruvian Studio); Nila122; Pierre Vigier (pvigier); Pierre Vigier and DCSS artists (see https://github.com/crawl/tiles/blob/master/ARTISTS.md); Sander Frenken (castelonia); Stephen Challener (Redshrike); Thane Brimhall (pennomi); TheraHedwig; Tuomo Untinen (reemax); bluecarrot16; gr3yh47; laetissima
+- **Giấy phép:** CC-BY-SA 3.0 / OGA-BY 3.0 / GPL 3.0 (tùy từng lớp)
+- **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+
 ## Font Baloo 2 và Nunito
 
 - **Tác giả:** Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)
 - **Giấy phép:** SIL Open Font License 1.1
 - **Nguồn:** fonts.google.com
 
-## 17 công trình, icon ứng dụng và 12 icon giao diện
+## 18 công trình, icon ứng dụng và 12 icon giao diện
 
 - **Tác giả:** Chủ dự án tạo bằng Google Gemini cho game này
 - **Giấy phép:** dùng riêng cho game này, phi thương mại

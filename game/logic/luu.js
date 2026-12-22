@@ -1,17 +1,22 @@
 // Bản lưu: có số phiên bản và hàm chuyển đổi, để đổi cấu trúc không làm hỏng save cũ.
 import { NGAY } from './thoigian.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
+import { TU_DEN } from '../data/thosan.js';
+import { docThoSan } from './thosan.js';
 
-export const PHIEN_BAN = 1;
+export const PHIEN_BAN = 2;
 export const KHOA = 'tsaq-luu';
-// CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1. Ví dụ sau này: 1: S => ({ ...S, thoSan: [] })
-export const CHUYEN_DOI = {};
+// CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
+export const CHUYEN_DOI = {
+  1: S => ({ ...S, thoSan: [], idMoi: 1, den: TU_DEN }),   // Đợt 2: có thợ săn
+};
 
 export const banMoi = () => ({
   v: PHIEN_BAN,
   vang: 500, da: 250,            // như game cũ
   gio: 60,                       // giây trong chu kỳ ngày đêm; bắt đầu lúc trời đã sáng
   ct: Object.fromEntries(Object.keys(CONG_TRINH).filter(k => CONG_TRINH[k].coCap).map(k => [k, 0])),
+  thoSan: [], idMoi: 1, den: TU_DEN,   // thợ săn, số thứ tự kế tiếp, giây tới khi có người tự đến
   caiDat: { chu: 1, giamHieuUng: false },
   lucLuu: 0,
 });
@@ -35,14 +40,19 @@ export function docLuu(chuoi) {
   S = nangPhienBan(S);
   const M = banMoi(), ct = {}, cd = S.caiDat || {};
   for (const k in M.ct) ct[k] = Math.min(CONG_TRINH[k].capMax ?? Infinity, Math.floor(soDuong(S.ct?.[k], 0)));
-  return { ...M, ...S, vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  const co = new Set(), thoSan = (Array.isArray(S.thoSan) ? S.thoSan : []).map(docThoSan).filter(h => h && !co.has(h.id) && co.add(h.id));
+  const idMoi = Math.max(1, ...thoSan.map(h => h.id + 1), Number.isInteger(S.idMoi) ? S.idMoi : 1), den = Math.min(TU_DEN, soDuong(S.den, TU_DEN));
+  return { ...M, ...S, thoSan, idMoi, den, vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng } };
 }
+
+// Trạng thái lúc chạy của thợ săn (h.r) không ghi vào bản lưu.
+export const chuoiLuu = S => JSON.stringify(S, (k, v) => k === 'r' ? undefined : v);
 
 // Mã sao lưu để người chơi chép đi nơi khác.
 const DAU = 'TSAQ1.';
 export function taoMa(S) {
-  const b = new TextEncoder().encode(JSON.stringify(S));
+  const b = new TextEncoder().encode(chuoiLuu(S));
   return DAU + btoa(Array.from(b, c => String.fromCharCode(c)).join(''));
 }
 export function docMa(ma) {

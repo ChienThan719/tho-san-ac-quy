@@ -4,6 +4,7 @@ import { NGUON } from '../data/nguon.js';
 import { capCT, daMo, gioiHanCap, giaNangTTC, hangDangBan, chiSo4CT, giaTriChiSo, capTTC } from '../logic/thitran.js';
 import { so, phanTram } from '../logic/dinhdang.js';
 import { icon } from './icon.js';
+import { khoiTrieuHoi, khoiPhucVu } from './bangthosan.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
 const vang = n => `${icon('vang')} ${so(n)}`;
@@ -14,7 +15,7 @@ function hang(S, id) {
   if (h.hoi) t = dong('Hồi ' + h.hoi, `${so(h.luong)} trong ${DICH_VU_TG} giây`);
   else if (id === 'altar') t = dong('Sống lại với', phanTram(h.hp) + ' HP') + dong('Thời gian hồi sinh', h.tg + ' giây');
   else t = dong('Thuốc đang bán', '5 loại, bậc ' + h.bac);
-  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${t}${dong('Giá mỗi lần', vang(h.gia))}`;
+  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${t}${dong('Giá mỗi lần', vang(h.gia))}${h.hoi ? khoiPhucVu(id) : ''}`;
 }
 
 function bangTTC(S) {
@@ -31,11 +32,11 @@ function bangChiSo(S, id) {
     c.mo ? 'Đã mở' : `${icon('khoa')} cấp ${c.moO}`, c.mo ? '' : 'khoa')).join('') + '<p class="phu">Cấp mở khóa tính theo Tòa thị chính.</p>';
 }
 
-export function bangCongTrinh(S, id) {
+export function bangCongTrinh(S, id, { moi } = {}) {
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
     : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
-  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? bangTTC(S) : hang(S, id) + bangChiSo(S, id)}` };
+  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S) : hang(S, id) + bangChiSo(S, id)}` };
 }
 
 export const bangXayDung = S => ({

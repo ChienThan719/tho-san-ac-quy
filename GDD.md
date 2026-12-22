@@ -34,7 +34,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
   Thợ săn tự đi tới công trình khi nhu cầu thấp.
 - **Tính cách** (`TRAITS`): mỗi người có 1 tính cách. Đổi được bằng thuốc tính cách.
-- **Bậc phẩm chất** (`TIERS`): Bình thường, Hiếm, Siêu việt, Anh hùng, Huyền thoại, Tối thượng. Cấp tối đa và triệu hồi theo bậc. Có tự đến mỗi 10 phút và Phòng chờ.
+- **Bậc phẩm chất** (`TIERS`): Bình thường, Hiếm, Siêu việt, Anh hùng, Huyền thoại, Tối thượng. Cấp tối đa và triệu hồi theo bậc. Có tự đến mỗi 10 phút và Phòng chờ (50 chỗ).
+- **Sức chứa thị trấn (mới):** 4 + 2 × cấp Tòa thị chính, tức 4 người lúc đầu và 18 người ở cấp 7.
 - **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng Ấn ký ở Học viện. Có Lệnh Hoàn Nghề để đổi.
   Mỗi hướng có 1 kỹ năng riêng. Các số ghi dạng cấp thấp nhất → cấp cao nhất. Số liệu dạng bảng ở `solieu-moi.js`. Bảng dưới là **bản mới**; tên hướng giữ như game cũ, tác dụng đổi theo bộ kỹ năng mới (có nhắc tới Ánh sáng thần, Chém vòng cung).
 
@@ -445,7 +446,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đợt trước khi làm.
 
 1. ✅ **Khung (xong 21/12/2026):** chia thư mục `data/`, `logic/`, `ui/`, `art/`. Bản lưu có số phiên bản. Vòng lặp game, bản đồ thị trấn, test logic bằng node.
-2. **Thợ săn đi lại:** nhu cầu và 4 công trình dịch vụ, thẻ thợ săn.
+2. ✅ **Thợ săn đi lại (xong 22/12/2026):** triệu hồi, nhu cầu và 4 công trình dịch vụ, thẻ thợ săn. Chi tiết ở `mota/dot-2.md`. Tạm thời dịch vụ miễn phí và thợ săn đấu bù nhìn ở Khu tập luyện; Đợt 3 bỏ cả hai.
 3. **Săn quái:** Rừng Sương, vàng, kinh nghiệm, nguyên liệu, thuế, nâng công trình.
 4. **Trang bị:** Shop, Lò rèn (chế tạo, cường hóa), Kho.
 5. **Đầm Lầy, Núi Lửa, bậc thế giới.** Boss Kẻ Giữ Cửa.

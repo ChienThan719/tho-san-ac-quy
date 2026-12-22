@@ -1205,3 +1205,8 @@ const TTC4={
 
 // Kinh tế: mọi vàng thợ săn tiêu (dịch vụ, mua đồ, thuốc, cường hóa, rèn…) chảy 100% về vàng thị trấn.
 const VANG_VE_THI_TRAN=1;
+
+// Thợ săn (Đợt 2, người dùng đã chốt).
+// sucChua: số người trong thị trấn = dau + moiCap × cấp Tòa thị chính.
+// buNhin: chỉ dùng tạm tới khi có Rừng Sương. Mỗi nhip giây bù nhìn đánh trả: tâm trạng, % HP; mỗi đòn thợ săn đánh: no đủ.
+const TS={sucChua:{dau:4,moiCap:2},buNhin:{nhip:2.5,mood:1,hp:.01,sat:1},dichVuMienPhiToiKhiCoRungSuong:true};
