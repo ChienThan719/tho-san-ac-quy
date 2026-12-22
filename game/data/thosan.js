@@ -22,6 +22,8 @@ export const TINH_CACH = [
 export const TEN = ['An', 'Bình', 'Châu', 'Dũng', 'Giang', 'Hà', 'Khoa', 'Lam', 'Minh', 'Ngân', 'Phong', 'Quân', 'Sơn', 'Tâm', 'Uyên', 'Vy', 'Yến', 'Khải', 'Linh', 'Tú', 'Hải', 'Nhi', 'Đạt', 'Thảo', 'Kiên', 'Mai', 'Trung', 'Hưng', 'Ly', 'Nam', 'Oanh', 'Phúc', 'Quế', 'Thắng', 'Vũ', 'Xuân'];
 // Ô trang bị (SLOTS trong solieu-cu.js) và 3 kỹ năng mỗi nghề (SK trong solieu-moi.js). Mới hiện ra để xem; dùng được từ các đợt sau.
 export const O_DO = { wpn: 'Vũ khí', helm: 'Mũ', arm: 'Giáp', pant: 'Quần', glv: 'Găng tay', nek: 'Dây chuyền', ring: 'Nhẫn', belt: 'Đai' };
+// Ô phụ hai bên thẻ, để trống tới khi có thú cưng và trang phục.
+export const O_PHU = { pet1: 'Thú cưng', pet2: 'Thú cưng', vkdep: 'Ngoại hình vũ khí', trangphuc: 'Trang phục', phukien: 'Phụ kiện', khiendep: 'Ngoại hình khiên' };
 export const KY_NANG = {
   war: [['Cuồng nộ', 'chủ động', 'Hồi 15 → 10,9 giây. Tốc đánh ×2,38 → ×4 trong 10 → 15 giây, sát thương đòn thường +10% → +100%.'], ['Thét xông trận', 'chủ động', 'Hồi 16 → 11,7 giây. Trong 7 giây, mỗi đòn có 18% → 30% tỉ lệ làm choáng 3 giây.'], ['Khát Máu', 'bị động', 'Đòn thường hồi HP bằng 2% → 6% sát thương. Khi HP dưới 50%, ATK +10% → 30%.']],
   arc: [['Bắn liên thanh', 'chủ động', 'Hồi 6 → 4,5 giây. Bắn 4 → 13 phát, mỗi phát 143% → 134% ATK.'], ['Tránh né', 'chủ động', 'Hồi 16 → 12,1 giây. Né tránh +20% → +32% trong 7 giây.'], ['Thiện Xạ', 'bị động', 'Đòn thường có 10% → 25% bắn thêm 1 mũi tên 100% ATK. Tầm đánh +10 → +30.']],

@@ -7,7 +7,7 @@ import { taoBanDo } from './bando.js';
 import { icon } from './icon.js';
 import { veNguoi } from './nguoi.js';
 import { hinhO } from './odo.js';
-import { O_DO } from '../data/thosan.js';
+import { O_DO, O_PHU } from '../data/thosan.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangSapCo } from './bang.js';
@@ -89,7 +89,7 @@ const LENH = {
   ts: id => moBang('ts:' + id, tim(S, id)?.o === 'tran'),
   trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); if (+n === 1) bao(k.moi[0].ten + (k.moi[0].o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ')); },
   thets: k => { tam = { the: k }; veBang(true); },
-  odo: k => bao(O_DO[k] + ': đang trống. Trang bị sẽ có ở đợt sau.'),
+  odo: k => bao(O_DO[k] ? O_DO[k] + ': đang trống. Trang bị sẽ có ở đợt sau.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
   khoa: () => { const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
   xem: id => { moBang(null); bando.theo(+id, true); },
   goi: v => { const [id, k] = v.split('/'), t = goi(tim(S, id), k); if (t) bao(t); },
