@@ -7,7 +7,7 @@ import { LOI, TINH_CACH } from '../data/thosan.js';
 import { NGUC, QUAI_NG, MAU_CHUA, TANG_NG, HANG_NG, SO_NG, DOC_NG, NE_NG, DO_NG, THUONG_NG, THU_THACH, DS_NHANH3 } from '../data/nguc.js';
 import { NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
 import { heCong, heVang, TG_MAX } from '../data/thegioi.js';
-import { luc, trungDon, danhMotCon, danhGan, chayTron, nhipDanh, nhanEXP, heVangRieng, bay } from './san.js';
+import { luc, trungDon, danhMotCon, danhGan, chayTron, nhipDanh, nhanEXP, heVangRieng, bay, khienTrang } from './san.js';
 import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, CONG_TRAN, nhipChan } from './thosan.js';
 import { thanhVien, tuanCua } from './bicanh.js';
 import { sanDuoc } from './thegioi.js';
@@ -148,7 +148,7 @@ export function buocNguc(S, dt, R = Math.random) {
   if (!trong.length) return ketNguc(S, L.guc.length ? 'Cả đội đã gục' : 'Đội đã rời Ngục', R);
   const cong = trong.reduce((a, h) => a + (h.tc === LANH_DAO) - (h.tc === GANH_NANG), 0) * DO_NG.doi; for (const h of trong) { Object.assign(h, L.giu[h.id]); h.r.ng = { gay: 1 + cong, nhan: (1 - cong) * (h.nghe === 'kni' ? DO_NG.nhan : 1) }; }
   if (L.st === 'doi') { if (N.auto) danhTiep(S); return; } if (L.st === 'nghi') { if ((L.n -= dt) <= 0) { L.tang++; raTang(S, L, R); } return; }
-  for (const h of trong) { const d = h.r.doc; if (!d) continue; d.t -= dt; if ((d.n -= dt) <= 1e-9) { d.n += 1; if (!(h.r.mien > 0)) { const m = chiSo(h).hp * DOC_NG.he; h.hp -= m; bay(S, 'ng', h.r, 38, '-' + Math.round(m), '#8fe06a'); if (h.hp <= 0) veLinhHon(S, h, R, 'chất độc trong Ngục'); } } if (d.t <= 1e-9) h.r.doc = null; }
+  for (const h of trong) { const d = h.r.doc; if (!d) continue; d.t -= dt; if ((d.n -= dt) <= 1e-9) { d.n += 1; if (!(h.r.mien > 0)) { const c = chiSo(h), m = c.hp * DOC_NG.he; h.hp -= m; bay(S, 'ng', h.r, 38, '-' + Math.round(m), '#8fe06a'); khienTrang(S, h, c); if (h.hp <= 0) veLinhHon(S, h, R, 'chất độc trong Ngục'); } } if (d.t <= 1e-9) h.r.doc = null; }
   for (const m of V.quai) if (m.hp > 0) buocQuaiNg(S, L, m, trong, dt, R);
   for (const m of V.quai) if (m.hp <= 0) { for (const h of trong) if (h.r.ne?.id === m.id) h.r.ne = null; thuong(S, L, m, R); } V.quai = V.quai.filter(m => m.hp > 0);
   if (!V.quai.length) return quaTang(S, L, R); if ((L.t -= dt) <= 0) ketNguc(S, `Hết giờ ở tầng ${L.tang}`, R);

@@ -7,8 +7,12 @@ import { DS_BEP } from '../data/bep.js';
 const NL = Object.keys(NGUYEN_LIEU);
 const O_ICON = ['war', 'arc', 'mag', 'kni', 'ass', 'helm', 'arm', 'pant', 'glv', 'nek', 'ring', 'belt'];   // thứ tự trong art/icon-trangbi.webp
 // đồ bậc 6 (khu đồ Cự Thú) có hình riêng, mỗi ảnh 5 ô: art/icon-vukhi6.webp theo thứ tự trên, art/icon-giap6.webp theo O_GIAP6
+// đồ bậc 7 (Nguyệt Thực): art/icon-trangbi78.webp 5 × 3, hàng 1 vũ khí, hàng 3 giáp và trang sức; hàng 2 là vũ khí Diệt Thế bậc 8, chưa dùng
 const O_GIAP6 = ['arm', 'pant', 'glv', 'nek', 'ring'];
-export const hinhMon = it => { const i = O_ICON.indexOf(it.o === 'wpn' ? it.n : it.o); if (it.k === 'thu' && it.o === 'wpn') return `<span class="htb vk6" aria-hidden="true" style="background-position:${i * 25}% 0"></span>`; const j = it.k === 'thu' ? O_GIAP6.indexOf(it.o) : -1; if (j >= 0) return `<span class="htb vk6 g6" aria-hidden="true" style="background-position:${j * 25}% 0"></span>`; return `<span class="htb" aria-hidden="true" style="background-position:${i % 4 / 3 * 100}% ${Math.floor(i / 4) * 50}%"></span>`; };
+export const hinhMon = it => {
+  const vk = it.o === 'wpn', i = O_ICON.indexOf(vk ? it.n : it.o), j = vk ? i : O_GIAP6.indexOf(it.o), hinh = (lop, x, y) => `<span class="htb${lop}" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
+  return j >= 0 && it.k === 'nguyet' ? hinh(' b7', j * 25, vk ? 0 : 100) : j >= 0 && it.k === 'thu' ? hinh(vk ? ' vk6' : ' vk6 g6', j * 25, 0) : hinh('', i % 4 / 3 * 100, Math.floor(i / 4) * 50);
+};
 // kỹ năng thứ i của nghề, thứ tự trong art/icon-kynang.webp như KY_NANG
 export const hinhKN = (nghe, i) => `<span class="hkn" aria-hidden="true" style="background-position:${i * 50}% ${Object.keys(KY_NANG).indexOf(nghe) * 25}%"></span>`;
 export const hinhKN2 = (nghe, i) => hinhKN(nghe, i).replace('hkn', 'hkn n2');   // hướng i của nghề 2, art/icon-nghe2.webp

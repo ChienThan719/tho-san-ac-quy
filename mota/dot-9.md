@@ -207,7 +207,7 @@ Icon riêng chỉ vẽ cho 10 kỹ năng dòng 1. Các nút còn lại dùng ico
 
 ## 7. Chưa làm ở đợt này
 
-- Vũ khí bậc 7, bộ giáp và trang sức bậc 7, dòng phụ vũ khí bậc 8.
+- Đồ bậc 7 (đã làm ở đợt 10), vũ khí bậc 8.
 - Thú cưng, Danh vọng, Tiệm thuốc, Bảng tin làng.
 
 ## 8. Hình và chữ (làm song song)

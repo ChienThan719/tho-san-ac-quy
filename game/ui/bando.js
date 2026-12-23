@@ -5,7 +5,7 @@ import { HINH, HIEU_UNG } from '../art/hinh.js';
 import { VAT } from '../art/nen-vat.js';
 import { capCT, daMo } from '../logic/thitran.js';
 import { doToi } from '../logic/thoigian.js';
-import { trongTran, chiSo, dangTrong } from '../logic/thosan.js';
+import { trongTran, chiSo, dangTrong, dangChe } from '../logic/thosan.js';
 import { NC, NHU_CAU, NGUONG } from '../data/thosan.js';
 import { DS_KHU, HANG, KHU, VI_TRI, THE_GIOI } from '../data/quai.js';
 import { BOSS } from '../data/boss.js';
@@ -79,10 +79,19 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
 
   // --- thợ săn ---
   let oNoi = []; const KN = .8, hien = h => h.r && h.r.st !== 'trong';
+  // Vầng trăng khuyết sau lưng khi đang trong trạng thái của vũ khí bậc 7; sang: lúc Trăng che của bộ 5 món
+  function vangTrang(r, T, sang) {
+    const x = r.x, y = r.y - 27, R = sang ? 35 : 30, q = g.createRadialGradient(x, y, R * .3, x, y, R * 1.35), nhip = Math.sin(T * 3);
+    q.addColorStop(0, sang ? 'rgba(214,202,255,.8)' : 'rgba(150,130,255,.5)'); q.addColorStop(.65, sang ? 'rgba(150,120,255,.55)' : 'rgba(118,92,230,.34)'); q.addColorStop(1, 'rgba(90,60,200,0)');
+    g.fillStyle = q; g.beginPath(); g.arc(x, y, R * 1.35, 0, 7); g.fill(); g.globalAlpha = .8 + .15 * nhip; g.fillStyle = sang ? '#ffffff' : '#d9d0ff';
+    g.beginPath(); g.arc(x, y, R, .75, 4.7); g.arc(x + R * .3, y - R * .16, R * .86, 4.45, .98, true); g.closePath(); g.fill();
+    if (sang) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke(); } g.globalAlpha = 1;
+  }
   function veTS(h, T, tinh) {
     const r = h.r, o = hinhNguoi(h), [i, j] = khung(h);
     g.fillStyle = '#0005'; g.beginPath(); g.ellipse(r.x, r.y, 11, 4, 0, 0, 7); g.fill();
     if (h.id === theo) { g.strokeStyle = '#e9b44c'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(r.x, r.y, 16, 7, 0, 0, 7); g.stroke(); }
+    if (!tinh && !h.chet && r.c !== 'tran' && (r.tt > 0 || dangChe(r))) vangTrang(r, T, dangChe(r));
     if (r.khien) { g.strokeStyle = '#8fd0ff'; g.lineWidth = 2; g.globalAlpha = .8; g.beginPath(); g.ellipse(r.x, r.y - 22, 19, 28, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
     if (r.aura && !h.chet) { g.fillStyle = '#5fc23a'; g.globalAlpha = tinh ? .24 : .2 + .06 * Math.sin(T * 5); g.beginPath(); g.ellipse(r.x, r.y, HIEU_LUC.tam, HIEU_LUC.tam * .6, 0, 0, 7); g.fill(); g.globalAlpha = 1; }
     if (r.hl && !h.chet && (r.hl[0] > 0 || r.hl[1] > 0)) { g.strokeStyle = MAU_CHIEU[h.nghe]; g.lineWidth = 3; g.globalAlpha = tinh ? .7 : .55 + .3 * Math.sin(T * 8); g.beginPath(); g.ellipse(r.x, r.y, 20, 9, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // chiêu còn hiệu lực

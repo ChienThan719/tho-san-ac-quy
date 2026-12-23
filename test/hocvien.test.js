@@ -255,3 +255,27 @@ test('Bí Pháp: số liệu, giá, học, tác dụng, đặt lại, triệu h�
   h.hp = d.hp; assert.equal(B.datLaiBP(S, h), 5625); assert.deepEqual([B.diemBP(S), h.bp, Math.round(h.hp)], [1e4, undefined, c.hp]); B.datBP(S, h, 'def', 10); assert.ok(T.choDi(S, h)); assert.equal(B.diemBP(S), 1e4);
   const x = S.thoSan.find(h => h.o === 'cho'); assert.equal(B.datBP(S, x, 'hp', 1), 0, 'đang ở Phòng chờ'); const hong = JSON.parse(chuoiLuu(S)); Object.assign(hong.thoSan[0], { o: 'tran', bp: { hp: 900, la: 3, atk: 'x', def: 95 }, bpCho: { def: 50, sat: -2 } }); const y = docLuu(JSON.stringify(hong)).thoSan[0]; assert.deepEqual([y.bp, y.bpCho], [{ hp: 100, def: 95 }, { def: 5 }]);
 });
+
+test('trạng thái của vũ khí bậc 7: số của 30 kỹ năng, phần chung của nghề, kích hoạt, hết giờ', () => {
+  // số ở cấp 30 theo bảng trong mota/dot-10.md; [nghề 2, nghề 3]
+  const MAU = {
+    war: [[{ donTayTrai: .96 }, { dps: 124.8 }, { tiLe: 1, dps: 1.5 }], [{ tgMinh: 10, tg: 10 }, { tiLeBoQuaDEFvaNe: 1, stDon: 1.5 }, { dpsMoiNhip: 10 }]],
+    kni: [[{ mienNhiem: 12 }, { haiDon: 2.5 }, { stThemNhan: .17 }], [{ tgMinh: 10, tg: 10 }, { dpsX: 5, nhip: 1, giamTT: .15 }, { tg: 20 }]],
+    arc: [[{ dpsMoiDot: 15.75 }, { dps: 106 }, { dps: 15 }], [{ hoiHPNoDuTamTrang: .1 }, { dpsMoiNhip: 10 }, { tiLeBoQuaNeVaDEF: 1, atk: .5 }]],
+    mag: [[{ dpsMoiDot: 21.15 }, { dps: 96 }, { dps: 75.6 }], [{ stGoc: .88 }, { giamAtkQuaiQuanh: .3 }, { atk: 105 }]],
+    ass: [[{ haiDon: 2.5 }, { dps: 125 }, { dpsMoiNhip: 3.6 }], [{ dps: 84 }, { dps: 135 }, { dpsMoiNhip: 28 }]],
+  };
+  for (const n in MAU) for (const [j, so] of [kn2, kn3].entries()) MAU[n][j].forEach((x, i) => { const h = { nghe: n, n2: { i, cap: 30 }, n3: { i, cap: 30 } }, a = so({ ...h, r: { tt: 1 } }); for (const k in x) gan(a[k], x[k], n + (j + 2) + i + k); assert.deepEqual(so({ ...h, r: { tt: 0 } }), so(h)); assert.notDeepEqual(so(h), a); });
+  const the = (nghe, n2, n3, dx, cap = [1, 1, 1]) => { const o = san(nghe, cap, dx); Object.assign(o.h.r, { cd: [99, 99, 99, 99, 0], hl: [0, 0], d: [], danh: 0 }); if (n2 != null) o.h.n2 = { i: n2, cap: 30 }; if (n3 != null) o.h.n3 = { i: n3, cap: 30 }; o.c0 = T.chiSo(o.h); o.h.r.tt = 10; o.c = T.chiSo(o.h); o.h.hp = o.c.hp; return o; }, tung = (o, i) => { o.h.r.cd[i] = 0; o.h.r.nghiC = 0; danhMotCon(o.S, o.h, o.ds[0], .1, khong); };
+  // phần chung của nghề
+  { const { c0, c } = the('war'); ganCS(c.def, c0.def * .9, 'Nguyệt Cuồng'); } { const { c0, c } = the('arc'); gan(c0.aspd / c.aspd, 1.8, 'Nguyệt Nhãn'); assert.equal(c.aspdGoc, c0.aspdGoc); } { const { c0, c } = the('mag'); gan(c.crit, c0.crit + 10, 'Nguyệt Triều'); } { const { c0, c } = the('kni'); gan(c.db.hutMau, (c0.db.hutMau || 0) + .1, 'Nguyệt Thuẫn'); }
+  { const o = the('ass'); trungDon(o.S, o.ds[0], o.h, khong); gan(o.c.hp - o.h.hp, satThuong(o.ds[0].atk, o.c.def) * .9, 'Nguyệt Ảnh'); }
+  // Kiếm Khí Phi Không: luôn bỏ qua DEF, né tránh, đòn thường ×1,5; Hiệu Lệnh: người thi triển 20 giây, đồng đội 10 giây, hồi như thường; Ngân Nhận: hai đòn ×2,5; Thiên Thủ: nhận ít hơn 15%; Phán Quyết 20 giây
+  { const o = the('war', null, 1); o.ds[0].ne = 1; danhThuong(o.S, o.h, o.ds[0], o.c, khong); gan(o.mat(0), o.c.atk * 1.5, 'Kiếm Khí Phi Không'); }
+  { const o = the('war', null, 0), q = { ...structuredClone({ ...o.h, r: null }), id: 99, n3: undefined, r: { c: 'dam', st: 'ranh', x: 1100, y: 600, t: 99, d: [], danh: 0 } }; o.S.thoSan.push(q); tung(o, 3); assert.deepEqual([o.h.r.lenh.t, q.r.lenh.t, o.h.r.cd[3]], [20, 10, 25]); }
+  { const o = the('kni', 1, null, [0], [10, 1, 1]); tung(o, 0); gan(o.mat(0), satThuong(o.c.atk * 25.6 * 2.5, o.ds[0].def) * (1 + o.c.skd), 'Ngân Nhận'); }
+  { const o = the('kni', null, 1); trungDon(o.S, o.ds[0], o.h, khong); gan(o.c.hp - o.h.hp, satThuong(o.ds[0].atk, o.c.def) * .85, 'Thiên Thủ Phán Xét'); } { const o = the('kni', null, 2); tung(o, 3); assert.deepEqual([o.h.r.n3, o.h.r.cd[3]], [20, 42.5]); }
+  // kích hoạt khi đánh, đánh tiếp thì tính lại 10 giây, hết giờ thì trở lại như thường
+  { const o = the('mag', 1, 2); o.h.r.tt = 0; o.h.tb = { wpn: { id: 1, k: 'nguyet', o: 'wpn', l: 'cong', n: 'mag', b: 7, q: 2, en: 0, p: [65, 20, 45, 30, 20] } }; const c0 = T.chiSo(o.h), danh = x => danhThuong(o.S, o.h, o.ds[0], T.chiSo(o.h), () => x), troi = s => { for (let t = 0; t < s - 1e-9; t += .1) { o.h.r.st = 'ranh'; o.h.r.t = 99; T.buocThoSan(o.S, .1, khong); } };
+    danh(.25); assert.ok(!(o.h.r.tt > 0)); danh(.19); assert.equal(o.h.r.tt, 10); troi(5); danh(.19); assert.equal(o.h.r.tt, 10); assert.equal(T.chiSo(o.h).n2.dps, 96); troi(10.1); assert.equal(T.chiSo(o.h).crit, c0.crit); assert.equal(T.dpsThe(o.h), T.dps(c0)); }
+});

@@ -13,7 +13,7 @@ Người dùng chốt 22/12/2026. Bí cảnh là bản đồ riêng, mở từ t
 | Trăng Máu | đập 4,5 giây một cú | Huyết Tinh Cự Thú | phát triển vũ khí |
 | Trăng Đá | đòn không chí mạng chỉ gây 50% | Thạch Tinh Cự Thú | phát triển áo, quần, găng |
 | Trăng Độc | để lại vũng độc 3 giây | Độc Tinh Cự Thú | phát triển nhẫn, dây chuyền |
-| Nguyệt Thực | cả ba điều trên, máu 750 triệu | Nguyệt Tinh Cự Thú | vũ khí đặc biệt, làm sau |
+| Nguyệt Thực | cả ba điều trên, máu 750 triệu | Nguyệt Tinh Cự Thú | rèn đồ bậc 7 |
 
 Tuần 21/12/2026 là Trăng Máu, rồi lần lượt theo bảng.
 

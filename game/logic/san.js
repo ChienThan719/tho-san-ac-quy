@@ -2,6 +2,7 @@
 import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI, TG_QUAI_MOI, QUAI_MOI, nhomQuai, TINH_CHAT, ROI_TC } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { ROI_DA, HIEU_LUC, tenVP } from '../data/trangbi.js';
+import { TT7, TEN_TT, BO7 } from '../data/nguyetthuc.js';
 import { heHP, heCong, heVang, heRoi, THUC_TINH } from '../data/thegioi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
@@ -57,11 +58,11 @@ export function trungDon(S, m, h, R) {
   const c = chiSo(h), t = TINH_CACH[h.tc][2], r = h.r, P = c.n4.p; if (m.loa && !m.ai && R() < m.loa.he) return bay(S, m.khu, r, 50, 'Trượt', '#bfe3ff'); if (R() * 100 < c.eva) return bay(S, m.khu, r, 50, 'Né', '#bfe3ff');
   if (!(r.mien > 0) && c.db.hySinh && R() < c.db.hySinh) r.mien = HIEU_TA.mien; if (r.mien > 0) return bay(S, m.khu, r, 50, 'Miễn nhiễm', '#ffe9a8');
   let d = satThuong(m.atk * (1 - Math.max(m.yeu?.he || 0, m.suy?.he || 0)), c.def) * (1 + (t.taken || 0)) * (1 - (c.db.giamThan || 0)) * (1 - (c.db.danhDu || 0)); if (c.db.giamST && R() < c.db.giamST) d *= 1 - HIEU_LUC.giamST;
-  if (c.giap) (m.ai || m).cham = { t: c.kn[1].tgGiam, he: c.giap }; if (c.kn[2].tiLeChan && R() < c.kn[2].tiLeChan) d *= 1 - c.kn[2].chanPhan; d *= (1 - (c.n2.giamSTNhan || 0)) * (1 - (r.n3 > 0 && c.n3.giamSTNhan || 0)) * (1 - (r.kg?.he || 0)) * (1 - (r.xt?.he || 0)) * (1 - (c.n4.giamSTNhan || 0)) * (1 - (r.kien?.he || 0)) * (1 - (r.hap?.giam || 0)) * (r.ng?.nhan ?? 1);
+  if (c.giap) (m.ai || m).cham = { t: c.kn[1].tgGiam, he: c.giap }; if (c.kn[2].tiLeChan && R() < c.kn[2].tiLeChan) d *= 1 - c.kn[2].chanPhan; d *= (1 - (c.n2.giamSTNhan || 0)) * (1 - (r.n3 > 0 && c.n3.giamSTNhan || 0)) * (1 - (r.kg?.he || 0)) * (1 - (r.xt?.he || 0)) * (1 - (c.n4.giamSTNhan || 0)) * (1 - (r.kien?.he || 0)) * (1 - (r.hap?.giam || 0)) * (1 - (c.tt.giamSTNhan || 0)) * (1 - (c.n3.giamTT || 0)) * (r.ng?.nhan ?? 1);
   d *= (1 - (r.hl?.[1] > 0 && P.giamKN2 || 0)) * (1 - (P.giamQuy || 0)); for (const k of ['luc', 'bong', 'thoat', 'satDa']) if (r[k]) d *= 1 - r[k].he;   // nút nghề 4
   if (r.khien) { const do_ = Math.min(r.khien.hp, d); d -= do_; if ((r.khien.hp -= do_) <= 0) r.khien = null; }
   h.hp -= d; h.mood = Math.max(0, h.mood - hao(h, c, 'moodD'));
-  bay(S, m.khu, r, 50, d ? '-' + Math.round(d) : 'Đỡ', d ? '#ff9a8c' : '#8fd0ff'); if (h.hp <= 0) veLinhHon(S, h, R, tenQuai(m));
+  bay(S, m.khu, r, 50, d ? '-' + Math.round(d) : 'Đỡ', d ? '#ff9a8c' : '#8fd0ff'); khienTrang(S, h, c); if (h.hp <= 0) veLinhHon(S, h, R, tenQuai(m));
 }
 function buocQuai(S, m, dt, R, ds) {
   const nhip = nhipDanh(m, dt); m.t -= nhip; for (const k of ['trung', 'danh', 'nguyen']) m[k] = Math.max(0, m[k] - dt); if (!nhip) return chayTron(m, ds, dt, { ...KHU[m.khu].bai, ...BAI });
@@ -81,12 +82,17 @@ export const nhanMT = (h, m, c) => { const E = c.db; return (1 + (m.boss || m.de
 export const neDon = m => m.ne > 0 && Math.random() < m.ne * (1 - (m.yeu?.he || 0) - (m.neGiam?.he || 0));   // chỉ quái trong Ngục Sâu biết né
 export const cdMT = (m, c) => c.cdmg / 100 + (m.chu?.he || 0);   // chu: đất nguyền rủa của Huyết Chú Thương
 export const datKhien = (r, hp, t) => { if (!r.khien || hp >= r.khien.hp) r.khien = { hp, t }; };   // khiên không cộng dồn, giữ khiên lớn hơn
+// Bộ Nguyệt Thực 3 món: HP xuống thấp thì có khiên. Gọi sau mỗi lần mất máu.
+export function khienTrang(S, h, c) {
+  const r = h.r, b = BO7[3], hp = c.hp * b.khien; if (c.bo < 3 || h.hp <= 0 || h.hp >= c.hp * b.nguong || r.choTrang > 0 || r.khien?.hp >= hp) return;
+  r.choTrang = b.cho; datKhien(r, hp, b.tg); bay(S, r.c, r, 82, 'Khiên trăng', '#d9d0ff');
+}
 export const defCon = (m, c) => m.def * (1 - (c.db.xuyen || 0));
 export const matMau = (S, h, m, c, d, chu, mau, to) => { if (!d) { bay(S, m.khu, m, 52 * HANG[m.hang].to, 'Né', '#bfe3ff'); return 0; } if (c.db.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * c.db.hutMau); m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id; bay(S, m.khu, m, 52 * HANG[m.hang].to, chu + Math.round(d), mau, to); return d; };
 function trung(S, h, m, c, R) {
   const xuyen = c.xuyen3 > 0 && R() < c.xuyen3; if (!xuyen && neDon(m)) return matMau(S, h, m, c, 0);
   const P = c.n4.p, E = c.db, cm = E.luonCrit || R() * 100 < c.crit, x3 = E.x3 && R() < E.x3;
-  const d = satThuong(c.atk + (xuyen ? c.atkGoc * (P.atkXuyen || 0) : 0), xuyen ? 0 : defCon(m, c)) * (cm ? 1 + cdMT(m, c) : 1) * (1 + (E.stThem || 0)) * nhanMT(h, m, c) * (x3 ? 3 : 1) * (cm ? 1 : m.giam || 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (1 + (c.stThuong || 0)), z = c.kn[2];
+  const d = satThuong(c.atk + (xuyen ? c.atkGoc * (P.atkXuyen || 0) : 0), xuyen ? 0 : defCon(m, c)) * (cm ? 1 + cdMT(m, c) : 1) * (1 + (E.stThem || 0)) * nhanMT(h, m, c) * (x3 ? 3 : 1) * (cm ? 1 : m.giam || 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (1 + (c.stThuong || 0)) * (c.n3.stDon || 1), z = c.kn[2];
   if (z.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * z.hutMau); if (cm && z.congDon) h.r.satY = { n: Math.min(z.congDon, (h.r.satY?.n || 0) + 1), t: z.tgTocDanh };
   if (c.choang && !m.boss && R() < c.choang) { m.choang = c.kn[1].choang; bay(S, m.khu, m, 66 * HANG[m.hang].to, 'Choáng', '#ffe07a'); }
   if (cm && E.tamLinh && !(h.r.tamLinh > 0) && R() < E.tamLinh) { h.r.tamLinh = HIEU_TA.tamLinh.cho; h.hp = Math.min(c.hp, h.hp + c.hp * HIEU_TA.tamLinh.hp); bay(S, m.khu, h.r, 66, 'Tâm Linh', '#8df0b0'); }
@@ -116,6 +122,7 @@ export function danhThuong(S, h, m, c, R) {
   if (E.laChan && R() < E.laChan) { datKhien(r, c.hp * L.laChan.hp, L.laChan.tg); bao('Lá chắn', '#8fd0ff'); }
   if (E.nguyen && R() < E.nguyen) { m.nguyen = L.nguyen.tg; bay(S, m.khu, m, 66 * HANG[m.hang].to, 'Nguyền rủa', '#c79bff'); }
   if (E.cuongNo && R() < E.cuongNo) { if (!(r.cuong > 0)) bao('Cuồng nộ', '#ff8a5c'); r.cuong = L.cuongNo.tg; }
+  if (E.trangThai && R() < E.trangThai) { if (!(r.tt > 0)) bao(TEN_TT[h.nghe], '#d9d0ff'); r.tt = TT7.tg; }
   if (E.auraDoc && R() < E.auraDoc) { if (r.aura) r.aura.t = L.auraDoc.tg; else { r.aura = { t: L.auraDoc.tg, nhip: L.auraDoc.nhip }; bao('Aura độc', '#8fe06a'); } }
   trung(S, h, m, c, R); if (E.kep && m.hp > 0) trung(S, h, m, c, R); const ds = [m], z = c.kn[2];
   if (z.tiLeMuiThem && m.hp > 0 && R() < z.tiLeMuiThem) trung(S, h, m, c, R);   // mũi tên thêm của Thiện Xạ

@@ -23,8 +23,8 @@ const DANH = {
     for (const [o, d] of g) matMau(S, h, o, c, d, '', mau, true); return [...g.keys()];
   },
   mag(S, h, m, c, x, mau, R) { const he = Array(x.soLan + (c.db.loiLuot || 0)).fill(x.atkMoiLan * (1 + (c.db.loiST || 0))), ds = c.n4.p.motMuc ? [m] : quanh(S, m.khu, m); for (const q of ds) gay(S, h, q, c, he, mau, R); return ds; },
-  kni(S, h, m, c, x, mau, R) { const he = [1, c.db.anhSang ? HIEU_LUC.anhSang : 0, c.n2.anhSangThanDonThem || 0].filter(Boolean).map(k => x.atk * k), ds = quanh(S, m.khu, m); for (const q of ds) gay(S, h, q, c, he, mau, R); return ds; },
-  ass(S, h, m, c, x, mau) { const ds = quanh(S, m.khu, m); for (const q of ds) chieu(S, h, q, c, x.dps * (1 + c.skd) * (1 + (c.n2.chemVongCungDonThem || 0)), mau); return ds; },
+  kni(S, h, m, c, x, mau, R) { const he = [1, c.db.anhSang ? HIEU_LUC.anhSang : 0, c.n2.anhSangThanDonThem || 0].filter(Boolean).map(k => x.atk * k * (c.n2.haiDon || 1)), ds = quanh(S, m.khu, m); for (const q of ds) gay(S, h, q, c, he, mau, R); return ds; },
+  ass(S, h, m, c, x, mau) { const ds = quanh(S, m.khu, m); for (const q of ds) chieu(S, h, q, c, x.dps * (1 + c.skd) * (1 + (c.n2.chemVongCungDonThem || 0)) * (c.n2.haiDon || 1), mau); return ds; },
 };
 // --- nghề 2 ---
 // Hình của từng kỹ năng, vẽ ở veChieu (ui/bando.js); rỗng là không có hình riêng
@@ -61,7 +61,7 @@ const giup = (S, h, R) => { const ds = ganDay(S, h); for (const q of ds) if (q !
 const choCaDoi = x => x.atkDongDoi || x.giamSTNhanDongDoi || x.tiLeMoiGiay;   // chiêu tăng sức, không cần ngắm
 function danh3(S, h, m, c, x, R) {
   const r = h.r, k = m.khu, kieu = HINH3[h.nghe][h.n3.i], P = c.n4.p; if (P.atkMong) r.mong = { t: P.tgMong, he: P.atkMong };
-  if (x.atkDongDoi || x.giamSTNhanDongDoi) { if (P.giamSatDa) r.satDa = { t: x.tg, he: P.giamSatDa, n: 0 }; veHinh(S, h, k, r, kieu); for (const q of giup(S, h, R)) datMuc(q.r, x.atkDongDoi ? 'lenh' : 'kg', x.tg + (P.tgLenh || 0), x.atkDongDoi || x.giamSTNhanDongDoi); return []; }
+  if (x.atkDongDoi || x.giamSTNhanDongDoi) { const minh = x.tgMinh || 0; if (P.giamSatDa) r.satDa = { t: x.tg + minh, he: P.giamSatDa, n: 0 }; veHinh(S, h, k, r, kieu); for (const q of giup(S, h, R)) datMuc(q.r, x.atkDongDoi ? 'lenh' : 'kg', x.tg + (q === h ? minh : 0) + (P.tgLenh || 0), x.atkDongDoi || x.giamSTNhanDongDoi); return []; }
   if (x.tiLeMoiGiay) { veHinh(S, h, k, r, kieu); r.n3 = x.tg; r.n3t = 1; return []; }
   if (x.nhip) { if (x.giamSTNhan) r.n3 = x.tg; r.keo3 = { k, p: x.giamSTNhan ? null : x.boQuaNe ? { x: m.x, y: m.y } : m, n: Math.round(x.tg / x.nhip), nhip: x.nhip, t: 0, he: x.dpsMoiNhip * (1 + (P.st3 || 0)), xuyen: !!x.boQuaDEF, chac: !!x.boQuaNe, neGiam: P.giamNeThem && [1, P.giamNeThem], yeu: x.giamNeVaAtkQuai && [1, x.giamNeVaAtkQuai], kieu }; return []; }
   const mau = veHinh(S, h, k, m, kieu);
@@ -138,7 +138,7 @@ export function tungChieu(S, h, m, c, toiTam, R) {
   // Thánh Ân cứu mạng nên xét trước; chiêu tăng sức đi trước chiêu đánh
   for (const i of thuTu) {
     const x = i === 4 ? w : i === 3 ? v : i === 2 ? c.n2 : kn(h, i); if (!x.cd) continue; if (i === 4 && x.khien && !c.n4.b?.atk && !(r.cd[4] > 0) && !ganDay(S, h).some(q => q.hp < chiSo(q).hp * HOC.thu)) continue; const thu = i === 2 ? !!x.mienNhiem : i === 1 && PHONG_THU.includes(h.nghe); if (i === 3 && x.giamSTNhanDongDoi && !(r.cd[3] > 0) && !ganDay(S, h).some(q => q.hp < chiSo(q).hp * HOC.thu)) continue; if (r.cd[i] > 0 || (thu ? h.hp >= c.hp * (i === 2 ? N2.thu : HOC.thu) : !toiTam)) continue;
-    const tg = i === 3 && x.toiDa ? 0 : (x.tg || x.mienNhiem || (x.dot ? (x.dot - 1) * N2.nhipDot : 0)) * (i === 1 && v.giapBangTgX || 1) + (i === 4 && c.n4.b?.tgThem || i === 3 && P.tgLenh || i === 1 && P.tgTapTrung || 0); r.cd[i] = x.cd * (1 + (c.bp['cd' + (i + 1)] || 0)) + tg; if (i < 2) r.hl[i] = tg; r.nghiC = HOC.giua; const n4 = i === 4 && NGHE4[h.nghe][c.n4.i]; bay(S, m.khu, r, 108, n4 ? (x === c.n4.b ? n4.b[h.n4.chon[6]] : n4.k)[0] : i === 3 ? NGHE3[h.nghe][h.n3.i][0] : i === 2 ? NGHE2[h.nghe][h.n2.i][0] : KY_NANG[h.nghe][i][0], n4 ? MAU2[HINH4[h.nghe][c.n4.i]] : i === 3 ? MAU2[HINH3[h.nghe][h.n3.i]] || mau : i === 2 ? MAU2[HINH2[h.nghe][h.n2.i]] || mau : mau, true); if (!r.noi && R() < .1) noi(h, i === 4 ? 'chieu4' : thu ? 'chieuThu' : 'chieu', R); const c1 = i === 0 ? manhThem(manhThem(c, P.st1), P.stAnhSang) : c, ck = dungCau(h, c1, i); if (i === 1 && P.khienBang) datKhien(r, c.hp * P.khienBang, tg);
+    const tg = i === 3 && x.toiDa ? 0 : (x.tg || x.mienNhiem || (x.dot ? (x.dot - 1) * N2.nhipDot : 0)) * (i === 1 && v.giapBangTgX || 1) + (i === 4 && c.n4.b?.tgThem || i === 3 && P.tgLenh || i === 1 && P.tgTapTrung || 0); r.cd[i] = x.cd * (1 + (c.bp['cd' + (i + 1)] || 0) - c.cdr) + tg; if (i < 2) r.hl[i] = tg; r.nghiC = HOC.giua; const n4 = i === 4 && NGHE4[h.nghe][c.n4.i]; bay(S, m.khu, r, 108, n4 ? (x === c.n4.b ? n4.b[h.n4.chon[6]] : n4.k)[0] : i === 3 ? NGHE3[h.nghe][h.n3.i][0] : i === 2 ? NGHE2[h.nghe][h.n2.i][0] : KY_NANG[h.nghe][i][0], n4 ? MAU2[HINH4[h.nghe][c.n4.i]] : i === 3 ? MAU2[HINH3[h.nghe][h.n3.i]] || mau : i === 2 ? MAU2[HINH2[h.nghe][h.n2.i]] || mau : mau, true); if (!r.noi && R() < .1) noi(h, i === 4 ? 'chieu4' : thu ? 'chieuThu' : 'chieu', R); const c1 = i === 0 ? manhThem(manhThem(c, P.st1), P.stAnhSang) : c, ck = dungCau(h, c1, i); if (i === 1 && P.khienBang) datKhien(r, c.hp * P.khienBang, tg);
     for (const q of ganDay(S, h)) if (q.nghe === 'mag' && q.n4?.i === 0) themCau(q, 1); if (i === 0 && c.n4.b?.cauThem && R() < c.n4.b.tiLe) themCau(h, c.n4.b.cauThem);
     // Linh Thú Song Hành: linh thú đánh lại ngay sau chủ; mục tiêu đơn đã chết thì chọn con gần đó
     const linh = [0, 2].includes(i) && v.stGoc && R() < v.tiLe ? v.stGoc * (1 + (P.stLinh || 0)) : 0; if (linh) r.linh = .5;

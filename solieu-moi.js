@@ -1300,15 +1300,18 @@ const BI_CANH={hp:500e6,atk:9e6,def:120,doi:4,danh:180,nghi:1800,nhip:6,bao:1.5,
 const DIET_THE={hp:2.5e9,atk:9e6,def:120,doi:10,danh:300,nghi:1800,hoi:86400,nhip:6,bao:1.5,tam:130,vong:3,ruong:10,haRuong:0,haDa:100,haNL:2,qua:{nl:[1,1],tiLe:0.3,da:[5,10],tthe:1,nangcap:1}};
 
 // Bậc đồ (người dùng chốt 22/12/2026): bậc 7 là vũ khí đặc biệt và bộ giáp, trang sức đặc biệt; bậc 8 là vũ khí Diệt Thế từ boss thế giới. Chưa làm vào game.
-const VK7={atk:{war:239760,kni:287712,arc:215784,mag:263736,ass:263736},dong:{cdmg:[50,80],atk:[15,28],xuyen:[35,55],stQuai:[25,40],trangThai:[15,25]}};
+const VK7={atk:{war:239760,kni:287712,arc:215784,mag:263736,ass:263736},dong:{cdmg:[50,80],atk:[15,28],xuyen:[35,55],stQuai:[25,40],trangThai:[15,25]},gia:5904900,nl:{nguyettinh:5,cuongthu:300,oanhon:300,mahoa:300}};
 // Trạng thái riêng của nghề khi cầm vũ khí bậc 7 (người dùng chốt 23/12/2026, mota/dot-10.md), kéo dài tg giây. nghe: phần chung của nghề; nghe2, nghe3: thứ tự như SK2, SK3. x: nhân vào số của kỹ năng ("tăng"), them: cộng thẳng ("tăng thêm"), dat: đổi thành.
-// tgMinh: giây thêm chỉ cho người thi triển. haiDon: nhân cả hai đòn của kỹ năng 1. Kiếm Khí Phi Không (war, nghe3 thứ 2) chưa có số, đề xuất dat 1.
+// tgMinh: giây thêm chỉ cho người thi triển. haiDon: nhân cả hai đòn của kỹ năng 1. stDon: nhân vào đòn thường của Kiếm Khí Phi Không.
 const TT7={tg:10,nghe:{war:{def:-0.1},kni:{hutMau:0.1},arc:{tocDanhX:1.8},mag:{crit:0.1},ass:{giamSTNhan:0.1}},
  nghe2:{war:[{x:{donTayTrai:1.2}},{x:{dps:5.2}},{dat:{tiLe:1},x:{dps:1.5}}],kni:[{them:{mienNhiem:6}},{haiDon:2.5},{them:{stThemNhan:0.05}}],arc:[{x:{dpsMoiDot:4.5}},{x:{dps:4}},{x:{dps:3}}],mag:[{x:{dpsMoiDot:4.7}},{x:{dps:4}},{x:{dps:4.2}}],ass:[{haiDon:2.5},{x:{dps:5}},{x:{dpsMoiNhip:4.5}}]},
- nghe3:{war:[{tgMinh:10},null,{x:{dpsMoiNhip:4}}],kni:[{tgMinh:10},{x:{dpsX:2},dat:{nhip:1},giamSTNhan:0.15},{them:{tg:10}}],arc:[{them:{hoiHPNoDuTamTrang:0.04}},{x:{dpsMoiNhip:5}},{dat:{tiLeBoQuaNeVaDEF:1}}],mag:[{x:{stGoc:1.1}},{them:{giamAtkQuaiQuanh:0.05}},{x:{atk:14}}],ass:[{x:{dps:4}},{x:{dps:4.5}},{x:{dpsMoiNhip:4}}]}};
+ nghe3:{war:[{tgMinh:10},{dat:{tiLeBoQuaDEFvaNe:1},stDon:1.5},{x:{dpsMoiNhip:4}}],kni:[{tgMinh:10},{x:{dpsX:2},dat:{nhip:1},giamSTNhan:0.15},{them:{tg:10}}],arc:[{them:{hoiHPNoDuTamTrang:0.04}},{x:{dpsMoiNhip:5}},{dat:{tiLeBoQuaNeVaDEF:1}}],mag:[{x:{stGoc:1.1}},{them:{giamAtkQuaiQuanh:0.05}},{x:{atk:14}}],ass:[{x:{dps:4}},{x:{dps:4.5}},{x:{dpsMoiNhip:4}}]}};
 // Giáp, trang sức bậc 7 (chốt 23/12/2026): số chính ×1,5 bậc 6; kho dòng như TB6, đầu dưới +5, đầu trên +10 điểm %; cdr giảm hồi chiêu chỉ có ở nhẫn, dây chuyền, không tăng theo cường hóa.
 // bo: đếm trên áo, quần, găng, nhẫn, dây chuyền. 3 món: HP dưới nguong thì khiên bằng khien HP trong tg giây, hồi cho giây. 5 món: mỗi chuKy giây có tg giây luôn chí mạng, thêm cdmg sát thương chí mạng.
-const TB7={x:1.5,giap:{cs:'def',arm:113888,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:1153067},soDong:5,them:[5,10],cdr:{so:[5,10],o:['ring','nek'],toiDa:0.2},bo:{3:{nguong:0.3,khien:0.25,tg:6,cho:45},5:{chuKy:20,tg:5,cdmg:0.5}}};
+const TB7={x:1.5,giap:{cs:'def',arm:113888,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:1153067},soDong:5,them:[5,10],cdr:{so:[5,10],o:['ring','nek'],toiDa:0.2},bo:{3:{nguong:0.3,khien:0.25,tg:6,cho:45},5:{chuKy:20,tg:5,cdmg:0.5}},
+ gia:{giap:4920750,trangSuc:3936600},nlGiap:{nguyettinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{nguyettinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150}};
+// Đổi viên Cự Thú trong Kho (chốt 23/12/2026): khac viên lấy 1 viên loại khác trong ba loại, nguyettinh viên bất kỳ lấy 1 Nguyệt Tinh; không đổi ngược
+const DOI_CUTHU={loai:['huyettinh','thachtinh','doctinh'],khac:2,nguyettinh:3};
 const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},nl:{nhua:10}};   // dòng phụ theo phong cách diệt thế, chờ người dùng chốt
 
 // Đá Hy Vọng rơi mỗi lần hạ boss Hư Không (người dùng chốt 22/12/2026)

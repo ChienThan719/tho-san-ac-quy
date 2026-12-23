@@ -1,6 +1,7 @@
 // Số và mô tả của kỹ năng ở đúng một cấp. Trong KY_NANG, {a|b} là số ở cấp 1 và cấp tối đa, các cấp giữa tăng đều.
 import { SK, SK2, N2, SK3, N3, SK4, CHUNG4, NUT4, N4 } from '../data/kynang.js';
 import { KY_NANG, NGHE, NGHE2, NGHE3, NGHE4, DONG4, DONG4N } from '../data/thosan.js';
+import { TT7 } from '../data/nguyetthuc.js';
 import { soLe } from './dinhdang.js';
 const doc = t => +t.replace('.', '').replace(',', '.'), giua = (a, b, cap, max) => a + (b - a) * (cap - 1) / (max - 1);
 // Số lượng (phát, lần, quả) là số nguyên, còn lại viết tới 1 chữ số lẻ; hệ số nhân tới 2.
@@ -12,8 +13,11 @@ const DEM = ['soPhat', 'soLan', 'cauThem'];
 const bang = (SK, max) => Object.fromEntries(Object.entries(SK).map(([n, ds]) => [n, ds.map(x => Array.from({ length: x.lv || max }, (_, i) => Object.fromEntries(Object.entries(x).map(([k, v]) => { const s = Array.isArray(v) ? +giua(...v, i + 1, x.lv || max).toFixed(6) : v; return [k, DEM.includes(k) ? Math.round(s) : s]; }))))]));
 const BANG = bang(SK), BANG2 = bang(SK2, N2.cap), BANG3 = bang(SK3, N3.cap), KHONG = Object.freeze({});
 export const kn = (h, i) => BANG[h.nghe][i][(h.kn?.[i] || 1) - 1];   // số của kỹ năng thứ i ở cấp người này đang có
-export const kn2 = h => h.n2 ? BANG2[h.nghe][h.n2.i][h.n2.cap - 1] : KHONG;   // số của kỹ năng nghề 2; chưa có thì rỗng. h.n2: { i: hướng 0–2, cap }
-export const kn3 = h => h.n3 ? BANG3[h.nghe][h.n3.i][h.n3.cap - 1] : KHONG;   // như kn2, cho nghề 3. h.n3: { i: nhánh 0–2, cap }
+// Trong trạng thái của vũ khí bậc 7 (h.r.tt giây, TT7) số của nghề 2, nghề 3 mạnh hơn: đổi thành, nhân, rồi cộng thẳng. Phần riêng (haiDon, stDon, tgMinh, giamTT: nhận ít sát thương hơn) ghi thêm vào số của kỹ năng.
+const manh = (x, { dat, x: nhan = {}, them = {}, giamSTNhan, ...rieng }) => { const o = { ...x, ...dat, ...rieng, ...(giamSTNhan && { giamTT: giamSTNhan }) }; for (const k in nhan) o[k] = +(o[k] * nhan[k]).toFixed(6); for (const k in them) o[k] = +(o[k] + them[k]).toFixed(6); return o; };
+const bangTT = (B, T) => Object.fromEntries(Object.entries(B).map(([n, ds]) => [n, ds.map((cap, i) => cap.map(x => manh(x, T[n][i])))])), TT2 = bangTT(BANG2, TT7.nghe2), TT3 = bangTT(BANG3, TT7.nghe3);
+export const kn2 = h => h.n2 ? (h.r?.tt > 0 ? TT2 : BANG2)[h.nghe][h.n2.i][h.n2.cap - 1] : KHONG;   // số của kỹ năng nghề 2; chưa có thì rỗng. h.n2: { i: hướng 0–2, cap }
+export const kn3 = h => h.n3 ? (h.r?.tt > 0 ? TT3 : BANG3)[h.nghe][h.n3.i][h.n3.cap - 1] : KHONG;   // như kn2, cho nghề 3. h.n3: { i: nhánh 0–2, cap }
 const BANG4 = Object.fromEntries(Object.entries(SK4).map(([n, ds]) => [n, ds.map(x => bang({ k: [x.k], b: x.b }, N4.cap))])), BANGC4 = bang(CHUNG4, N4.cap), KHONG4 = Object.freeze({ p: KHONG }), BANGN4 = Object.fromEntries(Object.entries(NUT4).map(([n, x]) => [n, bang(x, N4.cap)]));
 // Nút đang dùng ở dòng r: dòng 4 theo hướng nghề 2, dòng 6 theo nhánh nghề 3, chưa có nghề đó thì undefined
 const nutDung = (h, r) => r === 3 ? h.n2?.i : r === 5 ? h.n3?.i : h.n4.chon[r];

@@ -12,10 +12,11 @@ import { BAN_TG, NGUYEN_LIEU, KHU, laKhu, VI_TRI, doiCho } from '../data/quai.js
 import { BOSS, BO } from '../data/boss.js';
 import { dangBay, tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.js';
 import { MUA_TG, HIEU_LUC, soLoai } from '../data/trangbi.js';
+import { TT7, BO7, CDR_MAX } from '../data/nguyetthuc.js';
 import { THUC_TINH, SAO_MAX, TAP } from '../data/thegioi.js';
 import { sanDuoc, viecTG, duViec, xongViec } from './thegioi.js';
 import { phutGiay } from './dinhdang.js';
-import { choSan, buocSan, buocKhu, khuCua } from './san.js';
+import { choSan, buocSan, buocKhu, khuCua, bay } from './san.js';
 import { buocBC, buocDanhBC, canHoi, choBC, tenBC } from './bicanh.js';
 import { CANH_RIENG } from '../data/bicanh.js';
 import { buocNguc, buocDanhNg, choNg, congTran } from './nguc.js';
@@ -44,18 +45,22 @@ function chiaDiem(R) {
 // aspdGoc: tốc đánh khi không có Cuồng nộ, để tính chiêu theo % DPS.
 // diem: hp, no đủ, tâm trạng, thể lực, atk, def, crit, st chí mạng, tốc đánh, né
 // bp: phần cộng của Bí Pháp; HP, no đủ, tâm trạng, thể lực, ATK, DEF cộng chung với % dòng phụ trang bị, thưởng Ngục Sâu, CRIT và né cộng trước giới hạn
+// tt: phần chung của nghề khi đang trong trạng thái của vũ khí bậc 7 (h.r.tt giây); bo: số món của bộ Nguyệt Thực; cdr: giảm hồi chiêu
 // n4: số của cây nghề 4 (kn4); atk, hp của dòng 3 và Thiết Kỵ Xung Phong
 // CONG_TRAN.v: phần ATK, DEF cộng cho cả thị trấn từ Ngục Sâu (congTran của logic/nguc.js), đặt lại mỗi bước vì chiSo không nhận S.
 export const CONG_TRAN = { v: 0 };
+const KHONG_TT = Object.freeze({}), CHE = BO7[5].chuKy - BO7[5].tg;
+export const dangChe = r => r?.pha > CHE;   // đang trong 5 giây Trăng che của bộ 5 món; r.pha: giây trong chu kỳ, 0 khi không đánh
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
   const A = h.sao || 0, E = tongTB(h), B = congBP(h), u = kn4(h), goc = (k, i) => GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0), f = (k, i, them = 0) => Math.round(goc(k, i) * (1 + (E.p[k] || 0) + (B[k] || 0) + (u[k] || 0) + (k === 'atk' || k === 'def' ? CONG_TRAN.v : 0) + them));
-  const r = h.r, an = u.k?.atkMoiAn && r?.an4?.n || 0, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], w = kn2(h), v = kn3(h), atk3 = v.tiLeBoQuaNeVaDEF || v.tiLeMoiGiay && r?.n3 > 0 ? v.atk : 0, nhip = nhanh => Math.max(.25, 2.5 / nhanh / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (B.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), hp = f('hp', 0, z.hp);
+  const r = h.r, tt = r?.tt > 0 ? TT7.nghe[h.nghe] : KHONG_TT, che = E.bo >= 5 && dangChe(r); if (tt.hutMau) E.p.hutMau = (E.p.hutMau || 0) + tt.hutMau;
+  const an = u.k?.atkMoiAn && r?.an4?.n || 0, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], w = kn2(h), v = kn3(h), atk3 = v.tiLeBoQuaNeVaDEF || v.tiLeMoiGiay && r?.n3 > 0 ? v.atk : 0, nhip = nhanh => Math.max(.25, 2.5 / nhanh / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (B.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), hp = f('hp', 0, z.hp);
   const qua = u.p.camKiem && x.tg ? Math.min(Math.ceil(x.tg), Math.floor(x.tg - hl[0] + 1e-6) + 1) : 0;   // Cấm Kiếm: số giây đã qua của Cuồng nộ
   const atkThem = qua * (u.p.camKiem || 0) + (r?.mong?.he || 0) + (z.nguongHP && h.hp < hp * z.nguongHP ? z.atkKhiThapMau : 0) + (w.atk || 0) + atk3 + (r?.lenh?.he || 0) + (an && an * (u.k.atkMoiAn + (u.b?.atkThem || 0))) + (r?.thanh?.he || 0) + (r?.hap?.he || 0);
-  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4, atkThem), atkGoc: goc('atk', 4), def: f('def', 5, (r?.aura ? HIEU_LUC.auraDoc.def : 0) + (y.def || 0)),
-    crit: E.p.luonCrit ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100 + (B.crit || 0), 0, 100) + ((y.crit || 0) + (r?.set?.he || 0)) * 100, cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100 + (z.stChiMang || 0) * 100 + ((u.cdmg || 0) + (r?.trieu?.he || 0) + (an >= u.k?.toiDa && u.b?.cdmg || 0)) * 100),
-    aspd: nhip(x.tocDanhX || 1), aspdGoc: nhip(1), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100 + (B.eva || 0), 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0) + (B.spd || 0)), bp: B, db: E.p, nhom: E.n,
+  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4, atkThem), atkGoc: goc('atk', 4), def: f('def', 5, (r?.aura ? HIEU_LUC.auraDoc.def : 0) + (y.def || 0) + (tt.def || 0)),
+    crit: E.p.luonCrit || che ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100 + (B.crit || 0), 0, 100) + ((y.crit || 0) + (r?.set?.he || 0) + (tt.crit || 0)) * 100, cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100 + (z.stChiMang || 0) * 100 + (che ? BO7[5].cdmg * 100 : 0) + ((u.cdmg || 0) + (r?.trieu?.he || 0) + (an >= u.k?.toiDa && u.b?.cdmg || 0)) * 100),
+    aspd: nhip((x.tocDanhX || 1) * (tt.tocDanhX || 1)), aspdGoc: nhip(1), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100 + (B.eva || 0), 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0) + (B.spd || 0)), bp: B, db: E.p, nhom: E.n, tt, bo: E.bo, cdr: Math.min(CDR_MAX, E.p.cdr || 0),
     kn: K, n2: w, n3: v, n4: u, xuyen3: v.dpsX ? 0 : v.tiLeBoQuaDEFvaNe || v.tiLeBoQuaNeVaDEF || 0, skd: z.stKyNang || 0, stThuong: x.stDonThuong && !u.p.camKiem ? x.stDonThuong + (u.p.stThuong || 0) : 0, choang: y.tiLeChoang || 0, giap: y.giamTocDanhKeDanh || 0 };
 }
 // Mức hao no đủ, tâm trạng, thể lực (satD, moodD, staD): tính cách, dòng phụ và Bí Pháp, không xuống dưới 0
@@ -154,11 +159,13 @@ export function veLinhHon(S, h, R, ai) {
 export const coDat = h => h.mua != null || h.hoc != null || !!h.bpCho;   // đã trả tiền mua đồ hoặc học, phải tới nơi nhận
 const viecTai = o => NC.find(k => NHU_CAU[k].o === o);
 
+const DANG_DANH = ['san', 'boss', 'bc'];
 export function buocThoSan(S, dt, R = Math.random) {
   for (const h of trongTran(S)) {
     const r = h.r ||= h.viec ? { ...moiR(cua(h.viec.o)), st: 'trong', dich: h.viec.o, t: h.viec.t, tg: h.viec.t } : moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h);
     if (r.noi && (r.noi.t -= dt) <= 0) r.noi = null;
-    if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.aura && (r.aura.t -= dt) <= 0) r.aura = null; for (const k of ['cuong', 'mien', 'tamLinh', 'nghiC', 'choN2', 'n3', 'ca', 'linh', 'phuc']) if (r[k] > 0) r[k] -= dt; for (const k of ['lenh', 'kg', 'xt', 'trieu', 'kien', 'thanh', 'song', 'hap', 'an4', 'cau', 'ngon', 'luc', 'bong', 'thoat', 'satDa', 'set', 'mong']) if (r[k] && (r[k].t -= dt) <= 0) r[k] = null; if (r.satY && (r.satY.t -= dt) <= 0) r.satY = null;
+    if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.aura && (r.aura.t -= dt) <= 0) r.aura = null; for (const k of ['tt', 'choTrang', 'cuong', 'mien', 'tamLinh', 'nghiC', 'choN2', 'n3', 'ca', 'linh', 'phuc']) if (r[k] > 0) r[k] -= dt; for (const k of ['lenh', 'kg', 'xt', 'trieu', 'kien', 'thanh', 'song', 'hap', 'an4', 'cau', 'ngon', 'luc', 'bong', 'thoat', 'satDa', 'set', 'mong']) if (r[k] && (r[k].t -= dt) <= 0) r[k] = null; if (r.satY && (r.satY.t -= dt) <= 0) r.satY = null;
+    if (c.bo >= 5 && DANG_DANH.includes(r.st)) { const cu = dangChe(r); r.pha = ((r.pha || 0) + dt) % BO7[5].chuKy; if (!cu && dangChe(r)) bay(S, r.c, r, 82, 'Trăng che', '#d9d0ff', true); } else r.pha = 0;
     if (r.cd) for (const i of [0, 1, 2, 3, 4]) { if (r.cd[i] > 0) r.cd[i] -= dt; if (r.hl[i] > 0) r.hl[i] -= dt; }
     if (r.keo) buocKeo(S, h, c, dt, R); if (r.keo3) buocKeo(S, h, c, dt, R, 'keo3'); if (h.n3) buocN3(S, h, c, dt, R); if (r.keo4) buocKeo(S, h, c, dt, R, 'keo4'); if (r.ngon) buocN4(S, h, c, dt, R); if (h.n4) buocCay(S, h, c, dt, R); if (r.song && !h.chet) h.hp = Math.min(c.hp, h.hp + c.hp * r.song.he * dt); if (r.an) { if (h.chet) r.an = null; else { h.hp = Math.min(c.hp, h.hp + c.hp * r.an.hoi * Math.min(dt, r.an.t)); if ((r.an.t -= dt) <= 1e-9) r.an = null; } }
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.lay > 0) r.lay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;

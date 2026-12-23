@@ -11,7 +11,10 @@ import { O_DO, O_PHU, O_DIEM } from '../data/thosan.js';
 import { bangKho, theChe, theMon, theSam, timMon, capNhatTB } from './bangtrangbi.js';
 import * as TB from '../logic/trangbi.js';
 import * as DD from '../logic/doidong.js';
-import { CHAT, LOAI } from '../data/trangbi.js';
+import { theDoi } from './bangnguyet.js';
+import { DOI_CT } from '../data/nguyetthuc.js';
+import { doiVien, nguonDoi } from '../logic/nguyetthuc.js';
+import { CHAT, LOAI, VAT_PHAM } from '../data/trangbi.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
@@ -80,9 +83,9 @@ const NOI_DUNG = {
 };
 let luiNg = false, ketXem = 0;   // đang hỏi rút lui khỏi Ngục; mã tổng kết đã xem
 // trạng thái giao diện trang bị, xem đầu bangtrangbi.js; lui: các bảng để nút Đóng của thẻ con quay về
-const U = { lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [] }; let lui = [], dauHtml = '';
-const THE_CON = ['che', 'mon', 'sam'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
-const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : NOI_DUNG[loai]();
+const U = { lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [], doi: null }; let lui = [], dauHtml = '';
+const THE_CON = ['che', 'mon', 'sam', 'doi'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
+const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : loai === 'doi' ? theDoi(S, U) : NOI_DUNG[loai]();
 const conDo = (loai, id) => loai === 'mon' ? !!timMon(S, id) : loai === 'sam' ? tim(S, id.split('/')[0])?.o === 'tran' : true;
 let vm = null;   // tóm tắt lần vắng mặt vừa rồi
 function xetVangMat() { if (!S.lucLuu) return; const k = nhanVangMat(S, (Date.now() - S.lucLuu) / 1000); luu(); if (!k || !(k.vang || k.ha)) return; vm = k; if (k.giay >= 300) moBang('vangmat'); else bao('Khi bạn vắng mặt: +' + soGon(k.vang) + ' vàng'); }
@@ -98,7 +101,7 @@ function veO() {
 function veBang(giuCuon) {
   const b = $('bang'), n = $('noidung'), y = n.scrollTop, [loai, id] = (mo || '').split(':');
   document.body.classList.toggle('cobang', !!mo); b.inert = !mo;
-  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', ts: 'thosan', che: 'xaydung', sam: 'thosan', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
+  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', ts: 'thosan', che: 'xaydung', sam: 'thosan', doi: 'kho', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
   // đóng thẻ thì tắt ngay, không để bảng trượt xuống với nội dung thẻ
   if (!mo && document.body.classList.contains('thets')) { b.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = ''; })); }
   document.body.classList.toggle('thets', laThe(loai));
@@ -184,7 +187,7 @@ const LENH = {
   gopmua: v => { const [hid, id] = v.split('/'), h = tim(S, hid), it = timMon(S, id)?.it; if (it && !TB.chanMua(S, h, it) && TB.gopDu(S, h, TB.giaTB(it))) { thanhTren(); LENH.mua(v); } else veBang(true); },
   cuong: v => { const [hid, o] = v.split('/'), h = tim(S, hid), it = h?.tb[o], k = it && TB.cuongHoa(S, h, it, U.sang, chiSo); if (k) { if (!S.kho['sang.0']) U.sang = false; luu(); thanhTren(); noi(h, k.duoc ? 'chDuoc' : 'chTruot', Math.random); const cau = h.r?.noi ? ` ${h.ten}: “${h.r.noi.chu}”` : ''; bao((k.duoc ? `Thành công! ${TB.tenMon(it)}.` : k.sau < k.truoc ? `Trượt, tụt xuống +${k.sau}.` : 'Trượt, món giữ nguyên cấp.') + cau); } veBang(true); },
   gopcuong: v => { const [hid, o] = v.split('/'), h = tim(S, hid), it = h?.tb[o]; if (it && !TB.chanCH(S, h, it, U.sang) && TB.gopDu(S, h, TB.canCH(it, U.sang).vang)) LENH.cuong(v); else veBang(true); },
-  // đổi dòng đồ bậc 6 bằng đá quý
+  // đổi dòng đồ từ bậc 6 bằng đá quý
   khoadong: i => { U.khoaD = U.khoaD.includes(+i) ? U.khoaD.filter(x => x !== +i) : [...U.khoaD, +i]; veBang(true); },
   doichat: x => doiMon(x, (h, it) => { const q = DD.doiChat(S, h, it, chiSo); return q == null ? null : it.dq != null ? `Ra ${CHAT[q][0]}, bạn muốn giữ hay lấy?` : 'Ra ' + CHAT[q][0]; }), chonchat: x => doiMon(x, (h, it, v) => DD.chonChat(h, it, v === 'moi', chiSo) && 'Món đang là ' + CHAT[it.q][0]),
   quaydong: x => doiMon(x, (h, it) => DD.quayDong(S, h, it, U.khoaD, chiSo) && 'Đã quay lại % các dòng'), doidong: x => doiMon(x, (h, it, i) => DD.doiDong(S, h, it, +i) && 'Có dòng mới, bạn muốn giữ hay lấy?'), chondong: x => doiMon(x, (h, it, v) => DD.chonDong(h, it, v === 'moi', chiSo) && (v === 'moi' ? 'Đã lấy dòng mới' : 'Đã giữ dòng cũ')),
@@ -197,6 +200,10 @@ const LENH = {
   kho: k => { U.kho = k; U.chon = null; U.hoi = false; tam = {}; veBang(); }, loc: k => { U.loc = k; veBang(true); }, xep: () => { U.xep = U.xep === 'manh' ? 'moi' : 'manh'; veBang(true); },
   chonnhieu: () => { U.chon = U.chon ? null : new Set(); U.hoi = false; veBang(true); }, chonkem: () => { U.chon = new Set(TB.doKem(S)); U.hoi = false; veBang(true); if (!U.chon.size) bao('Không có món nào để chọn'); },
   tich: id => { const it = timMon(S, id)?.it; if (!it || !TB.raDuoc(S, it)) return bao('Món này đang khóa hoặc có người đang mua'); U.chon[U.chon.has(+id) ? 'delete' : 'add'](+id); U.hoi = false; veBang(true); },
+  // đổi viên Cự Thú
+  doict: k => { U.sl = 1; U.doi = { lay: 'nguyettinh', tu: k === 'nguyettinh' ? [...DOI_CT.loai] : [k] }; moThe('doi:' + k); },
+  doilay: k => { const ds = nguonDoi(k), tu = U.doi.tu.filter(x => ds.includes(x)); U.doi = { lay: k, tu: tu.length ? tu : ds }; U.sl = 1; veBang(true); }, doitu: k => { const { tu } = U.doi; U.doi.tu = tu.includes(k) ? tu.filter(x => x !== k) : [...tu, k]; U.sl = 1; veBang(true); },
+  doingay: () => { const n = U.sl, { lay, tu } = U.doi, t = doiVien(S, lay, tu, n); if (t) { U.sl = 1; luu(); bao(`Đổi ${Object.values(t).reduce((a, b) => a + b, 0)} viên, nhận ${n} ${VAT_PHAM[lay].ten}`); } veBang(true); },
   hoira: () => { U.hoi = !U.hoi; veBang(true); }, ra: id => { raDo([+id]); LENH.ve(); },
   rach: () => { if (!U.hoi) { U.hoi = true; return veBang(true); } raDo([...U.chon]); U.chon = null; U.hoi = false; veBang(true); },
   // Học viện

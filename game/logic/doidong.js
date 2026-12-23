@@ -1,7 +1,7 @@
-// Đổi dòng, đổi chất lượng, quay lại % dòng cho đồ bậc 6 đang mặc. Thị trấn trả bằng đá quý.
+// Đổi dòng, đổi chất lượng, quay lại % dòng cho đồ từ bậc 6 đang mặc. Thị trấn trả bằng đá quý.
 // Trên món: dq = chất lượng vừa quay ra mà tệ hơn, dd = { i: dòng thứ mấy, d: dòng mới, p: số mới }; cả hai chờ người chơi chọn giữ hay lấy.
 import { DOI } from '../data/nangdo.js';
-import { CHAT, KHO_DONG } from '../data/trangbi.js';
+import { CHAT } from '../data/trangbi.js';
 import { loaiCua, dongCua, quaySo } from './trangbi.js';
 
 export const giaQuay = soKhoa => Math.round(DOI.phanTram * (1 + DOI.khoa * soKhoa));   // mỗi dòng khóa thêm nửa giá
@@ -21,6 +21,6 @@ export function quayDong(S, h, it, khoa, chiSo, R = Math.random) {
 // Đổi một dòng của đồ dòng ngẫu nhiên thành dòng khác chưa có trên món.
 export function doiDong(S, h, it, i, R = Math.random) {
   if (!duoc(S, h, it, DOI.dong) || !loaiCua(it).kho || it.dd || !it.d[i]) return null; S.da -= DOI.dong;
-  const ds = Object.keys(KHO_DONG).filter(d => !it.d.includes(d)), d = ds[Math.floor(R() * ds.length)]; return it.dd = { i, d, p: quaySo([d, ...KHO_DONG[d]], R) };
+  const { kho } = loaiCua(it), ds = Object.keys(kho).filter(d => !it.d.includes(d)), d = ds[Math.floor(R() * ds.length)]; return it.dd = { i, d, p: quaySo([d, ...kho[d]], R) };
 }
 export function chonDong(h, it, moi, chiSo) { if (!it?.dd) return false; giuHP(h, chiSo, () => { const { i, d, p } = it.dd; if (moi) { it.d[i] = d; it.p[i] = p; } delete it.dd; }); return true; }

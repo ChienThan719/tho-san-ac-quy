@@ -1,6 +1,6 @@
 # Đợt 10: Trang bị bậc 7 và bậc 8
 
-**Trạng thái:** đã chốt gần hết phần bậc 7 (23/12/2026), chưa làm. Vũ khí bậc 8 để sau đợt này. Làm xong thì đo và chốt sức boss (9c của `mota/dot-9.md`), để boss tính theo đồ mạnh nhất.
+**Trạng thái:** đồ bậc 7 đã chốt và đã làm (23/12/2026). Còn vũ khí bậc 8 (mục 3), rồi đo và chốt sức boss (9c của `mota/dot-9.md`), để boss tính theo đồ mạnh nhất.
 
 **[đã chốt]** là số người dùng đã đưa hoặc đã duyệt. **[đề xuất]** là Claude đề xuất, chờ duyệt.
 
@@ -8,12 +8,12 @@
 
 | | Chuyện | |
 |---|---|---|
-| A | Trạng thái của vũ khí bậc 7 | [đã chốt] số riêng cho từng hướng nghề 2 và nhánh nghề 3, 10 giây (mục 1). **Còn thiếu số của Kiếm Khí Phi Không** |
+| A | Trạng thái của vũ khí bậc 7 | [đã chốt] số riêng cho từng hướng nghề 2 và nhánh nghề 3, 10 giây (mục 1) |
 | B | Giáp, trang sức bậc 7 | [đã chốt] số chính gấp 1,5 lần bậc 6, 5 dòng ngẫu nhiên, % cộng thẳng thêm 5–10 điểm (mục 2) |
 | C | Hiệu ứng bộ | [đã chốt] kiểu Trăng che (mục 2) |
 | D | Vũ khí bậc 8 | để sau đợt này (mục 3) |
-| E | Nguyên liệu, giá | [đề xuất] 5 Nguyệt Tinh mỗi món, giá vàng gấp 3 bậc 6 (mục 4) |
-| F | Đổi nguyên liệu Cự Thú | [đề xuất] 2 viên đổi 1 viên loại khác; 3 viên đổi 1 Nguyệt Tinh (mục 4) |
+| E | Nguyên liệu, giá | [đã chốt] 5 Nguyệt Tinh mỗi món, giá vàng gấp 3 bậc 6 (mục 4) |
+| F | Đổi nguyên liệu Cự Thú | [đã chốt] 2 viên đổi 1 viên loại khác; 3 viên đổi 1 Nguyệt Tinh (mục 4) |
 | G | Dòng giảm hồi chiêu 5–10% | [đã chốt] thêm vào kho dòng của nhẫn và dây chuyền bậc 7, tổng tối đa 20% |
 
 ## 1. Vũ khí bậc 7: Nguyệt Thực
@@ -24,7 +24,7 @@
 
 **5 dòng [đã chốt]:** sát thương chí mạng +50–80%; tổng ATK +15–28%; (Duy nhất) bỏ qua 35–55% DEF của quái; (Duy nhất) +25–40% sát thương lên quái, trừ boss; (Duy nhất) khi tấn công có 15–25% vào trạng thái riêng của nghề.
 
-**Trạng thái [đã chốt]** kéo dài 10 giây, kích hoạt lại thì tính lại từ đầu, không cộng dồn. "Tăng" là nhân, "tăng thêm" là cộng thẳng. Số dưới đây là ở cấp 30. Tên trạng thái là [đề xuất].
+**Trạng thái [đã chốt]** kéo dài 10 giây, kích hoạt lại thì tính lại từ đầu, không cộng dồn. "Tăng" là nhân, "tăng thêm" là cộng thẳng. Số dưới đây là ở cấp 30.
 
 | Nghề | Tên | Phần chung của nghề |
 |---|---|---|
@@ -55,7 +55,7 @@
 | Kỹ năng nghề 3 | Bình thường | Trong trạng thái |
 |---|---|---|
 | Hiệu Lệnh Xung Trận | 10 giây | 20 giây với người thi triển |
-| Kiếm Khí Phi Không | 50% bỏ qua DEF và né tránh | 100% **[đề xuất, chưa có số]** |
+| Kiếm Khí Phi Không | 50% bỏ qua DEF và né tránh | 100%, đòn thường gây sát thương ×1,5 |
 | Lốc Xoáy Thép | 250% DPS mỗi nhịp | 1.000% |
 | Kết Giới Hộ Thân | 10 giây | 20 giây với người thi triển |
 | Thiên Thủ Phán Xét | 250% DPS mỗi 2 giây | 500% mỗi giây, nhận ít hơn 15% sát thương |
@@ -70,7 +70,7 @@
 | Ám Hồn Thương | 3.000% DPS | 13.500% |
 | Long Viêm | 700% DPS mỗi nhịp | 2.800% |
 
-- **Đổi số thứ tự của Chiến binh:** người dùng ghi 3-1 "luôn kích hoạt, tăng 50%" và 3-2 "thời gian tăng 10 giây với người thi triển". Hai câu này khớp với Búa Nghiền Đất (2-3) và Hiệu Lệnh Xung Trận (3-1), nên ghi theo hai kỹ năng đó; 3-2 Kiếm Khí Phi Không vì vậy chưa có số.
+- **Chiến binh:** người dùng đánh số 3-1 là Kiếm Khí Phi Không, 3-2 là Hiệu Lệnh Xung Trận, 3-3 là Lốc Xoáy Thép. Kiếm Khí không có sát thương riêng nên "tăng 50%" tính lên đòn thường. Búa Nghiền Đất (2-3) người dùng chưa cho số, đang dùng "luôn kích hoạt, 150%".
 - **Giây hồi:** chiêu cho cả đội (Hiệu Lệnh, Kết Giới) hồi tính theo 10 giây gốc, để đồng đội không bị thiệt. Thánh Ân và Phán Quyết hồi tính từ lúc hết hiệu ứng, như bây giờ.
 - **Tốc đánh ×1,8** chỉ cho đòn thường, chiêu tính theo % DPS không ăn theo, giống Cuồng nộ.
 - Chiêu tính theo lúc tung ra: đang trong trạng thái thì cả chiêu mạnh hơn, kể cả khi trạng thái hết giữa chừng.
@@ -123,7 +123,7 @@ Vì không tính vũ khí nên người dùng vũ khí bậc 8 sau này vẫn h�
 
 Bậc 8 không có trạng thái của bậc 7.
 
-## 4. Nguyên liệu và giá [đề xuất]
+## 4. Nguyên liệu và giá [đã chốt, trừ bậc 8]
 
 | Món | Nguyên liệu | Giá món Thường |
 |---|---|---|
@@ -133,48 +133,44 @@ Bậc 8 không có trạng thái của bậc 7.
 | Vũ khí bậc 8 | 10 Nhựa Diệt Thế [đã chốt], 300 Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa | 17.714.700 |
 
 - **Mở:** bậc 7 hiện ở Lò rèn từ thế giới 6, bậc 8 từ thế giới 10.
-- **Đổi nguyên liệu Cự Thú** (trong Kho): 2 viên Huyết Tinh, Thạch Tinh hoặc Độc Tinh đổi 1 viên loại khác trong ba loại đó; 3 viên bất kỳ trong ba loại đổi 1 Nguyệt Tinh. Không đổi ngược.
+- **Đổi nguyên liệu Cự Thú** (Kho, ngăn Vật phẩm): 2 viên Huyết Tinh, Thạch Tinh hoặc Độc Tinh đổi 1 viên loại khác trong ba loại đó; 3 viên bất kỳ trong ba loại đổi 1 Nguyệt Tinh. Không đổi ngược. Chọn được nhiều loại đem đổi cùng lúc, game lấy ở loại đang còn nhiều nhất.
 - **Lý do cần chỗ đổi:** Nguyệt Thực 4 tuần mới tới một lần (tuần đầu 11/01/2027). Hạ gục boss tuần được khoảng 60 viên, đủ 12 món, trong khi 10 người cần 50 món giáp, trang sức và 10 vũ khí. Có chỗ đổi thì mỗi 4 tuần được tối đa khoảng 120 viên, đủ 24 món, tức gần 10 tuần cho cả thị trấn. Khi đó không còn viên nào để rèn đồ bậc 6 hay phát triển.
 - **Nhựa:** mỗi lần hạ Cổ Thụ được trung bình 5 viên, tức 2 lần hạ được 1 vũ khí bậc 8.
 - **Nâng cấp:** cường hóa, Thần, phát triển, tiềm ẩn, đổi dòng, đổi chất lượng, phân rã theo luật đồ bậc 6, kể cả nguyên liệu phát triển.
 
 ## 5. Đo thử
 
-Chạy trên bản sao bằng luật thật. Một người, thế giới 10, thức tỉnh 5 lần, mọi món +20, Thần V, bậc 6 và 7 phát triển 4, dòng ở giữa khoảng, nghề 2 và 3 cấp 30, nghề 4 đủ cây (hướng 1), trung bình 9 cặp hướng và nhánh, Kiếm Khí Phi Không tính 100%. Số là sát thương so với cùng người mặc toàn đồ bậc 6, đánh 1 boss / 4 quái (máu vô tận, không có dòng sát thương lên quái thường). Mỗi cặp chỉ chạy một lần 120 giây nên xem như số gần đúng.
+Đo bằng luật thật sau khi làm xong. Một người, thế giới 10, thức tỉnh 5 lần, mọi món +20, Thần V, bậc 6 và 7 phát triển 4, dòng ở giữa khoảng, nghề 2 và 3 cấp 30, nghề 4 đủ cây (hướng 1), trung bình 9 cặp hướng và nhánh. Số là sát thương so với cùng người mặc toàn đồ bậc 6, đánh 1 boss / 4 quái (máu vô tận, không có dòng sát thương lên quái thường). Mỗi cặp chỉ chạy một lần 120 giây nên xem như số gần đúng.
 
 | | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
 |---|---|---|---|---|---|
-| Vũ khí bậc 7, còn lại bậc 6 | ×2,4 / 2,5 | ×2,7 / 2,6 | ×3,7 / 4,0 | ×4,4 / 4,4 | ×3,2 / 3,0 |
-| Cả bộ bậc 7 | ×5,0 / 5,4 | ×5,2 / 5,0 | ×7,4 / 8,0 | ×7,8 / 7,4 | ×5,9 / 5,6 |
+| Vũ khí bậc 7, còn lại bậc 6 | ×2,6 / 2,7 | ×2,7 / 2,6 | ×3,8 / 4,0 | ×4,4 / 4,4 | ×3,2 / 3,0 |
+| Cả bộ bậc 7 | ×5,6 / 5,8 | ×5,3 / 5,0 | ×7,4 / 8,0 | ×7,7 / 7,4 | ×5,9 / 5,7 |
+| DPS trên thẻ, chỉ vũ khí bậc 7 | ×1,1 | ×0,7 | ×0,8 | ×1,1 | ×0,7 |
+| DPS trên thẻ, cả bộ bậc 7 | ×2,0 | ×1,3 | ×1,4 | ×1,9 | ×1,2 |
 
-- Trạng thái gần như lúc nào cũng bật: 80–100% thời gian, vì mỗi đòn có 15–25% kích hoạt mà kéo dài 10 giây.
-- Chênh nhiều nhất giữa ba nhánh nghề 3 (vũ khí bậc 7, còn lại bậc 6, đánh 1 boss): Độc Xạ ×5,1 so với Du Ca ×2,9; Thần Phạt ×3,7 so với Hộ Vệ, Hành Hình ×2,1; Mộng Yểm Sư ×5,6 so với Ma Hóa Sư ×3,6.
+- **DPS trên thẻ thấp hơn thật:** số này không tính trạng thái (phần lớn là kỹ năng) nhưng có tính chiêu của vũ khí bậc 6. Đội tự chọn ở Bí cảnh và Ngục Sâu xếp theo số này.
+- Trạng thái gần như lúc nào cũng bật: 70–100% thời gian, vì mỗi đòn có 15–25% kích hoạt mà kéo dài 10 giây.
+- Chênh nhiều nhất giữa ba nhánh nghề 3 (vũ khí bậc 7, còn lại bậc 6, đánh 1 boss): Độc Xạ ×5,1 so với Du Ca ×2,9; Thần Phạt ×3,7 so với Hộ Vệ, Hành Hình ×2,1; Mộng Yểm Sư ×5,6 so với Ma Hóa Sư ×3,6; Kiếm Khí và Lốc Xoáy ×2,9–3 so với Hiệu Lệnh ×2.
 
 ## 6. Màn hình
 
 - **Lò rèn, Shop trang bị, Kho:** thêm khu đồ **Nguyệt Thực** (khung tím trăng).
 - **Bảng món đồ:** dưới các dòng phụ là hiệu ứng bộ, ghi đang mặc mấy món; phần chưa đủ thì mờ.
-- **Kho, ngăn nguyên liệu:** bấm viên Cự Thú thì có nút **Đổi**, chọn loại muốn lấy và số lượng.
+- **Kho, ngăn Vật phẩm:** viên Cự Thú có nút **Đổi**, mở thẻ chọn loại muốn lấy, loại đem đổi và số lượng.
 - **Bản đồ:** đang trong trạng thái thì quanh người có quầng trăng tím; lúc trăng che kín của bộ 5 món thì quầng sáng lên. Bật "Giảm hiệu ứng" thì chỉ hiện chữ.
 
 ## 7. Chia đợt
 
-- **Đợt 10:** vũ khí, giáp, trang sức bậc 7, hiệu ứng bộ, đổi nguyên liệu, dòng giảm hồi chiêu.
+- **Đợt 10 (đã xong):** vũ khí, giáp, trang sức bậc 7, hiệu ứng bộ, đổi nguyên liệu, dòng giảm hồi chiêu.
 - **Sau đợt này:** vũ khí bậc 8 (mục 3), rồi **9c**: đo và chốt sức boss.
 
 Mũ và Đai vẫn dừng ở bậc 5.
 
-## 8. Hình và chữ (làm song song)
+## 8. Hình và chữ (đã có)
 
-**Gemini, lưu `thietke/icon-trangbi78.png`:**
-
-> Vẽ 15 icon pixel art cho một game idle trung cổ hậu tận thế, tự sáng tác, không giống game nào. Một ảnh ngang 1600 × 960 chia lưới đều 5 cột × 3 hàng, mỗi ô một món đồ nằm giữa, chừa lề rộng, cùng cỡ, không chữ, không khung. Nền trơn một màu xanh lá #00FF00 để dễ tách, món đồ không dùng màu xanh lá. Hàng 1, phong cách nguyệt thực, kim loại đen ánh tím, viền bạc, có vầng trăng khuyết phát sáng: kiếm lớn; cung; trượng phép; khiên; thương dài. Hàng 2, phong cách diệt thế, gỗ cháy đen nứt vỡ, than đỏ rực trong khe nứt, rễ gai quấn quanh: kiếm lớn; cung; trượng phép; khiên; thương dài. Hàng 3, cùng phong cách nguyệt thực như hàng 1: áo giáp; quần giáp; găng tay; dây chuyền; nhẫn. Nét đậm, đổ bóng từ góc trên bên trái.
-
-Hàng 2 là vũ khí bậc 8, vẽ luôn một lần để dùng sau.
-
-**ChatGPT, lưu `thietke/ten-trangbi7.txt`** (tên món là tên ô kèm "Nguyệt Thực", ví dụ "Kiếm Nguyệt Thực", nên chỉ cần mô tả):
-
-> Viết mô tả ngắn cho 10 món trang bị trong một game idle pixel trung cổ hậu tận thế, tự sáng tác, không giống game nào. Mỗi món một dòng, đánh số 1–10, mỗi dòng chỉ có câu mô tả, tối đa 60 ký tự, tiếng Việt, giọng tỉnh bơ hơi hài. Các món thuộc bộ Nguyệt Thực, rèn từ tinh thể của con thú nuốt trăng, theo thứ tự: kiếm, cung, trượng, khiên, thương, áo giáp, quần, găng tay, dây chuyền, nhẫn. Ví dụ giọng văn, của Áo Cự Thú: "Mỗi chiếc vảy to bằng bàn tay, còn hằn vết trăng." Chỉ trả về 10 dòng, không giải thích.
+- `thietke/icon-trangbi78.jpeg`: 5 × 3, nền xanh lá. Hàng 1 vũ khí Nguyệt Thực, hàng 2 vũ khí Diệt Thế (bậc 8, chưa dùng), hàng 3 giáp và trang sức Nguyệt Thực. Cắt bằng `node tools/art/cat-trangbi.mjs icon-trangbi78`.
+- `thietke/ten-trangbi78.txt`: mô tả 10 món Nguyệt Thực, tên và mô tả 5 vũ khí Diệt Thế.
 
 ## 9. Phần kỹ thuật và kiểm tra
 

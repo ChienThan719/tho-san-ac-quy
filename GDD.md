@@ -426,7 +426,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Bí cảnh Diệt Thế, boss thế giới Cổ Thụ Diệt Thế** (duyệt 22/12/2026): từ thế giới 10, bí cảnh và bản đồ riêng, máu 2,5 tỉ × hệ số thế giới và không hồi theo tuần, hạ xong 24 giờ sau mọc lại, đội 10 người, 5 phút mỗi lượt, rơi Nhựa Diệt Thế. Sức công để tạm, đo và chốt sau khi có nghề 2, 3, 4. Xem `mota/boss-the-gioi.md`.
 - **Bậc đồ:** bậc 7 là vũ khí đặc biệt và bộ giáp, trang sức đặc biệt; bậc 8 là vũ khí Diệt Thế.
 - ✅ **Vũ khí bậc 6 thường** (chốt 22/12/2026, `mota/do-bac-6.md`): mỗi nghề một cây, 4 dòng chung và 1 dòng (Duy nhất) theo nghề. Rèn bằng 5 Huyết Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa; giá 1.968.300 vàng.
-- ◻ **Vũ khí bậc 7, vũ khí đặc biệt** (Nguyệt Tinh Cự Thú): đã chốt trạng thái riêng cho từng hướng nghề 2 và nhánh nghề 3 (`TT7` trong `solieu-moi.js`), chưa làm. **Giáp, trang sức bậc 7:** số chính gấp 1,5 lần bậc 6, % dòng phụ cộng thêm 5–10 điểm, hiệu ứng bộ Trăng che (`TB7`), chưa làm. **Giáp, trang sức bậc 6:** ✅ đã làm (áo 75.925 DEF, găng và quần 75%, nhẫn và dây chuyền 768.711 HP) mỗi món 5 dòng ngẫu nhiên từ kho 18 dòng (`TB6` trong `solieu-moi.js`), cùng dòng thì cộng dồn. Đổi 1 dòng, đổi chất lượng, quay lại % bằng đá quý (`DOI`) cho đồ bậc 6.
+- ✅ **Vũ khí bậc 7, vũ khí đặc biệt** (Nguyệt Tinh Cự Thú): khi đánh có 15–25% vào trạng thái của nghề trong 10 giây, số riêng cho từng hướng nghề 2 và nhánh nghề 3 (`TT7` trong `solieu-moi.js`). **Giáp, trang sức bậc 7:** số chính gấp 1,5 lần bậc 6, % dòng phụ cộng thêm 5–10 điểm, dòng giảm hồi chiêu (tối đa 20%), hiệu ứng bộ Trăng che 3 và 5 món (`TB7`). Viên Cự Thú đổi qua lại trong Kho (`DOI_CUTHU`). ◻ **Vũ khí bậc 8** chưa làm. **Giáp, trang sức bậc 6:** ✅ đã làm (áo 75.925 DEF, găng và quần 75%, nhẫn và dây chuyền 768.711 HP) mỗi món 5 dòng ngẫu nhiên từ kho 18 dòng (`TB6` trong `solieu-moi.js`), cùng dòng thì cộng dồn. Đổi 1 dòng, đổi chất lượng, quay lại % bằng đá quý (`DOI`) cho đồ bậc 6.
 - ◻ **Hư Không:** một bản đồ riêng.
 - ◻ **Đấu Trường** (`AT*`): 3 đấu 3 với đội AI, 5 lượt mỗi ngày.
 
@@ -477,5 +477,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); còn 9c (đo, chốt boss), làm sau Đợt 10.
-10. **Trang bị bậc 7:** `mota/dot-10.md`, đã chốt số trạng thái, giáp, trang sức, hiệu ứng bộ; còn chờ duyệt nguyên liệu, giá. Vũ khí bậc 8 làm sau đợt này.
+10. ✅ **Trang bị bậc 7:** `mota/dot-10.md`. Tiếp theo: vũ khí bậc 8, rồi đo và chốt sức boss.
 11. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.
