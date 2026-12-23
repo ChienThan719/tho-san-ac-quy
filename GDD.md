@@ -120,7 +120,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
  | Dòng | Nút | Điều kiện | Tác dụng |
  |---|---|---|---|
  | 2 | **Kiếm thuật thành thạo** | chọn 1 trong 3 | Khi thi triển Cuồng nộ, lượng tăng sát thương tấn công thường tăng thêm 10 → 100% |
- | 2 | **Cấm Kiếm** | chọn 1 trong 3 | Khi thi triển Cuồng nộ, không tăng sát thương tấn công thường nhưng ATK mỗi giây tăng 5 → 50% |
+ | 2 | **Cấm Kiếm** | chọn 1 trong 3 | Khi thi triển Cuồng nộ, không tăng sát thương tấn công thường nhưng ATK mỗi giây tăng 5 → 50%, cộng dồn tới hết Cuồng nộ |
  | 2 | **Thiết Giáp Thân** | chọn 1 trong 3 | Trong thời gian duy trì Thét Xông Trận, sát thương phải nhận của người thi triển giảm 11 → 20% |
  | 4 | **Vũ Điệu Kiếm** | nghề 2: Song Kiếm Khách | Khi học Vũ Khí Đôi, có 6 → 15% xác suất kích hoạt Vũ Điệu Kiếm khi tấn công thường. Khi thi triển Vũ Điệu Kiếm thêm 5 lần sát thương tấn công thường. |
  | 4 | **Giáp Tử Thần** | nghề 2: Huyết Ma | Khi Vòng tử khí đánh trúng đích, tạo ra một lá chắn bằng 11,5 → 25% HP tối đa của người thi triển trong vòng 5 giây. |

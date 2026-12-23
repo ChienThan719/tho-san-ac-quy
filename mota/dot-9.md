@@ -13,7 +13,7 @@ Ký hiệu: **[đã chốt]** số và luật người dùng đã điền trong 
 | C | ATK +50%, HP +50% của dòng 3 tính thế nào | **Cộng chung** với % dòng phụ, Bí Pháp, thưởng Ngục như luật vừa chốt. Hiệu ứng chỉ có vài giây thì nhân riêng như chiêu nghề 3. |
 | D | Khi nào mở dòng kế | Nút của dòng trên đạt **cấp 5**. |
 | E | Tĩnh Tâm Tiễn: "khi thi triển Liên thanh, tạo Tiễn Phục Thù" | **1 mũi mỗi lần dùng** Bắn liên thanh. Nếu mỗi phát 1 mũi thì mạnh gấp 13 lần con số này. |
-| F | Cấm Kiếm: "ATK mỗi giây tăng 5 → 50%" | **ATK +50% suốt lúc Cuồng nộ**, thay cho phần tăng sát thương đòn thường. Nếu cộng dồn mỗi giây thì cuối Cuồng nộ được +750%. |
+| F | Cấm Kiếm: "ATK mỗi giây tăng 5 → 50%" | **Đã chốt 23/12/2026: cộng dồn mỗi giây.** Cấp 10, giây cuối của Cuồng nộ (15 giây) được +750%; hết Cuồng nộ thì về 0. |
 | G | Vài lựa chọn dòng 7 lệch nhau nhiều (mục 4) | Làm **đúng số đã điền**, đo thật rồi báo như nghề 3. |
 | H | Boss đo theo mức nào | Xem mục 5. |
 
@@ -117,6 +117,16 @@ Những chỗ lệch nhiều:
 - **Phục Thù Giả:** B gần gấp 3 lần A.
 - **Chúa Tể:** B gấp 3,6 lần A.
 - **Ma Lực Tông Sư:** A mạnh hơn B hẳn, và mạnh hơn nhiều so với Nguyên Tố Sư.
+
+**Cấm Kiếm** [đã chốt, cộng dồn]: trong 15 giây Cuồng nộ, ATK tăng dần từ gấp 1 tới gấp 8,5 lần, trung bình gấp 4,75 lần, áp dụng cho cả đòn thường lẫn mọi chiêu. Tính cả lúc chờ hồi, riêng đòn thường kèm Cuồng nộ:
+
+| Dòng 2 của Chiến binh | Đòn thường cả chu kỳ | Các chiêu khác |
+|---|---|---|
+| Chưa có | 5,1 | như cũ |
+| Kiếm thuật thành thạo | 7,4 | như cũ |
+| Cấm Kiếm | 11,4 | trung bình gấp 3,2 lần |
+
+Đây là khi nhân riêng như mục C. Nếu cộng chung với % của đồ thì mức trung bình là gấp 3,3 lần thay vì 4,75.
 
 **Dòng 3, ATK +50%:** cộng chung với đồ dòng ngẫu nhiên (đang có khoảng +61%) thì ATK thật tăng khoảng 31%; nhân riêng thì đúng 50%.
 

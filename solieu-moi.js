@@ -234,7 +234,7 @@ const SK4={
     "ten": "Cấm Kiếm",
     "dieuKien": null,
     "lv": 10,
-    "tacDung": "Khi thi triển Cuồng nộ, không tăng sát thương tấn công thường nhưng ATK mỗi giây tăng 5 → 50%",
+    "tacDung": "Khi thi triển Cuồng nộ, không tăng sát thương tấn công thường nhưng ATK mỗi giây tăng 5 → 50%, cộng dồn tới hết Cuồng nộ",
     "so": [
      [
       5,
