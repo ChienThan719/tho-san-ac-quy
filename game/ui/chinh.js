@@ -16,6 +16,7 @@ import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
 import { nau } from '../logic/bep.js';
+import { BP } from '../data/biphap.js';
 import { datBP, datLaiBP } from '../logic/biphap.js';
 import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3 } from '../logic/hocvien.js';
 import { tenHoc } from '../logic/kynang.js';
@@ -34,7 +35,7 @@ import { BOSS, BO } from '../data/boss.js';
 import { bacTG } from '../data/thegioi.js';
 import { chanGoi, goiDuoc, choLai, goiBoss, nguoiBoss, dangDanh } from '../logic/boss.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
-import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo, noi } from '../logic/thosan.js';
+import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo, noi, bacCua } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangVangMat } from './bang.js';
 import { lamLenh, cauLinh, cauDap } from '../logic/lenh.js';
 import { trangThai } from '../logic/thosan.js';
@@ -276,7 +277,7 @@ async function chay() {
     const dt = Math.min(1, (nay - truoc) / 1000); truoc = nay;
     S.gio = (S.gio + dt) % NGAY; dem += dt;
     if (dem >= 10) { dem = 0; luu(); }
-    const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ')); }
+    const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ') + `. Nhận ${BP.trieuHoi[bacCua(den)]} điểm Bí Pháp`); }
     for (const t of S.r?.tin.splice(0) || []) bao(t);
     if ((song += dt) >= .3 && !mo) { song = 0; songLenh(); veBoss(); }
     if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); capNhatBC(S, $('noidung')); capNhatNg(S, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || mo === 'ct:tree' || mo === 'ct:train' || mo === 'ct:aca' || mo === 'bicanh' || mo === 'dietthe' || mo === 'nguc' || l === 'ct' && BEP[id] || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }

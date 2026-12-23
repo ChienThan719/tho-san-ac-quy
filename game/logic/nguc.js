@@ -118,14 +118,14 @@ function buocQuaiNg(S, L, m, ds, dt, R) {
 const tay = (S, L, id, n) => { if (n) { S.kho[id] = (S.kho[id] || 0) + n; L.nhat[id] = (L.nhat[id] || 0) + n; } };
 // Đai rơi ở Ngục: bậc món theo bậc Ngục, tối đa bậc 5
 export const taoDai = (S, b, R, tu = 0) => taoMon(S, { k: b <= 1 ? 'rung' : b <= 3 ? 'dam' : 'nui', o: 'belt', l: R() < .5 ? 'cong' : 'thu', b: Math.min(5, b) }, R, tu);
-export const sachNg = (b, hang) => { const T = THUONG_NG[hang], n = Math.min(THUONG_NG.bacSach, b); return { sach: b >= NGUC.tuSach ? T.sach * n : 0, toanNang: b >= NGUC.tuSach ? (T.toanNang || 0) * n : 0, bp: T.bp * Math.max(1, n) }; };
+export const sachNg = (b, hang) => { const T = THUONG_NG[hang], n = Math.min(THUONG_NG.bacSach, b); return { sach: b >= NGUC.tuSach ? T.sach * n : 0, toanNang: b >= NGUC.tuSach ? (T.toanNang || 0) * n : 0 }; };
 function thuong(S, L, m, R) {
   const ds = thanhVien(S, 'ng').filter(h => !h.chet), g = heVang({ tg: L.b }), v = THUONG_NG.vang * HANG_NG[m.hang].vang * g, x = THUONG_NG.xp * g;
   for (const h of ds) {   // không tính vào thu nhập lúc vắng mặt
     const cu = S.nhip.xp[h.id]; L.vang += nhanVang(S, h, v / ds.length * heVangRieng(h)); nhanEXP(S, h, x / ds.length); L.xp += x / ds.length; if (cu == null) delete S.nhip.xp[h.id]; else S.nhip.xp[h.id] = cu;
   }
   const T = THUONG_NG[m.hang]; if (!T) return; const s = sachNg(L.b, m.hang); for (const id in T.do) tay(S, L, id, T.do[id]);
-  tay(S, L, 'cothu.' + S.ng.nhanh, s.sach); tay(S, L, 'toanthu.0', s.toanNang); tay(S, L, 'biphap.0', s.bp); if (L.b >= NGUC.tuSach && R() < T.thucTinh) tay(S, L, 'thuctinh.' + S.ng.nhanh, 1);
+  tay(S, L, 'cothu.' + S.ng.nhanh, s.sach); tay(S, L, 'toanthu.0', s.toanNang); if (L.b >= NGUC.tuSach && R() < T.thucTinh) tay(S, L, 'thuctinh.' + S.ng.nhanh, 1);
   if (R() < T.dai) { taoDai(S, L.b, R); L.dai++; } bay(S, 'ng', m, 150, `Hạ ${m.ten}!`, '#ffd45a', true);
 }
 function quaTang(S, L, R) {

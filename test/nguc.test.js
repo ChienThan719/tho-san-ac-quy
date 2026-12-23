@@ -24,7 +24,7 @@ test('số liệu khớp bản đã duyệt: bậc 0–5 cố định, từ bậ
   M.quai.forEach(([hp, atk, chua], b) => { const t = G.soQuai(b, 1, 'thuong'); assert.deepEqual([t.hp, Math.round(t.atk)], [hp, atk]); assert.ok(Math.abs(G.soQuai(b, 50, 'chua').hp / chua - 1) < .03, 'Chúa bậc ' + b); });
   for (const b in M.mauChua) assert.equal(G.soQuai(+b, 50, 'chua').hp, M.mauChua[b]); assert.equal(G.soQuai(12, 50, 'chua').hp, 18.62e9); assert.equal(G.soQuai(6, 5, 'cai').hp, 163e6);
   assert.equal(G.soQuai(7, 1, 'thuong').atk / G.soQuai(6, 1, 'thuong').atk, 1.25); assert.deepEqual([1, 5, 14, 16, 49, 50].map(t => G.quaiTang(t).length), [6, 5, 7, 8, 11, 1]); assert.equal(D.DS_NHANH3.length, 15); assert.equal(tenVP('cothu.7'), 'Cổ Thư Ma Hóa Sư');
-  assert.deepEqual([G.sachNg(4, 'cai').sach, G.sachNg(5, 'cai').sach, G.sachNg(12, 'chua').sach, G.sachNg(12, 'chua').toanNang, G.sachNg(0, 'cai').bp, G.sachNg(3, 'chua').bp], [0, 6000, 120000, 12000, 3, 90]);
+  assert.deepEqual([G.sachNg(4, 'cai').sach, G.sachNg(5, 'cai').sach, G.sachNg(12, 'chua').sach, G.sachNg(12, 'chua').toanNang], [0, 6000, 120000, 12000]);
 });
 
 test('Thủ lĩnh rơi chìa 30%; vào lượt tốn 1 chìa, người bận hoặc hết chìa thì không vào được', () => {
@@ -39,7 +39,7 @@ test('qua tầng: hồi 30% HP, không hao no đủ, tự xuống tiếp hoặc 
   const [S, R] = doi(['kni', 'arc', 'mag', 'ass']), h = S.thoSan[1]; S.tg = 1; delete S.kho['biphap.0']; G.vaoNguc(S, R); toiCua(S, R); const no = h.sat; h.hp = T.chiSo(h).hp * .5; for (const m of S.r.ng.quai) m.atk = 0; T.buocTran(S, 1, R); assert.equal(h.sat, no); h.hp = T.chiSo(h).hp * .5; giet(S, R); assert.ok(Math.abs(h.hp / T.chiSo(h).hp - .8) < .02);
   assert.deepEqual([G.daQua(S, 0), S.r.ng.luot.st], [1, 'nghi']); for (let i = 0; i < 20; i++) T.buocTran(S, .1, R); assert.equal(S.r.ng.luot.tang, 2); S.ng.auto = false; giet(S, R); for (let i = 0; i < 50; i++) T.buocTran(S, .1, R); assert.equal(S.r.ng.luot.st, 'doi'); assert.ok(G.danhTiep(S)); T.buocTran(S, .2, R); assert.equal(S.r.ng.luot.tang, 3);
   // Cai Ngục: đá quý lần đầu, đồ vào Kho
-  S.ng.auto = true; const da = S.da; while (S.r.ng.luot.tang < 6) { for (const h of S.thoSan) h.hp = 1e9; if (S.r.ng.quai.length) giet(S, R); else T.buocTran(S, .1, R); } assert.equal(S.da - da, 10); assert.deepEqual([S.kho['nangcap.0'] >= 1, S.kho['bong.0'], S.kho['biphap.0'], S.kho['cothu.0']], [true, 1, 3, undefined]);
+  S.ng.auto = true; const da = S.da; while (S.r.ng.luot.tang < 6) { for (const h of S.thoSan) h.hp = 1e9; if (S.r.ng.quai.length) giet(S, R); else T.buocTran(S, .1, R); } assert.equal(S.da - da, 10); assert.deepEqual([S.kho['nangcap.0'] >= 1, S.kho['bong.0'], S.kho['biphap.0'], S.kho['cothu.0']], [true, 1, undefined, undefined]);
   assert.deepEqual(G.mocCua(S, 0), [1]); S.ng.cao[0] = 10; assert.deepEqual(G.mocCua(S, 0), [1, 11]); assert.equal(G.tangDau(S), 11); S.ng.cao[0] = 23; S.ng.tu = 11; assert.equal(G.tangDau(S, 0), 11); S.ng.tu = 0; assert.equal(G.tangDau(S, 0), 24); assert.equal(G.bacCao(S), 0); S.ng.cao[0] = 50; assert.equal(G.bacCao(S), 1); S.ng.cao[1] = 50; assert.equal(G.bacCao(S), 1);
 });
 

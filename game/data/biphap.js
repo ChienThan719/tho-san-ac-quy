@@ -7,5 +7,5 @@ export const BI_PHAP = {
   cd1: ['Kỹ năng 1', 'Hồi chiêu kỹ năng 1', -.1, '%'], cd2: ['Kỹ năng 2', 'Hồi chiêu kỹ năng 2', -.1, '%'],
   satD: ['Kiểm soát No đủ', 'Hao No đủ', -.3, '%'], moodD: ['Kiểm soát Tâm trạng', 'Hao Tâm trạng', -.3, '%'], staD: ['Kiểm soát Thể lực', 'Hao Thể lực', -.3, '%'],
 };
-// gia: điểm mỗi cấp, đổi sau mỗi nac cấp; trieuHoi: điểm nhận khi triệu hồi một người, theo bậc người đó
+// gia: điểm mỗi cấp, đổi sau mỗi nac cấp; trieuHoi: điểm nhận khi triệu hồi hoặc có một người tự tìm đến, theo bậc người đó
 export const BP = { cap: 100, nac: 25, gia: [1, 2, 4, 8], trieuHoi: [2, 4, 8, 16, 36, 80], mua: [1, 10, 100] };

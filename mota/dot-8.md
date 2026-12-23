@@ -1,6 +1,6 @@
 # Đợt 8: Ngục Sâu, nghề 3 và Bí Pháp (duyệt 23/12/2026; 8a, 8b, 8c đã làm)
 
-Mục tiêu: người chơi chọn đội 4 người xuống Ngục Sâu, đánh từng tầng tới tầng 50, lấy Đá Thức Tỉnh và Cổ Thư để mở nghề 3, lấy Bí Pháp để cộng chỉ số lâu dài.
+Mục tiêu: người chơi chọn đội 4 người xuống Ngục Sâu, đánh từng tầng tới tầng 50, lấy Đá Thức Tỉnh và Cổ Thư để mở nghề 3. Bí Pháp có từ thợ săn mới, dùng để cộng chỉ số lâu dài.
 
 Ký hiệu: **[cũ]** số của game cũ, **[mới]** số người dùng đã chốt khi làm lại (`SK3` trong `solieu-moi.js`), **[đề xuất]** Claude đề xuất, người dùng duyệt 23/12/2026.
 
@@ -11,7 +11,7 @@ Ký hiệu: **[cũ]** số của game cũ, **[mới]** số người dùng đã 
 | A | Chỉ số quái Ngục | Người dùng chốt 23/12/2026: **bậc 0–5 dùng số thường, từ bậc 6 tính theo đội mạnh nhất, tỉ lệ 1% ở mọi bậc** (mục 2). |
 | B | Cổ Thư, Đá Thức Tỉnh có 15 loại, dễ ra loại không dùng | Trước khi vào Ngục, người chơi **chọn 1 nhánh nghề 3**, cả lượt đó chỉ rơi đồ của nhánh này. |
 | C | Mở và đổi nghề 3 | Cần có nghề 2 trước. Đổi bằng **Lệnh Hoàn Nghề 3, 300 đá quý**: trả lại đủ Cổ Thư, đổi thành Cổ Thư Toàn Năng để dùng được cho nhánh mới; 5 Đá Thức Tỉnh không trả. |
-| D | Bí Pháp lấy từ đâu | Mỗi lần triệu hồi như game cũ, **thêm** từ Cai Ngục và Chúa Ngục. |
+| D | Bí Pháp lấy từ đâu | Triệu hồi như game cũ và người tự tìm đến, **không rơi ở Ngục Sâu** [người dùng đổi 23/12/2026]. |
 | E | Cách vào Ngục | Người chơi tự chọn đội và bấm vào như game cũ, có thêm công tắc **Tự vào khi có chìa** (tắt sẵn). Riêng nút **Tự động đột kích tầng tiếp** đã chốt, xem mục 1. |
 | F | Quái Ngục có né tránh không | Có: 10% ở tầng 1, tăng dần tới 30% ở tầng 50. Nhờ vậy chữ "bỏ qua né tránh" của các kỹ năng mới có tác dụng. Quái ở khu săn và các boss khác vẫn không né. |
 
@@ -31,7 +31,7 @@ Chia làm 3 lần: **8a** Ngục Sâu, Mũ và Đai; **8b** nghề 3; **8c** Bí
 
 **Bậc Ngục** đi theo thế giới: Ngục bậc n mở ở thế giới n, từ bậc 0 tới bậc 50, **mỗi bậc 50 tầng** [mới]. Phải qua tầng 50 của bậc trước mới vào được bậc sau [đề xuất].
 
-**Cộng cho cả thị trấn** [mới]: từ bậc 6, mỗi tầng vượt qua lần đầu cho mọi thợ săn **+0,5% ATK và DEF**, giữ vĩnh viễn. Đủ 50 tầng một bậc được +25%; các bậc cộng lại với nhau rồi mới nhân vào tổng ATK, DEF. Bậc 0–5 không có phần cộng này.
+**Cộng cho cả thị trấn** [mới]: từ bậc 6, mỗi tầng vượt qua lần đầu cho mọi thợ săn **+0,5% ATK và DEF**, giữ vĩnh viễn. Đủ 50 tầng một bậc được +25%; các bậc cộng lại với nhau, rồi cộng chung với % của dòng phụ trang bị và Bí Pháp [người dùng chốt]. Bậc 0–5 không có phần cộng này.
 
 **Quái trong tầng:**
 
@@ -116,9 +116,8 @@ Mỗi tầng mất 10–26 giây.
 | Cổ Thư của nhánh đã chọn, từ bậc 5 | | 1.200 × bậc | 12.000 × bậc |
 | Cổ Thư Toàn Năng, từ bậc 5 | | | 1.200 × bậc |
 | Đá Thức Tỉnh của nhánh đã chọn, từ bậc 5 | | 10% ra 1 | 1 |
-| Bí Pháp | | 3 × bậc | 30 × bậc |
 
-Ở ba loại sách, "× bậc" tính tối đa bậc 10; Bí Pháp ở bậc 0 tính như bậc 1. Trừ những ô ghi [cũ], các số trong bảng là [đề xuất]; hệ số vàng của từng loại quái lấy từ game cũ.
+Ở hai loại sách, "× bậc" tính tối đa bậc 10. Trừ những ô ghi [cũ], các số trong bảng là [đề xuất]; hệ số vàng của từng loại quái lấy từ game cũ.
 
 - **Lần đầu** qua mỗi Cai Ngục được 10 đá quý, qua Chúa Ngục 100 đá quý, tính riêng từng bậc [đề xuất].
 - Trứng thú cưng và Danh vọng của Chúa Ngục cũ: chờ làm hai hệ thống đó.
@@ -143,7 +142,7 @@ Hai ô còn trống trên thẻ. Số chính người dùng đã chốt từ Đ�
 - **30 cấp** [mới]. Lên cấp n tốn **175 × (n − 1)²** Cổ Thư [cũ]: cấp 2 tốn 175, cấp 30 tốn 147.175, đủ 30 cấp tốn 1.497.125. Thiếu thì bù bằng Cổ Thư Toàn Năng.
 - Đi đủ 50 tầng bậc 5 được 114.000 Cổ Thư và trung bình 1,9 Đá Thức Tỉnh; từ bậc 10 được 228.000. Vậy khoảng 3 lượt là mở được một nhánh, 7–13 lượt nữa là đủ 30 cấp cho một người.
 - **Nguồn khác:**
-  - Từ thế giới 6, quái rơi Cổ Thư: thường 3, Tinh anh 30, Thủ lĩnh 300 [cũ], ngẫu nhiên 1 trong 15 nhánh, kể cả khi người hạ đã có nghề 3. Cổ Thư vào túi thợ săn, thợ săn bán cho thị trấn ở Chợ như nguyên liệu [người dùng chốt 23/12/2026], giá 50 vàng một quyển [Claude tạm đặt]. Cả thị trấn khoảng 18.000 mỗi giờ.
+  - Từ thế giới 6, quái rơi Cổ Thư: thường 3, Tinh anh 30, Thủ lĩnh 300 [cũ], ngẫu nhiên 1 trong 15 nhánh, kể cả khi người hạ đã có nghề 3. Cổ Thư vào túi thợ săn, thợ săn bán cho thị trấn ở Chợ như nguyên liệu [người dùng chốt 23/12/2026], giá 100 vàng một quyển [người dùng chốt]. Cả thị trấn khoảng 18.000 mỗi giờ.
   - Từ thế giới 6, boss Hư Không rơi 1 Đá Thức Tỉnh ngẫu nhiên [cũ, số lượng đề xuất].
 
 Số của 15 nhánh do người dùng chốt [mới]. Cột cuối tính trên giấy ở cấp 30, đánh một mục tiêu, đơn vị là số lần DPS đòn thường. Để so sánh: người có nghề 2 cấp 30 đang ở mức 4 đến 10 lần.
@@ -193,9 +192,8 @@ Cây 15 dòng, mỗi dòng 100 cấp [cũ]. Điểm Bí Pháp dùng chung của 
 
 - **Giá mỗi cấp** [cũ]: cấp 1–25 tốn 1 điểm, 26–50 tốn 2, 51–75 tốn 4, 76–100 tốn 8. Đủ một dòng 375 điểm, đủ 15 dòng 5.625 điểm mỗi người.
 - **Triệu hồi** được Bí Pháp theo bậc người ra [cũ]: Bình thường 2, Hiếm 4, Siêu việt 8, Anh hùng 16, Huyền thoại 36, Tối thượng 80. Thợ săn đang có cũng được tính bù một lần [cũ].
-- **Ngục Sâu** [đề xuất]: đủ 50 tầng bậc 5 được 285 điểm, từ bậc 10 được 570.
 - **Đặt lại** lúc nào cũng được, miễn phí, trả đủ 100% [cũ].
-- Chi tiết chọn khi làm 8c: HP, No đủ, Tâm trạng, Thể lực, ATK, DEF nhân sau trang bị; CRIT, né tránh cộng trước giới hạn (né vẫn tối đa 50%). +10 và Tối đa mua được bao nhiêu cấp thì mua bấy nhiêu. Người tự tìm đến không cho điểm. Cho thợ săn rời thị trấn thì điểm đã dùng trả lại đủ.
+- Chi tiết chọn khi làm 8c: HP, No đủ, Tâm trạng, Thể lực, ATK, DEF cộng chung với % của dòng phụ trang bị rồi mới nhân [người dùng chốt]; CRIT, né tránh cộng trước giới hạn (né vẫn tối đa 50%). +10 và Tối đa mua được bao nhiêu cấp thì mua bấy nhiêu. Người tự tìm đến cũng cho điểm theo bậc [người dùng chốt]. Cho thợ săn rời thị trấn thì điểm đã dùng trả lại đủ.
 - ATK, DEF, HP, CRIT và tốc đánh của Bí Pháp có tính vào DPS trên thẻ, vì là chỉ số chứ không phải kỹ năng.
 
 ## 7. Màn hình

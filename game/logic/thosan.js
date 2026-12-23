@@ -42,14 +42,14 @@ function chiaDiem(R) {
 // Chiêu và kỹ năng bị động nhân sau đồ; né và CRIT từ chiêu cộng sau giới hạn.
 // aspdGoc: tốc đánh khi không có Cuồng nộ, để tính chiêu theo % DPS.
 // diem: hp, no đủ, tâm trạng, thể lực, atk, def, crit, st chí mạng, tốc đánh, né
-// bp: phần cộng của Bí Pháp; HP, no đủ, tâm trạng, thể lực, ATK, DEF nhân sau đồ, CRIT và né cộng trước giới hạn
+// bp: phần cộng của Bí Pháp; HP, no đủ, tâm trạng, thể lực, ATK, DEF cộng chung với % dòng phụ trang bị, thưởng Ngục Sâu, CRIT và né cộng trước giới hạn
 // CONG_TRAN.v: phần ATK, DEF cộng cho cả thị trấn từ Ngục Sâu (congTran của logic/nguc.js), đặt lại mỗi bước vì chiSo không nhận S.
 export const CONG_TRAN = { v: 0 };
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
-  const A = h.sao || 0, E = tongTB(h), B = congBP(h), f = (k, i) => Math.round((GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0)) * (1 + (B[k] || 0)));
+  const A = h.sao || 0, E = tongTB(h), B = congBP(h), f = (k, i) => Math.round((GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0) + (B[k] || 0) + (k === 'atk' || k === 'def' ? CONG_TRAN.v : 0)));
   const r = h.r, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], w = kn2(h), v = kn3(h), atk3 = v.tiLeBoQuaNeVaDEF || v.tiLeMoiGiay && r?.n3 > 0 ? v.atk : 0, nhip = nhanh => Math.max(.25, 2.5 / nhanh / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (B.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), hp = Math.round(f('hp', 0) * (1 + (z.hp || 0)));
-  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4) * (z.nguongHP && h.hp < hp * z.nguongHP ? 1 + z.atkKhiThapMau : 1) * (1 + (w.atk || 0)) * (1 + atk3) * (1 + (r?.lenh?.he || 0)) * (1 + CONG_TRAN.v), def: f('def', 5) * (r?.aura ? 1 + HIEU_LUC.auraDoc.def : 1) * (1 + (y.def || 0)) * (1 + CONG_TRAN.v),
+  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4) * (z.nguongHP && h.hp < hp * z.nguongHP ? 1 + z.atkKhiThapMau : 1) * (1 + (w.atk || 0)) * (1 + atk3) * (1 + (r?.lenh?.he || 0)), def: f('def', 5) * (r?.aura ? 1 + HIEU_LUC.auraDoc.def : 1) * (1 + (y.def || 0)),
     crit: E.p.luonCrit ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100 + (B.crit || 0), 0, 100) + (y.crit || 0) * 100, cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100 + (z.stChiMang || 0) * 100),
     aspd: nhip(x.tocDanhX || 1), aspdGoc: nhip(1), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100 + (B.eva || 0), 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0) + (B.spd || 0)), bp: B, db: E.p, nhom: E.n,
     kn: K, n2: w, n3: v, xuyen3: v.dpsX ? 0 : v.tiLeBoQuaDEFvaNe || v.tiLeBoQuaNeVaDEF || 0, skd: z.stKyNang || 0, stThuong: x.stDonThuong || 0, choang: y.tiLeChoang || 0, giap: y.giamTocDanhKeDanh || 0 };
@@ -205,7 +205,7 @@ function toiNoi(S, h, R) {
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
   CONG_TRAN.v = congTran(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocBep(S); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
-  S.den += TU_DEN; return choTrong(S) ? nhan(S, R) : null;
+  S.den += TU_DEN; if (!choTrong(S)) return null; const h = nhan(S, R); quaTrieuHoi(S, [h], bacCua); return h;
 }
 
 export function trangThai(h) {

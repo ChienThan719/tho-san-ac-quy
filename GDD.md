@@ -216,7 +216,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
  | 6 | **Khiên Hắc Ám** | nghề 3: Phá Trận Thương | Tạo màn chắn bằng 3,7 → 10% HP tối đa của người thi triển cho mỗi kẻ địch nằm trong phạm vi kỹ năng Xuyên Tâm Thương. (Cộng dồn tối đa 3) Màn chắn duy trì trong 5 giây. |
  | 6 | **Kết Liễu** | nghề 3: Vong Linh Thương | Ám Hồn Thương áp dụng lượng sát thương gấp 2 lần cho kẻ địch có HP bằng hoặc dưới 14 → 50% |
  | 6 | **Ngọn Lửa Tối Đa** | nghề 3: Long Kỵ | sát thương kỹ năng Long Viêm +14 → 50% |
-- **Bí Pháp** (`BP`, `BPG`): ✅ cây điểm riêng, 15 dòng, mỗi dòng 100 cấp (số ở mục 6 của `mota/dot-8.md`). Reset hoàn 100%.
+- **Bí Pháp** (`BP`, `BPG`): ✅ cây điểm riêng, 15 dòng, mỗi dòng 100 cấp (số ở mục 6 của `mota/dot-8.md`). Điểm chỉ có khi triệu hồi hoặc có người tự đến; % cộng chung với dòng phụ trang bị và thưởng Ngục Sâu (người dùng chốt 23/12/2026). Reset hoàn 100%.
 - **Quan hệ:** đạt 500 điểm thì thành bạn. Mỗi người bạn cùng bãi cho +5% công, tối đa 3 người.
 - **Danh hiệu** (`TTL`, `TTLQ`): đến từ kỷ lục, bảng vinh danh và sự kiện.
 - **Ngoại hình:** lớp trang bị LPC, nhuộm tóc bằng Tinh chất biến dị, mũ theo mùa.
@@ -405,7 +405,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - **Ấn Ký:** dùng để mở và tăng cấp nghề 2.
   - **Đá Thức Tỉnh:** dùng để mở nghề 3.
   - **Cổ Thư:** dùng để nâng cấp nghề 3.
-  - Cổ Thư quái rơi (từ thế giới 6) vào túi thợ săn rồi bán cho thị trấn: luôn ngẫu nhiên 1 trong 15 nhánh (người dùng chốt 23/12/2026). Giá 50 vàng một quyển là số tạm.
+  - Cổ Thư quái rơi (từ thế giới 6) vào túi thợ săn rồi bán cho thị trấn: luôn ngẫu nhiên 1 trong 15 nhánh (người dùng chốt 23/12/2026). Giá 100 vàng một quyển (người dùng chốt).
   - Đá Thức Tỉnh và Cổ Thư **chia theo 15 nhánh nghề 3** (15 loại mỗi thứ, ví dụ Đá Thức Tỉnh Chiến Tướng, Cổ Thư Long Kỵ); loại của nhánh nào chỉ dùng cho nhánh đó.
   - **Cổ Thư Toàn Năng:** dùng thay Cổ Thư của bất kỳ nghề nào.
 - **Tiềm ẩn:** đã làm (xem trên). Thuộc tính bộ (`SETS`): chưa làm.
@@ -417,7 +417,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Boss Hư Không** (thay Kẻ Giữ Cửa của game cũ, chốt 22/12/2026, `mota/boss-hu-khong.md`): từ thế giới 5 thay boss Núi Lửa. Máu 4.200.000, công 16.630.000 (nhân hệ số thế giới), 6 giây một đòn, cứ mất 20% máu gọi 8 đệ. 10% rơi Lõi thế giới.
 - ✅ **Ngục Sâu** (duyệt và làm 23/12/2026, `mota/dot-8.md`, số ở `NGUC` trong `solieu-moi.js`): đội 4 người, mỗi lượt 1 Chìa khóa Ngục (Thủ lĩnh rơi 30%). Bậc 0–50 theo thế giới, mỗi bậc 50 tầng, mỗi 5 tầng một Cai Ngục, tầng 50 là Chúa Ngục, có nút tự động đột kích tầng tiếp.
   - Bậc 0–5 dùng số thường. Từ bậc 6 máu Chúa Ngục bằng **1%** sát thương đội mạnh nhất **có nghề 2** ở bậc đó gây ra trong 5 phút (người dùng chốt 23/12/2026, có nghề 3, 4 hay đồ mới cũng không đo lại), và mỗi tầng qua lần đầu cộng cả thị trấn **+0,5% ATK và DEF** vĩnh viễn.
-  - Rơi Đá Nâng Cấp, Đá Bóng Tối, Đai, Bí Pháp; từ bậc 5 thêm Cổ Thư, Đá Thức Tỉnh của nhánh nghề 3 đã chọn. Quái Ngục né 10% → 30%.
+  - Rơi Đá Nâng Cấp, Đá Bóng Tối, Đai; từ bậc 5 thêm Cổ Thư, Đá Thức Tỉnh của nhánh nghề 3 đã chọn. Quái Ngục né 10% → 30%.
 - ✅ **Thử thách tuần:** 4 luật xoay vòng, mỗi ngày 1 lượt không tốn chìa, qua tầng 5 được 1 Huy hiệu, 5 Huy hiệu đổi 1 Đai từ Hiếm trở lên.
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
 - ✅ **Bí cảnh, boss tuần Cự Thú Nuốt Trăng** (trước gọi là boss thế giới, đổi tên 22/12/2026): từ thế giới 6, bản đồ riêng, máu 500 triệu × hệ số thế giới, giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.

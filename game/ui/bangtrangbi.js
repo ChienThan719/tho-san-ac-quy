@@ -145,7 +145,7 @@ function khoNL(S, U, nl) {
 const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc && !x.tt).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id] || 0)}</b></div>`)).join('');
 
 // Đồ cho nghề 3 và Bí Pháp: chỉ hiện loại đang có
-const khoTT = S => Object.entries(VAT_PHAM).filter(([, x]) => x.tt).flatMap(([k, v]) => Array.from({ length: soLoai(k) }, (_, b) => k + '.' + b).filter(id => S.kho[id] > 0).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id])}</b></div>`)).join('') || '<div class="sapco"><h3>Chưa có gì</h3><p>Cổ Thư, Đá Thức Tỉnh và Bí Pháp rơi ở Ngục Sâu.</p></div><button class="nut chinh" data-act="nguc">Mở Ngục Sâu</button>';
+const khoTT = S => Object.entries(VAT_PHAM).filter(([, x]) => x.tt).flatMap(([k, v]) => Array.from({ length: soLoai(k) }, (_, b) => k + '.' + b).filter(id => S.kho[id] > 0).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id])}</b></div>`)).join('') || '<div class="sapco"><h3>Chưa có gì</h3><p>Cổ Thư, Đá Thức Tỉnh rơi ở Ngục Sâu. Bí Pháp có khi thợ săn mới đến.</p></div><button class="nut chinh" data-act="nguc">Mở Ngục Sâu</button>';
 
 // Chữ thay đổi liên tục: số vàng cần góp, nguyên liệu theo số lượng đang chọn.
 export function capNhatTB(S, U, goc) {

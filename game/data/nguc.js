@@ -28,8 +28,8 @@ export const DO_NG = { kni: 5, war: 2, xa: 3, nhan: .25, doi: .05 };   // sức 
 // Thưởng. vang, xp: của một quái thường trước khi nhân hệ số thế giới, chia đều cả đội. sach: nhân với bậc (tính tối đa bậc 10)
 export const THUONG_NG = {
   vang: 60, xp: 245, bacSach: 10,
-  cai: { do: { 'nangcap.0': 1, 'bong.0': 1 }, dai: .15, sach: 1200, thucTinh: .1, bp: 3, da: 10 },
-  chua: { do: { 'nangcap.0': 3, 'bong.0': 5, 'hukhong.0': 1 }, dai: 1, sach: 12000, toanNang: 1200, thucTinh: 1, bp: 30, da: 100 },   // da: đá quý lần đầu qua
+  cai: { do: { 'nangcap.0': 1, 'bong.0': 1 }, dai: .15, sach: 1200, thucTinh: .1, da: 10 },
+  chua: { do: { 'nangcap.0': 3, 'bong.0': 5, 'hukhong.0': 1 }, dai: 1, sach: 12000, toanNang: 1200, thucTinh: 1, da: 100 },   // da: đá quý lần đầu qua
 };
 // Thử thách tuần: mỗi tuần một luật, mỗi ngày một lượt, dừng ở tầng 5
 export const THU_THACH = { tang: 5, doi: 5, luat: [['Quái trâu', 'Quái có thêm 50% máu.'], ['Không hồi phục', 'Qua tầng không hồi HP.'], ['Quái cuồng nộ', 'Quái có thêm 50% công.'], ['Đội nhỏ', 'Đội tối đa 3 người.']] };
