@@ -21,8 +21,9 @@ export const trangThaiTuan = tuan => TRANG_THAI[((tuan - TUAN_DAU) % 4 + 4) % 4]
 export const trangThaiBC = (S, k) => k === 'dt' ? TT_DT : trangThaiTuan(S.bc.tuan);
 // Nghỉ của từng người và giờ sống lại của boss thế giới, chạy cả khi vắng mặt
 export const tatNghi = (S, giay) => { for (const W of [S.bc, S.dt]) if (W) { for (const k in W.nghi) if ((W.nghi[k] -= giay) <= 0) delete W.nghi[k]; if (W.cho > 0) W.cho = Math.max(0, W.cho - giay); } };
-// Máu gốc boss tuần ở thế giới đang mở: thế giới 6 → 10 mỗi nơi một số riêng, sau đó tăng theo hệ số máu của thế giới
-export function mauTuan(S) { const H = BI_CANH.hp, n = H.length - 1, i = Math.max(0, S.tg - TG_BC); return i <= n ? H[i] : H[n] * heHP(S) / heHP({ tg: TG_BC + n }); }
+// Máu, công boss tuần ở thế giới đang mở: thế giới 6 → 10 mỗi nơi một số riêng, sau đó tăng theo hệ số của thế giới. Boss thế giới: số gốc × hệ số.
+const theoTG = (H, S, he) => { const n = H.length - 1, i = Math.max(0, S.tg - TG_BC); return i <= n ? H[i] : H[n] * he(S) / he({ tg: TG_BC + n }); };
+export const mauTuan = S => theoTG(BI_CANH.hp, S, heHP), congBoss = (S, k) => k === 'dt' ? DIET_THE.atk * heCong(S) : theoTG(BI_CANH.atk, S, heCong);
 export function tuanMoi(S, tuan) {
   if (S.r?.bi?.luot) ketLuot(S, 'bi'); const mhp = Math.round(mauTuan(S) * (trangThaiTuan(tuan).mau || 1));
   return S.bc = { tuan, hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: S.bc?.nghi || {}, tat: !!S.bc?.tat };
@@ -76,7 +77,7 @@ function buocMot(S, k, dt, R) {
     if (k === 'dt' && L.w > 0) { const du = trongTran(S).filter(h => duCap(S, h)); if (L.ids.length < B.doi) for (const h of du) if (L.ids.length < B.doi && !L.ids.includes(h.id) && h.r && vaoDuoc(S, h, k)) { L.ids.push(h.id); choVao(S, k, h, R); } if (trong.length < Math.min(B.doi, du.length)) return; }
     if (trong.length < ds.length && L.w > 0) return;
     for (const h of ds) if (!trong.includes(h)) h.r.bc = false; L.ids = trong.map(h => h.id); const g = heCong(S);
-    L.m = { boss: true, bc: true, k: k === 'dt' ? 'dt' : 'bc', ten: B.ten, id: 0, khu: k, loai: -1, hang: 'boss', hp: W.hp, mhp: W.mhp, atk: B.atk * g, def: B.def * g, giam: T.giam || 1, x: B.bai.x, y: B.bai.y, mat: -1, t: 3, st: {}, bam: null, trung: 0, danh: 0, no: 0, buoc: 0, nguyen: 0 }; if (trong.length === B.doi) noi(trong[0], loi(k) + 'Vao', R); return;
+    L.m = { boss: true, bc: true, k: k === 'dt' ? 'dt' : 'bc', ten: B.ten, id: 0, khu: k, loai: -1, hang: 'boss', hp: W.hp, mhp: W.mhp, atk: congBoss(S, k), def: B.def * g, giam: T.giam || 1, x: B.bai.x, y: B.bai.y, mat: -1, t: 3, st: {}, bam: null, trung: 0, danh: 0, no: 0, buoc: 0, nguyen: 0 }; if (trong.length === B.doi) noi(trong[0], loi(k) + 'Vao', R); return;
   }
   const m = L.m; for (const x of ['trung', 'danh', 'nguyen', 'no']) m[x] = Math.max(0, m[x] - dt); ghiMau(S, k, m, R);
   if (m.hp <= 0) { ketLuot(S, k, null, R); for (const h of trong) noi(h, loi(k) + 'Ha', R); return; } const pt = Math.round(W.hp / W.mhp * 1000) / 10 + '%';

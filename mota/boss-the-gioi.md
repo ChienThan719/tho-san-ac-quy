@@ -18,6 +18,6 @@ Cây cổ thụ mục rỗng, bên trong cháy âm ỉ, đối nghịch với C�
 - Hạ gục: chắc chắn 2 Nhựa Diệt Thế và 100 đá quý. Trung bình mỗi lần hạ được 5 Nhựa.
 - Nhựa Diệt Thế để rèn vũ khí bậc 8, 10 Nhựa một cây (`mota/dot-10.md`, mục 3).
 
-## Còn chờ
+## Sức boss
 
-- **Sức công đang để tạm 9 triệu** (× hệ số), bằng boss tuần. Người dùng dặn: đo và chốt chỉ số sau khi có nghề 2, 3, 4. Chạy `node tools/do-boss.mjs n4b7 dt 0 1 <công ×>`. Với máu mới, số lượt để hạ ở thế giới 10 (đội tối đa / dòng ngẫu nhiên): nghề 3 đồ bậc 7 22 / 831, nghề 4 đồ bậc 7 10 / 335, nghề 4 vũ khí bậc 8 5 / 176. Số đo thử 22/12/2026 ở thế giới 10, với máu cũ 2,5 tỉ, đội 10 người: đồ bậc 6 dòng ngẫu nhiên gây khoảng 1% máu mỗi lượt, đủ dòng công khoảng 6%, chưa ai gục.
+- **Công 2,7 tỉ** × hệ số công của thế giới (258 tỉ ở thế giới 10; người dùng chốt 24/12/2026). Một rễ trúng làm đội nghề 4 đồ bậc 7 mất khoảng nửa HP, là sát thương cố định có trừ phòng thủ. Đo lại: chạy `node tools/do-boss.mjs n4b7 dt 0 1 <công ×>`. Với máu mới, số lượt để hạ ở thế giới 10 (đội tối đa / dòng ngẫu nhiên): nghề 3 đồ bậc 7 22 / 831, nghề 4 đồ bậc 7 10 / 335, nghề 4 vũ khí bậc 8 5 / 176. Số đo thử 22/12/2026 ở thế giới 10, với máu cũ 2,5 tỉ và công cũ 9 triệu, đội 10 người: đồ bậc 6 dòng ngẫu nhiên gây khoảng 1% máu mỗi lượt, đủ dòng công khoảng 6%, chưa ai gục.

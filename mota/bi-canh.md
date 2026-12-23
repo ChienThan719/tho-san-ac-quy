@@ -17,7 +17,9 @@ Người dùng chốt 22/12/2026. Bí cảnh là bản đồ riêng, mở từ t
 
 Tuần 21/12/2026 là Trăng Máu, rồi lần lượt theo bảng.
 
-**Mình tự quyết:** máu Nguyệt Thực gấp rưỡi; vũng độc 15% sát thương cú đập mỗi giây; công 9.000.000, thủ 120 (× hệ số thế giới).
+**Mình tự quyết:** máu Nguyệt Thực gấp rưỡi; vũng độc 15% sát thương cú đập mỗi giây; thủ 120 × hệ số thế giới.
+
+**Công [đã chốt 24/12/2026]**, sát thương cố định có trừ phòng thủ: 13 / 53 / 62 / 240 / 258 tỉ ở thế giới 6 → 10, sau đó tăng theo hệ số công. Một cú đập làm đội tối đa mất khoảng 16% HP ở thế giới 6 và 42–59% ở các thế giới sau; đội dòng ngẫu nhiên mất khoảng một nửa, ở thế giới 7 và 8 gục 2–3 người mỗi lượt. Thế giới 6 để thấp để đội đồ Núi Lửa còn lấy được rương.
 
 **Đo 24/12/2026** (đội 4 người đủ mọi chỉ số tối đa, `tools/do-boss.mjs`), số lượt để hạ, đội tối đa / đội dòng ngẫu nhiên: thế giới 6 nghề 2 đồ Núi Lửa 15 / 36; thế giới 7 nghề 2 đồ bậc 6 1,2 / 44; thế giới 8 nghề 3 đồ bậc 6 4 / 128; thế giới 9 nghề 3 đồ bậc 7 4,7 / 116; thế giới 10 nghề 4 đồ bậc 7 12 / 293.
 
