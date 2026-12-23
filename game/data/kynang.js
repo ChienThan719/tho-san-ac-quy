@@ -46,7 +46,7 @@ export const SK4 = {
   mag: [{ k: { tg: 30, toiDa: 5, stThem: [.14, .5] }, b: [{ tiLe: [.55, 1], cauThem: [1, 4], tieu: 2 }, { khongTieu: true, stMoiCau: [.03, .3] }] },
     { k: { tiLe: .25, dpsLua: [1.8, 4.5], dpsBang: [.83, 2] }, b: [{ stThem: [.46, 1] }, { tg: 7, nhip: 2, dps: [1.15, 2.5] }] }],
   kni: [{ k: { tiLe: [.16, .25], tg: 30, toiDa: 5, atkMoiAn: .02 }, b: [{ dps: [9.2, 20] }, { atkThem: .02, cdmg: [.13, .4] }] },
-    { k: { cd: [30, 22.5], tg: [5, 7.5], tang: true, khien: [.06, .15] }, b: [{ atk: [.055, .1], tg: 10 }, { hoi: .02, tg: 10 }] }],
+    { k: { cd: [30, 22.5], tg: [5, 7.5], tang: true, khien: [.06, .15] }, b: [{ atk: [.055, .1], tg: 10 }, { lop: [.06, .15], hoi: .02, tg: 10 }] }],
   ass: [{ k: { tiLe: .25, soNhat: 5, dps: [.35, .8] }, b: [{ stThem: [.16, .7] }, { cd: 10, soNhat: 5, dps: [2.4, 6] }] },
     { k: { cd: [20, 15], tg: 7, dps: [7, 25], cdmgNhan: [.06, .15] }, b: [{ atk: [.065, .2], giamSTNhan: [.055, .1], tg: 7 }, { nhip: 1, dps: [1.25, 3.5] }] }],
 };

@@ -179,7 +179,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
  |---|---|---|
  | Dòng 1 – kỹ năng nghề 4 | **Ấn Trừng Phạt** (10 cấp): Khi tấn công thường, có 16 → 25% xác suất nhận Ấn Trừng Phạt. Ấn duy trì trong vòng 30 giây, và với mỗi Ấn Trừng Phạt ATK của bản thân tăng 2%. Có thể sở hữu tối đa 5 Ấn Trừng Phạt | **Thánh Quang Hộ Thể** (hồi 30-22,5s, 10 cấp): Thêm cho đồng đội xung quanh lớp màn bảo vệ tương đương 6 → 15% HP tối đa của đồng đội. Lớp màn bảo vệ này kéo dài trong 5 → 7,5 giây |
  | Dòng 7 – lựa chọn A | **Thánh Quang Bộc Phá**: Khi đạt được 5 Ấn Trừng Phạt, kích hoạt Thánh Quang Bộc Phá, tấn công diện rộng kẻ thù xung quanh với sát thương bằng 920 → 2000% DPS. Tiêu hao 5 Ấn Trừng Phạt khi kích hoạt Thánh Quang Bộc Phá | **Ánh Sáng Lửa Thánh**: Khi thi triển Thánh Quang Hộ Thể, thêm Ánh sáng Thanh tẩy cho đồng đội xung quanh. Ánh sáng Thanh tẩy làm ATK của đồng đội tăng 5,5 → 10% trong vòng 10 giây. |
- | Dòng 7 – lựa chọn B | **Trừng Phạt Dâng Trào**: Mỗi Ấn Trừng Phạt tăng thêm 2% ATK. Trong khi duy trì 5 Ấn Trừng Phạt, sát thương chí mạng tăng 13 → 40% | **Ánh Sáng của Sự Sống**: Khi thi triển Thánh Quang Hộ Thể, thêm Ánh sáng Tẩy tủy cho đồng đội xung quanh. Ánh sáng Tẩy tủy hồi HP của đồng đội mỗi 2%/s trong vòng 10 giây. |
+ | Dòng 7 – lựa chọn B | **Trừng Phạt Dâng Trào**: Mỗi Ấn Trừng Phạt tăng thêm 2% ATK. Trong khi duy trì 5 Ấn Trừng Phạt, sát thương chí mạng tăng 13 → 40% | **Ánh Sáng của Sự Sống**: Khi thi triển Thánh Quang Hộ Thể, đồng đội xung quanh có thêm một lớp bảo vệ bằng 6 → 15% HP tối đa (HP cuối cùng sau khi tính toán) và mỗi giây hồi 2% HP tối đa của mình, trong vòng 10 giây. (đổi 24/12/2026) |
 
  Dòng 2, 4, 6 (chung cho cả 2 hướng):
 

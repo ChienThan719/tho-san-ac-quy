@@ -115,7 +115,7 @@ Số ghi ở đây là của cấp 10. Trong game chỉ hiện số của cấp 
 | Pháp sư | **Ma Lực Tông Sư** – Tụ Linh Cầu | mỗi chiêu được tung cho 1 cầu, giữ 5; chiêu của mình tiêu 1 cầu để mạnh hơn 50% | Quá Tải Ma Lực: Lôi tiễn cho thêm 4 cầu, mỗi chiêu tiêu 2 cầu | Lôi Cầu Hấp Thu: không tiêu cầu, mỗi cầu +30% Lôi tiễn |
 | | **Nguyên Tố Sư** – Băng Hỏa Song Hành | đòn thường 25% ra lửa 450% DPS một mục tiêu hoặc băng 200% DPS cả vùng | Ma Phép Lực: sát thương +100% | Hợp Nhất Lực: 7 giây, cứ 2 giây 250% DPS quanh mình |
 | Hiệp sĩ | **Thẩm Phán** – Ấn Trừng Phạt | đòn thường 25% nhận Ấn, giữ 5 trong 30 giây, mỗi Ấn +2% ATK | Thánh Quang Bộc Phá: đủ 5 Ấn thì nổ 2.000% DPS cả vùng | Trừng Phạt Dâng Trào: mỗi Ấn +4% ATK, đủ 5 Ấn +40% sát thương chí mạng |
-| | **Thánh Tế Sư** – Thánh Quang Hộ Thể | hồi 22,5 giây, đồng đội gần có khiên 15% HP trong 7,5 giây | Ánh Sáng Lửa Thánh: đồng đội +10% ATK trong 10 giây | Ánh Sáng của Sự Sống: mỗi giây hồi 2% HP trong 10 giây |
+| | **Thánh Tế Sư** – Thánh Quang Hộ Thể | hồi 22,5 giây, đồng đội gần có khiên 15% HP trong 7,5 giây | Ánh Sáng Lửa Thánh: đồng đội +10% ATK trong 10 giây | Ánh Sáng của Sự Sống: thêm lớp bảo vệ 15% HP và mỗi giây hồi 2% HP, trong 10 giây |
 | Sát thủ | **Chúa Tể** – Ảnh Tốc Liên Trảm | đòn thường 25% chém 5 lần, mỗi lần 80% DPS cả vùng, bỏ qua DEF | Cuồng Kích: sát thương +70% | Hắc Kích: nội tại thành chiêu 5 lần 600% DPS cả vùng, bỏ qua DEF, hồi 10 giây |
 | | **Tử Thần Sứ** – Huyết Chú Thương | hồi 15 giây, 2.500% DPS cả vùng, 7 giây quái nhận thêm 15% sát thương chí mạng | Hấp Chú: 7 giây ATK +20%, nhận ít hơn 10% | Tử Địa: 7 giây, mỗi giây 350% DPS cả vùng |
 

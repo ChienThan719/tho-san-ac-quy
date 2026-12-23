@@ -60,7 +60,7 @@ export function trungDon(S, m, h, R) {
   let d = satThuong(m.atk * (1 - Math.max(m.yeu?.he || 0, m.suy?.he || 0)), c.def) * (1 + (t.taken || 0)) * (1 - (c.db.giamThan || 0)) * (1 - (c.db.danhDu || 0)); if (c.db.giamST && R() < c.db.giamST) d *= 1 - HIEU_LUC.giamST;
   if (c.giap) (m.ai || m).cham = { t: c.kn[1].tgGiam, he: c.giap }; if (c.kn[2].tiLeChan && R() < c.kn[2].tiLeChan) d *= 1 - c.kn[2].chanPhan; d *= (1 - (c.n2.giamSTNhan || 0)) * (1 - (r.n3 > 0 && c.n3.giamSTNhan || 0)) * (1 - (r.kg?.he || 0)) * (1 - (r.xt?.he || 0)) * (1 - (c.n4.giamSTNhan || 0)) * (1 - (r.kien?.he || 0)) * (1 - (r.hap?.giam || 0)) * (1 - (c.tt.giamSTNhan || 0)) * (1 - (c.n3.giamTT || 0)) * (r.ng?.nhan ?? 1);
   d *= (1 - (r.hl?.[1] > 0 && P.giamKN2 || 0)) * (1 - (P.giamQuy || 0)); for (const k of ['luc', 'bong', 'thoat', 'satDa']) if (r[k]) d *= 1 - r[k].he;   // nút nghề 4
-  if (r.khien) { const do_ = Math.min(r.khien.hp, d); d -= do_; if ((r.khien.hp -= do_) <= 0) r.khien = null; }
+  for (const k of ['khien', 'lop']) if (r[k]) { const do_ = Math.min(r[k].hp, d); d -= do_; if ((r[k].hp -= do_) <= 0) r[k] = null; }
   h.hp -= d; h.mood = Math.max(0, h.mood - hao(h, c, 'moodD'));
   bay(S, m.khu, r, 50, d ? '-' + Math.round(d) : 'Đỡ', d ? '#ff9a8c' : '#8fd0ff'); khienTrang(S, h, c); if (h.hp <= 0) veLinhHon(S, h, R, tenQuai(m));
 }
@@ -81,7 +81,7 @@ function buocQuai(S, m, dt, R, ds) {
 export const nhanMT = (h, m, c) => { const E = c.db; return (1 + (m.boss || m.de ? 0 : c.nhom[nhomQuai(m.loai)])) * (1 + (m.boss ? E.stBoss || 0 : E.stQuai || 0)) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1) * (m.cham ? 1 + (c.kn[2].stThemQuaiBiCham || 0) : 1) * (m.them ? 1 + m.them.he : 1) * (c.n4.p.dietMa && !m.boss && !m.de ? 1 + (nhomQuai(m.loai) ? c.n4.p.dietMa2 : c.n4.p.dietMa) : 1) * (h.r?.ng?.gay ?? 1); };
 export const neDon = m => m.ne > 0 && Math.random() < m.ne * (1 - (m.yeu?.he || 0) - (m.neGiam?.he || 0));   // chỉ quái trong Ngục Sâu biết né
 export const cdMT = (m, c) => c.cdmg / 100 + (m.chu?.he || 0);   // chu: đất nguyền rủa của Huyết Chú Thương
-export const datKhien = (r, hp, t) => { if (!r.khien || hp >= r.khien.hp) r.khien = { hp, t }; };   // khiên không cộng dồn, giữ khiên lớn hơn
+export const datKhien = (r, hp, t, k = 'khien') => { if (!r[k] || hp >= r[k].hp) r[k] = { hp, t }; };   // khiên không cộng dồn, giữ khiên lớn hơn; 'lop' là lớp bảo vệ riêng của Ánh Sáng của Sự Sống, mất sau khiên
 // Bộ Nguyệt Thực 3 món: HP xuống thấp thì có khiên. Gọi sau mỗi lần mất máu.
 export function khienTrang(S, h, c) {
   const r = h.r, b = BO7[3], hp = c.hp * b.khien; if (c.bo < 3 || h.hp <= 0 || h.hp >= c.hp * b.nguong || r.choTrang > 0 || r.khien?.hp >= hp) return;

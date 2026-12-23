@@ -121,7 +121,7 @@ function danh4(S, h, m, c, R) {
   if (h.nghe === 'arc') { const nhip = b?.nhip || x.nhip; r.keo4 = { k: kh, p, n: Math.round(x.tg / nhip), nhip, t: 0, he: x.dps * (1 + (b?.stThem || 0)), kieu: 'sao', suy: b?.giamAtkQuai && [nhip + .2, b.giamAtkQuai] }; return []; }
   const mau = veHinh(S, h, kh, x.tang ? r : m, HINH4[h.nghe][i]);
   if (x.cdmgDongDoi) { for (const q of giup(S, h, R)) { datMuc(q.r, 'trieu', x.tg, x.cdmgDongDoi + (b?.cdmgThem || 0)); if (b?.giamSTNhan) { datMuc(q.r, 'kien', x.tg, b.giamSTNhan); q.r.doc = null; } } return []; }
-  if (x.khien) { for (const q of giup(S, h, R)) { datKhien(q.r, chiSo(q).hp * x.khien, x.tg); if (b?.atk) datMuc(q.r, 'thanh', b.tg, b.atk); if (b?.hoi) datMuc(q.r, 'song', b.tg, b.hoi); } return []; }
+  if (x.khien) { for (const q of giup(S, h, R)) { datKhien(q.r, chiSo(q).hp * x.khien, x.tg); if (b?.atk) datMuc(q.r, 'thanh', b.tg, b.atk); if (b?.hoi) datMuc(q.r, 'song', b.tg, b.hoi); if (b?.lop) datKhien(q.r, chiSo(q).hp * b.lop, b.tg, 'lop'); } return []; }
   if (x.cdmgNhan) { const ds = lan(S, h, kh, m, c, x.dps, false, mau); r.keo4 = { k: kh, p, n: x.tg, nhip: 1, t: 0, he: b?.nhip ? b.dps : 0, kieu: b?.nhip ? 'dat' : '', chu: [1.2, x.cdmgNhan], nen: true }; if (b?.atk) r.hap = { t: b.tg, he: b.atk, giam: b.giamSTNhan }; return ds; }
   const he = x.dps * (1 - (b?.giam || 0)); if (b?.vung) return lan(S, h, kh, m, c, he, false, mau); chieu(S, h, m, c, he * (1 + c.skd), mau); return [m];
 }

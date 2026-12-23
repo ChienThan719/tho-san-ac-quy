@@ -809,8 +809,13 @@ const SK4={
      {
       "ten": "Ánh Sáng của Sự Sống",
       "lv": 10,
-      "tacDung": "Khi thi triển Thánh Quang Hộ Thể, thêm Ánh sáng Tẩy tủy cho đồng đội xung quanh. Ánh sáng Tẩy tủy hồi HP của đồng đội mỗi 2%/s trong vòng 10 giây.",
-      "so": []
+      "tacDung": "Khi thi triển Thánh Quang Hộ Thể, đồng đội xung quanh có thêm một lớp bảo vệ bằng 6 → 15% HP tối đa (HP cuối cùng sau khi tính toán) và mỗi giây hồi 2% HP tối đa của mình, trong vòng 10 giây.",
+      "so": [
+       [
+        6,
+        15
+       ]
+      ]
      }
     ]
    }
