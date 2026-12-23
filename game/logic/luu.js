@@ -9,12 +9,18 @@ import { docMon } from './trangbi.js';
 import { bepMoi, docBep } from './bep.js';
 import { nhipMoi } from './vangmat.js';
 import { docBC, docDT } from './bicanh.js';
+import { KHO_DONG } from '../data/trangbi.js';
 import { TG_MAX } from '../data/thegioi.js';
 
 // thue: thuế đang cộng dồn, thueT: giây tới lần thu; dem, demTL: số quái đã hạ từng loại từ lần xét Tinh anh, Thủ lĩnh trước
 const TIEN = { thue: 0, thueT: THU_THUE, dem: [0, 0], haQuai: 0 };
 const demMoi = d => QUAI.map((_, i) => Math.floor(soDuong(d?.[i], 0))), monCu = it => it && typeof it === 'object' ? { ...it, k: 'rung', p: [it.p] } : it;
-export const PHIEN_BAN = 15;
+// Dòng sát thương kỹ năng (skd, 20–35%) đã bỏ: đổi tại chỗ sang một dòng món chưa có, giữ mức cao thấp trong khoảng.
+function boSkd(it) {
+  const i = Array.isArray(it?.d) ? it.d.indexOf('skd') : -1; if (i < 0) return it; const d = Object.keys(KHO_DONG).find(k => !it.d.includes(k)), [a, b] = KHO_DONG[d];
+  return { ...it, d: it.d.map((x, j) => j === i ? d : x), p: it.p.map((x, j) => j === i ? Math.round(a + (b - a) * Math.min(1, Math.max(0, (x - 20) / 15))) : x) };
+}
+export const PHIEN_BAN = 16;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -32,6 +38,7 @@ export const CHUYEN_DOI = {
   12: S => S,   // món có thêm th, pt, ta (logic/nangdo.js), món cũ chưa có thì thôi
   13: S => ({ ...S, bc: null }),   // Bí cảnh
   14: S => ({ ...S, tuHoc: true }),   // Học viện; cấp kỹ năng của từng người do docThoSan đặt là 1
+  15: S => ({ ...S, tb: (Array.isArray(S.tb) ? S.tb : []).map(boSkd), thoSan: (Array.isArray(S.thoSan) ? S.thoSan : []).map(h => h && ({ ...h, tb: Object.fromEntries(Object.entries(h.tb || {}).map(([o, it]) => [o, boSkd(it)])) })) }),   // nghề 2 (h.n2, h.ak chưa có thì thôi), bỏ dòng skd
 };
 
 export const banMoi = () => ({

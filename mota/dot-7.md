@@ -1,4 +1,4 @@
-# Đợt 7: Học viện, kỹ năng và nghề 2 (7a xong 23/12/2026; 7b chưa làm)
+# Đợt 7: Học viện, kỹ năng và nghề 2 (7a và 7b xong 23/12/2026)
 
 Mục tiêu: thợ săn tới Học viện học 3 kỹ năng của nghề, tự tung chiêu khi đánh. Ai đủ mạnh thì chọn 1 trong 3 hướng nghề 2.
 
@@ -6,7 +6,7 @@ Ký hiệu: **[cũ]** số của game cũ, **[mới]** số người dùng đã 
 
 ## 0. Các mục đã hỏi
 
-Người dùng trả lời 23/12/2026: **A, B, E theo đề xuất**. **C: nghề 2 và nghề 3 có 30 cấp**; kỹ năng 1–3 làm theo đề xuất ở bảng. **D chưa trả lời**. **F còn chờ**: người dùng hỏi có dòng này thật không. Có: game cũ có dòng giảm hồi chiêu 5–10%, nhưng chỉ ở nhẫn và dây chuyền. Chưa đưa vào game.
+Người dùng trả lời 23/12/2026: **A, B, E theo đề xuất**. **C: nghề 2 và nghề 3 có 30 cấp**; kỹ năng 1–3 làm theo đề xuất ở bảng. **D đồng ý** (300 đá quý). Kỹ năng 2 chỉ có 5 cấp. DPS trên thẻ **không tính kỹ năng**. Dòng **sát thương kỹ năng** tạm bỏ. **F còn chờ**: người dùng hỏi có dòng này thật không. Có: game cũ có dòng giảm hồi chiêu 5–10%, nhưng chỉ ở nhẫn và dây chuyền. Chưa đưa vào game.
 
 | | Chuyện | Đề xuất |
 |---|---|---|
@@ -48,7 +48,7 @@ Số liệu như bảng đang hiện ở thẻ thợ săn, tab Kỹ năng [mới
 **Mở khóa theo Học viện:**
 
 - 3 dòng vũ khí Núi Lửa đang chờ: Ánh sáng thần đánh thêm 1 đòn, Lôi tiễn thêm lượt phóng, sát thương Lôi tiễn.
-- Dòng **sát thương kỹ năng** 20–35% [cũ] vào kho đồ bậc 6, kho từ 18 thành 19 dòng; món đã rèn giữ nguyên. Dòng giảm hồi chiêu chờ người dùng quyết (mục F).
+- Dòng sát thương kỹ năng 20–35% của đồ bậc 6: người dùng **tạm bỏ** 23/12/2026, kho vẫn 18 dòng; món lỡ rèn ra dòng này được đổi sang dòng khác cùng mức. Dòng giảm hồi chiêu chờ người dùng quyết (mục F).
 
 ## 3. Nghề 2 (7b)
 
@@ -65,6 +65,14 @@ Số liệu như bảng đang hiện ở thẻ thợ săn, tab Kỹ năng [mới
 | Sát thủ | Thiết Kỵ, giảm sát thương nhận và Chém vòng cung 2 đòn | Ảnh Thương Khách, chiêu mạnh một mục tiêu và choáng | Thương Thánh, xoay thương cả vùng |
 
 Số đầy đủ ở bảng Nghề 2 trong `GDD.md` [mới]. Thánh Ân dùng khi HP dưới 50% [cũ].
+
+Luật Claude tự chọn khi làm 7b (đổi được):
+
+- Nhận nghề và lên cấp đều phải tới Học viện đứng 2 giây; Ấn Ký trả ngay lúc bấm. Tự học tự nâng cấp nghề 2 khi đủ Ấn Ký, nhưng không tự chọn hướng.
+- Vạn Tiễn, Băng Phong Bão: các đợt cách nhau 0,4 giây, rơi đúng chỗ con quái lúc tung chiêu.
+- Quái "nhận thêm sát thương": cả đội cùng hưởng, không cộng dồn, giữ mức cao nhất. Boss cũng chịu.
+- "% DPS" của mọi chiêu không ăn theo Cuồng nộ. Nếu ăn theo thì Huyết Ma mạnh gấp 15 lần, trong khi các hướng khác gấp 4 đến 10.
+- Hắc Nhận: con bị đánh chính cũng nhận thêm sát thương.
 
 **Nhịp kiếm Ấn Ký**, đo bằng code hiện tại, 10 người cấp 100 săn Núi Lửa liên tục (khoảng 300 con mỗi người mỗi giờ):
 
@@ -106,6 +114,18 @@ Tính trên giấy, chưa mô phỏng: đánh một mục tiêu, kỹ năng cấ
 | Cấp 1 | 2,6–3,5 phút |
 | Cấp tối đa | khoảng 25 giây |
 
+Thêm nghề 2 (kỹ năng 1–3 tối đa, 3 hướng chia đều): cấp 1 khoảng 20 giây, cấp 30 khoảng 15 giây.
+
+Sức từng nghề, mô phỏng 10 phút đánh một mục tiêu đứng yên, đồ Đầm Lầy +20, gấp mấy lần chỉ đánh thường:
+
+| Nghề | Kỹ năng cấp 1 | Kỹ năng tối đa | Thêm nghề 2 cấp 30 (hướng 1 / 2 / 3) |
+|---|---|---|---|
+| Chiến binh | 1,6 | 4,8 | 8,7 / 7 / 5,4 |
+| Cung thủ | 2,4 | 6,6 | 7,6 / 9 / 8,7 |
+| Pháp sư | 1,7 | 5,4 | 7,8 / 8,5 / 7 |
+| Hiệp sĩ | 1,8 | 5,2 | 5,2 / 10,4 / 5,8 |
+| Sát thủ | 1,5 | 3,5 | 4,9 / 6,2 / 4,1 |
+
 Boss tuần ở thế giới 6, đội 4 người đồ Núi Lửa +20: mỗi lượt gây 0,3% máu khi chưa có chiêu, 0,7% ở cấp 1, 2% ở cấp tối đa.
 
 ## 6. Chưa làm ở đợt này
@@ -130,6 +150,6 @@ Boss tuần ở thế giới 6, đội 4 người đồ Núi Lửa +20: mỗi l�
 ## 8. Phần kỹ thuật và kiểm tra
 
 - Số ở `data/kynang.js`, luật ở `logic/kynang.js` (số của từng cấp), `logic/hocvien.js` (học) và `logic/chieu.js` (tung chiêu, hồi chiêu). Bản lưu tăng một phiên bản: `h.kn` cấp 3 kỹ năng, `h.n2` hướng và cấp nghề 2, `h.ak` Ấn Ký.
-- DPS trên thẻ thợ săn tính cả kỹ năng, để người chơi thấy sức mạnh thật.
+- DPS trên thẻ thợ săn không tính kỹ năng (người dùng chốt 23/12/2026): chỉ đòn thường và chiêu của vũ khí.
 - Test logic: số khớp `solieu-moi.js`, giá và giới hạn cấp, tự học, hồi chiêu, từng chiêu của 5 nghề, 15 hướng nghề 2, đổi nghề trả đủ Ấn Ký, chuyển bản lưu cũ. Test màn hình: Học viện, thẻ kỹ năng, chọn nghề 2 trên điện thoại, iPad ngang, iPad dọc.
 - Cuối đợt mô phỏng: sức từng nghề so với bảng mục 5, thời gian hạ boss Núi Lửa, Hư Không và boss tuần.

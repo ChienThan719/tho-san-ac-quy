@@ -19,8 +19,9 @@ import { choSan, buocSan, buocKhu, khuCua } from './san.js';
 import { buocBC, buocDanhBC, canHoi, choBC, tenBC } from './bicanh.js';
 import { CANH_BC } from '../data/bicanh.js';
 import { thamGia, choBoss, buocBoss, buocDanhBoss } from './boss.js';
-import { HOC } from '../data/kynang.js';
-import { kn } from './kynang.js';
+import { HOC, N2 } from '../data/kynang.js';
+import { kn, kn2, tenHoc } from './kynang.js';
+import { buocKeo } from './chieu.js';
 import { nenHoc, datHoc, xongHoc } from './hocvien.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -35,17 +36,18 @@ function chiaDiem(R) {
   return p;
 }
 // db: tổng các dòng phụ, nhom: sát thương thêm lên từng nhóm quái (xem tongTB)
-// kn: số của 3 kỹ năng; skd: sát thương kỹ năng cộng thêm; stThuong: sát thương đòn thường cộng thêm; choang, giap: tỉ lệ choáng, mức giảm tốc đánh khi Thét xông trận, Giáp băng còn hiệu lực
+// kn: số của 3 kỹ năng, n2: của kỹ năng nghề 2; skd: sát thương kỹ năng cộng thêm; stThuong: sát thương đòn thường cộng thêm; choang, giap: tỉ lệ choáng, mức giảm tốc đánh khi Thét xông trận, Giáp băng còn hiệu lực
 // Chiêu và kỹ năng bị động nhân sau đồ; né và CRIT từ chiêu cộng sau giới hạn.
+// aspdGoc: tốc đánh khi không có Cuồng nộ, để tính chiêu theo % DPS.
 // diem: hp, no đủ, tâm trạng, thể lực, atk, def, crit, st chí mạng, tốc đánh, né
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
   const A = h.sao || 0, E = tongTB(h), f = (k, i) => Math.round((GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0)));
-  const r = h.r, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], hp = Math.round(f('hp', 0) * (1 + (z.hp || 0)));
-  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4) * (z.nguongHP && h.hp < hp * z.nguongHP ? 1 + z.atkKhiThapMau : 1), def: f('def', 5) * (r?.aura ? 1 + HIEU_LUC.auraDoc.def : 1) * (1 + (y.def || 0)),
+  const r = h.r, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], w = kn2(h), nhip = nhanh => Math.max(.25, 2.5 / nhanh / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), hp = Math.round(f('hp', 0) * (1 + (z.hp || 0)));
+  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4) * (z.nguongHP && h.hp < hp * z.nguongHP ? 1 + z.atkKhiThapMau : 1) * (1 + (w.atk || 0)), def: f('def', 5) * (r?.aura ? 1 + HIEU_LUC.auraDoc.def : 1) * (1 + (y.def || 0)),
     crit: E.p.luonCrit ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100, 0, 100) + (y.crit || 0) * 100, cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100 + (z.stChiMang || 0) * 100),
-    aspd: Math.max(.25, 2.5 / (x.tocDanhX || 1) / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100, 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0)), db: E.p, nhom: E.n,
-    kn: K, skd: (E.p.skd || 0) + (z.stKyNang || 0), stThuong: x.stDonThuong || 0, choang: y.tiLeChoang || 0, giap: y.giamTocDanhKeDanh || 0 };
+    aspd: nhip(x.tocDanhX || 1), aspdGoc: nhip(1), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100, 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0)), db: E.p, nhom: E.n,
+    kn: K, n2: w, skd: z.stKyNang || 0, stThuong: x.stDonThuong || 0, choang: y.tiLeChoang || 0, giap: y.giamTocDanhKeDanh || 0 };
 }
 // Mức hao no đủ, tâm trạng, thể lực (satD, moodD, staD): tính cách và dòng phụ, không xuống dưới 0
 export const hao = (h, c, k) => Math.max(0, 1 + (TINH_CACH[h.tc][2][k] || 0) - (c.db[k] || 0));
@@ -54,18 +56,8 @@ export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên c�
 export const dpsThuong = c => c.atk * (1 + Math.min(100, c.crit) / 100 * c.cdmg / 100) * (1 + (c.stThuong || 0)) * (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
 // cộng thêm chiêu của vũ khí bậc 6 lên một mục tiêu. Aura độc tính theo phần thời gian aura còn bật.
 export const dps = c => { const E = c.db, L = HIEU_LUC, A = L.auraDoc; return dpsThuong(c) * (1 + ['muaDoc', 'lanNguyen', 'nanhDoc'].reduce((a, k) => a + (E[k] || 0) * L[k].he, 0) / c.aspd + (E.auraDoc ? (1 - (1 - E.auraDoc) ** (A.tg / c.aspd)) * A.he / A.nhip : 0)); };
-// cộng cả 3 kỹ năng: chiêu dùng ngay khi hồi xong, hiệu ứng tăng sức tính theo phần thời gian còn hiệu lực. Số trên thẻ thợ săn.
-export function dpsKN(h) {
-  const gia = (hl, satY) => chiSo({ ...h, hp: Infinity, r: { hl, satY } }), c0 = gia(), [a, b, z] = c0.kn, E = c0.db, bat = k => k.tg / (k.tg + k.cd), pha = (p, v, w) => p * v + (1 - p) * w;
-  const A = c0.atk * (1 + Math.min(100, c0.crit) / 100 * c0.cdmg / 100) * (1 + (E.stThem || 0)) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)), K = A * (1 + c0.skd) / a.cd;
-  switch (h.nghe) {
-    case 'war': return pha(bat(a), dps(gia([1, 0])), dps(c0));
-    case 'arc': return dps(c0) + a.soPhat * a.atkMoiPhat * K + z.tiLeMuiThem * z.atkMuiThem * A / c0.aspd;
-    case 'mag': return dps(c0) + (a.soLan + (E.loiLuot || 0)) * a.atkMoiLan * (1 + (E.loiST || 0)) * K;
-    case 'kni': return dps(c0) + a.atk * (1 + (E.anhSang ? HIEU_LUC.anhSang : 0)) * K;
-    default: { const tinh = hl => { const c = gia(hl), d = gia(hl, { n: Math.min(z.congDon, Math.min(100, c.crit) / 100 * z.tgTocDanh / c.aspd) }); return dps(d) + a.dps * (1 + d.skd) * dpsThuong(d) / a.cd; }; return pha(bat(b), tinh([0, 1]), tinh()); }
-  }
-}
+// Số trên thẻ thợ săn: chỉ đòn thường và chiêu vũ khí, không tính kỹ năng đang bật hay mức HP lúc đó. Bí cảnh cũng chọn người theo số này.
+export const dpsThe = h => dps(chiSo({ ...h, hp: Infinity, r: null }));
 export function taoThoSan(S, R = Math.random) {
   const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, sao: 0, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran', kn: [1, 1, 1], tb: {} };
   const c = chiSo(h); for (const k of NC) h[k] = c[k]; h.tui = {}; return h;
@@ -153,8 +145,9 @@ export function buocThoSan(S, dt, R = Math.random) {
   for (const h of trongTran(S)) {
     const r = h.r ||= h.viec ? { ...moiR(cua(h.viec.o)), st: 'trong', dich: h.viec.o, t: h.viec.t, tg: h.viec.t } : moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h);
     if (r.noi && (r.noi.t -= dt) <= 0) r.noi = null;
-    if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.aura && (r.aura.t -= dt) <= 0) r.aura = null; for (const k of ['cuong', 'mien', 'tamLinh', 'nghiC']) if (r[k] > 0) r[k] -= dt; if (r.satY && (r.satY.t -= dt) <= 0) r.satY = null;
-    if (r.cd) for (const i of [0, 1]) { if (r.cd[i] > 0) r.cd[i] -= dt; if (r.hl[i] > 0) r.hl[i] -= dt; }
+    if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.aura && (r.aura.t -= dt) <= 0) r.aura = null; for (const k of ['cuong', 'mien', 'tamLinh', 'nghiC', 'choN2']) if (r[k] > 0) r[k] -= dt; if (r.satY && (r.satY.t -= dt) <= 0) r.satY = null;
+    if (r.cd) for (const i of [0, 1, 2]) { if (r.cd[i] > 0) r.cd[i] -= dt; if (r.hl[i] > 0) r.hl[i] -= dt; }
+    if (r.keo) buocKeo(S, h, c, dt, R); if (r.an) { if (h.chet) r.an = null; else { h.hp = Math.min(c.hp, h.hp + c.hp * r.an.hoi * Math.min(dt, r.an.t)); if ((r.an.t -= dt) <= 1e-9) r.an = null; } }
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
     if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || coDat(h) || h.diBan || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD'));
@@ -226,7 +219,7 @@ export function trangThai(h) {
   if (r.st === 'san') return 'Đang săn ở ' + KHU[r.c].ten;
   if (r.dich === 'market') return 'Đang bán nguyên liệu ở Chợ';
   if (r.dich === 'eq') return 'Đang nhận đồ ở Shop trang bị';
-  if (r.dich === 'aca') return 'Đang học ' + (KY_NANG[h.nghe][h.hoc]?.[0] || 'kỹ năng');
+  if (r.dich === 'aca') return 'Đang ' + (h.hoc == null ? 'học' : tenHoc(h, h.hoc));
   return `${NHU_CAU[viecTai(r.dich)].viec}, ${giay()}`;
 }
 export const dangTrong = (S, id) => trongTran(S).filter(h => h.r?.st === 'trong' && h.r.dich === id);
@@ -240,6 +233,8 @@ export function docThoSan(h, co = new Set()) {
     vang: duong(h.vang), no: Math.floor(duong(h.no)), ha: Math.floor(duong(h.ha)), da: DA.includes(h.da) ? h.da : DA[0], toc: TOC.includes(h.toc) ? h.toc : TOC[0], o: h.o === 'cho' ? 'cho' : 'tran',
     kn: KY_NANG[h.nghe].map(([, , max], i) => Number.isInteger(h.kn?.[i]) ? kep(h.kn[i], 1, max) : 1) };
   if (o.o === 'tran' && [0, 1, 2].includes(h.hoc) && o.kn[h.hoc] < KY_NANG[h.nghe][h.hoc][2]) o.hoc = h.hoc;
+  if (h.ak > 0 && Number.isFinite(h.ak)) o.ak = h.ak; if ([0, 1, 2].includes(h.n2?.i)) o.n2 = { i: h.n2.i, cap: Number.isInteger(h.n2.cap) ? kep(h.n2.cap, 1, N2.cap) : 1 };
+  if (o.o === 'tran' && (h.hoc === 3 ? o.n2?.cap < N2.cap : [4, 5, 6].includes(h.hoc) && !o.n2)) o.hoc = h.hoc;
   if (h.khoa === true) o.khoa = true; if (typeof h.khu === 'string' && laKhu(h.khu)) o.khu = h.khu; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   o.tb = {}; for (const k of Object.keys(h.tb && typeof h.tb === 'object' ? h.tb : {})) { const it = docMon(h.tb[k], co); if (it && it.o === k && (k !== 'wpn' || it.n === o.nghe)) o.tb[k] = it; }
   if (Number.isInteger(h.mua) && o.o === 'tran') o.mua = h.mua;

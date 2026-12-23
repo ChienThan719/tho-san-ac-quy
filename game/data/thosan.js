@@ -32,6 +32,14 @@ export const KY_NANG = {
   kni: [['Ánh sáng thần', 'chủ động', 10, 'Hồi {8|5,7} giây. Đánh diện rộng {430|1.600}% ATK.'], ['Lá chắn', 'chủ động', 5, 'Hồi {16|11,4} giây. DEF +{36|60}% trong 7 giây.'], ['Kiên Thủ', 'bị động', 10, 'HP +{10|30}%. {10|20}% cơ hội chặn một nửa sát thương của một đòn.']],
   ass: [['Chém vòng cung', 'chủ động', 10, 'Hồi 6 giây. Đánh diện rộng {300|1.200}% DPS.'], ['Tập trung', 'chủ động', 5, 'Hồi {16|10,8} giây. CRIT +{12|20}% trong 7 giây.'], ['Sát Ý', 'bị động', 10, 'Sát thương chí mạng +{20|60}%. Mỗi lần chí mạng, tốc đánh +{3|6}% trong 3 giây, cộng dồn 3 lần.']],
 };
+// 15 hướng nghề 2: [kỹ năng, loại, cấp tối đa, mô tả, tên hướng], cùng thứ tự với SK2 trong data/kynang.js
+export const NGHE2 = {
+  war: [['Song Thủ Kiếm', 'nội tại', 30, 'Mỗi đòn thường có thêm 1 đòn tay trái gây {30,7|80}% sát thương của đòn gốc.', 'Song Kiếm Khách'], ['Vòng Tử Khí', 'chủ động', 30, 'Hồi {15|11,7} giây. Gây {950|2.400}% DPS lên 1 mục tiêu, bỏ qua né tránh, hồi HP bằng {62|120}% sát thương gây ra.', 'Huyết Ma'], ['Búa Nghiền Đất', 'nội tại', 30, 'Đòn thường có {15,5|30}% tỉ lệ gây {42|100}% DPS cả vùng, bỏ qua DEF.', 'Cuồng Chiến Sĩ']],
+  arc: [['Vạn Tiễn', 'chủ động', 30, 'Hồi {20|15} giây. Bắn 5 đợt, mỗi đợt {176|350}% DPS cả vùng.', 'Ưng Nhãn'], ['Xuyên Tâm Tiễn', 'chủ động', 30, 'Hồi {15|10,9} giây. Gây {1.055|2.650}% DPS lên 1 mục tiêu, bỏ qua né tránh, choáng 2,5 giây.', 'Thần Xạ'], ['Gọi Chu Tước', 'nội tại', 30, 'Đòn thường có 35% tỉ lệ gọi chim lửa gây {200|500}% DPS; quái trúng nhận thêm {3,4|15}% sát thương trong 3 giây. Hai lần gọi cách nhau 2 giây.', 'Linh Cung Sư']],
+  mag: [['Băng Phong Bão', 'chủ động', 30, 'Hồi {20|15} giây. Đánh 3 đợt, mỗi đợt {247|450}% DPS cả vùng, quái trúng giảm 50% tốc đánh trong 3 giây.', 'Đạo Trưởng'], ['Thạch Nguyền', 'chủ động', 30, 'Hồi {15|10,9} giây. Gây {950|2.400}% DPS lên 1 mục tiêu, bỏ qua né tránh, hóa đá {2,08|4,4} giây.', 'Tà Thuật Sư'], ['Hỏa Vũ Thiên Thạch', 'chủ động', 30, 'Hồi {20|15} giây. Gây {1.017|1.800}% DPS cả vùng.', 'Viêm Đế']],
+  kni: [['Thánh Ân', 'chủ động', 30, 'Hồi {20|15} giây. Miễn nhiễm sát thương {3,1|6} giây, mỗi giây hồi {6,2|12}% HP. Dùng khi HP dưới 50%.', 'Thánh Kỵ Sĩ'], ['Ngân Nhận', 'nội tại', 30, 'ATK +{9,7|30}%. Ánh sáng thần đánh thêm 1 đòn gây {25,2|60}% sát thương của đòn gốc.', 'Ngân Giáp Vệ'], ['Hắc Nhận', 'nội tại', 30, 'Đòn thường lan {9,7|30}% ATK ra quái quanh mục tiêu; quái trúng nhận thêm {3,3|12}% sát thương trong 4 giây.', 'Hắc Hiệp Sĩ']],
+  ass: [['Chiến Mã Xung Phong', 'nội tại', 30, 'Giảm {8,4|20}% sát thương phải nhận. Chém vòng cung đánh thêm 1 đòn gây {25,2|60}% sát thương của đòn gốc.', 'Thiết Kỵ'], ['Ảnh Tập', 'chủ động', 30, 'Hồi {15|10,9} giây. Gây {1.050|2.500}% DPS lên 1 mục tiêu, bỏ qua né tránh, choáng 2,5 giây.', 'Ảnh Thương Khách'], ['Toàn Phong Thương', 'nội tại', 30, 'Đòn thường có 25% tỉ lệ xoay thương 2 giây, mỗi 0,4 giây gây {22|80}% DPS cả vùng, bỏ qua DEF. Hai lần xoay cách nhau 2 giây.', 'Thương Thánh']],
+};
 export const DA = ['light', 'light', 'amber', 'olive', 'taupe', 'bronze', 'brown'];
 export const TOC = ['black', 'dark_brown', 'chestnut', 'light_brown', 'blonde', 'platinum', 'red', 'ginger', 'gray', 'navy'];
 
@@ -61,7 +69,8 @@ export const SUC_CHUA = { dau: 4, moiCap: 2 };    // người trong thị trấn
 
 // Lời bong bóng, soạn bằng ChatGPT (thietke/loi-bong-bong.txt). Bỏ câu Ít ra nó không đánh trả vì bù nhìn đang đánh trả.
 export const LOI = {
-  // Học viện và lúc tung chiêu: thietke/loi-hoc-vien.txt (nhóm 5, được phong nghề mới, dùng khi có nghề 2)
+  // Học viện, lúc tung chiêu và lúc nhận nghề 2: thietke/loi-hoc-vien.txt
+  ngheMoi: ['Cuối cùng ta cũng được công nhận!', 'Từ nay gọi ta là cao thủ!', 'Danh hiệu này ta xứng đáng nhận!', 'Cha mẹ mà thấy chắc tự hào!', 'Nghề mới, đời mới, ta mới!', 'Đừng nhìn ta như người thường nữa!', 'Ha! Ta đã lên một tầm mới!', 'Công sức bao năm không uổng!', 'Từ nay ta sẽ làm nên chuyện!', 'Đến lúc cho thiên hạ thấy tài rồi!'],
   hocDi: ['Đến lúc học thêm trò mới!', 'Ta không muốn mãi đứng yên đâu.', 'Học thêm chút, sống lâu thêm chút!', 'Mong thầy đừng giao bài tập.', 'Đầu óc cũng cần luyện tập chứ!', 'Hy vọng lần này học nhanh hiểu!', 'Ta đến học, không đến ngủ đâu!', 'Kỹ năng mới, vận may mới!', 'Học xong phải thử ngay mới được.', 'Đường đến tri thức sao xa thế!'],
   hocXong: ['Ha! Ta tiến bộ rồi!', 'Kỹ năng này dùng được đấy!', 'Công sức học hành không uổng!', 'Lần sau còn mạnh hơn nữa!', 'Cuối cùng cũng hiểu cách dùng!', 'Giờ thì quái khóc thét nhé!', 'Thầy dạy tốt, ta học giỏi!', 'Một bước gần đến cao thủ!', 'Tuyệt! Lại thêm một món nghề!', 'Ta thấy mình sáng suốt hẳn!'],
   chieu: ['Ăn trọn chiêu này đi!', 'Đỡ thử xem nào!', 'Đến lượt ta phản công!', 'Nếm thử sức mạnh của ta!', 'Đừng hòng chạy thoát!', 'Cút khỏi đường ta!', 'Ta ra tay đây!', 'Chịu đòn đi, đồ lì lợm!', 'Kết thúc ở đây thôi!', 'Xem ai mới là kẻ mạnh!'],

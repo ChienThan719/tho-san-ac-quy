@@ -109,7 +109,7 @@ export const NGUON = [
   "link": "fonts.google.com"
  },
  {
-  "ten": "18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 6 icon vật phẩm nâng trang bị, 5 icon vũ khí và 5 icon giáp, trang sức bậc 6, 9 loài quái, 4 boss (Núi Lửa, Hư Không, Cự Thú Nuốt Trăng, Cổ Thụ Diệt Thế), icon Nhựa Diệt Thế, 18 nguyên liệu, 6 tinh chất quái, 4 nguyên liệu Cự Thú, icon Tinh chất và Lõi thế giới, 12 icon trang bị, 2 viên đá, 15 icon kỹ năng, 24 icon món ăn uống, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh",
+  "ten": "18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 15 icon nghề 2, 6 icon vật phẩm nâng trang bị, 5 icon vũ khí và 5 icon giáp, trang sức bậc 6, 9 loài quái, 4 boss (Núi Lửa, Hư Không, Cự Thú Nuốt Trăng, Cổ Thụ Diệt Thế), icon Nhựa Diệt Thế, 18 nguyên liệu, 6 tinh chất quái, 4 nguyên liệu Cự Thú, icon Tinh chất và Lõi thế giới, 12 icon trang bị, 2 viên đá, 15 icon kỹ năng, 24 icon món ăn uống, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh",
   "tg": "Chủ dự án tạo bằng Google Gemini cho game này",
   "gp": "dùng riêng cho game này, phi thương mại",
   "link": "thietke/"

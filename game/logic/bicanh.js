@@ -5,7 +5,7 @@
 import { BI_CANH, DIET_THE, TRANG_THAI, TT_DT, TG_BC, TG_DT, TUAN_DAU, CANH_BC } from '../data/bicanh.js';
 import { heHP, heCong } from '../data/thegioi.js';
 import { NC } from '../data/thosan.js';
-import { chiSo, trongTran, quyetDinh, dpsKN, noi, coDat } from './thosan.js';
+import { chiSo, trongTran, quyetDinh, dpsThe, noi, coDat } from './thosan.js';
 import { luc, trungDon, danhMotCon, nhipDanh } from './san.js';
 import { duCap } from './boss.js';
 import { tenVP } from '../data/trangbi.js';
@@ -34,7 +34,7 @@ export function lapDoi(S, R, k = 'bi') {
   const B = BANG_BC[k], W = boBC(S, k), L = luc(S)[k], du = trongTran(S).filter(h => duCap(S, h)), can = Math.min(B.doi, du.length); if (CANH_BC.some(c => S.r[c].luot) || W.tat || W.hp <= 0 || S.r.boss || !can) return false;
   const du6 = n => Math.ceil(Math.min(DIET_THE.doi, n) * .6), D = S.dt; if (k === 'bi' && D?.hp > 0 && !D.tat && du.filter(h => !D.nghi[h.id]).length >= du6(du.length)) return false;   // còn đủ người cho boss thế giới thì nhường
   const ds = du.filter(h => h.r && vaoDuoc(S, h, k)); if (ds.length < (k === 'dt' ? du6(du.length) : can)) return false;
-  const doi = ds.map(h => [dpsKN(h), h]).sort((a, b) => b[0] - a[0]).slice(0, can).map(x => x[1]); L.luot = { ids: doi.map(h => h.id), w: B.gom, t: B.danh, m: null, vong: null, vung: [] };
+  const doi = ds.map(h => [dpsThe(h), h]).sort((a, b) => b[0] - a[0]).slice(0, can).map(x => x[1]); L.luot = { ids: doi.map(h => h.id), w: B.gom, t: B.danh, m: null, vong: null, vung: [] };
   for (const h of doi) choVao(S, k, h, R); return true;
 }
 export const choBC = (h, k = 'bi') => { const a = h.id * 2.4, { bai } = BANG_BC[k]; return { x: bai.x + Math.cos(a) * bai.rx * .6, y: bai.y + 40 + Math.sin(a) * bai.ry * .7 }; };

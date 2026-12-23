@@ -32,7 +32,7 @@ export const LOAI = {
     suc: { tuy: { ten: 'Ngẫu nhiên', cs: 'hp', mot: 768711, kho: true, phu: [], can: [['doctinh.0', 5], ['cuongthu.0', 150], ['thietbi.0', 150], ['oanhon.0', 150], ['tukhi.0', 150], ['mahoa.0', 150], ['magiap.0', 150]], pt: 'magiap' } } },
 };
 // Kho dòng của giáp và trang sức bậc 6 (người dùng chốt 22/12/2026): mỗi món SO_DONG6 dòng khác nhau, nhiều món cùng dòng thì cộng dồn. nhom0 → nhom2: thứ tự NHOM_QUAI.
-export const SO_DONG6 = 5, KHO_DONG = { atk: [17, 30], def: [17, 30], hp: [17, 30], aspd: [10, 20], crit: [10, 15], cdmg: [30, 35], hutMau: [10, 20], eva: [10, 15], giamST: [15, 20], spd: [10, 20], moodD: [10, 20], satD: [10, 20], staD: [10, 20], stBoss: [30, 45], nhom0: [30, 45], nhom1: [30, 45], nhom2: [30, 45], gold: [10, 20], skd: [20, 35] };
+export const SO_DONG6 = 5, KHO_DONG = { atk: [17, 30], def: [17, 30], hp: [17, 30], aspd: [10, 20], crit: [10, 15], cdmg: [30, 35], hutMau: [10, 20], eva: [10, 15], giamST: [15, 20], spd: [10, 20], moodD: [10, 20], satD: [10, 20], staD: [10, 20], stBoss: [30, 45], nhom0: [30, 45], nhom1: [30, 45], nhom2: [30, 45], gold: [10, 20] };
 // Dòng thứ 3 của vũ khí Núi Lửa theo nghề. Dòng không có số (0, 0) chỉ là có hay không.
 export const DONG3 = {
   war: { cong: [['x3', 3, 8]], thu: [['luonCrit', 0, 0]] }, kni: { cong: [['laChan', 10, 20]], thu: [['anhSang', 0, 0]] }, arc: { cong: [['atk', 15, 30]], thu: [['kep', 0, 0]] },
@@ -51,7 +51,7 @@ export const DONG = {
   x3: v => `${DUY}${v}% tỉ lệ gây sát thương ×3`, luonCrit: () => DUY + 'Mọi sát thương đều chí mạng, sát thương chí mạng tối đa 180%', laChan: v => `${DUY}Khi tấn công có ${v}% tạo lá chắn bằng 5% HP trong 7 giây`,
   anhSang: () => DUY + 'Ánh sáng thần đánh thêm 1 đòn gây 50% sát thương', kep: () => DUY + 'Mọi đòn đánh thường đều là đòn kép', nguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: quái nhận thêm 5% sát thương trong 5 giây`,
   loiLuot: v => `${DUY}Lôi tiễn thêm ${v} lượt phóng`, loiST: v => `${DUY}Sát thương Lôi tiễn +${v}%`, cuongNo: v => `${DUY}Khi tấn công có ${v}% vào cuồng nộ: tốc đánh +10% trong 10 giây`,
-  skd: v => `+${v}% sát thương kỹ năng`, eva: v => `+${v}% né tránh`, spd: v => `+${v}% tốc chạy`, moodD: v => `Giảm ${v}% hao tâm trạng`, satD: v => `Giảm ${v}% hao no đủ`, staD: v => `Giảm ${v}% hao thể lực`, gold: v => `+${v}% vàng nhận được`, stBoss: v => `+${v}% sát thương lên boss`,
+  eva: v => `+${v}% né tránh`, spd: v => `+${v}% tốc chạy`, moodD: v => `Giảm ${v}% hao tâm trạng`, satD: v => `Giảm ${v}% hao no đủ`, staD: v => `Giảm ${v}% hao thể lực`, gold: v => `+${v}% vàng nhận được`, stBoss: v => `+${v}% sát thương lên boss`,
   ...Object.fromEntries(NHOM_QUAI.map((t, i) => ['nhom' + i, v => `+${v}% sát thương lên ${t}`])),
   cdmg: v => `+${v}% sát thương chí mạng`, xuyen: v => `${DUY}Khi tấn công bỏ qua ${v}% DEF của quái`, stQuai: v => `${DUY}+${v}% sát thương lên quái, trừ boss`,
   auraDoc: v => `${DUY}Khi tấn công có ${v}% tỏa Aura độc 7 giây: DEF +100%, mỗi 2 giây gây 400% DPS xung quanh`, muaDoc: v => `${DUY}Khi tấn công có ${v}% gọi Mưa độc: đánh lan 400% DPS`,

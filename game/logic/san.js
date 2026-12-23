@@ -11,7 +11,9 @@ import { BOSS } from '../data/boss.js';
 import { CANH_BC } from '../data/bicanh.js';
 import { bacTG } from '../data/thegioi.js';
 import { ROI_NANG, HIEU_TA } from '../data/nangdo.js';
-import { tungChieu } from './chieu.js';
+import { tungChieu, noiTai } from './chieu.js';
+import { AN_KY } from '../data/kynang.js';
+import { duAnKy } from './hocvien.js';
 
 const BAI = { rx: 620, ry: 320 };   // bãi săn hình bầu dục quanh KHU[khu].bai
 export const trongBai = (p, khu) => Math.hypot((p.x - KHU[khu].bai.x) / BAI.rx, (p.y - KHU[khu].bai.y) / BAI.ry) <= 1.001;
@@ -38,9 +40,9 @@ export function sinhQuai(S, R = Math.random, ep, khu = ep ? khuCuaQuai(ep.loai) 
   const m = { id: S.r.id++, khu, loai, hang, hp, mhp: hp, atk: K.atk * H.atk * n, def: K.def * bac, x: p.x, y: p.y, mat: R() < .5 ? 1 : -1, t: 1, dao: 0, di: null, bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 };
   g.quai.push(m); if (hang !== 'thuong') S.r.tin.push(`${tenQuai(m)} xuất hiện ở ${K.ten}!`); return m;
 }
-// Giây trôi qua cho nhịp đánh của quái: 0 khi đang choáng, chậm lại khi bị giảm tốc đánh. m.cham: { t, he }
+// Giây trôi qua cho nhịp đánh của quái: 0 khi đang choáng (hoaDa: choáng do hóa đá, để vẽ), chậm lại khi bị giảm tốc đánh. m.cham: { t, he }; m.them: { t, he } nhận thêm sát thương
 export function nhipDanh(m, dt) {
-  const k = m.cham ? 1 - m.cham.he : 1; if (m.cham && (m.cham.t -= dt) <= 0) m.cham = null;
+  if (m.them && (m.them.t -= dt) <= 0) m.them = null; if (m.hoaDa > 0) m.hoaDa -= dt; const k = m.cham ? 1 - m.cham.he : 1; if (m.cham && (m.cham.t -= dt) <= 0) m.cham = null;
   if (m.choang > 0) { m.choang -= dt; return 0; } return dt * k;
 }
 // Quái đánh trúng (ai: con quái thật, khi m là bản sao đòn lớn của boss): né, giảm sát thương, rồi lá chắn đỡ trước HP.
@@ -48,7 +50,7 @@ export function trungDon(S, m, h, R) {
   const c = chiSo(h), t = TINH_CACH[h.tc][2], r = h.r; if (R() * 100 < c.eva) return bay(S, m.khu, r, 50, 'Né', '#bfe3ff');
   if (!(r.mien > 0) && c.db.hySinh && R() < c.db.hySinh) r.mien = HIEU_TA.mien; if (r.mien > 0) return bay(S, m.khu, r, 50, 'Miễn nhiễm', '#ffe9a8');
   let d = satThuong(m.atk, c.def) * (1 + (t.taken || 0)) * (1 - (c.db.giamThan || 0)) * (1 - (c.db.danhDu || 0)); if (c.db.giamST && R() < c.db.giamST) d *= 1 - HIEU_LUC.giamST;
-  if (c.giap) (m.ai || m).cham = { t: c.kn[1].tgGiam, he: c.giap }; if (c.kn[2].tiLeChan && R() < c.kn[2].tiLeChan) d *= 1 - c.kn[2].chanPhan;
+  if (c.giap) (m.ai || m).cham = { t: c.kn[1].tgGiam, he: c.giap }; if (c.kn[2].tiLeChan && R() < c.kn[2].tiLeChan) d *= 1 - c.kn[2].chanPhan; d *= 1 - (c.n2.giamSTNhan || 0);
   if (r.khien) { const do_ = Math.min(r.khien.hp, d); d -= do_; if ((r.khien.hp -= do_) <= 0) r.khien = null; }
   h.hp -= d; h.mood = Math.max(0, h.mood - hao(h, c, 'moodD'));
   bay(S, m.khu, r, 50, d ? '-' + Math.round(d) : 'Đỡ', d ? '#ff9a8c' : '#8fd0ff'); if (h.hp <= 0) veLinhHon(S, h, R, tenQuai(m));
@@ -67,7 +69,7 @@ function buocQuai(S, m, dt, R, ds) {
 // --- thợ săn ---
 // Một cú trúng quái: chí mạng, dòng phụ trang bị, hút máu. Trả về sát thương gây ra.
 // Nhân theo mục tiêu, chung cho đòn thường và chiêu vũ khí; bỏ qua một phần DEF.
-export const nhanMT = (h, m, c) => { const E = c.db; return (1 + (m.boss || m.de ? 0 : c.nhom[nhomQuai(m.loai)])) * (1 + (m.boss ? E.stBoss || 0 : E.stQuai || 0)) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1) * (m.cham ? 1 + (c.kn[2].stThemQuaiBiCham || 0) : 1); };
+export const nhanMT = (h, m, c) => { const E = c.db; return (1 + (m.boss || m.de ? 0 : c.nhom[nhomQuai(m.loai)])) * (1 + (m.boss ? E.stBoss || 0 : E.stQuai || 0)) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1) * (m.cham ? 1 + (c.kn[2].stThemQuaiBiCham || 0) : 1) * (m.them ? 1 + m.them.he : 1); };
 export const defCon = (m, c) => m.def * (1 - (c.db.xuyen || 0));
 export const matMau = (S, h, m, c, d, chu, mau, to) => { if (c.db.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * c.db.hutMau); m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id; bay(S, m.khu, m, 52 * HANG[m.hang].to, chu + Math.round(d), mau, to); return d; };
 function trung(S, h, m, c, R) {
@@ -76,17 +78,21 @@ function trung(S, h, m, c, R) {
   if (z.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * z.hutMau); if (cm && z.congDon) h.r.satY = { n: Math.min(z.congDon, (h.r.satY?.n || 0) + 1), t: z.tgTocDanh };
   if (c.choang && !m.boss && R() < c.choang) { m.choang = c.kn[1].choang; bay(S, m.khu, m, 66 * HANG[m.hang].to, 'Choáng', '#ffe07a'); }
   if (cm && E.tamLinh && !(h.r.tamLinh > 0) && R() < E.tamLinh) { h.r.tamLinh = HIEU_TA.tamLinh.cho; h.hp = Math.min(c.hp, h.hp + c.hp * HIEU_TA.tamLinh.hp); bay(S, m.khu, h.r, 66, 'Tâm Linh', '#8df0b0'); }
-  return matMau(S, h, m, c, d, x3 ? '×3 ' : '', x3 ? '#ff9f43' : cm ? '#ffd45a' : '#ffffff', cm || x3);
+  matMau(S, h, m, c, d, x3 ? '×3 ' : '', x3 ? '#ff9f43' : cm ? '#ffd45a' : '#ffffff', cm || x3);
+  if (c.n2.donTayTrai && m.hp > 0) { const t = d * c.n2.donTayTrai; if (z.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(t, m.hp) * z.hutMau); matMau(S, h, m, c, t, '', '#ffb08a'); }   // Song Thủ Kiếm
 }
-// Chiêu của vũ khí bậc 6: he lần DPS đòn thường (đã gồm chí mạng trung bình), vẫn trừ DEF và tính dòng theo mục tiêu.
-export function chieu(S, h, m, c, he, mau) {
+// Chiêu của vũ khí bậc 6 và kỹ năng tính theo DPS, không ăn theo Cuồng nộ (def: DEF còn lại, 0 là bỏ qua): he lần DPS đòn thường (đã gồm chí mạng trung bình), vẫn trừ DEF và tính dòng theo mục tiêu.
+export function chieu(S, h, m, c, he, mau, def = defCon(m, c)) {
   const p = Math.min(100, c.crit) / 100, cd = c.cdmg / 100, giam = (p * (1 + cd) + (1 - p) * (m.giam || 1)) / (1 + p * cd);
-  matMau(S, h, m, c, satThuong(dpsThuong(c) * he, defCon(m, c)) * nhanMT(h, m, c) * giam, '', mau, true);
+  return matMau(S, h, m, c, satThuong(dpsThuong({ ...c, aspd: c.aspdGoc, stThuong: 0 }) * he, def) * nhanMT(h, m, c) * giam, '', mau, true);
 }
 // Mọi con còn sống quanh điểm p, kể cả boss và đệ
 export const quanh = (S, k, p) => [...taiKhu(S, k).quai, ...(k === BOSS.khu && S.r.boss ? [S.r.boss.m, ...S.r.boss.de] : CANH_BC.includes(k) ? [S.r[k].luot?.m] : [])].filter(m => m && m.hp > 0 && Math.hypot(m.x - p.x, (m.y - p.y) / .6) <= HIEU_LUC.tam);
 function danhLan(S, h, k, p, c, he, mau) { const ds = quanh(S, k, p), b = taiKhu(S, k).bay; for (const m of ds) chieu(S, h, m, c, he, mau); b.push({ x: p.x, y: p.y, vong: HIEU_LUC.tam, mau, chu: '', t: 0 }); return ds; }
 export const haGuc = (S, ds, h, R) => { for (const m of new Set(ds)) if (m.hp <= 0 && !m.de) (m.boss ? thangBoss : haQuai)(S, m, h, R); };
+// Choáng, hóa đá: boss miễn. Giảm tốc đánh và nhận thêm sát thương: không cộng dồn, giữ mức mạnh hơn.
+export const lamChoang = (m, tg, da) => { if (m.boss) return; m.choang = Math.max(m.choang || 0, tg); if (da) m.hoaDa = tg; };
+export const datMuc = (m, k, t, he) => { if (!m[k] || he >= m[k].he) m[k] = { t: he === m[k]?.he ? Math.max(t, m[k].t) : t, he }; };
 // Đòn đánh thường: có dòng đòn kép thì trúng 2 lần, mỗi lần 100% sát thương (kỹ năng không tính).
 export function danhThuong(S, h, m, c, R) {
   const r = h.r, E = c.db, L = HIEU_LUC, bao = (chu, mau) => bay(S, m.khu, r, 66, chu, mau);
@@ -99,6 +105,7 @@ export function danhThuong(S, h, m, c, R) {
   if (E.muaDoc && R() < E.muaDoc) { bao('Mưa độc', '#8fe06a'); ds.push(...danhLan(S, h, m.khu, m, c, L.muaDoc.he, '#8fe06a')); }
   if (E.lanNguyen && R() < E.lanNguyen) { bao('Nguyền rủa', '#c79bff'); ds.push(...danhLan(S, h, m.khu, m, c, L.lanNguyen.he, '#c79bff')); }
   if (E.nanhDoc && m.hp > 0 && R() < E.nanhDoc) { bao('Nanh độc', '#8fe06a'); chieu(S, h, m, c, L.nanhDoc.he, '#8fe06a'); }
+  if (h.n2) ds.push(...noiTai(S, h, m, c, R));
   haGuc(S, ds, h, R);
 }
 export function buocSan(S, h, dt, R) {
@@ -122,6 +129,7 @@ export function danhMotCon(S, h, m, dt, R) {
   if (!gan) r.ban = { x: m.x, y: m.y - 22, t: .18 }; danhThuong(S, h, m, c, R);
 }
 export function nhanEXP(S, h, x) {
+  if (duAnKy(h)) { S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; h.ak = (h.ak || 0) + x * (h.sao > S.tg ? THUC_TINH.xpDu : 1) / AN_KY.exp; return 0; }   // hết cấp để lên: EXP đổi thành Ấn Ký
   if (h.cap >= CAP_MAX) return 0; S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; h.xp += x * (h.sao > S.tg ? THUC_TINH.xpDu : 1); const cu = h.cap;   // nhip ghi EXP trước khi giảm, lúc nhận bù sẽ tự giảm
   while (h.cap < CAP_MAX && h.xp >= canEXP(h.cap)) { h.xp -= canEXP(h.cap); h.cap++; } if (h.cap >= CAP_MAX) h.xp = 0;
   if (h.cap > cu && h.r) { if (h.r.c !== 'tran') bay(S, h.r.c, h.r, 66, 'Lên cấp ' + h.cap, '#ffd45a', true); if (h.cap % 5 === 0) noi(h, 'cap', Math.random); }

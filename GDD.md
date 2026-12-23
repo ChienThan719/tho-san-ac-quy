@@ -40,7 +40,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Tổng điểm quyết định bậc: 0 Bình thường, 5 Hiếm, 10 Siêu việt, 15 Anh hùng, 20 Huyền thoại, 25 Tối thượng.
   - **Tinh thể cộng điểm:** cho người từ 20 điểm trở lên rời đi thì nhận 1 viên. Có tinh thể thì mới hiện dấu + trước mỗi chỉ số, bấm + để nâng. Mỗi viên cộng 1 điểm vào chỉ số tự chọn, tối đa 4 điểm mỗi chỉ số (40 điểm mỗi người). Nguồn khác của game cũ, làm khi tới hệ thống đó: rương nhiệm vụ ngày (2 viên), khách ghé (1–2 viên), mã quà.
 - **Sức chứa thị trấn (mới):** 4 + 2 × cấp Tòa thị chính, tức 4 người lúc đầu và 18 người ở cấp 7.
-- **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng Ấn ký ở Học viện. Có Lệnh Hoàn Nghề để đổi.
+- **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng 100.000 Ấn Ký ở Học viện (cấp 100, thức tỉnh 5 lần). Lệnh Hoàn Nghề 300 đá quý: bỏ nghề, trả lại đủ Ấn Ký.
   Mỗi hướng có 1 kỹ năng riêng. Các số ghi dạng cấp thấp nhất → cấp cao nhất. Số liệu dạng bảng ở `solieu-moi.js`. Bảng dưới là **bản mới**; tên hướng giữ như game cũ, tác dụng đổi theo bộ kỹ năng mới (có nhắc tới Ánh sáng thần, Chém vòng cung).
 
   | Nghề gốc | Hướng – Kỹ năng | Loại | Tác dụng |
@@ -470,6 +470,6 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
-7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** nghề 2 và Ấn Ký.
+7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
 8. **Ngục Sâu.** Nghề 3, Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

@@ -12,4 +12,16 @@ export const MAU_CHIEU = { war: '#ff8a5c', arc: '#ffd45a', mag: '#9fd4ff', kni: 
 // tg: giây đứng học; cấp tối đa = capGoc + moiCap × cấp Học viện; thuTu: thứ tự ưu tiên khi tự học, như game cũ;
 // thu: dưới mức HP này mới dùng chiêu phòng thủ; giua: giây giữa hai chiêu của một người
 export const HOC = { tg: 2, capGoc: 2, moiCap: 2, thuTu: [1, 0, 2], thu: .8, giua: .4 };
+// Kỹ năng của 15 hướng nghề 2 (SK2 trong solieu-moi.js), đều 30 cấp; tên và mô tả ở NGHE2 trong data/thosan.js. Có cd là chiêu chủ động, không có là nội tại.
+export const SK2 = {
+  war: [{ donTayTrai: [.307, .8] }, { cd: [15, 11.7], motMucTieu: true, dps: [9.5, 24], boQuaNe: true, hoiHPTheoST: [.62, 1.2] }, { tiLe: [.155, .3], vung: true, dps: [.42, 1], boQuaDEF: true }],
+  arc: [{ cd: [20, 15], dot: 5, vung: true, dpsMoiDot: [1.76, 3.5] }, { cd: [15, 10.9], dps: [10.55, 26.5], boQuaNe: true, choang: 2.5 }, { tiLe: .35, dps: [2, 5], stThemNhan: [.034, .15], tgNhanThem: 3, cho: 2 }],
+  mag: [{ cd: [20, 15], dot: 3, vung: true, dpsMoiDot: [2.47, 4.5], giamTocDanh: .5, tgGiam: 3 }, { cd: [15, 10.9], dps: [9.5, 24], boQuaNe: true, hoaDa: [2.08, 4.4] }, { cd: [20, 15], vung: true, dps: [10.17, 18] }],
+  kni: [{ cd: [20, 15], mienNhiem: [3.1, 6], hoiHPMoiGiay: [.062, .12] }, { atk: [.097, .3], anhSangThanDonThem: [.252, .6] }, { lanAtk: [.097, .3], stThemNhan: [.033, .12], tgNhanThem: 4 }],
+  ass: [{ giamSTNhan: [.084, .2], chemVongCungDonThem: [.252, .6] }, { cd: [15, 10.9], dps: [10.5, 25], boQuaNe: true, choang: 2.5 }, { tiLe: .25, tgXoay: 2, nhip: .4, vung: true, dpsMoiNhip: [.22, .8], boQuaDEF: true, cho: 2 }],
+};
+// cap: cấp tối đa; doi: đá quý cho một Lệnh Hoàn Nghề; thu: dưới mức HP này mới dùng Thánh Ân; nhipDot: giây giữa hai đợt của chiêu nhiều đợt
+export const N2 = { cap: 30, doi: 300, thu: .5, nhipDot: .4 };
+// Ấn Ký: người cấp cap, thức tỉnh sao lần thì cứ exp EXP đổi 1. mo: để nhận nghề 2; lên cấp n tốn goc + moi × (n − 1)
+export const AN_KY = { exp: 100, cap: 100, sao: 5, mo: 100000, goc: 5000, moi: 2000 };
 export const giaKN = cap => 500 * (cap - 1) ** 2;   // vàng để lên cấp này, như game cũ

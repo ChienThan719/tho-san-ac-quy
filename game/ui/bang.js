@@ -59,7 +59,7 @@ function bangCho(S) {
 }
 export function bangVangMat(S, kq) {
   const g = Math.floor(kq.giay / 3600), p = Math.floor(kq.giay % 3600 / 60), nl = Object.entries(kq.nl);
-  return { ten: 'Chào mừng trở lại', html: `<p>Bạn vắng ${g ? g + ' giờ ' : ''}${p} phút. Thợ săn vẫn làm việc.${kq.giay > 8 * 3600 ? ' Chỉ tính tối đa 8 giờ.' : ''}</p>${dong('Vàng thị trấn', '+' + vang(kq.vang))}${dong('Quái đã hạ', so(kq.ha))}
+  return { ten: 'Chào mừng trở lại', html: `<p>Bạn vắng ${g ? g + ' giờ ' : ''}${p} phút. Thợ săn vẫn làm việc.${kq.giay > 8 * 3600 ? ' Chỉ tính tối đa 8 giờ.' : ''}</p>${dong('Vàng thị trấn', '+' + vang(kq.vang))}${dong('Quái đã hạ', so(kq.ha))}${kq.ak >= 1 ? dong('Ấn Ký của cả thị trấn', '+' + so(Math.floor(kq.ak))) : ''}
     ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
     <button class="nut chinh" data-act="dong">Tiếp tục</button>` };
 }
@@ -69,11 +69,11 @@ function bangChiSo(S, id) {
     c.mo ? 'Đã mở' : `${icon('khoa')} cấp ${c.moO}`, c.mo ? '' : 'khoa')).join('') + '<p class="phu">Cấp mở khóa tính theo Tòa thị chính.</p>';
 }
 
-export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG } = {}) {
+export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG, n2 } = {}) {
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
     : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
-  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'aca' ? bangHocVien(S, U) + khoiPhucVu(id) : id === 'tree' || id === 'train' ? khoiViec(S, id) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
+  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'aca' ? bangHocVien(S, U, n2) + khoiPhucVu(id) : id === 'tree' || id === 'train' ? khoiViec(S, id) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
 }
 
 export const bangXayDung = S => ({

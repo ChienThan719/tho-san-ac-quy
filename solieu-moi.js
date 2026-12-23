@@ -34,8 +34,8 @@ const SK={
 
 // Học viện (người dùng duyệt 23/12/2026, mô tả ở mota/dot-7.md). gia: vàng riêng để lên cấp n là 500 × (n − 1)², cấp 1 có sẵn; cấp tối đa của kỹ năng 1–3 = 2 + 2 × cấp Học viện.
 // Thời gian hồi tính từ lúc hiệu ứng hết. Boss không bị choáng, hóa đá; giảm tốc đánh vẫn có tác dụng. thu: chiêu phòng thủ dùng khi HP dưới 80%.
-const HOC_VIEN={gia:500,tg:2,capGoc:2,moiCap:2,thu:0.8,capNghe2:30,capNghe3:30,
- anKy:{exp:100,cap:100,sao:5,mo:100000,goc:5000,moi:2000}}; // Ấn Ký: người cấp 100, thức tỉnh 5 lần thì cứ 100 EXP đổi 1; lên cấp n của nghề 2 tốn 5.000 + 2.000 × (n − 1)
+const HOC_VIEN={gia:500,tg:2,capGoc:2,moiCap:2,thu:0.8,capNghe2:30,capNghe3:30,hoanNghe:300,thuThanhAn:0.5,
+ anKy:{exp:100,cap:100,sao:5,mo:100000,goc:5000,moi:2000}}; // Ấn Ký: người cấp 100, thức tỉnh 5 lần thì cứ 100 EXP đổi 1; lên cấp n của nghề 2 tốn 5.000 + 2.000 × (n − 1). hoanNghe: đá quý cho Lệnh Hoàn Nghề, trả lại đủ Ấn Ký (chốt 23/12/2026)
 
 // Kỹ năng nghề 2: 15 hướng (thay mô tả J2 cũ). Phần trăm "đòn gốc" = sát thương của đòn kích hoạt nó.
 const SK2={
@@ -1283,8 +1283,8 @@ const VK6={atk:{war:163760,kni:186098,arc:148878,mag:171210,ass:171210},chung:{c
 // Giáp và trang sức bậc 6 (người dùng chốt số chính và kho dòng 22/12/2026; mỗi món 5 dòng khác nhau, nhiều món cùng dòng thì cộng dồn).
 // Số chính là món Thường ở +0. Dòng phụ quay ngẫu nhiên từ kho, đơn vị %, lấy từ SB game cũ, riêng atk, def, hp đổi thành 17–30.
 const TB6={giap:{cs:'def',arm:75925,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:768711},
- soDong:5,kho:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],hutMau:[10,20],eva:[10,15],giamST:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],stBoss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20],skd:[20,35]},
- choQuyet:{cdr:[5,10]}, // giảm hồi chiêu: game cũ chỉ có ở nhẫn và dây chuyền; người dùng chưa chốt có dùng không
+ soDong:5,kho:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],hutMau:[10,20],eva:[10,15],giamST:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],stBoss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
+ choQuyet:{cdr:[5,10],skd:[20,35]}, // chưa có trong game. cdr giảm hồi chiêu: game cũ chỉ có ở nhẫn và dây chuyền, người dùng chưa chốt. skd sát thương kỹ năng: người dùng tạm bỏ 23/12/2026
  nlGiap:{thachtinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{doctinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150},gia:{giap:1640250,trangSuc:1312200}};
 // Đổi dòng đồ bậc 6, trả bằng đá quý, giá như game cũ (swC, qrC, idCost): đổi 1 dòng, đổi chất lượng, quay lại % (mỗi dòng khóa thêm 50%).
 const DOI={tuBac:6,dong:40,chat:70,phanTram:70,khoa:0.5};
