@@ -103,6 +103,72 @@ export const NGUON = [
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
+  "ten": "Skin nghề 2 từ LPC, nhóm 1: hat/helmet/barbarian, hat/helmet/greathelm",
+  "tg": "bluecarrot16, JaidynReiman, Napsio (Vitruvian Studio)",
+  "gp": "CC-BY 3.0 / CC-BY 4.0 / GPL 2.0 / GPL 3.0 / OGA-BY 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 2: dress/kimono/normal, dress/kimono/sleeves, hat/headband/thick",
+  "tg": "JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)",
+  "gp": "CC-BY 3.0+ / GPL 3.0 / OGA-BY 3.0+",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 3: weapon/magic/crystal, weapon/magic/diamond, weapon/magic/gnarled, weapon/magic/loop",
+  "tg": "bluecarrot16",
+  "gp": "CC-BY 4.0 / GPL 3.0 / OGA-BY 3.0+",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 4: torso/jacket/frock, weapon/polearm/dragonspear, weapon/polearm/spear, weapon/ranged/bow",
+  "tg": "Daniel Eddeland (daneeklu), gr3yh47, Johannes Sjölund (wulax), Pierre Vigier (pvigier), bluecarrot16, Inboxninja",
+  "gp": "CC-BY-SA 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 5: hat/magic/wizard, shield/kite",
+  "tg": "Michael Whitlock (bigbeargames), Tuomo Untinen (reemax), JaidynReiman, DarkwallLKE",
+  "gp": "CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 6: feet/boots/basic, hat/accessory/plumage_legion, hat/helmet/legion",
+  "tg": "JaidynReiman, bluecarrot16, Nila122, Matthew Krohn (makrohn), Johannes Sjölund (wulax)",
+  "gp": "CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0 / OGA-BY 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 7: neck/scarf",
+  "tg": "Nila122, JaidynReiman, Johannes Sjölund (wulax), Stephen Challener (Redshrike)",
+  "gp": "CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0 / OGA-SA 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 8: weapon/polearm/halberd",
+  "tg": "Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia)",
+  "gp": "CC-BY-SA 3.0 / GPL 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 9: arms/armour/plate, arms/bracers, arms/hands/gloves, cape/solid, cape/tattered, feet/armour/plate, hat/cloth/hood, hat/headband/tied, hat/helmet/armet, legs/armour/plate, legs/pants, legs/skirts/plain, quiver, shield/round, shoulders/pauldrons, torso/armour/leather, torso/armour/plate, torso/clothes/longsleeve, weapon/ranged/bow",
+  "tg": "bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White, Michael Whitlock (bigbeargames), Nila122, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Ahmad3366, DarkwallLKE, Tuomo Untinen (reemax)",
+  "gp": "CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 10: hat/cloth/bandana, shoulders/epaulets, weapon/blunt/mace, weapon/sword/longsword",
+  "tg": "Matthew Krohn (makrohn), JaidynReiman, Marcel van de Steeg (MadMarcel), Johannes Sjölund (wulax), bluecarrot16",
+  "gp": "CC-BY-SA 3.0 / OGA-BY 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2 từ LPC, nhóm 11: hat/accessory/horns_upward, shield/heater/original, weapon/sword/arming, weapon/sword/longsword_alt",
+  "tg": "ElizaWy; walk and down by JaidynReiman, bluecarrot16, ElizaWy, JaidynReiman, Sander Frenken (castelonia), Pierre Vigier and DCSS artists (see https://github.com/crawl/tiles/blob/master/ARTISTS.md)",
+  "gp": "OGA-BY 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
   "ten": "Font Baloo 2 và Nunito",
   "tg": "Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)",
   "gp": "SIL Open Font License 1.1",

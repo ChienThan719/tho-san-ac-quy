@@ -1,2 +1,4 @@
 node_modules/
 test/anh/
+# hình LPC gốc do cat-skin.mjs tự tải về
+thietke/lpc/

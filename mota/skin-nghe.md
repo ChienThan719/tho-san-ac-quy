@@ -1,12 +1,12 @@
 # Đổi skin khi học nghề
 
-**Trạng thái:** bản đề xuất, chờ duyệt, chưa làm. Chỉ đổi hình, không đổi chỉ số.
+**Trạng thái:** đã duyệt A–E. S1 (15 bộ nghề 2, khung rộng) **đã xong**; S2 (món thêm của nghề 3, nghề 4) chưa làm. Chỉ đổi hình, không đổi chỉ số.
 
 Người dùng yêu cầu: thợ săn đổi hình khi học nghề, ví dụ Chiến binh học hướng 1 của nghề 2 thì hai tay cầm hai kiếm.
 
-## 0. Cần duyệt
+## 0. Đã duyệt
 
-| | Chuyện | Đề xuất |
+| | Chuyện | Đã chốt |
 |---|---|---|
 | A | Nghề 2 | Mỗi hướng một bộ riêng: áo, giáp, vũ khí (mục 1) |
 | B | Nghề 3 | Giữ bộ nghề 2, thêm **1 món** theo nhánh (mục 2) |
@@ -20,13 +20,13 @@ Người dùng yêu cầu: thợ săn đổi hình khi học nghề, ví dụ Ch
 |---|---|---|---|---|
 | Chiến binh | **Song Kiếm Khách** | hai kiếm, vung lệch nhịp nhau | khăn đỏ, tay áo đỏ, giáp da | `arming` ×2, `bandana`, `leather` |
 | | **Huyết Ma** | kiếm dài đỏ sẫm | giáp sắt tím đen, áo choàng đỏ rách | `longsword`, `plate`, `cape/tattered` |
-| | **Cuồng Chiến Sĩ** | chùy gai | tay trần, giáp da, vai đồng, mũ sừng | `mace`, `leather`, `pauldrons`, `horned` |
+| | **Cuồng Chiến Sĩ** | chùy gai | tay trần, giáp da, vai đồng, mũ sừng | `mace`, `leather`, `bracers`, `pauldrons`, `barbarian`, `horns_upward` |
 | Cung thủ | **Ưng Nhãn** | cung lớn | mũ trùm xanh lá, áo choàng xanh, ống tên | `bow/great`, `hood`, `cape/solid`, `quiver` |
-| | **Thần Xạ** | cung cong màu thép | áo nâu gọn, khăn quàng, ống tên | `bow/recurve`, `scarf`, `quiver` |
-| | **Linh Cung Sư** | cung cong đỏ cam | áo choàng lửa, vai lông vũ | `bow/recurve`, `cape/trim`, `epaulets` |
-| Pháp sư | **Đạo Trưởng** | gậy pha lê xanh băng | áo dài trắng xanh, áo choàng trắng | `magic/crystal`, áo dài, `cape/solid` |
-| | **Tà Thuật Sư** | gậy gỗ xoắn | mũ trùm tím đen, áo choàng rách | `magic/gnarled`, `hood`, `cape/tattered` |
-| | **Viêm Đế** | gậy vòng vàng | áo đỏ viền vàng, mũ phù thủy đỏ | `magic/loop`, áo dài, `cape/trim`, `hat/magic` |
+| | **Thần Xạ** | cung cong màu thép | áo nâu gọn, khăn quàng xanh, ống tên | `bow/recurve`, `leather`, `scarf`, `quiver` |
+| | **Linh Cung Sư** | cung cong đỏ cam | áo choàng lửa, vai lông vũ | `bow/recurve`, `cape/solid`, `epaulets` |
+| Pháp sư | **Đạo Trưởng** | gậy pha lê xanh băng | áo dài trắng xanh, áo choàng trắng | `magic/diamond` và `crystal`, áo dài, `cape/solid` |
+| | **Tà Thuật Sư** | gậy gỗ xoắn | mũ trùm tím đen, áo choàng rách | `magic/gnarled` và `crystal`, áo dài, `hood`, `cape/tattered` |
+| | **Viêm Đế** | gậy vòng vàng | áo đỏ viền vàng, mũ phù thủy đỏ | `magic/loop` và `crystal`, áo dài, `cape/solid`, `epaulets`, `hat/magic` |
 | Hiệp sĩ | **Thánh Kỵ Sĩ** | kiếm vàng, khiên trắng | giáp trắng viền vàng, áo choàng trắng | `arming`, `heater`, `plate`, `cape/solid` |
 | | **Ngân Giáp Vệ** | kiếm bạc, khiên diều | giáp bạc kín người, mũ kín mặt | `arming`, `kite`, `plate`, `armet` |
 | | **Hắc Hiệp Sĩ** | kiếm dài đen | giáp đen, mũ sắt đen, choàng tím | `longsword`, `plate`, `greathelm` |
@@ -57,9 +57,10 @@ Người dùng yêu cầu: thợ săn đổi hình khi học nghề, ví dụ Ch
 ## 4. Cách làm
 
 - Hình lấy từ bộ LPC, cùng bộ với hình thợ săn đang dùng nên khớp khung đi, đánh và đổi màu tóc, da được. Các bộ trong bảng đều có giấy phép cho dùng (OGA-BY, CC-BY-SA, GPL, CC-BY hoặc CC0); từng bộ ghi vào `CREDITS.md`. Không cần nhờ Gemini.
-- "Áo dài" trong bảng: nữ dùng `robe` hoặc `kimono`; hai kiểu này không có bản nam, nên nam dùng áo khoác dài `frock` với váy choàng `skirts/plain`, cùng màu.
+- "Áo dài" trong bảng: nữ dùng `kimono`; kiểu này không có bản nam, nên nam dùng áo khoác dài `frock` với váy choàng `skirts/plain`, cùng màu.
 - Tay trái của Song Kiếm Khách là thanh kiếm thứ hai vẽ sau lưng người, lệch nhịp với tay phải.
-- Khung hình nới từ 64 lên 128 điểm ảnh cho vũ khí dài. Việc này sửa luôn lỗi kiếm của Hiệp sĩ đang bị cắt cụt lúc chém.
+- Khung hình rộng theo vũ khí của từng bộ (64 đến 122 điểm ảnh). Hiệp sĩ chưa có nghề 2 cũng dùng khung rộng: kiếm không còn bị cắt cụt lúc chém và hiện cả lúc đi (trước đây lúc đi mất kiếm).
+- Pháp sư nghề 2 chĩa gậy tới trước khi đánh, vì gậy của bộ LPC không có động tác giơ tay làm phép.
 - Không dùng kiếm phát sáng `glowsword` vì giống kiếm trong phim khác.
 - Ảnh chân dung ở danh sách giữ nguyên; thẻ thợ săn dùng hình bản đồ nên đổi theo nghề.
 

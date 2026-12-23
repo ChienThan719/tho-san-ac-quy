@@ -113,7 +113,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     if (!o) return;
     g.save(); if (h.chet) g.globalAlpha = tinh ? .5 : .45 + .12 * Math.sin(T * 3); g.translate(r.x + (tinh || h.chet ? 0 : nhich(h) * r.mat), r.y - (h.chet ? 8 : 0)); g.scale(r.mat * KN, KN); g.imageSmoothingEnabled = false;
     // đứng yên thì phần từ hông trở lên nhún theo nhịp thở, mỗi người một nhịp; vẽ chân cao thêm 1 điểm ảnh để không hở
-    if (i || j || h.chet || tinh) g.drawImage(o, i * 64, j * 64, 64, 64, -32, -61, 64, 64); else { g.drawImage(o, 0, 49, 64, 15, -32, -12, 64, 15); g.drawImage(o, 0, 0, 64, 50, -32, -61 + .6 * (1 + Math.sin(T * 2.6 + h.id * 1.7)), 64, 50); }
+    const { w, h: ch, x: kx, y: ky } = o.k, dx = -32 - kx, dy = -61 - ky, hong = ky + 49;
+    if (i || j || h.chet || tinh) g.drawImage(o, i * w, j * ch, w, ch, dx, dy, w, ch); else { g.drawImage(o, 0, hong, w, ch - hong, dx, dy + hong, w, ch - hong); g.drawImage(o, 0, 0, w, hong + 1, dx, dy + .6 * (1 + Math.sin(T * 2.6 + h.id * 1.7)), w, hong + 1); }
     g.restore();
   }
   // --- quái --- CQ: đơn vị bản đồ cho mỗi điểm ảnh; CHAN: chỗ chân đứng trong từng ô

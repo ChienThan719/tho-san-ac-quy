@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { moTaKN } from '../game/logic/kynang.js';
 import vm from 'node:vm';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { SKIN } from '../game/art/skin.js';
 import * as D from '../game/data/thosan.js';
 import { CONG_TRINH } from '../game/data/congtrinh.js';
 import * as T from '../game/logic/thosan.js';
@@ -14,6 +15,10 @@ import { banMoi, docLuu, chuoiLuu, taoMa, docMa } from '../game/logic/luu.js';
 const doc = (f, ten) => { const s = '\n' + readFileSync(new URL('../' + f, import.meta.url), 'utf8').replaceAll('\r', ''); return JSON.parse(vm.runInNewContext(ten.map(t => { const i = s.indexOf(`\nconst ${t}=`), j = s.indexOf('\nconst ', i + 1); return s.slice(i, j < 0 ? undefined : j); }).join('') + `\n;JSON.stringify({${ten}})`)); };
 const rnd = (s = 7) => () => (s = s * 16807 % 2147483647) / 2147483647;
 const chay = (S, giay, R, moi = () => {}, buoc = .1) => { for (let t = 0; t < giay; t += buoc) { T.buocTran(S, buoc, R); moi(); } };
+
+test('15 hướng nghề 2 đều có đủ hình nam, nữ', () => {
+  for (const k in D.NGHE2) D.NGHE2[k].forEach((_, i) => { const s = SKIN[k][i]; assert.ok(s.w >= 64 && s.h >= 64 && s.x + 64 <= s.w && s.y + 64 <= s.h, k + i); for (const g of ['male', 'female']) assert.ok(existsSync(new URL(`../game/art/skin/${k}-${i}-${g}.webp`, import.meta.url)), k + i + g); });
+});
 
 test('số liệu thợ săn khớp game cũ và số mới', () => {
   const C = doc('solieu-cu.js', ['BASE', 'CLS', 'TRAITS', 'TIERS', 'NAMES', 'SKN', 'HCK', 'HNF', 'NEEDB', 'SLOTS']), { TS: M, SK } = doc('solieu-moi.js', ['TS', 'SK']);
