@@ -32,10 +32,22 @@ export function sanSang(h) {
 }
 export function hinhNguoi(h) { const o = xong.get(khoaCua(h)); if (!o) sanSang(h).catch(() => {}); return o; }
 
+// Đòn đánh đang tới đâu, từ 0 tới 1; -1 là không đánh. Đang chờ đòn sau thì lấy đà, tới khung trúng đòn đúng lúc ra sát thương.
+export function tienDon(h) {
+  const r = h.r, N = NGHE[h.nghe]; if (r.danh > 0) return 1 - r.danh / r.danhTg;
+  const p = r.lay > 0 && r.t > 0 ? N.trung / N.khung - r.t / r.tgDon : -1; return p >= 0 ? p : -1;
+}
+// Người nhích theo đòn (đơn vị bản đồ, dương là về phía quái): đánh gần thì lùi lấy đà rồi lao tới, đánh xa thì giật lùi sau khi bắn.
+const em = x => x * x * (3 - 2 * x);
+export function nhich(h) {
+  const p = tienDon(h), k = NGHE[h.nghe].trung / NGHE[h.nghe].khung; if (p < 0) return 0;
+  if (h.r.gan) return p < k * .6 ? -2 * em(p / k / .6) : p < k ? -2 + 8 * em((p / k - .6) / .4) : 6 * (1 - em((p - k) / (1 - k)));
+  const q = (p - k) / (1 - k); return q <= 0 ? 0 : q < .25 ? -3 * em(q * 4) : -3 * (1 - em((q - .25) / .75));
+}
 // [cột, hàng] của khung hình hiện tại
 export function khung(h) {
-  const r = h.r; if (!r) return [0, 0];
-  if (r.danh > 0) return [Math.max(0, Math.min(NGHE[h.nghe].khung - 1, Math.floor((1 - r.danh / .6) * NGHE[h.nghe].khung))), 1];
+  const r = h.r; if (!r) return [0, 0]; const p = tienDon(h), n = NGHE[h.nghe].khung;
+  if (p >= 0) return [Math.min(n - 1, Math.floor(p * n + 1e-6)), 1];
   return r.st === 'di' || r.chay > 0 ? [1 + Math.floor(r.buoc) % 8, 0] : [0, 0];
 }
 // Vẽ người vào canvas của thẻ: 'mat' = nửa người trên, 'than' = cả người.

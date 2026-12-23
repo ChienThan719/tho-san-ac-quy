@@ -18,7 +18,7 @@ import { taiKhu, tenQuai } from '../logic/san.js';
 import { HIEU_LUC } from '../data/trangbi.js';
 import { MAU_CHIEU } from '../data/kynang.js';
 import { trongNha } from '../logic/duong.js';
-import { hinhNguoi, khung } from './nguoi.js';
+import { hinhNguoi, khung, nhich } from './nguoi.js';
 
 const LE = { x: 80, y: 130 }, MANH = ['tran', ...DS_KHU.filter(k => k !== 'dam'), 'dam'], PHONG_MAX = 2.4;   // MANH: xa vẽ trước
 const tamManh = c => ({ x: VI_TRI[c].x + BAN_DO.w / 2, y: VI_TRI[c].y + BAN_DO.h / 2 }), GIUA = { x: THE_GIOI.w / 2, y: THE_GIOI.h / 2 };
@@ -111,7 +111,10 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
       g.globalAlpha = 1;
     }
     if (!o) return;
-    g.save(); if (h.chet) g.globalAlpha = tinh ? .5 : .45 + .12 * Math.sin(T * 3); g.translate(r.x, r.y - (h.chet ? 8 : 0)); g.scale(r.mat * KN, KN); g.imageSmoothingEnabled = false; g.drawImage(o, i * 64, j * 64, 64, 64, -32, -61, 64, 64); g.restore();
+    g.save(); if (h.chet) g.globalAlpha = tinh ? .5 : .45 + .12 * Math.sin(T * 3); g.translate(r.x + (tinh || h.chet ? 0 : nhich(h) * r.mat), r.y - (h.chet ? 8 : 0)); g.scale(r.mat * KN, KN); g.imageSmoothingEnabled = false;
+    // đứng yên thì phần từ hông trở lên nhún theo nhịp thở, mỗi người một nhịp; vẽ chân cao thêm 1 điểm ảnh để không hở
+    if (i || j || h.chet || tinh) g.drawImage(o, i * 64, j * 64, 64, 64, -32, -61, 64, 64); else { g.drawImage(o, 0, 49, 64, 15, -32, -12, 64, 15); g.drawImage(o, 0, 0, 64, 50, -32, -61 + .6 * (1 + Math.sin(T * 2.6 + h.id * 1.7)), 64, 50); }
+    g.restore();
   }
   // --- quái --- CQ: đơn vị bản đồ cho mỗi điểm ảnh; CHAN: chỗ chân đứng trong từng ô
   const CQ = .42, CHAN = [[[90, 182], [84, 182]], [[88, 184], [84, 184]], [[80, 182], [76, 181]], [[88, 184], [86, 184]], [[90, 184], [82, 184]], [[89, 185], [80, 185]]];

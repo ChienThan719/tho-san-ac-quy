@@ -102,6 +102,10 @@ export function goi(h, k, R = Math.random) {
 }
 
 // --- từng bước ---
+// Hai hàm động tác, chỉ để vẽ. Nhịp chân theo quãng đường s vừa đi để chân khỏi trượt; tối đa 20 khung hình mỗi giây.
+export const nhipChan = (r, s, dt) => { r.buoc += Math.min(s * .18, dt * 20); };
+// Vung một đòn dài tg giây; tu > 0 là đã lấy đà xong, vung tiếp từ phần đó.
+export const vungDon = (r, tg, tu = 0) => { r.danhTg = tg; r.danh = tg * (1 - tu); };
 const moiR = p => ({ x: p.x, y: p.y, c: 'tran', st: 'ranh', d: [], dich: null, t: 0, mat: 1, buoc: 0, danh: 0, noi: null });   // c: cảnh đang đứng, 'tran' hoặc mã khu; khien, cuong, aura: lá chắn, cuồng nộ, Aura độc từ vũ khí
 export function noi(h, k, R) { if (h.r) h.r.noi = { chu: chon(R, NGHE[h.nghe].tam > 40 ? LOI[k].filter(c => !c.startsWith('Kiếm ta')) : LOI[k]), t: 4 }; }
 // Đường đi qua các mảnh bản đồ: tới điểm có 'sang' thì tính tọa độ theo mảnh kia (vẫn đứng đúng chỗ đó). dich 'boss' nằm trong Núi Lửa.
@@ -157,10 +161,10 @@ export function buocThoSan(S, dt, R = Math.random) {
     if (r.khien && (r.khien.t -= dt) <= 0) r.khien = null; if (r.aura && (r.aura.t -= dt) <= 0) r.aura = null; for (const k of ['cuong', 'mien', 'tamLinh', 'nghiC', 'choN2', 'n3', 'ca', 'linh', 'phuc']) if (r[k] > 0) r[k] -= dt; for (const k of ['lenh', 'kg', 'xt', 'trieu', 'kien', 'thanh', 'song', 'hap', 'an4', 'cau', 'ngon', 'luc', 'bong', 'thoat', 'satDa', 'set', 'mong']) if (r[k] && (r[k].t -= dt) <= 0) r[k] = null; if (r.satY && (r.satY.t -= dt) <= 0) r.satY = null;
     if (r.cd) for (const i of [0, 1, 2, 3, 4]) { if (r.cd[i] > 0) r.cd[i] -= dt; if (r.hl[i] > 0) r.hl[i] -= dt; }
     if (r.keo) buocKeo(S, h, c, dt, R); if (r.keo3) buocKeo(S, h, c, dt, R, 'keo3'); if (h.n3) buocN3(S, h, c, dt, R); if (r.keo4) buocKeo(S, h, c, dt, R, 'keo4'); if (r.ngon) buocN4(S, h, c, dt, R); if (h.n4) buocCay(S, h, c, dt, R); if (r.song && !h.chet) h.hp = Math.min(c.hp, h.hp + c.hp * r.song.he * dt); if (r.an) { if (h.chet) r.an = null; else { h.hp = Math.min(c.hp, h.hp + c.hp * r.an.hoi * Math.min(dt, r.an.t)); if ((r.an.t -= dt) <= 1e-9) r.an = null; } }
-    r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
+    r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.lay > 0) r.lay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
     if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || coDat(h) || h.diBan || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD'));
-      let s = c.spd * (r.c === 'tran' || h.chet ? DI_THI_TRAN : 1) * (h.sta > 0 || h.chet ? 1 : HET_THE_LUC) * dt; r.buoc += dt * 9;
+      let s = c.spd * (r.c === 'tran' || h.chet ? DI_THI_TRAN : 1) * (h.sta > 0 || h.chet ? 1 : HET_THE_LUC) * dt; nhipChan(r, s, dt);
       while (s > 0 && r.d.length) {
         const p = r.d[0], dx = p.x - r.x, dy = p.y - r.y, d = Math.hypot(dx, dy); if (Math.abs(dx) > .5) r.mat = dx > 0 ? 1 : -1;
         if (d <= s) { r.x = p.x; r.y = p.y; r.d.shift(); s -= d; if (p.sang) { r.c = p.sang.c; r.x = p.sang.x; r.y = p.sang.y; } } else { r.x += dx / d * s; r.y += dy / d * s; s = 0; }

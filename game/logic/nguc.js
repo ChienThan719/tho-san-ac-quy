@@ -8,7 +8,7 @@ import { NGUC, QUAI_NG, MAU_CHUA, TANG_NG, HANG_NG, SO_NG, DOC_NG, NE_NG, DO_NG,
 import { NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
 import { heCong, heVang, TG_MAX } from '../data/thegioi.js';
 import { luc, trungDon, danhMotCon, danhGan, chayTron, nhipDanh, nhanEXP, heVangRieng, bay } from './san.js';
-import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, CONG_TRAN } from './thosan.js';
+import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, CONG_TRAN, nhipChan } from './thosan.js';
 import { thanhVien, tuanCua } from './bicanh.js';
 import { sanDuoc } from './thegioi.js';
 import { nhanVang } from './kinhte.js';
@@ -87,7 +87,7 @@ const trongVong = (p, v, them = 0) => Math.hypot(p.x - v.x, (p.y - v.y) / .6) <=
 // Thợ săn đang ở trong Ngục: đứng chờ, chạy khỏi vòng đỏ, hoặc đánh con gần nhất.
 export function buocDanhNg(S, h, dt, R) {
   const r = h.r, L = S.r.ng.luot, D = S.r.ng.quai.filter(m => m.hp > 0); r.t = Math.max(0, r.t - dt); r.cho = !L?.vao;
-  const toi = (p, s) => { const dx = p.x - r.x, dy = p.y - r.y, d = Math.hypot(dx, dy); if (d < 2) return; const k = Math.min(1, s / d); if (Math.abs(dx) > 1) r.mat = dx > 0 ? 1 : -1; r.x += dx * k; r.y += dy * k; r.buoc += dt * 9; r.chay = .12; };
+  const toi = (p, s) => { const dx = p.x - r.x, dy = p.y - r.y, d = Math.hypot(dx, dy); if (d < 2) return; const k = Math.min(1, s / d); if (Math.abs(dx) > 1) r.mat = dx > 0 ? 1 : -1; r.x += dx * k; r.y += dy * k; nhipChan(r, s, dt); r.chay = .12; };
   if (!D.length) return toi(choNg(h), 90 * dt);
   if (r.ne) {
     const v = r.ne, dx = r.x - v.x || (h.id % 2 ? 1 : -1), dy = (r.y - v.y) / .6, d = Math.hypot(dx, dy); if (d <= v.tam + 12) { const k = (v.tam + 30) / d; return toi({ x: v.x + dx * k, y: v.y + dy * k * .6 }, 130 * dt); }

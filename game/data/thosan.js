@@ -1,11 +1,12 @@
 // Số liệu thợ săn. Lấy từ solieu-cu.js; số mới ở khối TS trong solieu-moi.js (test/thosan.test.js kiểm tra).
 
+// khung: số khung hình của một đòn đánh; trung: khung mà đòn chạm mục tiêu, sát thương hiện đúng lúc đó
 export const NGHE = {
-  war: { ten: 'Chiến binh', b: { hp: .1, def: .1 }, tam: 25, khung: 6 },
-  arc: { ten: 'Cung thủ', b: { aspd: .2 }, tam: 120, khung: 13 },
-  mag: { ten: 'Pháp sư', b: { atk: .1 }, tam: 95, khung: 7 },
-  kni: { ten: 'Hiệp sĩ', b: { def: .2 }, tam: 25, khung: 6 },
-  ass: { ten: 'Sát thủ', b: { crit: 5 }, tam: 25, khung: 8 },
+  war: { ten: 'Chiến binh', b: { hp: .1, def: .1 }, tam: 25, khung: 6, trung: 3 },
+  arc: { ten: 'Cung thủ', b: { aspd: .2 }, tam: 120, khung: 13, trung: 9 },
+  mag: { ten: 'Pháp sư', b: { atk: .1 }, tam: 95, khung: 7, trung: 4 },
+  kni: { ten: 'Hiệp sĩ', b: { def: .2 }, tam: 25, khung: 6, trung: 3 },
+  ass: { ten: 'Sát thủ', b: { crit: 5 }, tam: 25, khung: 8, trung: 4 },
 };
 // Bậc theo tổng điểm: [điểm từ, tên, màu]
 export const BAC = [[0, 'Bình thường', '#a3aab1'], [5, 'Hiếm', '#5cc96a'], [10, 'Siêu việt', '#5da2f5'], [15, 'Anh hùng', '#c08af0'], [20, 'Huyền thoại', '#f0a04b'], [25, 'Tối thượng', '#f0696c']];

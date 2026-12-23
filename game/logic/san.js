@@ -5,7 +5,7 @@ import { ROI_DA, HIEU_LUC, tenVP } from '../data/trangbi.js';
 import { heHP, heCong, heVang, heRoi, THUC_TINH } from '../data/thegioi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
-import { chiSo, dpsThuong, hao, canEXP, veLinhHon, noi } from './thosan.js';
+import { chiSo, dpsThuong, hao, canEXP, veLinhHon, noi, nhipChan, vungDon } from './thosan.js';
 import { thangBoss } from './boss.js';
 import { BOSS } from '../data/boss.js';
 import { CANH_BC } from '../data/bicanh.js';
@@ -142,10 +142,11 @@ export function danhMotCon(S, h, m, dt, R) {
   if (!toiTam) {
     // đánh gần thì mỗi người chọn một chỗ quanh con quái, khỏi đứng chồng lên nhau
     const s = r.x < m.x ? -1 : 1, dich = gan ? { x: m.x + s * (CHAM - 2) * to, y: m.y + (h.id % 3 - 1) * 9 * to } : m;
-    h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD')); buocToi(r, dich, c.spd * (h.sta > 0 ? 1 : HET_THE_LUC) * dt); r.buoc += dt * 9; r.chay = .12; return;
+    h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD')); const buoc = c.spd * (h.sta > 0 ? 1 : HET_THE_LUC) * dt; buocToi(r, dich, buoc); nhipChan(r, buoc, dt); r.chay = .12; return;
   }
-  r.mat = m.x > r.x ? 1 : -1; if (r.t > 0) return;
-  r.t = c.aspd; r.danh = Math.min(.6, c.aspd * .85); h.sat = Math.max(0, h.sat - hao(h, c, 'satD'));
+  // chờ đòn sau thì lấy đà trước (r.lay còn dương), hết giờ chờ là vừa tới khung trúng đòn
+  const D = Math.min(.6, c.aspd * .85), da = r.lay > 0 && !(r.danh > 0); r.gan = gan; r.mat = m.x > r.x ? 1 : -1; if (r.t > 0) { r.lay = .12; r.tgDon = D; return; }
+  r.t = c.aspd; vungDon(r, D, da ? NGHE[h.nghe].trung / NGHE[h.nghe].khung : 0); h.sat = Math.max(0, h.sat - hao(h, c, 'satD'));
   if (!gan) r.ban = { x: m.x, y: m.y - 22, t: .18, ...(c.n3.danhXa ? { kiem: true } : {}) }; danhThuong(S, h, m, c, R);
 }
 export function nhanEXP(S, h, x) {

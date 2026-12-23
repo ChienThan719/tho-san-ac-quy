@@ -144,6 +144,21 @@ test('nấu món: tốn nguyên liệu, tự nấu, thợ săn mua hết phần,
   assert.deepEqual(docLuu(chuoiLuu(S)).bep, S.bep); assert.deepEqual(docBep({ food: { co: [5, 999, -1, 'x'], nau: 2, t: 9 } }).food, { tu: true, co: [0, 999, 10, 0, 0, 0] }); const cu = JSON.parse(chuoiLuu(S)); cu.v = 11; delete cu.bep; assert.deepEqual(docLuu(JSON.stringify(cu)).bep, bepMoi());
 });
 
+test('động tác: đánh chậm hay nhanh đều chạy đủ khung hình, sát thương ra đúng khung trúng đòn, nhịp chân theo tốc độ', async () => {
+  const { khung, nhich } = await import('../game/ui/nguoi.js'), { NGHE } = await import('../game/data/thosan.js');
+  for (const nghe in NGHE) for (const diem of [0, 90]) {
+    const R = rnd(5), S = doi(1, R), h = S.thoSan[0], N0 = NGHE[nghe]; S.den = 1e9; h.nghe = nghe; h.tc = 0; h.diem = Array(10).fill(0); h.diem[8] = diem;
+    const thay = new Set(), lucTrung = []; let i = 0, don = 0;
+    while (don < 8 && i++ < 60 * 120) {
+      const c = T.chiSo(h); for (const k of NC) h[k] = c[k]; if (h.r) h.r.nghiC = 9; const m = S.r?.rung?.quai.find(m => m.id === h.r.mt); if (m) m.hp = m.mhp = 1e12;
+      T.buocTran(S, 1 / 60, R); if (!m || h.r.st !== 'san') continue; const [cot, hang] = khung(h); assert.ok(Math.abs(nhich(h)) <= 6);
+      if (hang === 1) thay.add(cot); if (h.r.danh > 0 && h.r.t === c.aspd && ++don > 1) lucTrung.push(cot);
+    }
+    const ten = nghe + ' tốc đánh ' + T.chiSo(h).aspd; assert.equal(don, 8, ten); assert.ok(lucTrung.every(c => c === N0.trung), ten + ': ' + lucTrung); assert.ok(thay.size >= N0.khung * (diem ? .7 : 1), ten + ': ' + [...thay]);
+  }
+  const a = { buoc: 0 }, b = { buoc: 0 }; T.nhipChan(a, 1, 1 / 60); T.nhipChan(b, 1.55, 1 / 60); assert.ok(Math.abs(b.buoc / a.buoc - 1.55) < 1e-9);
+});
+
 test('từ thế giới 6: ba loài mới ở mọi khu, rơi nguyên liệu bậc 5 và tinh chất', () => {
   const R = rnd(21), S = banMoi(); S.den = 1e9; S.da = 1e4; T.trieuHoi(S, 1, R); const h = S.thoSan[0]; S.tg = 5; for (let i = 0; i < 50; i++) assert.ok(N.sinhQuai(S, R, null, 'dam').loai < 6);
   S.tg = 6; S.r = null; for (const k of Q.DS_KHU) { const dem = [0, 0, 0]; for (let i = 0; i < 3000; i++) { const m = N.sinhQuai(S, R, null, k); assert.equal(m.khu, k); dem[m.loai - 6]++; S.r[k].quai.length = 0; } assert.ok(dem.every(n => Math.abs(n - 1000) < 120), dem.join()); }

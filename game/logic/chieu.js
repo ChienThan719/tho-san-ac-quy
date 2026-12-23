@@ -5,7 +5,7 @@ import { HOC, N2, N3, SK4, PHONG_THU, MAU_CHIEU } from '../data/kynang.js';
 import { KY_NANG, NGHE2, NGHE3, NGHE4 } from '../data/thosan.js';
 import { HIEU_LUC } from '../data/trangbi.js';
 import { kn } from './kynang.js';
-import { noi, chiSo } from './thosan.js';
+import { noi, chiSo, vungDon } from './thosan.js';
 import { bay, taiKhu, quanh, matMau, nhanMT, defCon, neDon, satThuong, chieu, haGuc, lamChoang, lamHoang, datMuc, datKhien, cdMT } from './san.js';
 
 const chung = c => (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + c.skd);   // như đòn thường, thêm sát thương kỹ năng
@@ -142,10 +142,10 @@ export function tungChieu(S, h, m, c, toiTam, R) {
     for (const q of ganDay(S, h)) if (q.nghe === 'mag' && q.n4?.i === 0) themCau(q, 1); if (i === 0 && c.n4.b?.cauThem && R() < c.n4.b.tiLe) themCau(h, c.n4.b.cauThem);
     // Linh Thú Song Hành: linh thú đánh lại ngay sau chủ; mục tiêu đơn đã chết thì chọn con gần đó
     const linh = [0, 2].includes(i) && v.stGoc && R() < v.tiLe ? v.stGoc * (1 + (P.stLinh || 0)) : 0; if (linh) r.linh = .5;
-    if (i === 2) { if (!thu) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } const ds = [...danh2(S, h, m, ck, x, R)], q = m.hp > 0 || x.vung || x.dot ? m : quanh(S, m.khu, m)[0]; if (linh && q) ds.push(...danh2(S, h, q, c, x, R, linh, 'keo3')); haGuc(S, ds, h, R); }
-    if (i === 3) { if (!tang3) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } haGuc(S, danh3(S, h, m, ck, x, R), h, R); }
-    if (i === 4) { if (!x.tang) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } haGuc(S, danh4(S, h, m, c, R), h, R); }
-    if (i === 0 && DANH[h.nghe]) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; taiKhu(S, m.khu).bay.push({ x: m.x, y: m.y, tu: { x: r.x, y: r.y }, kieu: h.nghe, vong: P.motMuc ? 45 : HIEU_LUC.tam, mau, chu: '', t: 0 }); const ds = [...DANH[h.nghe](S, h, m, ck, x, mau, R)]; if (h.nghe === 'arc' && c.n4.b?.tat) { const q = m.hp > 0 ? m : quanh(S, m.khu, m)[0]; if (q) { muiPhuc(S, h, q, c, c.n4.k.dps * (1 + c.n4.b.stThem)); ds.push(q); } } if (linh) ds.push(...DANH[h.nghe](S, h, m, c1, { ...x, atkMoiLan: x.atkMoiLan * linh }, mau, R));
+    if (i === 2) { if (!thu) { vungDon(r, .5); r.mat = m.x > r.x ? 1 : -1; } const ds = [...danh2(S, h, m, ck, x, R)], q = m.hp > 0 || x.vung || x.dot ? m : quanh(S, m.khu, m)[0]; if (linh && q) ds.push(...danh2(S, h, q, c, x, R, linh, 'keo3')); haGuc(S, ds, h, R); }
+    if (i === 3) { if (!tang3) { vungDon(r, .5); r.mat = m.x > r.x ? 1 : -1; } haGuc(S, danh3(S, h, m, ck, x, R), h, R); }
+    if (i === 4) { if (!x.tang) { vungDon(r, .5); r.mat = m.x > r.x ? 1 : -1; } haGuc(S, danh4(S, h, m, c, R), h, R); }
+    if (i === 0 && DANH[h.nghe]) { vungDon(r, .5); r.mat = m.x > r.x ? 1 : -1; taiKhu(S, m.khu).bay.push({ x: m.x, y: m.y, tu: { x: r.x, y: r.y }, kieu: h.nghe, vong: P.motMuc ? 45 : HIEU_LUC.tam, mau, chu: '', t: 0 }); const ds = [...DANH[h.nghe](S, h, m, ck, x, mau, R)]; if (h.nghe === 'arc' && c.n4.b?.tat) { const q = m.hp > 0 ? m : quanh(S, m.khu, m)[0]; if (q) { muiPhuc(S, h, q, c, c.n4.k.dps * (1 + c.n4.b.stThem)); ds.push(q); } } if (linh) ds.push(...DANH[h.nghe](S, h, m, c1, { ...x, atkMoiLan: x.atkMoiLan * linh }, mau, R));
       if (P.critLoi) r.set = { t: P.tgCrit, he: P.critLoi }; if (P.loa) for (const q of ds) datMuc(q, 'loa', P.tgLoa, P.loa); if (P.giamXoay) r.luc = { t: P.tgXoay, he: P.giamXoay }; if (P.anThem && c.n4.k.atkMoiAn) ds.push(...themAn(S, h, m.khu, c, P.anThem)); if (P.taiPhat && R() < P.taiPhat) { r.cd[0] = 0; bay(S, m.khu, r, 92, 'Nạp đạn', mau); }
       haGuc(S, ds, h, R); }
     return true;
