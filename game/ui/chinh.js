@@ -22,6 +22,8 @@ import { nau } from '../logic/bep.js';
 import { nangCS, DS_4CT } from '../logic/nangct.js';
 import { pha, nangThuoc } from '../logic/thuoc.js';
 import { nhanQua } from '../logic/maqua.js';
+import { nhanYC, doiYC } from '../logic/bangtin.js';
+import { nangDV } from '../logic/danhvong.js';
 import { BP } from '../data/biphap.js';
 import { datBP, datLaiBP } from '../logic/biphap.js';
 import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3, hoanNghe4, doiNut } from '../logic/hocvien.js';
@@ -235,6 +237,9 @@ const LENH = {
   nl: id => { tam = { nl: id }; veBang(true); },
   nau: x => { const [id, b, me] = x.split('/'); if (nau(S, id, +b, +me)) { luu(); veBang(true); } },
   tunau: id => { S.bep[id].tu = !S.bep[id].tu; luu(); veBang(true); },
+  // Bảng tin làng, Danh vọng
+  nhanyc: i => { const t = nhanYC(S, +i); if (t) { tam.camOn = t.camOn ? t : null; luu(); thanhTren(); bao(`${t.ten} cảm ơn bạn: +${t.dv} Danh vọng, +${soGon(t.da)} đá quý, +${soGon(t.vang)} vàng`); } veBang(!t?.camOn); },
+  doiyc: i => { if (doiYC(S, +i)) luu(); veBang(true); }, nangcay: k => { if (nangDV(S, k)) luu(); veBang(true); },
   // bốn công trình mới, Tiệm thuốc
   nangcs: v => { const [id, i, n] = v.split('/'); if (nangCS(S, id, +i, +n)) { luu(); thanhTren(); } veBang(true); }, nangth: n => { if (nangThuoc(S, +n)) { luu(); thanhTren(); } veBang(true); },
   bacth: b => { U.bacT = +b; veBang(true); }, pha: v => { const [k, b, me] = v.split('/'); if (pha(S, k, +b, +me)) luu(); veBang(true); }, tupha: () => { S.thuoc.tu = !S.thuoc.tu; luu(); veBang(true); }, muath: k => { S.thuoc.bat[k] = !S.thuoc.bat[k]; luu(); veBang(true); },
@@ -301,7 +306,7 @@ async function chay() {
     const den = buocTran(S, dt); if (den) { luu(); bao(den.ten + (den.o === 'tran' ? ' vừa tìm đến thị trấn' : ' vừa đến và đang đợi ở Phòng chờ') + `. Nhận ${BP.trieuHoi[bacCua(den)]} điểm Bí Pháp`); }
     for (const t of S.r?.tin.splice(0) || []) bao(t);
     if ((song += dt) >= .3 && !mo) { song = 0; songLenh(); veBoss(); }
-    if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); capNhatBC(S, $('noidung')); capNhatNg(S, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || mo === 'ct:tree' || mo === 'ct:train' || mo === 'ct:aca' || mo === 'bicanh' || mo === 'dietthe' || mo === 'nguc' || l === 'ct' && (BEP[id] || id === 'shop' || DS_4CT.includes(id)) || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }
+    if (song >= .3 && mo) { song = 0; const d = dauVan(); if (d !== dau) { dau = d; if (mo === 'thosan' || mo === 'ct:hall' || mo.startsWith('ts:')) veBang(true); } else { capNhatSong(S, $('noidung')); capNhatTB(S, U, $('noidung')); capNhatBC(S, $('noidung')); capNhatNg(S, $('noidung')); } const [l, id] = (mo || '').split(':'); if (mo === 'kho' || mo === 'ct:smith' || mo === 'ct:eq' || mo === 'ct:tree' || mo === 'ct:train' || mo === 'ct:aca' || mo === 'bicanh' || mo === 'dietthe' || mo === 'nguc' || l === 'ct' && (BEP[id] || id === 'shop' || id === 'board' || DS_4CT.includes(id)) || THE_CON.includes(l)) if (!conDo(l, id) || dungBang(l, id).html !== dauHtml) veBang(true); }
     thanhTren(); nutBC(); bando.ve(nay / 1000); requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);

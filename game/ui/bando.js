@@ -18,6 +18,7 @@ import { taiKhu, tenQuai } from '../logic/san.js';
 import { HIEU_LUC } from '../data/trangbi.js';
 import { MAU_CHIEU } from '../data/kynang.js';
 import { trongNha } from '../logic/duong.js';
+import { coXong } from '../logic/bangtin.js';
 import { hinhNguoi, khung, nhich } from './nguoi.js';
 
 const LE = { x: 80, y: 130 }, MANH = ['tran', ...DS_KHU.filter(k => k !== 'dam'), 'dam'], PHONG_MAX = 2.4;   // MANH: xa vẽ trước
@@ -310,6 +311,12 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.fillStyle = '#f6ead3'; g.font = '700 12px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ds.length, px, py + 1);
   }
 
+  // dấu chấm than trên Bảng tin làng khi có yêu cầu đã xong
+  function dauTin(S, T, tinh) {
+    if (!coXong(S)) return; const c = TT.find(c => c.id === 'board'), [px, py] = raMan(c.x, hop(c).y), y = py - 12 - (tinh ? 0 : 3 * Math.abs(Math.sin(T * 3)));
+    g.fillStyle = '#e9b44c'; g.strokeStyle = '#24160a'; g.lineWidth = 2.5; g.beginPath(); g.arc(px, y, 13, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#24160a'; g.font = '800 19px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', px, y + 1);
+  }
+
   function dem(S, T, tinh) {
     const d = doToi(S.gio); if (d <= 0) return;
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = d * .85; g.fillStyle = '#5a6396'; g.fillRect(-9000, -9000, 20000, 20000);
@@ -376,6 +383,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     }
     datGoc('tran'); dem(S, T, tinh); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }
+    if (thay.includes('tran')) dauTin(S, T, tinh);
     for (const c of TT) if (c.nhom === 'dichvu' && ro) vongCho(S, c);
     if (ro) for (const c of thay) if (c !== 'tran') for (const m of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? S.r.boss.de : [])]) mauQuai(S, m);
     if (boss) mauBoss(S, boss); if (luot?.m) mauBoss(S, luot.m); oNoi = []; if (ht && hien(ht)) tenTS(S, ht); if (ro) { for (const h of moi) if (h.id !== theo) tenTS(S, h); for (const c of thay) if (c !== 'tran') chuBay(S, c, tinh); }

@@ -1,9 +1,9 @@
 // Thanh lệnh của Linh: các nút theo nhóm và việc mỗi lệnh làm. Không đụng giao diện.
 // Lệnh viết dạng 'tên' hoặc 'tên/tham số' (vd 'song/sat', 'gop/1000').
 import { LINH, DAP_VUI, DAP_MET, DAP_NHAN, DAP_TIEC, QUYEN_GOP } from '../data/linh.js';
-import { NHU_CAU, PHONG_CHO } from '../data/thosan.js';
+import { NHU_CAU } from '../data/thosan.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
-import { chiSo, goi, vePhong, choDi, quyetDinh, nhanTinhThe } from './thosan.js';
+import { chiSo, goi, phongMax, vePhong, choDi, quyetDinh, nhanTinhThe } from './thosan.js';
 import { coHang, nhanVang } from './kinhte.js';
 import { dangBay } from './trangbi.js';
 import { KHU, laKhu } from '../data/quai.js';
@@ -61,7 +61,7 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   }
   if (h.o !== 'tran') return { ok: false, mo: 'dong', linh: n + ' không ở trong thị trấn ạ.' };
   if (h.veCho) return { ok: false, linh: n + ' đang về Phòng chờ, chưa nhận lệnh được ạ.' };
-  if (ten === 'vephong') return vePhong(S, h, R) ? { ok: true, linh: 'Dạ, ' + n + ' sẽ về Phòng chờ nghỉ ngơi.' } : { ok: false, linh: `Phòng chờ đã đủ ${PHONG_CHO} người rồi ạ.` };
+  if (ten === 'vephong') return vePhong(S, h, R) ? { ok: true, linh: 'Dạ, ' + n + ' sẽ về Phòng chờ nghỉ ngơi.' } : { ok: false, linh: `Phòng chờ đã đủ ${phongMax(S)} người rồi ạ.` };
   if (h.chet) return { ok: false, linh: n + ' đang chờ hồi sinh, chưa nhận lệnh được ạ.' };
   if (ten === 'mua') return h.mua != null ? { ok: false, linh: n + ' đang đi mua đồ rồi ạ.' } : dangBay(S, h).length ? { ok: true, mo: 'sam', linh: 'Dạ, em mời hội trưởng chọn đồ cho ' + n + '.' } : { ok: false, linh: `Kho chưa có món nào hợp với ${n} ạ. Mình rèn trước nhé.` };
   if (ten === 'ren') return { ok: true, mo: 'ren', linh: 'Dạ, em mở Lò rèn.' };

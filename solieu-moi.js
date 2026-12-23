@@ -1336,3 +1336,8 @@ const NGUC = {
   quai: [[900, 80, 610e3], [9000, 560, 6.1e6], [27000, 2900, 18e6], [97000, 27000, 66e6], [365000, 510000, 248e6], [950000, 4.4e6, 650e6]],
   mauChua: { 6: 16.3e9, 7: 17.2e9, 8: 18.1e9, 9: 19.2e9, 10: 18.5e9, 15: 18.8e9, 20: 20.2e9, 30: 23.8e9, 50: 31.7e9 },
 };
+
+// Bảng tin làng (đợt 11b, duyệt 24/12/2026). so: số ô; cho, doi: giây chờ yêu cầu mới, giây được đổi; mat, hunt, str: số cần; dv, da: Danh vọng, đá quý; phut: vàng bằng mấy phút thu nhập
+const BANG_TIN={so:3,cho:600,doi:3600,mat:30,hunt:100,str:3,dv:5,da:5,phut:3,vangIt:500,heChuyen:1.5,daChuyen:150};
+// Danh vọng ở Cây Thế Giới (đợt 11b): giá cấp n là gia × n; nut: [mỗi cấp, cấp tối đa]. giaCT chỉ giảm vàng nâng cấp công trình.
+const DANH_VONG={gia:5,nut:{gold:[0.02,10],giaCT:[-0.04,10],thue:[0.03,10],atk:[0.01,10],def:[0.01,10],exp:[0.03,10],hoiSta:[0.05,10],haoNC:[-0.03,10],phong:[1,3]}};

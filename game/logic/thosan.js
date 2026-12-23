@@ -26,6 +26,8 @@ import { kn, kn2, kn3, kn4, nutDong4, nutCuaMa, tenHoc } from './kynang.js';
 import { buocKeo, buocN3, buocN4, buocCay } from './chieu.js';
 import { nenHoc, datHoc, xongHoc } from './hocvien.js';
 import { congCT } from './nangct.js';
+import { congDV } from './danhvong.js';
+import { buocBT } from './bangtin.js';
 import { buocThuoc, nenMua, muaThuoc, giuLai, heThuoc, troiThuoc, uongThuoc, canThuoc, docChai } from './thuoc.js';
 import { congBP, nhanBP, datLaiBP, quaTrieuHoi, docBP } from './biphap.js';
 
@@ -52,7 +54,7 @@ function chiaDiem(R) {
 // CONG_TRAN: phần cộng cho cả thị trấn, đặt lại mỗi bước vì chiSo không nhận S. v: ATK, DEF từ Ngục Sâu (congTran của logic/nguc.js); p: bốn công trình (congCT của logic/nangct.js), khóa như KHOA_CS.
 // Thuốc sức mạnh, phòng ngự cộng chung với các % khác; thuốc tốc độ nhân tốc đánh, tốc chạy, không vào aspdGoc.
 export const CONG_TRAN = { v: 0, p: {} };
-export const datCong = S => { CONG_TRAN.v = congTran(S); CONG_TRAN.p = congCT(S); };
+export const datCong = S => { CONG_TRAN.v = congTran(S); CONG_TRAN.p = congDV(S, congCT(S)); };
 const KHONG_TT = Object.freeze({}), CHE = BO7[5].chuKy - BO7[5].tg;
 export const dangChe = r => r?.pha > CHE;   // đang trong 5 giây Trăng che của bộ 5 món; r.pha: giây trong chu kỳ, 0 khi không đánh
 export function chiSo(h) {
@@ -67,8 +69,8 @@ export function chiSo(h) {
     aspd: nhip((x.tocDanhX || 1) * (tt.tocDanhX || 1) * U.toc), aspdGoc: nhip(1), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100 + (B.eva || 0), 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0) + (B.spd || 0) + (CONG_TRAN.p.spd || 0)) * U.toc, bp: B, db: E.p, nhom: E.n, tt, bo: E.bo, cdr: Math.min(CDR_MAX, E.p.cdr || 0),
     kn: K, n2: w, n3: v, n4: u, xuyen3: v.dpsX ? 0 : v.tiLeBoQuaDEFvaNe || v.tiLeBoQuaNeVaDEF || 0, skd: z.stKyNang || 0, stThuong: x.stDonThuong && !u.p.camKiem ? x.stDonThuong + (u.p.stThuong || 0) : 0, choang: y.tiLeChoang || 0, giap: y.giamTocDanhKeDanh || 0 };
 }
-// Mức hao no đủ, tâm trạng, thể lực (satD, moodD, staD): tính cách, dòng phụ và Bí Pháp, không xuống dưới 0
-export const hao = (h, c, k) => Math.max(0, 1 + (TINH_CACH[h.tc][2][k] || 0) - (c.db[k] || 0) + (c.bp[k] || 0));
+// Mức hao no đủ, tâm trạng, thể lực (satD, moodD, staD): tính cách, dòng phụ, Bí Pháp và Danh vọng (không giảm thể lực), không xuống dưới 0
+export const hao = (h, c, k) => Math.max(0, 1 + (TINH_CACH[h.tc][2][k] || 0) - (c.db[k] || 0) + (c.bp[k] || 0) + (k !== 'staD' && CONG_TRAN.p.haoNC || 0));
 export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên cấp, như game cũ
 // sát thương mỗi giây khi đánh thường, chưa trừ thủ và chưa tính dòng theo nhóm quái
 export const dpsThuong = c => c.atk * (1 + Math.min(100, c.crit) / 100 * c.cdmg / 100) * (1 + (c.stThuong || 0)) * (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
@@ -83,7 +85,8 @@ export function taoThoSan(S, R = Math.random) {
 export const sucChua = S => SUC_CHUA.dau + SUC_CHUA.moiCap * capTTC(S);
 export const trongTran = S => S.thoSan.filter(h => h.o === 'tran');
 export const phongCho = S => S.thoSan.filter(h => h.o === 'cho');
-export const choTrong = S => Math.max(0, sucChua(S) - trongTran(S).length) + PHONG_CHO - phongCho(S).length;
+export const phongMax = S => PHONG_CHO + (S.cay?.phong || 0);
+export const choTrong = S => Math.max(0, sucChua(S) - trongTran(S).length) + phongMax(S) - phongCho(S).length;
 function nhan(S, R) { const h = taoThoSan(S, R); h.o = trongTran(S).length < sucChua(S) ? 'tran' : 'cho'; if (h.o === 'tran') { vaoCong(h, R); h.r.t = S.thoSan.filter(x => x.r?.st === 'ranh' && x.r.y > CONG.y - 20).length * .7; }  S.thoSan.push(h); return h; }
 function vaoCong(h, R) { h.r = { ...moiR({ x: CONG.x + (R() - .5) * 50, y: CONG.y + (R() - .5) * 30 }) }; noi(h, 'den', R); }
 
@@ -93,7 +96,7 @@ export function trieuHoi(S, n, R = Math.random) {
   S.da -= TRIEU_HOI[n]; const moi = Array.from({ length: n }, () => nhan(S, R)); return { moi, bp: quaTrieuHoi(S, moi, bacCua) };
 }
 export function vaoTran(S, h, R = Math.random) { if (h.o === 'tran' || trongTran(S).length >= sucChua(S)) return false; h.o = 'tran'; h.r = moiR(cua('hall')); noi(h, 'den', R); return true; }
-export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= PHONG_CHO) return false; h.veCho = true; delete h.goi; if (h.r && h.r.st !== 'trong' && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }
+export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= phongMax(S)) return false; h.veCho = true; delete h.goi; if (h.r && h.r.st !== 'trong' && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }
 export const nhanTinhThe = h => tongDiem(h) >= TINH_THE.tu;   // người này rời đi thì được 1 Tinh thể cộng điểm
 export function congDiem(S, h, i) { if (!(S.tinhThe > 0) || !(h.diem[i] < TINH_THE.max)) return false; S.tinhThe--; h.diem[i]++; return true; }
 // người đã khóa (h.khoa) thì không cho rời đi được
@@ -183,7 +186,7 @@ export function buocThoSan(S, dt, R = Math.random) {
       }
       if (!r.d.length) toiNoi(S, h, R);
     } else if (r.st === 'trong') {
-      const k = viecTai(r.dich); if (k) { const nay = Math.min(dt, r.t); h[k] = Math.min(c[k], h[k] + r.hoi * nay / DICH_VU_TG); }
+      const k = viecTai(r.dich); if (k) { const nay = Math.min(dt, r.t); h[k] = Math.min(c[k], h[k] + r.hoi * (k === 'sta' ? 1 + (CONG_TRAN.p.hoiSta || 0) : 1) * nay / DICH_VU_TG); }
       r.t -= dt; if (h.viec) h.viec.t = r.t;
       if (r.t <= 0) {
         if (h.viec) xongViec(S, h, R);
@@ -225,7 +228,7 @@ function toiNoi(S, h, R) {
 }
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocBep(S); buocThuoc(S); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocBep(S); buocThuoc(S); buocBT(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; if (!choTrong(S)) return null; const h = nhan(S, R); quaTrieuHoi(S, [h], bacCua); return h;
 }
 

@@ -92,3 +92,35 @@ test('thợ săn tự ghé Tiệm thuốc khi đủ tiền rồi mới đi săn'
   const [S, h, R] = await motNguoi(); h.vang = 5000; let mua = false; for (let i = 0; i < 1200 && h.r?.st !== 'san'; i++) { T.buocTran(S, .1, R); if (h.r.dich === 'shop' && h.r.st === 'trong') { mua = true; assert.equal(T.trangThai(h), 'Đang mua thuốc'); } }
   assert.ok(mua); assert.equal(h.r.st, 'san'); assert.equal(h.chai.mau.length, 5); assert.ok(h.vang >= 450);
 });
+
+// --- Đợt 11b: Bảng tin làng, Danh vọng ---
+test('Bảng tin làng: lời lấy đúng game cũ, đếm quái, nộp, chuyện 3 bước, đổi, lưu', async () => {
+  const D = await import('../game/data/bangtin.js'), Q = await import('../game/logic/bangtin.js'), [S, h, R] = await motNguoi(), cu = new Function(readFileSync(new URL('../solieu-cu.js', import.meta.url), 'utf8').match(/\nconst VQN=[\s\S]*?\nconst VQSG=\d+;/)[0] + ';return {VQN,VQC,VQR,VQS,VQSM,VQSG}')(), B = D.BANG_TIN;
+  const M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return BANG_TIN')(); assert.deepEqual(B, M); assert.deepEqual([B.cho * 1e3, B.doi * 1e3, B.heChuyen, B.daChuyen], [cu.VQC, cu.VQR, cu.VQSM, cu.VQSG]);
+  assert.deepEqual(D.DAN_LANG.map(d => [d.ten, ...d.loi]), cu.VQN); assert.deepEqual(D.CHUYEN.map(c => [...c.buoc, c.camOn]), cu.VQS);
+  h.cap = 50; Q.buocBT(S, .1, R); assert.equal(S.bt.o.filter(q => q.loai).length, 3); assert.equal(S.bt.o.filter(q => q.ch).length, 1); assert.equal(new Set(S.bt.o.map(q => q.ai)).size, 3); assert.ok(S.bt.o.every(q => q.khu === 'dam' && q.vang === 500));
+  // đếm quái: đúng khu; Tinh anh tính cho cả hai loại
+  const o = (loai, them) => ({ ai: 0, loai, khu: 'rung', can: B[loai], co: 0, treo: 0, ch: false, vang: 500, ...them }); N.luc(S); S.bt.o = [o('hunt'), o('str', { ai: 1 }), o('mat', { ai: 2, nl: 'long.0' })];
+  const ha = (hang, khu = 'rung') => { const m = N.sinhQuai(S, R, { loai: khu === 'rung' ? 0 : 2, hang }, khu); m.st = { [h.id]: 1 }; N.haQuai(S, m, h, R); }; ha('thuong'); ha('thuong', 'dam'); ha('tinhanh'); ha('thulinh'); assert.deepEqual(S.bt.o.map(q => q.co), [3, 1, 0]); ha('tinhanh'); ha('tinhanh'); ha('tinhanh'); assert.equal(S.bt.o[1].co, 3); assert.ok(Q.coXong(S));
+  // nhận quà: yêu cầu thường
+  const v = S.vang, d = S.da; assert.equal(Q.nhanYC(S, 0), null); assert.deepEqual(Q.nhanYC(S, 1), { ten: 'Ông Năm thợ mộc', dv: 5, da: 5, vang: 500 }); assert.deepEqual([S.dv, S.da - d, S.vang - v, S.bt.o[1]], [5, 5, 500, { cho: 600 }]); assert.equal(Q.nhanYC(S, 1), null);
+  S.kho = { 'long.0': 29, 'long.1': 99 }; assert.equal(Q.nhanYC(S, 2), null); S.kho['long.0'] = 30; assert.ok(Q.nhanYC(S, 2)); assert.deepEqual(S.kho, { 'long.1': 99 });
+  // đổi sau 1 giờ, chờ 10 phút; vắng mặt cũng tính
+  assert.equal(Q.doiYC(S, 0, R), false); nhanVangMat(S, 599); assert.ok(!S.bt.o[1].loai); nhanVangMat(S, 3001); Q.buocBT(S, .1, R); assert.ok(S.bt.o.every(q => q.loai)); assert.ok(Q.doiYC(S, 0, R)); assert.deepEqual([S.bt.o[0].treo, S.bt.o[0].ch], [0, false]);
+  // trọn một chuyện: ×1,5, bước cuối thêm 150 đá quý, một lần
+  S.bt = Q.btMoi(); S.bt.chuyen[3] = 2; S.bt.ai = 3; S.bt.o = [Q.taoYC(S, R), { cho: 9 }, { cho: 9 }]; assert.deepEqual([S.bt.o[0].ai, S.bt.o[0].loai, S.bt.o[0].ch], [3, 'mat', true]); S.kho[S.bt.o[0].nl] = 30; const t = Q.nhanYC(S, 0); assert.deepEqual([t.dv, t.da, t.vang, t.camOn, S.bt.chuyen[3], S.bt.ai], [8, 158, 750, D.CHUYEN[3].camOn, 3, -1]);
+  S.bt.chuyen.fill(3); assert.equal(Q.taoYC(S, R).ch, false);
+  // thưởng vàng theo thu nhập 3 phút; bản lưu
+  S.nhip.t = 60; S.nhip.vang = 1e5; assert.equal(Q.taoYC(S, R).vang, 3e5); S.nhip.vang = -5; assert.equal(Q.taoYC(S, R).vang, 500);
+  S.bt.o[0] = Q.taoYC(S, R); const L = docLuu(chuoiLuu(S)); assert.deepEqual([L.bt, L.dv], [S.bt, S.dv]); S.bt.o[0] = { ai: 99, loai: 'mat' }; S.bt.chuyen = 'x'; const X = docLuu(chuoiLuu(S)); assert.deepEqual([X.bt.o[0], X.bt.chuyen], [{ cho: 0 }, [0, 0, 0, 0, 0, 0, 0]]);
+});
+test('Danh vọng: giá, 9 nút có tác dụng, cộng chung với % khác', async () => {
+  const D = await import('../game/data/danhvong.js'), V = await import('../game/logic/danhvong.js'), M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return DANH_VONG')(), [S, h, R] = await motNguoi(); assert.deepEqual(Object.fromEntries(Object.entries(D.NUT_DV).map(([k, n]) => [k, [n.moi, n.max]])), M.nut); assert.equal(D.GIA_DV, M.gia);
+  T.datCong(S); const c = T.chiSo(h), hao = T.hao(h, c, 'satD'), haoS = T.hao(h, c, 'staD'), vang0 = N.heVangRieng(h), cho = T.choTrong(S), gia = xetNang(S, 'hall').vang; assert.equal(V.nangDV(S, 'atk'), false); S.dv = 2230; for (const k in D.NUT_DV) while (V.nangDV(S, k)); assert.equal(S.dv, 0); assert.ok(Object.keys(D.NUT_DV).every(k => V.xetDV(S, k).het));
+  S.ct.hall = 7; S.cs.stele[1] = 300; T.datCong(S); const d = T.chiSo(h); assert.ok(Math.abs(d.atk / c.atk - 1.6) < .01, 'Bia đá 50% và Danh vọng 10% cộng lại'); assert.ok(Math.abs(d.def / c.def - 1.1) < .02);
+  assert.ok(Math.abs(hao - T.hao(h, d, 'satD') - .3) < 1e-9); assert.equal(T.hao(h, d, 'staD'), haoS); assert.ok(Math.abs(N.heVangRieng(h) - vang0 - .2) < 1e-9); S.ct.hall = 0; assert.equal(T.choTrong(S), cho + 3); assert.equal(xetNang(S, 'hall').vang, gia * .6);
+  N.luc(S); S.thue = 0; const m = N.sinhQuai(S, R, { loai: 0, hang: 'thuong' }, 'rung'); m.st = { [h.id]: 1 }; h.cap = 1; h.xp = 0; N.haQuai(S, m, h, R); assert.ok(Math.abs(S.thue - 6 * 1.3) < 1e-9);
+  // Nhà trọ hồi nhiều hơn 50%
+  const ngu = p => { S.cay.hoiSta = p; h.r = null; h.chet = false; Object.assign(h, { hp: d.hp, sat: d.sat, mood: d.mood, sta: 1 }); S.bep.inn.co = [0, 0, 0, 0, 0, 0]; let x = 0; for (let i = 0; i < 1200; i++) { const s = h.sta; T.buocTran(S, .1, R); if (h.r.dich === 'inn' && h.r.st === 'trong' && h.sta < T.chiSo(h).sta) x = Math.max(x, h.sta - s); } return x; }; const a = ngu(0), b = ngu(10); assert.ok(a > 0 && Math.abs(b / a - 1.5) < .01, a + ' ' + b);
+  assert.deepEqual(docLuu(chuoiLuu(S)).cay, S.cay); S.cay = { atk: 99, x: 1 }; assert.deepEqual(docLuu(chuoiLuu(S)).cay, { ...V.cayMoi(), atk: 10 }); T.datCong(banMoi()); assert.deepEqual(T.CONG_TRAN.p, {});
+});

@@ -17,6 +17,7 @@ import { heHP, heCong, heVang, heRoi, bacTG, BAC_MAX, TG_KHO } from '../data/the
 import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
 import { bangHocVien } from './banghocvien.js';
 import { bangThuoc, bangChiSo } from './bangthuoc.js';
+import { bangBangTin, khoiDanhVong } from './bangbangtin.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
 const vang = n => `${icon('vang')} ${typeof n === 'number' ? so(n) : n}`;
@@ -64,11 +65,11 @@ export function bangVangMat(S, kq) {
 }
 const daMoCS = (S, id) => { const ds = chiSo4CT(S, id); return `Đã mở ${ds.filter(c => c.mo).length}/${ds.length} chỉ số`; };
 
-export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG, n2 } = {}) {
+export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG, n2, camOn } = {}) {
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
     : c.moO ? `<p class="nhan">${daMoCS(S, id)}</p>` : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
-  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'aca' ? bangHocVien(S, U, n2) + khoiPhucVu(id) : id === 'tree' || id === 'train' ? khoiViec(S, id) : id === 'shop' ? bangThuoc(S, U) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
+  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'aca' ? bangHocVien(S, U, n2) + khoiPhucVu(id) : id === 'tree' || id === 'train' ? khoiViec(S, id) + (id === 'tree' ? khoiDanhVong(S) : '') : id === 'board' ? bangBangTin(S, camOn) : id === 'shop' ? bangThuoc(S, U) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
 }
 
 export const bangXayDung = S => ({

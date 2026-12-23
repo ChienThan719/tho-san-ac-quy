@@ -6,6 +6,7 @@ import { TT7, TEN_TT, BO7 } from '../data/nguyetthuc.js';
 import { CHIEU8 } from '../data/vukhi8.js';
 import { heHP, heCong, heVang, heRoi, THUC_TINH } from '../data/thegioi.js';
 import { laDem } from './thoigian.js';
+import { demYC } from './bangtin.js';
 import { nhanVang } from './kinhte.js';
 import { chiSo, dpsThuong, hao, canEXP, veLinhHon, noi, nhipChan, vungDon } from './thosan.js';
 import { thangBoss } from './boss.js';
@@ -199,7 +200,7 @@ export function roiDo(S, m, h, R) {
 export const heVangRieng = h => 1 + (TINH_CACH[h.tc][2].gold || 0) + (chiSo(h).db.gold || 0) + (CONG_TRAN.p.gold || 0);   // tính cách, dòng vàng, Ngân hàng
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {
-  const H = HANG[m.hang], K = KHU[m.khu], g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g;
+  const H = HANG[m.hang], K = KHU[m.khu], g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g * (1 + (CONG_TRAN.p.thue || 0)); demYC(S, m);
   for (const h of S.thoSan) {
     const q = (m.st[h.id] || 0) / tong; if (!q) continue;
     const v = nhanVang(S, h, K.vang * H.vang * g * q * heVangRieng(h)); if (h.r?.c === m.khu && !h.chet) bay(S, m.khu, h.r, 34, '+' + v, '#e9b44c');

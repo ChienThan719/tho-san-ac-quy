@@ -1,7 +1,7 @@
 // Bảng về thợ săn: danh sách, trang một người, khối triệu hồi. Thanh và chữ thay đổi liên tục do capNhatSong ghi, không vẽ lại bảng.
 import { oNghe4 } from './bangnghe4.js';
-import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI, PHONG_CHO } from '../data/thosan.js';
-import { chiSo, dpsThe, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
+import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI } from '../data/thosan.js';
+import { chiSo, dpsThe, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, phongMax, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, soLe, phutGiay, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon } from './icon.js';
 import { oKyNang, oNghe2, oNghe3, anKy } from './banghocvien.js';
@@ -35,7 +35,7 @@ export const tim = (S, id) => S.thoSan.find(h => h.id === +id);
 export function bangThoSan(S, { muc = 'tran' } = {}) {
   const T = trongTran(S), P = phongCho(S), ds = muc === 'tran' ? T : P;
   const nut = (k, t) => `<button data-act="muc:${k}" aria-pressed="${muc === k}">${t}</button>`;
-  return { ten: 'Thợ săn', html: `<div class="chon rong" role="group" aria-label="Nơi ở">${nut('tran', `Thị trấn ${T.length}/${sucChua(S)}`)}${nut('cho', `Phòng chờ ${P.length}/${PHONG_CHO}`)}</div>`
+  return { ten: 'Thợ săn', html: `<div class="chon rong" role="group" aria-label="Nơi ở">${nut('tran', `Thị trấn ${T.length}/${sucChua(S)}`)}${nut('cho', `Phòng chờ ${P.length}/${phongMax(S)}`)}</div>`
     + (ds.length ? luoi(ds) : `<div class="sapco">${icon('thosan')}<h3>${muc === 'tran' ? 'Chưa có thợ săn' : 'Phòng chờ trống'}</h3><p>${muc === 'tran' ? 'Triệu hồi người đầu tiên ở Tòa thị chính.' : 'Khi thị trấn hết chỗ, thợ săn mới sẽ đợi ở đây.'}</p></div>`)
     + `<button class="nut chinh" data-act="ct:hall">Triệu hồi ở Tòa thị chính</button>` };
 }

@@ -38,7 +38,7 @@ test('boss: giậm đất trúng người đứng gần, nổi giận dưới 30
   const R = rnd(8), S = doi(2, 100, R), [a, b] = S.thoSan, co = () => .99; B.goiBoss(S, R); chay(S, 61, R); const bo = S.r.boss, m = bo.m; m.hp = m.mhp;
   for (const [h, x] of [[a, 100], [b, 170]]) { h.r.st = 'boss'; h.r.x = m.x + x; h.r.y = m.y; h.hp = 1e6; } bo.giam = 0; m.t = 9; B.buocBoss(S, .1, co); assert.equal(m.bao, 2); B.buocBoss(S, 1.9, co); assert.equal(a.hp, 1e6); B.buocBoss(S, .2, co);
   assert.ok(Math.abs(1e6 - a.hp - N.satThuong(1080, T.chiSo(a).def)) < 1); assert.equal(b.hp, 1e6); m.hp = m.mhp * .29; B.buocBoss(S, .1, co); assert.equal(m.atk, 2250);
-  bo.t = .05; B.buocBoss(S, .1, co); assert.deepEqual([S.r.boss, S.bossCho, S.kho['tinh.0']], [null, 1800, undefined]); assert.ok(a.r.noi); chay(S, 60, R); assert.equal(a.r.c, 'nui'); assert.equal(a.r.st, 'san');
+  bo.t = .05; B.buocBoss(S, .1, co); assert.deepEqual([S.r.boss, S.bossCho, S.kho['tinh.0']], [null, 1800, undefined]); assert.ok(a.r.noi); chay(S, 150, R, () => a.r.st === 'san'); assert.equal(a.r.c, 'nui'); assert.equal(a.r.st, 'san');
   B.goiBoss(S, R); S.bossCho = 0; B.goiBoss(S, R); assert.equal(docLuu(chuoiLuu(S)).bossCho, 0);
 });
 

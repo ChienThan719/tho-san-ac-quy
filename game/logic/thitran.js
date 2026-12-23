@@ -1,6 +1,7 @@
 // Luật của thị trấn. Không đụng giao diện.
 import { CONG_TRINH, CHI_SO_4CT, MO_CHI_SO, GIA_TTC, GIA_CT, GIA_DICH_VU, DICH_VU, THANH_DAN } from '../data/congtrinh.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
+import { mucDV } from './danhvong.js';
 
 export const capCT = (S, id) => S.ct[id] || 0;
 export const capTTC = S => capCT(S, 'hall');
@@ -33,7 +34,7 @@ export const coNL = (S, nl) => oKho(S, nl).reduce((a, id) => a + S.kho[id], 0);
 export const NANG_DUOC = ['hall', 'food', 'tavern', 'inn', 'temple', 'altar', 'shop', 'aca'];
 export function xetNang(S, id) {
   if (!NANG_DUOC.includes(id)) return null; const c = capCT(S, id), g = id === 'hall' ? giaNangTTC(S) : c < GIA_CT.vang.length ? { vang: GIA_CT.vang[c], nguyenLieu: GIA_CT.nguyenLieu[c] } : null;
-  if (!g) return null; const co = coNL(S, g.nguyenLieu), chanTTC = c >= gioiHanCap(S, id);
+  if (!g) return null; g.vang = Math.round(g.vang * (1 + mucDV(S, 'giaCT'))); const co = coNL(S, g.nguyenLieu), chanTTC = c >= gioiHanCap(S, id);
   return { ...g, cap: c + 1, co, chanTTC, duVang: S.vang >= g.vang, duNL: co >= g.nguyenLieu.sl, duoc: !chanTTC && S.vang >= g.vang && co >= g.nguyenLieu.sl };
 }
 // Trừ nguyên liệu cùng loại và bậc, lấy ô nhiều nhất trước.

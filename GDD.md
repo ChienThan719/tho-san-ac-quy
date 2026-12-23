@@ -334,7 +334,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
   - **Giá nâng mỗi lv:** trả bằng vàng, giá lv n = 1.000 × 1,03^(n − 1) (chốt 24/12/2026). Ví dụ: lv1 1.000; lv50 ≈ 4.256; lv100 ≈ 18.659; lv150 ≈ 81.799; lv200 ≈ 358.598; lv300 ≈ 6,9 triệu. Tổng để nâng 1 chỉ số lên lv200 ≈ 12,3 triệu; lên lv300 ≈ 237 triệu.
 - **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. **Mọi khoản vàng thợ săn tiêu** (dịch vụ ở công trình, mua đồ, mua thuốc, cường hóa, rèn đồ…) **đều chảy về vàng thị trấn, đủ 100%.** Ngoài ra thị trấn nhận **thưởng săn quái** khi quái bị hạ (tên cũ: thuế; không trừ vàng thợ săn). Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
-- **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
+- **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng, giá cấp n là 5 × n, tối đa cấp 10 (ô Phòng chờ cấp 3). Đã làm ở đợt 11b, số ở `DANH_VONG` trong `solieu-moi.js`.
 - **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.
 - ◻ **Tái thiết tường** (`WRN`, `WRZ`…): 6 đoạn, mỗi đoạn chặn 5% quái công thành.
 - ◻ **Tị nạn** (`RF*`): một đoàn mỗi 3 giờ, +2% vàng công trình được chọn.
@@ -434,7 +434,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 - **Thú cưng** (`PETS`, `PRR`…): trứng rơi trong Ngục, ấp 30 phút. 5 loài, mỗi loài 3 bậc. Ghép 3 con lên 1 bậc. Có thú theo mùa.
 - **Thám hiểm** (`EXD`, `EXN`, `EXM`…): nhóm 2–4 người đi 30 phút, 2 giờ hoặc 8 giờ. Nhận rương và nhật ký chuyến đi.
-- **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc.
+- ✅ **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc, mỗi yêu cầu 5 Danh vọng, 5 đá quý và vàng bằng 3 phút thu nhập. Đã làm ở đợt 11b.
 - **Nhiệm vụ ngày** (`DQP`), **thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
 - **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
@@ -478,5 +478,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); 9c (đo, chốt boss tuần, boss thế giới, boss Hư Không) xong 24/12/2026, làm sau Đợt 10.
 10. ✅ **Trang bị bậc 7, vũ khí bậc 8:** `mota/dot-10.md`. Sức boss tuần và boss thế giới đã đo, chốt 24/12/2026.
-11. **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, duyệt 24/12/2026. **11a** (xong 24/12/2026) bốn công trình mới và Tiệm thuốc; còn 11b, 11c.
+11. **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, duyệt 24/12/2026. **11a** (xong 24/12/2026) bốn công trình mới và Tiệm thuốc; **11b** (xong 24/12/2026) Bảng tin làng, Danh vọng; còn 11c.
 12. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
