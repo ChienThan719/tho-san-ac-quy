@@ -216,7 +216,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
  | 6 | **Khiên Hắc Ám** | nghề 3: Phá Trận Thương | Tạo màn chắn bằng 3,7 → 10% HP tối đa của người thi triển cho mỗi kẻ địch nằm trong phạm vi kỹ năng Xuyên Tâm Thương. (Cộng dồn tối đa 3) Màn chắn duy trì trong 5 giây. |
  | 6 | **Kết Liễu** | nghề 3: Vong Linh Thương | Ám Hồn Thương áp dụng lượng sát thương gấp 2 lần cho kẻ địch có HP bằng hoặc dưới 14 → 50% |
  | 6 | **Ngọn Lửa Tối Đa** | nghề 3: Long Kỵ | sát thương kỹ năng Long Viêm +14 → 50% |
-- **Luật cộng %** (người dùng chốt 23/12/2026): mọi % ATK, HP, DEF cộng hết với nhau rồi nhân một lần lên chỉ số gốc. ATK = ATK gốc × (1 + dòng phụ + Bí Pháp + Ngục + kỹ năng + nghề 2 + nghề 3 + nghề 4). Gồm cả hiệu ứng vài giây như Cấm Kiếm, Hiệu Lệnh, Phán Quyết. Không áp dụng cho "+% sát thương" của chiêu.
+- **Luật cộng %** (người dùng chốt 23/12/2026): mọi % ATK, HP, DEF cộng hết với nhau rồi nhân một lần lên chỉ số gốc. ATK = ATK gốc × (1 + dòng phụ + Bí Pháp + Ngục + kỹ năng + nghề 2 + nghề 3 + nghề 4). Chỉ số gốc **chỉ gồm**: điểm nâng, cấp, thức tỉnh, chỉ số theo nghề, tính cách, dòng chính của trang bị (người dùng chốt); còn lại đều là % cộng thêm. Gồm cả hiệu ứng vài giây như Cấm Kiếm, Hiệu Lệnh, Phán Quyết. Không áp dụng cho "+% sát thương" của chiêu.
 - **Bí Pháp** (`BP`, `BPG`): ✅ cây điểm riêng, 15 dòng, mỗi dòng 100 cấp (số ở mục 6 của `mota/dot-8.md`). Điểm chỉ có khi triệu hồi hoặc có người tự đến; % cộng chung với dòng phụ trang bị và thưởng Ngục Sâu (người dùng chốt 23/12/2026). Reset hoàn 100%.
 - **Quan hệ:** đạt 500 điểm thì thành bạn. Mỗi người bạn cùng bãi cho +5% công, tối đa 3 người.
 - **Danh hiệu** (`TTL`, `TTLQ`): đến từ kỷ lục, bảng vinh danh và sự kiện.
