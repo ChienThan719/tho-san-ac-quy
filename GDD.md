@@ -475,4 +475,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
 7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
-9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.
+9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`, chờ duyệt.
+10. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.
