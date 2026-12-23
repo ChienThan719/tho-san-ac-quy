@@ -415,7 +415,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 - ✅ **Boss Hư Không** (thay Kẻ Giữ Cửa của game cũ, chốt 22/12/2026, `mota/boss-hu-khong.md`): từ thế giới 5 thay boss Núi Lửa. Máu 4.200.000, công 16.630.000 (nhân hệ số thế giới), 6 giây một đòn, cứ mất 20% máu gọi 8 đệ. 10% rơi Lõi thế giới.
 - ✅ **Ngục Sâu** (duyệt và làm 23/12/2026, `mota/dot-8.md`, số ở `NGUC` trong `solieu-moi.js`): đội 4 người, mỗi lượt 1 Chìa khóa Ngục (Thủ lĩnh rơi 30%). Bậc 0–50 theo thế giới, mỗi bậc 50 tầng, mỗi 5 tầng một Cai Ngục, tầng 50 là Chúa Ngục, có nút tự động đột kích tầng tiếp.
-  - Bậc 0–5 dùng số thường. Từ bậc 6 máu Chúa Ngục bằng **1%** sát thương đội mạnh nhất ở bậc đó gây ra trong 5 phút, và mỗi tầng qua lần đầu cộng cả thị trấn **+0,5% ATK và DEF** vĩnh viễn.
+  - Bậc 0–5 dùng số thường. Từ bậc 6 máu Chúa Ngục bằng **1%** sát thương đội mạnh nhất **có nghề 2** ở bậc đó gây ra trong 5 phút (người dùng chốt 23/12/2026, có nghề 3, 4 hay đồ mới cũng không đo lại), và mỗi tầng qua lần đầu cộng cả thị trấn **+0,5% ATK và DEF** vĩnh viễn.
   - Rơi Đá Nâng Cấp, Đá Bóng Tối, Đai, Bí Pháp; từ bậc 5 thêm Cổ Thư, Đá Thức Tỉnh của nhánh nghề 3 đã chọn. Quái Ngục né 10% → 30%.
 - ✅ **Thử thách tuần:** 4 luật xoay vòng, mỗi ngày 1 lượt không tốn chìa, qua tầng 5 được 1 Huy hiệu, 5 Huy hiệu đổi 1 Đai từ Hiếm trở lên.
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.

@@ -13,7 +13,7 @@ export const CANH_NG = [['Hầm Đá', '#b9b2a6', .25], ['Hang Rêu', '#7fae72',
 export const canhTang = t => CANH_NG[Math.min(4, Math.floor((t - 1) / 10))];
 // Bậc 0 → 5: [máu, công] của quái thường tầng 1
 export const QUAI_NG = [[900, 80], [9000, 560], [27000, 2900], [97000, 27000], [365000, 510000], [950000, 4.4e6]];
-// Từ bậc 6: máu Chúa Ngục = 1% sát thương đội mạnh nhất gây ra trong 5 phút, đo ở các bậc này; bậc ở giữa lấy theo đường thẳng. Có đồ, nghề mới thì đo lại.
+// Từ bậc 6: máu Chúa Ngục = 1% sát thương đội mạnh nhất có nghề 2 gây ra trong 5 phút, đo ở các bậc này; bậc ở giữa lấy theo đường thẳng. Đã chốt, không đo lại khi có đồ, nghề mới.
 export const MAU_CHUA = [[6, 16.3e9], [7, 17.2e9], [8, 18.1e9], [9, 19.2e9], [10, 18.5e9], [15, 18.8e9], [20, 20.2e9], [30, 23.8e9], [50, 31.7e9]];
 export const TANG_NG = { moi: .1, def: 65, thuong: .001, cong: 62e6, congBac: .25 };   // moi: mỗi tầng thêm chừng này so với tầng 1; thuong: máu quái thường tầng 1 so với Chúa Ngục (từ bậc 6); cong: công ở bậc 6, mỗi bậc sau thêm congBac
 // hp, atk: so với quái thường cùng tầng (từ bậc 6 máu Cai Ngục là 1% → 9% Chúa Ngục). vang: hệ số vàng. nhip: giây giữa hai vòng đỏ, tam: bán kính vòng, he: sát thương vòng so với đòn thường

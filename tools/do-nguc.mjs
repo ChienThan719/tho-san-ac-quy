@@ -1,5 +1,5 @@
 // Đo Ngục Sâu: đội trung bình của từng thế giới đi từ tầng 1 thì tới đâu, và máu Chúa Ngục nên là bao nhiêu (1% đội mạnh nhất đánh 5 phút).
-// Chạy: node tools/do-nguc.mjs [doi | manh] [số lần]. Đo lại khi có đồ hoặc nghề mới, rồi đề xuất số cho MAU_CHUA trong data/nguc.js.
+// Chạy: node tools/do-nguc.mjs [doi | manh] [số lần]. Chỉ để tham khảo: số trong data/nguc.js đã chốt theo DPS nghề 2.
 import * as D from '../game/data/trangbi.js';
 import * as W from '../game/data/thegioi.js';
 import { NGUC } from '../game/data/nguc.js';

@@ -85,7 +85,7 @@ Cai Ngục có máu gấp 19 lần quái thường cùng tầng, Chúa Ngục g�
 
 Các bậc ở giữa lấy theo đường thẳng nối hai mốc gần nhất.
 
-- Có đồ bậc 7, 8, nghề 3, nghề 4 thì đội mạnh nhất đổi: đo lại bằng `node tools/do-nguc.mjs manh`, giữ tỉ lệ 1% và sửa số máu.
+- **Chốt theo DPS nghề 2** [mới, 23/12/2026]: số quái Ngục ở mọi bậc giữ như các bảng trong mục này. Có nghề 3, nghề 4 hay đồ bậc 7, 8 cũng không đo lại, nên Ngục sẽ dễ dần khi thợ săn mạnh lên.
 - **Phần cộng +0,5% rất lớn:** xong bậc 6–10 là +125% ATK, DEF ở mọi nơi, đủ tới bậc 50 là +1.125%. Khi chốt sức boss Hư Không, boss tuần, boss thế giới phải tính cả phần này.
 
 **Chạy thử sau khi làm xong 8a** (`node tools/do-nguc.mjs doi`, đội trung bình không Mũ và Đai, bắt đầu từ tầng 1):

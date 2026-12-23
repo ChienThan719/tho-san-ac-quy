@@ -1305,6 +1305,7 @@ const HY_VONG_HU=3;
 
 // Ngục Sâu (đợt 8a, chốt 23/12/2026). quai: bậc 0 → 5 [máu, công quái thường tầng 1, máu Chúa Ngục].
 // mauChua: từ bậc 6, máu Chúa Ngục = 1% sát thương đội 4 người mạnh nhất ở bậc đó gây ra trong 5 phút.
+// Số quái đã chốt theo DPS nghề 2 (23/12/2026), không đo lại khi có nghề hoặc đồ mới
 const NGUC = {
   tang: 50, doi: 4, chia: .3, hoi: .3, tuCong: 6, cong: .005, phanTram: .01,
   quai: [[900, 80, 610e3], [9000, 560, 6.1e6], [27000, 2900, 18e6], [97000, 27000, 66e6], [365000, 510000, 248e6], [950000, 4.4e6, 650e6]],
