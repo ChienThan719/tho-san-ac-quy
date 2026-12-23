@@ -1317,7 +1317,7 @@ const TB7={x:1.5,giap:{cs:'def',arm:113888,glv:0.75,pant:0.75},trangSuc:{cs:'hp'
  gia:{giap:4920750,trangSuc:3936600},nlGiap:{nguyettinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{nguyettinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150}};
 // Đổi viên Cự Thú trong Kho (chốt 23/12/2026): khac viên lấy 1 viên loại khác trong ba loại, nguyettinh viên bất kỳ lấy 1 Nguyệt Tinh; không đổi ngược
 const DOI_CUTHU={loai:['huyettinh','thachtinh','doctinh'],khac:2,nguyettinh:3};
-const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},nl:{nhua:10}};   // dòng phụ theo phong cách diệt thế, chờ người dùng chốt
+const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},dong:{cdmg:[55,85],atk:[20,33],xuyen:[40,60],stQuai:[30,45],trangThai:[20,30]},nl:{nhua:10}};   // chốt 24/12/2026: 5 dòng như bậc 7 thêm 5 điểm %, thêm 1 dòng độc nhất (chiêu Diệt Thế, số còn chờ, xem mota/dot-10.md mục 3)
 
 // Đá Hy Vọng rơi mỗi lần hạ boss Hư Không (người dùng chốt 22/12/2026)
 const HY_VONG_HU=3;

@@ -11,7 +11,7 @@
 | A | Trạng thái của vũ khí bậc 7 | [đã chốt] số riêng cho từng hướng nghề 2 và nhánh nghề 3, 10 giây (mục 1) |
 | B | Giáp, trang sức bậc 7 | [đã chốt] số chính gấp 1,5 lần bậc 6, 5 dòng ngẫu nhiên, % cộng thẳng thêm 5–10 điểm (mục 2) |
 | C | Hiệu ứng bộ | [đã chốt] kiểu Trăng che (mục 2) |
-| D | Vũ khí bậc 8 | để sau đợt này (mục 3) |
+| D | Vũ khí bậc 8 | [đã chốt] ATK ×1,5 và 5 dòng như bậc 7 thêm 5 điểm %; [đề xuất] số của chiêu Diệt Thế, giá (mục 3, 4) |
 | E | Nguyên liệu, giá | [đã chốt] 5 Nguyệt Tinh mỗi món, giá vàng gấp 3 bậc 6 (mục 4) |
 | F | Đổi nguyên liệu Cự Thú | [đã chốt] 2 viên đổi 1 viên loại khác; 3 viên đổi 1 Nguyệt Tinh (mục 4) |
 | G | Dòng giảm hồi chiêu 5–10% | [đã chốt] thêm vào kho dòng của nhẫn và dây chuyền bậc 7, tổng tối đa 20% |
@@ -103,15 +103,23 @@
 
 Vì không tính vũ khí nên người dùng vũ khí bậc 8 sau này vẫn hưởng đủ bộ.
 
-## 3. Vũ khí bậc 8: Diệt Thế (để sau đợt này)
+## 3. Vũ khí bậc 8: Diệt Thế (chưa làm)
 
 | | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
 |---|---|---|---|---|---|
 | ATK [đã chốt] | 359.640 | 431.568 | 323.676 | 395.604 | 395.604 |
 
-**4 dòng chung [đề xuất]:** sát thương chí mạng +70–100%; tổng ATK +20–33%; (Duy nhất) bỏ qua 40–60% DEF của quái; (Duy nhất) +30–45% sát thương lên quái, trừ boss.
+**5 dòng [đã chốt 24/12/2026]:** giống bậc 7, mỗi đầu thêm 5 điểm %.
 
-**Chiêu Diệt Thế [đề xuất]**, (Duy nhất), khi tấn công có 10–20% tung ra, gây 2.000% DPS cả vùng, kèm một phần riêng:
+| Dòng | Bậc 7 | Bậc 8 |
+|---|---|---|
+| Sát thương chí mạng | 50–80% | 55–85% |
+| Tổng ATK | 15–28% | 20–33% |
+| (Duy nhất) bỏ qua DEF của quái | 35–55% | 40–60% |
+| (Duy nhất) sát thương lên quái, trừ boss | 25–40% | 30–45% |
+| (Duy nhất) tỉ lệ vào trạng thái của nghề | 15–25% | 20–30% |
+
+**Dòng thứ 6, độc nhất: chiêu Diệt Thế.** Có thêm dòng này là [đã chốt], số là [đề xuất]: khi tấn công có 10–20% tung ra, gây **3.000% DPS** cả vùng, kèm một phần riêng theo nghề. Không tăng theo cường hóa, không cộng dồn.
 
 | Nghề | Tên | Hình | Phần riêng |
 |---|---|---|---|
@@ -121,7 +129,18 @@ Vì không tính vũ khí nên người dùng vũ khí bậc 8 sau này vẫn h�
 | Pháp sư | **Mặt Trời Đen** | quả cầu đen hút rồi nổ | quái trúng bị choáng 2 giây, boss miễn |
 | Sát thủ | **Gai Diệt Thế** | rễ gai cháy đâm từ dưới lên | gấp đôi sát thương lên quái còn dưới 20% HP, trừ boss |
 
-Bậc 8 không có trạng thái của bậc 7.
+Trạng thái của bậc 8 dùng chung số với bậc 7 (mục 1).
+
+**Đo thử trên bản sao** (cách đo như mục 5, giáp và trang sức đều bậc 7, nghề 4 đủ cây, mỗi lần 60 giây, chưa tính phần riêng của chiêu). Số là sát thương so với cùng người cầm vũ khí bậc 7, đánh 1 boss / 4 quái:
+
+| Chiêu Diệt Thế | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
+|---|---|---|---|---|---|
+| Không có chiêu | ×1,6 / 1,6 | ×1,7 / 1,7 | ×1,6 / 1,6 | ×1,7 / 1,9 | ×1,7 / 1,7 |
+| 2.000% DPS | ×1,8 / 2,1 | ×2,0 / 2,1 | ×1,9 / 2,2 | ×1,9 / 2,0 | ×1,8 / 1,8 |
+| **3.000% DPS (đề xuất)** | ×1,9 / 2,3 | ×2,1 / 2,3 | ×2,0 / 2,6 | ×2,0 / 2,1 | ×1,9 / 1,9 |
+| 4.000% DPS | ×2,1 / 2,5 | ×2,3 / 2,4 | ×2,1 / 2,9 | ×2,0 / 2,2 | ×2,0 / 2,0 |
+
+Chọn 3.000% vì cả 5 nghề đều mạnh khoảng gấp đôi khi đánh boss. Số chênh khoảng 0,1 giữa hai lần chạy.
 
 ## 4. Nguyên liệu và giá [đã chốt, trừ bậc 8]
 
@@ -130,7 +149,7 @@ Bậc 8 không có trạng thái của bậc 7.
 | Vũ khí bậc 7 | 5 Nguyệt Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa | 5.904.900 |
 | Giáp bậc 7 | 5 Nguyệt Tinh, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp | 4.920.750 |
 | Trang sức bậc 7 | 5 Nguyệt Tinh, 150 mỗi loại trong 6 tinh chất quái | 3.936.600 |
-| Vũ khí bậc 8 | 10 Nhựa Diệt Thế [đã chốt], 300 Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa | 17.714.700 |
+| Vũ khí bậc 8 | 10 Nhựa Diệt Thế [đã chốt], 300 Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa [đề xuất] | 17.714.700 [đề xuất] |
 
 - **Mở:** bậc 7 hiện ở Lò rèn từ thế giới 6, bậc 8 từ thế giới 10.
 - **Đổi nguyên liệu Cự Thú** (Kho, ngăn Vật phẩm): 2 viên Huyết Tinh, Thạch Tinh hoặc Độc Tinh đổi 1 viên loại khác trong ba loại đó; 3 viên bất kỳ trong ba loại đổi 1 Nguyệt Tinh. Không đổi ngược. Chọn được nhiều loại đem đổi cùng lúc, game lấy ở loại đang còn nhiều nhất.
