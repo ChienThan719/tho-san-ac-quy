@@ -87,7 +87,7 @@ test('dòng phụ khi đánh: đòn kép 100%, ×3, chí mạng, hút máu, nguy
   h.hp = 1; const hm = danh(monMoi('nui', 'arm', 'cong'), khong); gan(h.hp, Math.min(hm.c.hp, 1 + satThuong(hm.c.atk, 65) * .22), 'hút máu');
   const kh = danh(monMoi('nui', 'wpn', 'cong', { n: 'kni' }), co, 'kni'); gan(h.r.khien.hp, kh.c.hp * .05, 'khiên'); h.hp = kh.c.hp; h.r.khien.hp = 1e9; trungDon(S, kh.m, h, khong); assert.equal(h.hp, kh.c.hp); h.r.khien = null;
   h.nghe = 'war'; h.tb = {}; const a = T.chiSo(h); h.hp = 1e6; trungDon(S, kh.m, h, khong); const mat = 1e6 - h.hp; h.tb = { ring: monMoi('nui', 'ring', 'cong') }; h.hp = 1e6; h.tb = { ring: { ...monMoi('nui', 'ring', 'thu'), p: [0, 0, 10] } }; trungDon(S, kh.m, h, (i => () => i++ ? 0 : .999)(0)); gan((1e6 - h.hp) / mat, .75, 'giảm sát thương');
-  const cn = danh(monMoi('nui', 'wpn', 'thu', { n: 'ass' }), co, 'ass'); assert.equal(h.r.cuong, 10); assert.ok(T.chiSo(h).aspd < cn.c.aspd); assert.ok(T.dps(cn.c) > 0 && a.db.kep === undefined);
+  const cn = danh(monMoi('nui', 'wpn', 'thu', { n: 'ass' }), co, 'ass'); assert.equal(h.r.cuong, 10); assert.ok(T.chiSo(h).aspd < cn.c.aspd); assert.ok(T.dpsThuong(cn.c) > 0 && a.db.kep === undefined);
 });
 
 test('vũ khí bậc 6: số liệu, rèn, bản lưu, phát triển, chiêu từng nghề', async () => {
@@ -102,7 +102,7 @@ test('vũ khí bậc 6: số liệu, rèn, bản lưu, phát triển, chiêu t�
   for (const boss of [false, true]) { h.nghe = 'war'; h.tb = { wpn: W('war') }; const c = T.chiSo(h), m = Object.assign(sinhQuai(S, () => .5, { loai: 2, hang: 'tinhanh' }), { hp: 1e12, boss }); danhThuong(S, h, m, c, khong); assert.equal(c.cdmg, 90); gan(1e12 - m.hp, c.atk * satThuong(1, m.def * .5) * (boss ? 1 : 1.35), 'bỏ qua DEF, sát thương lên quái, boss ' + boss); }
   const DPS = { arc: ['muaDoc', 4, true], mag: ['lanNguyen', 8, true], ass: ['nanhDoc', 10, false] };
   for (const n in DPS) { const [k, he, lan] = DPS[n]; h.nghe = n; h.tb = { wpn: W(n) }; const c = T.chiSo(h), ds = [0, 100, 200].map(x => Object.assign(sinhQuai(S, () => .5, { loai: 2, hang: 'tinhanh' }), { hp: 1e12 })); ds.forEach((q, i) => { q.x = 1000 + i * 100; q.y = 600; }); S.r.dam.quai = ds;
-    danhThuong(S, h, ds[0], { ...c, crit: 0, db: { ...c.db, [k]: 1 } }, () => .5); const d = satThuong(1, ds[0].def * .5) * 1.35, chieu = T.dpsThuong({ ...c, crit: 0 }) * he * d, st = ds.map(q => 1e12 - q.hp); gan(st[0], c.atk * d + chieu, k); lan ? gan(st[1], chieu, k + ' lan') : assert.equal(st[1], 0); assert.equal(st[2], 0, k + ' ngoài tầm'); assert.ok(T.dps(c) > T.dpsThuong(c)); }
+    danhThuong(S, h, ds[0], { ...c, crit: 0, db: { ...c.db, [k]: 1 } }, () => .5); const d = satThuong(1, ds[0].def * .5) * 1.35, chieu = T.dpsThuong({ ...c, crit: 0 }) * he * d, st = ds.map(q => 1e12 - q.hp); gan(st[0], c.atk * d + chieu, k); lan ? gan(st[1], chieu, k + ' lan') : assert.equal(st[1], 0); assert.equal(st[2], 0, k + ' ngoài tầm'); }
   // hạ nhiều con một lần: mỗi con thưởng đúng một lượt
   { h.nghe = 'arc'; h.tb = { wpn: W('arc') }; const c = T.chiSo(h), ds = [0, 1, 2].map(i => Object.assign(sinhQuai(S, () => .5, { loai: 2, hang: 'thuong' }), { x: 1000 + i * 30, y: 600, hp: 1 })), ha = h.ha; S.r.dam.quai = ds; danhThuong(S, h, ds[0], { ...c, db: { ...c.db, muaDoc: 1 } }, () => .5); assert.equal(h.ha - ha, 3); }
   // Aura độc: DEF gấp đôi, cứ 2 giây đánh quanh mình một lần

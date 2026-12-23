@@ -65,7 +65,7 @@ test('Cung thủ, Pháp sư, Hiệp sĩ, Sát thủ: sát thương chiêu, tầm
 });
 
 test('DPS trên thẻ không tính chiêu đang bật và mức HP; bản lưu cũ có kỹ năng cấp 1, số hỏng thì sửa', () => {
-  for (const n in SK) { const [, h] = mot(n); h.kn = [10, 5, 1]; const a = T.dpsThe(h); gan(a, T.dps(T.chiSo(h)), n); h.kn[0] = 1; h.kn[1] = 1; h.hp = 1; h.r = { hl: [9, 9], satY: { n: 3, t: 3 } }; gan(T.dpsThe(h), a, n + ' đang tung chiêu'); }
+  for (const n in SK) { const [, h] = mot(n); h.kn = [10, 5, 1]; const a = T.dpsThe(h); gan(a, T.dpsThuong(T.chiSo(h)), n); h.kn[0] = 1; h.kn[1] = 1; h.hp = 1; h.r = { hl: [9, 9], satY: { n: 3, t: 3 } }; gan(T.dpsThe(h), a, n + ' đang tung chiêu'); }
   const [S, h] = mot(), x = JSON.parse(chuoiLuu(S)); x.v = 14; delete x.tuHoc; delete x.thoSan[0].kn; const L = docLuu(JSON.stringify(x)); assert.deepEqual([L.tuHoc, L.thoSan[0].kn], [true, [1, 1, 1]]);
   h.kn = [99, 0, 2.5]; h.hoc = 1; S.tuHoc = false; const Y = docLuu(chuoiLuu(S)); assert.deepEqual([Y.tuHoc, Y.thoSan[0].kn, Y.thoSan[0].hoc], [false, [10, 1, 1], 1]);
 });
@@ -279,5 +279,7 @@ test('trạng thái của vũ khí bậc 7: số của 30 kỹ năng, phần chu
   { const o = the('kni', null, 1); trungDon(o.S, o.ds[0], o.h, khong); gan(o.c.hp - o.h.hp, satThuong(o.ds[0].atk, o.c.def) * .85, 'Thiên Thủ Phán Xét'); } { const o = the('kni', null, 2); tung(o, 3); assert.deepEqual([o.h.r.n3, o.h.r.cd[3]], [20, 42.5]); }
   // kích hoạt khi đánh, đánh tiếp thì tính lại 10 giây, hết giờ thì trở lại như thường
   { const o = the('mag', 1, 2); o.h.r.tt = 0; o.h.tb = { wpn: { id: 1, k: 'nguyet', o: 'wpn', l: 'cong', n: 'mag', b: 7, q: 2, en: 0, p: [65, 20, 45, 30, 20] } }; const c0 = T.chiSo(o.h), danh = x => danhThuong(o.S, o.h, o.ds[0], T.chiSo(o.h), () => x), troi = s => { for (let t = 0; t < s - 1e-9; t += .1) { o.h.r.st = 'ranh'; o.h.r.t = 99; T.buocThoSan(o.S, .1, khong); } };
-    danh(.25); assert.ok(!(o.h.r.tt > 0)); danh(.19); assert.equal(o.h.r.tt, 10); troi(5); danh(.19); assert.equal(o.h.r.tt, 10); assert.equal(T.chiSo(o.h).n2.dps, 96); troi(10.1); assert.equal(T.chiSo(o.h).crit, c0.crit); assert.equal(T.dpsThe(o.h), T.dps(c0)); }
+    danh(.25); assert.ok(!(o.h.r.tt > 0)); danh(.19); assert.equal(o.h.r.tt, 10); troi(5); danh(.19); assert.equal(o.h.r.tt, 10); assert.equal(T.chiSo(o.h).n2.dps, 96); troi(10.1); assert.equal(T.chiSo(o.h).crit, c0.crit); assert.equal(T.dpsThe(o.h), T.dpsThuong(c0)); }
+  // DPS trên thẻ chỉ tính đòn thường: vũ khí bậc 7 luôn cao hơn bậc 6 dù bậc 6 có chiêu
+  for (const n in SK) { const [, h] = mot(n), vk = (k, b) => { const l = TB.loaiCua({ k, o: 'wpn', l: 'cong', n }), it = { id: 1, k, o: 'wpn', l: 'cong', n, b, q: 2, en: 0, p: [] }; assert.ok(l); it.p = TB.dongCua(it).map(d => (d[1] + d[2]) / 2); return T.dpsThe({ ...h, tb: { wpn: it } }); }; assert.ok(vk('nguyet', 7) > vk('thu', 6), n); }
 });

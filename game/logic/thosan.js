@@ -68,10 +68,8 @@ export const hao = (h, c, k) => Math.max(0, 1 + (TINH_CACH[h.tc][2][k] || 0) - (
 export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên cấp, như game cũ
 // sát thương mỗi giây khi đánh thường, chưa trừ thủ và chưa tính dòng theo nhóm quái
 export const dpsThuong = c => c.atk * (1 + Math.min(100, c.crit) / 100 * c.cdmg / 100) * (1 + (c.stThuong || 0)) * (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
-// cộng thêm chiêu của vũ khí bậc 6 lên một mục tiêu. Aura độc tính theo phần thời gian aura còn bật.
-export const dps = c => { const E = c.db, L = HIEU_LUC, A = L.auraDoc; return dpsThuong(c) * (1 + ['muaDoc', 'lanNguyen', 'nanhDoc'].reduce((a, k) => a + (E[k] || 0) * L[k].he, 0) / c.aspd + (E.auraDoc ? (1 - (1 - E.auraDoc) ** (A.tg / c.aspd)) * A.he / A.nhip : 0)); };
-// Số trên thẻ thợ săn: chỉ đòn thường và chiêu vũ khí, không tính kỹ năng đang bật hay mức HP lúc đó. Bí cảnh cũng chọn người theo số này.
-export const dpsThe = h => dps(chiSo({ ...h, hp: Infinity, r: null }));
+// DPS trên thẻ, cũng để xếp đội tự chọn: chỉ đòn thường, không tính kỹ năng và chiêu của vũ khí (người dùng chốt), không đổi theo máu còn lại hay hiệu ứng đang chạy
+export const dpsThe = h => dpsThuong(chiSo({ ...h, hp: Infinity, r: null }));
 export function taoThoSan(S, R = Math.random) {
   const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, sao: 0, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran', kn: [1, 1, 1], tb: {} };
   const c = chiSo(h); for (const k of NC) h[k] = c[k]; h.tui = {}; return h;

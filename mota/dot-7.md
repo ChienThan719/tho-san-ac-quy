@@ -150,6 +150,6 @@ Boss tuần ở thế giới 6, đội 4 người đồ Núi Lửa +20: mỗi l�
 ## 8. Phần kỹ thuật và kiểm tra
 
 - Số ở `data/kynang.js`, luật ở `logic/kynang.js` (số của từng cấp), `logic/hocvien.js` (học) và `logic/chieu.js` (tung chiêu, hồi chiêu). Bản lưu tăng một phiên bản: `h.kn` cấp 3 kỹ năng, `h.n2` hướng và cấp nghề 2, `h.ak` Ấn Ký.
-- DPS trên thẻ thợ săn không tính kỹ năng (người dùng chốt 23/12/2026): chỉ đòn thường và chiêu của vũ khí.
+- DPS trên thẻ thợ săn không tính kỹ năng (người dùng chốt 23/12/2026), cũng không tính chiêu của vũ khí (chốt 24/12/2026): chỉ đòn thường.
 - Test logic: số khớp `solieu-moi.js`, giá và giới hạn cấp, tự học, hồi chiêu, từng chiêu của 5 nghề, 15 hướng nghề 2, đổi nghề trả đủ Ấn Ký, chuyển bản lưu cũ. Test màn hình: Học viện, thẻ kỹ năng, chọn nghề 2 trên điện thoại, iPad ngang, iPad dọc.
 - Cuối đợt mô phỏng: sức từng nghề so với bảng mục 5, thời gian hạ boss Núi Lửa, Hư Không và boss tuần.

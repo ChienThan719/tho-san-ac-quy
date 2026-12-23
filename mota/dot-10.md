@@ -146,10 +146,10 @@ Bậc 8 không có trạng thái của bậc 7.
 |---|---|---|---|---|---|
 | Vũ khí bậc 7, còn lại bậc 6 | ×2,6 / 2,7 | ×2,7 / 2,6 | ×3,8 / 4,0 | ×4,4 / 4,4 | ×3,2 / 3,0 |
 | Cả bộ bậc 7 | ×5,6 / 5,8 | ×5,3 / 5,0 | ×7,4 / 8,0 | ×7,7 / 7,4 | ×5,9 / 5,7 |
-| DPS trên thẻ, chỉ vũ khí bậc 7 | ×1,1 | ×0,7 | ×0,8 | ×1,1 | ×0,7 |
-| DPS trên thẻ, cả bộ bậc 7 | ×2,0 | ×1,3 | ×1,4 | ×1,9 | ×1,2 |
+| DPS trên thẻ, chỉ vũ khí bậc 7 | ×1,1 | ×1,7 | ×1,6 | ×1,7 | ×1,7 |
+| DPS trên thẻ, cả bộ bậc 7 | ×2,0 | ×3,0 | ×2,8 | ×3,0 | ×3,0 |
 
-- **DPS trên thẻ thấp hơn thật:** số này không tính trạng thái (phần lớn là kỹ năng) nhưng có tính chiêu của vũ khí bậc 6. Đội tự chọn ở Bí cảnh và Ngục Sâu xếp theo số này.
+- **DPS trên thẻ** chỉ tính đòn thường, không tính trạng thái, kỹ năng hay chiêu của vũ khí (người dùng chốt 24/12/2026), nên thấp hơn sức thật. Đội tự chọn ở Bí cảnh và Ngục Sâu xếp theo số này.
 - Trạng thái gần như lúc nào cũng bật: 70–100% thời gian, vì mỗi đòn có 15–25% kích hoạt mà kéo dài 10 giây.
 - Chênh nhiều nhất giữa ba nhánh nghề 3 (vũ khí bậc 7, còn lại bậc 6, đánh 1 boss): Độc Xạ ×5,1 so với Du Ca ×2,9; Thần Phạt ×3,7 so với Hộ Vệ, Hành Hình ×2,1; Mộng Yểm Sư ×5,6 so với Ma Hóa Sư ×3,6; Kiếm Khí và Lốc Xoáy ×2,9–3 so với Hiệu Lệnh ×2.
 
