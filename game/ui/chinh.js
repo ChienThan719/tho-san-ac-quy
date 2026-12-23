@@ -16,7 +16,7 @@ import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
 import { nau } from '../logic/bep.js';
-import { datHoc, giaHoc, chanHoc, hoanNghe } from '../logic/hocvien.js';
+import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3 } from '../logic/hocvien.js';
 import { tenHoc } from '../logic/kynang.js';
 import { nangDo, chonTA, xetNang } from '../logic/nangdo.js';
 import { bangBiCanh, capNhatBC, chuLuot, phanMau } from './bangbicanh.js';
@@ -200,6 +200,7 @@ const LENH = {
   // Học viện
   hocvien: id => { U.hid = +id; moBang('ct:aca', true); }, tuhoc: () => { S.tuHoc = !S.tuHoc; luu(); veBang(true); },
   hoc: v => { const [hid, i] = v.split('/'), h = tim(S, hid); if (h && datHoc(S, h, +i)) { tam = {}; luu(); thanhTren(); bao(`${h.ten} sẽ tới Học viện ${tenHoc(h, +i)}`); } veBang(true); },
+  hoannghe3: id => { const h = tim(S, id); if (h && hoanNghe3(S, h)) { tam = {}; luu(); thanhTren(); bao(`${h.ten} đã bỏ nghề 3, Cổ Thư đã trả lại Kho`); } veBang(true); },
   hoin2: v => { tam = v ? { n2: v } : {}; veBang(true); }, hoannghe: id => { const h = tim(S, id); if (h && hoanNghe(S, h)) { tam = {}; luu(); thanhTren(); bao(`${h.ten} đã bỏ nghề 2 và nhận lại đủ Ấn Ký`); } veBang(true); },
   gophoc: v => { const [hid, i] = v.split('/'), h = tim(S, hid); if (h && !chanHoc(S, h, +i) && TB.gopDu(S, h, giaHoc(h, +i))) LENH.hoc(v); else veBang(true); },
   bac: b => { U.bac = +b; tam = {}; veBang(true); },
@@ -267,7 +268,7 @@ async function chay() {
   veBang(); document.body.classList.add('xong'); xetVangMat();
   let truoc = performance.now(), dem = 0, song = 0, dau = '';
   // danh sách chỉ vẽ lại khi có người đến, đi hoặc đổi chỗ
-  const dauVan = () => S.thoSan.map(h => h.id + h.o + h.cap + '*' + h.sao + '/' + h.kn + (h.n2 ? 'n' + h.n2.i + h.n2.cap : '') + (h.viec ? 'w' : duViec(S, h) ? 'd' : '') + (h.veCho ? 'v' : '') + Object.values(h.tb).map(i => i.id + '+' + i.en)).join();
+  const dauVan = () => S.thoSan.map(h => h.id + h.o + h.cap + '*' + h.sao + '/' + h.kn + (h.n2 ? 'n' + h.n2.i + h.n2.cap : '') + (h.n3 ? 'b' + h.n3.i + h.n3.cap : '') + (h.viec ? 'w' : duViec(S, h) ? 'd' : '') + (h.veCho ? 'v' : '') + Object.values(h.tb).map(i => i.id + '+' + i.en)).join();
   const vong = nay => {
     const dt = Math.min(1, (nay - truoc) / 1000); truoc = nay;
     S.gio = (S.gio + dt) % NGAY; dem += dt;

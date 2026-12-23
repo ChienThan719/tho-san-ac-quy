@@ -3,11 +3,11 @@ import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, CAP_MAX, O_DIEM, TINH_T
 import { chiSo, dpsThe, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, soLe, phutGiay, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon } from './icon.js';
-import { oKyNang, oNghe2, anKy } from './banghocvien.js';
+import { oKyNang, oNghe2, oNghe3, anKy } from './banghocvien.js';
 import { tenNghe } from '../logic/kynang.js';
 import { duAnKy } from '../logic/hocvien.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
-import { VAT_PHAM, O_TB, nhomCua, CHAT, KHU_TB, DONG, NHOM_QUAI } from '../data/trangbi.js';
+import { tenVP, O_TB, nhomCua, CHAT, KHU_TB, DONG, NHOM_QUAI } from '../data/trangbi.js';
 import { tenMon } from '../logic/trangbi.js';
 import { hinhO } from './odo.js';
 import { viecTG } from '../logic/thegioi.js';
@@ -76,8 +76,8 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
       <div class="haicot ${S.tinhThe > 0 ? 'chat' : ''}"><div>${NC.map((k, i) => `<div class="nc">${cong(S, h, i)}<button class="thanh" data-act="goi:${h.id}/${k}" title="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></button></div>`).join('')}</div>
       <div>${[so(c.atk), so(c.def), phanTram(c.crit / 100), phanTram(c.cdmg / 100), giay(c.aspd), phanTram(c.eva / 100)].map((v, j) => `<div class="nc">${cong(S, h, j + 4)}${dong(O_DIEM[j + 4][0], v)}</div>`).join('')}</div></div>
       ${h.sao > S.tg ? '<p class="phu">Đã thức tỉnh vượt thế giới đang ở nên chỉ nhận 1% EXP. Mở thế giới mới ở Tòa thị chính để lên cấp tiếp.</p>' : ''}${dongViec(S, h)}${hieuUng(c)}<p class="phu">Chạm vào thanh HP, No đủ, Tâm trạng hoặc Thể lực để gọi ${h.ten} đi hồi.</p>${khoiDiem(S, h)}`,
-    tinhcach: () => `${dong(t[0], t[3])}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${(NGUYEN_LIEU[id.split('.')[0]] || VAT_PHAM[id.split('.')[0]]).ten}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
-    kynang: () => [0, 1, 2].map(i => oKyNang(h, i)).join('') + (h.n2 ? oNghe2(h) : '') + (duAnKy(h) ? anKy(h) : '') + (tran ? `<button class="nut chinh" data-act="hocvien:${h.id}">Nâng ở Học viện</button>` : '<p class="phu">Đưa vào thị trấn để học tiếp ở Học viện.</p>'),
+    tinhcach: () => `${dong(t[0], t[3])}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
+    kynang: () => [0, 1, 2].map(i => oKyNang(h, i)).join('') + (h.n2 ? oNghe2(h) : '') + (h.n3 ? oNghe3(h) : '') + (duAnKy(h) ? anKy(h) : '') + (tran ? `<button class="nut chinh" data-act="hocvien:${h.id}">Nâng ở Học viện</button>` : '<p class="phu">Đưa vào thị trấn để học tiếp ở Học viện.</p>'),
     thucung: () => '<p class="phu">Thú cưng sẽ thêm ở đợt sau.</p>',
     quanly: () => `${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` + (h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>`)
       : `<button class="nut chinh" data-act="vaotran:${h.id}" ${day ? 'disabled' : ''}>Đưa vào thị trấn</button>${day ? '<p class="phu">Thị trấn đã đủ người. Nâng Tòa thị chính để có thêm chỗ.</p>' : ''}`}

@@ -405,6 +405,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - **Ấn Ký:** dùng để mở và tăng cấp nghề 2.
   - **Đá Thức Tỉnh:** dùng để mở nghề 3.
   - **Cổ Thư:** dùng để nâng cấp nghề 3.
+  - Cổ Thư quái rơi (từ thế giới 6) vào túi thợ săn rồi bán cho thị trấn: người có nghề 3 thì đúng nhánh của mình, chưa có thì ngẫu nhiên 1 trong 15 nhánh (người dùng chốt 23/12/2026). Giá 5 vàng một quyển là số tạm.
   - Đá Thức Tỉnh và Cổ Thư **chia theo 15 nhánh nghề 3** (15 loại mỗi thứ, ví dụ Đá Thức Tỉnh Chiến Tướng, Cổ Thư Long Kỵ); loại của nhánh nào chỉ dùng cho nhánh đó.
   - **Cổ Thư Toàn Năng:** dùng thay Cổ Thư của bất kỳ nghề nào.
 - **Tiềm ẩn:** đã làm (xem trên). Thuộc tính bộ (`SETS`): chưa làm.
@@ -473,5 +474,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
 7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
-8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** nghề 3; **8c** Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
+8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

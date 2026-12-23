@@ -12,6 +12,7 @@ import { bangLoRen, bangShop } from './bangtrangbi.js';
 import { giaNL } from '../logic/kinhte.js';
 import { xetTG } from '../logic/thegioi.js';
 import { HU } from '../data/boss.js';
+import { N3 } from '../data/kynang.js';
 import { heHP, heCong, heVang, heRoi, bacTG, BAC_MAX, TG_KHO } from '../data/thegioi.js';
 import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
 import { bangHocVien } from './banghocvien.js';
@@ -55,7 +56,7 @@ function khoiNang(S, id) {
     <button class="nut chinh" data-act="nang:${id}" ${x.duoc ? '' : 'disabled'}>Nâng lên cấp ${x.cap}</button>${vi ? `<p class="phu">${vi}</p>` : ''}`;
 }
 function bangCho(S) {
-  return `<h3>Giá thu mua, bậc ${bacTG(S)}</h3>` + dong('Nguyên liệu thường', vang(giaNL('long.' + bacTG(S)))) + dong('Nguyên liệu hiếm', vang(giaNL('mat.' + bacTG(S)))) + '<p class="phu">Thợ săn tự ghé bán khi về thị trấn. Vàng thị trấn trả, nguyên liệu vào Kho.</p>' + khoiPhucVu('market');
+  return `<h3>Giá thu mua, bậc ${bacTG(S)}</h3>` + dong('Nguyên liệu thường', vang(giaNL('long.' + bacTG(S)))) + dong('Nguyên liệu hiếm', vang(giaNL('mat.' + bacTG(S)))) + (S.tg >= N3.tu ? dong('Cổ Thư', vang(giaNL('cothu.0'))) : '') + '<p class="phu">Thợ săn tự ghé bán khi về thị trấn. Vàng thị trấn trả, nguyên liệu vào Kho.</p>' + khoiPhucVu('market');
 }
 export function bangVangMat(S, kq) {
   const g = Math.floor(kq.giay / 3600), p = Math.floor(kq.giay % 3600 / 60), nl = Object.entries(kq.nl);

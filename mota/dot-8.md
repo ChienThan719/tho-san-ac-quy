@@ -1,4 +1,4 @@
-# Đợt 8: Ngục Sâu, nghề 3 và Bí Pháp (duyệt 23/12/2026; 8a đã làm)
+# Đợt 8: Ngục Sâu, nghề 3 và Bí Pháp (duyệt 23/12/2026; 8a, 8b đã làm)
 
 Mục tiêu: người chơi chọn đội 4 người xuống Ngục Sâu, đánh từng tầng tới tầng 50, lấy Đá Thức Tỉnh và Cổ Thư để mở nghề 3, lấy Bí Pháp để cộng chỉ số lâu dài.
 
@@ -143,7 +143,7 @@ Hai ô còn trống trên thẻ. Số chính người dùng đã chốt từ Đ�
 - **30 cấp** [mới]. Lên cấp n tốn **175 × (n − 1)²** Cổ Thư [cũ]: cấp 2 tốn 175, cấp 30 tốn 147.175, đủ 30 cấp tốn 1.497.125. Thiếu thì bù bằng Cổ Thư Toàn Năng.
 - Đi đủ 50 tầng bậc 5 được 114.000 Cổ Thư và trung bình 1,9 Đá Thức Tỉnh; từ bậc 10 được 228.000. Vậy khoảng 3 lượt là mở được một nhánh, 7–13 lượt nữa là đủ 30 cấp cho một người.
 - **Nguồn khác:**
-  - Từ thế giới 6, quái rơi Cổ Thư: thường 3, Tinh anh 30, Thủ lĩnh 300 [cũ], đúng nhánh của người hạ; chưa có nhánh thì ngẫu nhiên 1 trong 3 nhánh của nghề đó [đề xuất]. Cả thị trấn khoảng 18.000 mỗi giờ.
+  - Từ thế giới 6, quái rơi Cổ Thư: thường 3, Tinh anh 30, Thủ lĩnh 300 [cũ], đúng nhánh của người hạ; chưa có nghề 3 thì ngẫu nhiên 1 trong 15 nhánh. Cổ Thư vào túi thợ săn, thợ săn bán cho thị trấn ở Chợ như nguyên liệu [người dùng chốt 23/12/2026], giá 5 vàng một quyển [Claude tạm đặt]. Cả thị trấn khoảng 18.000 mỗi giờ.
   - Từ thế giới 6, boss Hư Không rơi 1 Đá Thức Tỉnh ngẫu nhiên [cũ, số lượng đề xuất].
 
 Số của 15 nhánh do người dùng chốt [mới]. Cột cuối tính trên giấy ở cấp 30, đánh một mục tiêu, đơn vị là số lần DPS đòn thường. Để so sánh: người có nghề 2 cấp 30 đang ở mức 4 đến 10 lần.
@@ -173,6 +173,8 @@ Luật [đề xuất]:
 - Hồi chiêu tính từ lúc hiệu ứng hết, như nghề 2. Riêng Xuyên Tâm Thương tính từ lúc đánh, vì phần giảm sát thương kéo dài 10 giây.
 - "Đồng đội ở gần" là trong bán kính 250.
 - Boss, Cai Ngục và Chúa Ngục không bị hoảng loạn, như không bị choáng.
+- Chi tiết chọn khi làm 8b: chiêu tăng sức tính cả bản thân; đổi nghề 2 thì vẫn giữ nghề 3; Kiếm Khí Sư đánh xa bằng tầm Pháp sư; Kết Giới Hộ Thân dùng khi bản thân hoặc đồng đội ở gần còn dưới 80% HP.
+- Đo sức 15 nhánh: `node tools/do-nguc.mjs nghe3` (cấp 30, so với cùng người chỉ có nghề 2).
 - Tự học nâng luôn nghề 3 khi đủ Cổ Thư đúng nhánh, không tự chọn nhánh, không tự dùng Cổ Thư Toàn Năng.
 
 ## 6. Bí Pháp (8c)

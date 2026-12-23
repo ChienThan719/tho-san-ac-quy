@@ -22,6 +22,17 @@ export const SK2 = {
 };
 // cap: cấp tối đa; doi: đá quý cho một Lệnh Hoàn Nghề; thu: dưới mức HP này mới dùng Thánh Ân; nhipDot: giây giữa hai đợt của chiêu nhiều đợt
 export const N2 = { cap: 30, doi: 300, thu: .5, nhipDot: .4 };
+// Kỹ năng của 15 nhánh nghề 3 (SK3 trong solieu-moi.js), đều 30 cấp; tên và mô tả ở NGHE3 trong data/thosan.js.
+export const SK3 = {
+  war: [{ cd: [20, 15], tg: 10, atkDongDoi: [.134, .25], khongCongDon: true }, { danhXa: true, tiLeBoQuaDEFvaNe: [.152, .5] }, { cd: [20, 15], tg: 3, nhip: .25, vung: true, dpsMoiNhip: [1.34, 2.5], boQuaDEF: true, giamSTNhan: .4 }],
+  arc: [{ nhip: 5, hoiHPNoDuTamTrang: [.0165, .06], khongCongDon: true }, { cd: [20, 15], tg: 7, nhip: .5, vung: true, dpsMoiNhip: [.84, 2], boQuaNe: true, boQuaDEF: true, giamNeVaAtkQuai: [.105, .25], khongCongDon: true }, { atk: [.152, .5], tiLeBoQuaNeVaDEF: [.152, .5] }],
+  mag: [{ tiLe: 1, stGoc: [.365, .8] }, { canChien: true, giapBangTgX: 2, giamAtkQuaiQuanh: [.134, .25] }, { cd: [20, 15], vung: true, atk: [3.15, 7.5], hoangLoan: [1.1, 4] }],
+  kni: [{ cd: [20, 15], tg: 10, giamSTNhanDongDoi: [.134, .25], khongCongDon: true }, { nhip: 2, vung: true, dpsX: 2.5, tiLeBoQuaDEFvaNe: [.123, .5] }, { cd: [30, 22.5], tg: 10, giamSTNhan: .25, atk: [.42, 1], tiLeMoiGiay: [.205, .35], atkDonThem: 4, boQuaDEFvaNe: true }],
+  ass: [{ cd: [15, 10.9], vung: true, dps: [9.4, 21], giamSTNhanMoiQuai: [.042, .1], toiDa: 3, tg: 10 }, { cd: [15, 10.9], dps: [9.7, 30], boQuaNe: true, hoangLoan: [1.1, 4] }, { cd: [20, 15], tg: 2, nhip: .4, vung: true, dpsMoiNhip: [2.07, 7], khongBiNgat: true }],
+};
+// cap: cấp tối đa; doi: đá quý cho một Lệnh Hoàn Nghề 3; da: Đá Thức Tỉnh để nhận nghề; lên cấp n tốn gia × (n − 1)² Cổ Thư; tam: bán kính "đồng đội ở gần"; xa: tầm đánh của Kiếm Khí Phi Không
+// Từ thế giới tu: roi là số Cổ Thư mỗi con quái theo hạng, daHu là số Đá Thức Tỉnh mỗi lần hạ boss Hư Không
+export const N3 = { cap: 30, doi: 300, da: 5, gia: 175, tam: 250, xa: 95, tu: 6, roi: { thuong: 3, xanh: 3, do: 3, tinhanh: 30, thulinh: 300 }, daHu: 1 };
 // Ấn Ký: người cấp cap, thức tỉnh sao lần thì cứ exp EXP đổi 1. mo: để nhận nghề 2; lên cấp n tốn goc + moi × (n − 1)
 export const AN_KY = { exp: 100, cap: 100, sao: 5, mo: 100000, goc: 5000, moi: 2000 };
 export const giaKN = cap => 500 * (cap - 1) ** 2;   // vàng để lên cấp này, như game cũ

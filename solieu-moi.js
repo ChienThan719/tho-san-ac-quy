@@ -1216,6 +1216,8 @@ const TTC={maxCap:7,gopHoiQuan:true,gioiHanCongTrinhKhac:true,moCongTrinh:{1:'ba
 // Giá nâng 1 lv chỉ số của 4 công trình (vàng): 1.000 × 1,03^(lv − 1). Claude đề xuất.
 const TTC4GIA=lv=>Math.round(1000*Math.pow(1.03,lv-1));
 // Vật phẩm nâng cấp mới
+// Quái từ thế giới 6 rơi Cổ Thư vào túi thợ săn, bán cho thị trấn; chưa có nghề 3 thì ngẫu nhiên 1 trong 15 nhánh. gia: vàng một quyển, số tạm Claude đặt
+const CO_THU={roi:{thuong:3,tinhAnh:30,thuLinh:300},ngauNhien:15,gia:5};
 const VPMOI={tinhTheCuongHoa:'dùng cùng Đá Thần để Cường hóa Thần',anKy:'mở và tăng cấp nghề 2',
  daThucTinh:'mở nghề 3',coThu:'nâng cấp nghề 3',coThuToanNang:'thay Cổ Thư của bất kỳ nghề nào',
  chiaTheoNhanhNghe3:['daThucTinh','coThu']}; // mỗi thứ có 15 loại theo 15 nhánh nghề 3 (xem SK3)

@@ -148,7 +148,7 @@ test('từ thế giới 6: ba loài mới ở mọi khu, rơi nguyên liệu b�
   const R = rnd(21), S = banMoi(); S.den = 1e9; S.da = 1e4; T.trieuHoi(S, 1, R); const h = S.thoSan[0]; S.tg = 5; for (let i = 0; i < 50; i++) assert.ok(N.sinhQuai(S, R, null, 'dam').loai < 6);
   S.tg = 6; S.r = null; for (const k of Q.DS_KHU) { const dem = [0, 0, 0]; for (let i = 0; i < 3000; i++) { const m = N.sinhQuai(S, R, null, k); assert.equal(m.khu, k); dem[m.loai - 6]++; S.r[k].quai.length = 0; } assert.ok(dem.every(n => Math.abs(n - 1000) < 120), dem.join()); }
   S.gio = 60; h.tui = {}; for (let i = 0; i < 20000; i++) N.roiDo(S, { loai: 8, hang: 'thuong', khu: 'rung' }, h, R);
-  assert.deepEqual(Object.keys(h.tui).filter(k => k !== 'cuong.0').sort(), ['danong.5', 'loi.5', 'magiap.0', 'mahoa.0', 'matlua.5', 'sung.5', 'than.5', 'vay.5']);
+  assert.deepEqual(Object.keys(h.tui).filter(k => k !== 'cuong.0' && !k.startsWith('cothu')).sort(), ['danong.5', 'loi.5', 'magiap.0', 'mahoa.0', 'matlua.5', 'sung.5', 'than.5', 'vay.5']);
   for (const [k, n] of [['sung.5', 2400], ['vay.5', 2400], ['loi.5', 400], ['mahoa.0', 8000], ['magiap.0', 8000]]) assert.ok(Math.abs(h.tui[k] - n) < n * .12, k + ' ' + h.tui[k]);
   h.tui = {}; N.roiDo(S, { loai: 6, hang: 'thulinh', khu: 'nui' }, h, R); assert.deepEqual([h.tui['cuongthu.0'], h.tui['thietbi.0'], h.tui['long.5'], h.tui['nga.5']], [8, 8, 4, 4]);
   h.tui = { 'mahoa.0': 3 }; S.kho = {}; h.vang = 0; h.no = 0; S.vang = 1e4; assert.equal(banHang(S, h), 480); assert.equal(S.kho['mahoa.0'], 3);

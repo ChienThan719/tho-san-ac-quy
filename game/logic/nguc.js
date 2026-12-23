@@ -6,7 +6,7 @@ import { LOI, TINH_CACH } from '../data/thosan.js';
 import { NGUC, QUAI_NG, MAU_CHUA, TANG_NG, HANG_NG, SO_NG, DOC_NG, NE_NG, DO_NG, THUONG_NG, THU_THACH, DS_NHANH3 } from '../data/nguc.js';
 import { NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
 import { heCong, heVang, TG_MAX } from '../data/thegioi.js';
-import { luc, trungDon, danhMotCon, nhipDanh, nhanEXP, heVangRieng, bay } from './san.js';
+import { luc, trungDon, danhMotCon, danhGan, chayTron, nhipDanh, nhanEXP, heVangRieng, bay } from './san.js';
 import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, CONG_TRAN } from './thosan.js';
 import { thanhVien, tuanCua } from './bicanh.js';
 import { sanDuoc } from './thegioi.js';
@@ -90,14 +90,14 @@ export function buocDanhNg(S, h, dt, R) {
   if (!D.length) return toi(choNg(h), 90 * dt);
   if (r.ne) {
     const v = r.ne, dx = r.x - v.x || (h.id % 2 ? 1 : -1), dy = (r.y - v.y) / .6, d = Math.hypot(dx, dy); if (d <= v.tam + 12) { const k = (v.tam + 30) / d; return toi({ x: v.x + dx * k, y: v.y + dy * k * .6 }, 130 * dt); }
-    if (NE_GAN.includes(h.nghe)) return;   // đánh gần thì đợi vòng nổ xong mới vào lại
+    if (danhGan(h, chiSo(h))) return;   // đánh gần thì đợi vòng nổ xong mới vào lại
   }
   let m = D.find(m => m.id === r.mt); if (!m) { m = D.reduce((a, q) => Math.hypot(q.x - r.x, q.y - r.y) < Math.hypot(a.x - r.x, a.y - r.y) ? q : a); r.mt = m.id; }
   if (!r.noi && R() < dt * .025) noi(h, r.doc ? 'ngDoc' : h.hp < chiSo(h).hp * .3 ? 'ngSap' : D.length > 1 ? 'ngDanh' : 'ngTo', R); danhMotCon(S, h, m, dt, R);
 }
 const NE_GAN = ['war', 'kni', 'ass'];
 function buocQuaiNg(S, L, m, ds, dt, R) {
-  const nhip = nhipDanh(m, dt), H = HANG_NG[m.hang]; for (const k of ['trung', 'danh', 'nguyen', 'no']) m[k] = Math.max(0, m[k] - dt); if (!nhip) return; m.t -= nhip;
+  const nhip = nhipDanh(m, dt), H = HANG_NG[m.hang]; for (const k of ['trung', 'danh', 'nguyen', 'no']) m[k] = Math.max(0, m[k] - dt); if (!nhip) return chayTron(m, ds, dt, B); m.t -= nhip;
   if (m.vong) {   // đứng dậm, vòng đỏ đang hiện
     if ((m.vong.t -= dt) > 0) return; const v = m.vong; m.vong = null; m.danh = .6; m.no = .45; m.noTai = v; m.t = Math.max(m.t, .6);
     for (const h of ds) { const ne = h.r.ne?.id === m.id; if (ne) h.r.ne = null; if (!ne && !h.chet && trongVong(h.r, v)) trungDon(S, { ...m, ai: m, atk: m.atk * H.he }, h, R); } return;
