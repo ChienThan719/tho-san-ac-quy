@@ -2,7 +2,8 @@
 // Máu giữ nguyên cả tuần, thứ Hai đổi trạng thái và hồi đầy. Đội tối đa 4 người, mỗi lượt 3 phút, xong thì từng người nghỉ 30 phút.
 export const TG_BC = 6, TG_DT = 10, CANH_BC = ['dt', 'bi'], CANH_RIENG = [...CANH_BC, 'ng'];   // hai bí cảnh, mỗi cái một bản đồ riêng: boss thế giới (dt, được lập đội trước) và boss tuần (bi). CANH_RIENG thêm Ngục Sâu (ng, logic/nguc.js)
 export const BI_CANH = {
-  ten: 'Cự Thú Nuốt Trăng', hp: 5e8, atk: 9e6, def: 120,   // nhân hệ số thế giới lúc bắt đầu tuần (máu) và lúc vào đánh (công, thủ)
+  ten: 'Cự Thú Nuốt Trăng', atk: 9e6, def: 120,     // công, thủ nhân hệ số thế giới lúc vào đánh
+  hp: [120e9, 600e9, 3e12, 15e12, 75e12],           // máu thật ở thế giới 6 → 10 lúc bắt đầu tuần; từ 11 lấy số cuối rồi tăng theo hệ số máu (mauTuan). Người dùng chốt 24/12/2026
   doi: 4, danh: 180, gom: 240, nghi: 1800,          // người mỗi đội; giây: mỗi lượt, chờ cả đội tới, nghỉ sau lượt
   nhip: 6, bao: 1.5, tam: 130,                      // giây giữa hai cú đập, giây hiện vòng đỏ trước khi đập, bán kính vòng
   ruong: 10, haRuong: 5, haDa: 100,                 // số mốc rương (mỗi 10% máu), rương thêm và đá quý khi hạ gục
@@ -11,7 +12,7 @@ export const BI_CANH = {
 };
 // Boss thế giới (người dùng duyệt 22/12/2026, mota/boss-the-gioi.md; DIET_THE trong solieu-moi.js). Máu không hồi theo tuần; hạ xong chờ 'hoi' giây thì sống lại.
 export const DIET_THE = {
-  ten: 'Cổ Thụ Diệt Thế', hp: 2.5e9, atk: 9e6, def: 120,   // atk là số tạm, đo và chốt sau khi có nghề 2, 3, 4
+  ten: 'Cổ Thụ Diệt Thế', hp: 2.5e12, atk: 9e6, def: 120,   // máu × hệ số thế giới, người dùng chốt 24/12/2026; atk còn là số tạm
   doi: 10, danh: 300, gom: 120, nghi: 1800, hoi: 86400,
   nhip: 6, bao: 1.5, tam: 130, vong: 3,             // vong: số vòng đỏ mỗi lần rễ trồi lên, dưới chân từng ấy người
   ruong: 10, haRuong: 0, haDa: 100, haNL: 2,        // haNL: Nhựa Diệt Thế chắc chắn có khi hạ gục

@@ -3,7 +3,7 @@
 // S.dt (có lưu): như trên nhưng không có tuan; cho: giây còn chờ sống lại sau khi bị hạ, ha: số lần đã hạ.
 // S.r[k] (không lưu): { quai, bay, luot }. luot: { ids, w: giây chờ gom, t: giây còn lại, m: boss hoặc null, vong: { t, ds: các vòng đỏ }, vung: các vũng độc }. h.r.bc: mã bí cảnh của đội đang ở.
 import { BI_CANH, DIET_THE, TRANG_THAI, TT_DT, TG_BC, TG_DT, TUAN_DAU, CANH_BC } from '../data/bicanh.js';
-import { heHP, heCong } from '../data/thegioi.js';
+import { heHP, heCong, TG_MAX } from '../data/thegioi.js';
 import { NC } from '../data/thosan.js';
 import { chiSo, trongTran, quyetDinh, dpsThe, noi, coDat } from './thosan.js';
 import { luc, trungDon, danhMotCon, nhipDanh } from './san.js';
@@ -21,8 +21,10 @@ export const trangThaiTuan = tuan => TRANG_THAI[((tuan - TUAN_DAU) % 4 + 4) % 4]
 export const trangThaiBC = (S, k) => k === 'dt' ? TT_DT : trangThaiTuan(S.bc.tuan);
 // Nghỉ của từng người và giờ sống lại của boss thế giới, chạy cả khi vắng mặt
 export const tatNghi = (S, giay) => { for (const W of [S.bc, S.dt]) if (W) { for (const k in W.nghi) if ((W.nghi[k] -= giay) <= 0) delete W.nghi[k]; if (W.cho > 0) W.cho = Math.max(0, W.cho - giay); } };
+// Máu gốc boss tuần ở thế giới đang mở: thế giới 6 → 10 mỗi nơi một số riêng, sau đó tăng theo hệ số máu của thế giới
+export function mauTuan(S) { const H = BI_CANH.hp, n = H.length - 1, i = Math.max(0, S.tg - TG_BC); return i <= n ? H[i] : H[n] * heHP(S) / heHP({ tg: TG_BC + n }); }
 export function tuanMoi(S, tuan) {
-  if (S.r?.bi?.luot) ketLuot(S, 'bi'); const mhp = Math.round(BI_CANH.hp * (trangThaiTuan(tuan).mau || 1) * heHP(S));
+  if (S.r?.bi?.luot) ketLuot(S, 'bi'); const mhp = Math.round(mauTuan(S) * (trangThaiTuan(tuan).mau || 1));
   return S.bc = { tuan, hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: S.bc?.nghi || {}, tat: !!S.bc?.tat };
 }
 export function songLai(S) { const mhp = Math.round(DIET_THE.hp * heHP(S)), W = S.dt; return S.dt = { hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: W?.nghi || {}, tat: !!W?.tat, cho: 0, ha: W?.ha || 0 }; }
@@ -92,6 +94,12 @@ export const hangTuan = (S, k = 'bi') => { const W = boBC(S, k); return Object.e
 function docChung(x, B) {
   if (!x || !(x.mhp > 0) || !Number.isFinite(x.mhp)) return null; const so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^\d+$/.test(k) && Number.isFinite(v) && v > 0));
   return { mhp: x.mhp, hp: Number.isFinite(x.hp) ? Math.max(0, Math.min(x.mhp, x.hp)) : x.mhp, ruong: Number.isInteger(x.ruong) ? Math.max(0, Math.min(B.ruong, x.ruong)) : 0, st: so(x.st), ten: Object.fromEntries(Object.entries(x.ten || {}).filter(([k, v]) => /^\d+$/.test(k) && typeof v === 'string' && !/[<>&"]/.test(v)).map(([k, v]) => [k, v.slice(0, 30)])), nghi: Object.fromEntries(Object.entries(so(x.nghi)).map(([k, v]) => [k, Math.min(B.nghi, v)])), tat: x.tat === true };
+}
+// Bản lưu cũ (phiên bản 20): đổi máu hai boss sang số mới, giữ nguyên phần trăm máu còn lại. Thế giới lúc boss hiện ra suy từ máu cũ.
+export function doiMauCu(S) {
+  const doi = (x, mhp) => ({ ...x, mhp, hp: Number.isFinite(x.hp) ? Math.max(0, x.hp) / x.mhp * mhp : mhp }), dung = x => x?.mhp > 0 && Number.isFinite(x.mhp), b = S.bc, d = S.dt, kq = { ...S };
+  if (dung(b) && Number.isInteger(b.tuan)) { const mau = trangThaiTuan(b.tuan).mau || 1, he = b.mhp / mau / 5e8; let tg = TG_BC; for (let i = TG_BC; i <= TG_MAX; i++) if (Math.abs(heHP({ tg: i }) - he) < Math.abs(heHP({ tg }) - he)) tg = i; kq.bc = doi(b, Math.round(mauTuan({ tg }) * mau)); }
+  if (dung(d)) kq.dt = doi(d, d.mhp * 1000); return kq;
 }
 export function docBC(x) { const W = Number.isInteger(x?.tuan) && docChung(x, BI_CANH); return W ? { tuan: x.tuan, ...W } : null; }
 export function docDT(x) { const W = docChung(x, DIET_THE); return W && { ...W, cho: x.cho > 0 ? Math.min(DIET_THE.hoi, x.cho) : 0, ha: Number.isInteger(x.ha) && x.ha > 0 ? x.ha : 0 }; }

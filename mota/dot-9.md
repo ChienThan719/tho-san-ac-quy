@@ -188,7 +188,8 @@ Vậy công tạm quá thấp, và khi có nghề 4 thì máu cũng thấp. Đ�
 
 - **Đội chuẩn:** 10 người đồ bậc 6 +20, Thần V, phát triển 4, dòng ngẫu nhiên, nghề 2 và 3 cấp 30, nghề 4 đủ cây, đã qua hết Ngục bậc 6–9.
 - **Boss thế giới, ở thế giới 10:** một rễ trúng làm mất khoảng **50% HP** (là số cố định có trừ phòng thủ, không phải % HP, như đã dặn ở boss Hư Không). Máu đặt để đội chuẩn hạ trong khoảng **10 lượt**, tức gần 6 giờ tính cả nghỉ.
-- **Boss tuần:** giữ máu 500 triệu đã chốt. Chỉ đo lại sức công, cũng theo mức 50% HP, với 4 người đội chuẩn ở thế giới 6 (chưa có thưởng Ngục).
+- **Máu [đã chốt 24/12/2026]:** boss tuần đặt riêng từng thế giới (`mota/bi-canh.md`), boss thế giới 2.500 tỉ × hệ số (`mota/boss-the-gioi.md`).
+- **Boss tuần:** đo lại sức công, cũng theo mức 50% HP, với 4 người đội chuẩn ở thế giới 6 (chưa có thưởng Ngục).
 - **Boss Hư Không:** giữ số đã chốt ở thế giới 5. Đo xem đội chuẩn đi được tới thế giới mấy rồi báo, không tự đổi.
 - **Ngục Sâu:** không đo lại, số đã chốt.
 

@@ -76,7 +76,7 @@ test('bí cảnh: tuần và trạng thái, đội 4 người, giữ máu, rươ
   const tuan = C.tuanCua(Date.now()), R = rnd(31), S = doi(6, 100, R); S.ct.hall = 5; for (const h of S.thoSan) { h.o = 'tran'; h.sao = 5; h.vang = 1e6; const c = T.chiSo(h); for (const k of NC) h[k] = c[k]; }
   S.tg = 5; chay(S, 3, R); assert.equal(S.bc, null); S.tg = 6; const goc = D.BI_CANH.atk; D.BI_CANH.atk = 0;
   try {
-    chay(S, 200, R, () => S.r.bi.luot?.m); const L = S.r.bi.luot; assert.deepEqual([L.ids.length, C.dangTrongBC(S).length, S.bc.mhp], [4, 4, Math.round(5e8 * (C.trangThaiTuan(tuan).mau || 1) * HE_TG[6])]);
+    chay(S, 200, R, () => S.r.bi.luot?.m); const L = S.r.bi.luot; assert.deepEqual([L.ids.length, C.dangTrongBC(S).length, S.bc.mhp], [4, 4, 120e9 * (C.trangThaiTuan(tuan).mau || 1)]); assert.deepEqual([7, 8, 9, 10, 12].map(tg => Math.round(C.mauTuan({ tg }) / 1e9)), [600, 3000, 15000, 75000, 150000]);
     const ngoai = S.thoSan.filter(h => !L.ids.includes(h.id)); assert.ok(ngoai.every(h => h.r.st !== 'bc')); assert.equal(T.trangThai(S.thoSan.find(h => h.id === L.ids[0])), 'Đang chờ đồng đội trong bí cảnh');
     // mốc rương: mất 25% máu được 2 rương
     chay(S, 5, R); L.m.hp = S.bc.mhp * .745; const da = S.da, nl = C.trangThaiTuan(tuan).nl + '.0'; chay(S, .3, R); assert.equal(S.bc.ruong, 2); assert.ok(S.kho[nl] >= 6 && S.kho[nl] <= 10); assert.ok(S.da - da >= 10 && S.da - da <= 20); assert.deepEqual([S.kho['tthe.0'], S.kho['nangcap.0']], [2, 2]);
@@ -99,7 +99,7 @@ test('bí cảnh Diệt Thế: từ thế giới 10, đội 10 người, bản �
   const R = rnd(31), S = doi(12, 100, R), dau = () => { for (const h of S.thoSan) { const c = T.chiSo(h); for (const k of NC) h[k] = c[k]; } }; S.ct.hall = 10; for (const h of S.thoSan) { h.o = 'tran'; h.sao = 5; h.vang = 1e6; } dau();
   S.tg = 9; chay(S, 2, R); assert.equal(S.dt, null); S.r.bi.luot = null; for (const h of S.thoSan) h.r.bc = false; S.tg = 10; const goc = DIET_THE.atk; DIET_THE.atk = 0;
   try {
-    chay(S, 200, R, () => S.r.dt.luot?.m); const L = S.r.dt.luot; assert.deepEqual([L.ids.length, S.dt.mhp, S.r.bi.luot], [10, Math.round(2.5e9 * heHP(S)), null]); chay(S, .3, R); assert.ok(C.dangTrongBC(S, 'dt').every(h => h.r.c === 'dt' && T.trangThai(h) === 'Đang đánh Cổ Thụ Diệt Thế'));
+    chay(S, 200, R, () => S.r.dt.luot?.m); const L = S.r.dt.luot; assert.deepEqual([L.ids.length, S.dt.mhp, S.r.bi.luot], [10, Math.round(2.5e12 * heHP(S)), null]); chay(S, .3, R); assert.ok(C.dangTrongBC(S, 'dt').every(h => h.r.c === 'dt' && T.trangThai(h) === 'Đang đánh Cổ Thụ Diệt Thế'));
     chay(S, 6, R, () => L.vong); assert.equal(L.vong.ds.length, 3); C.buocBC(S, .1, R, C.tuanCua(Date.now()) + 1); const con = S.dt.hp; assert.ok(con < S.dt.mhp && S.r.dt.luot);   // sang tuần mới máu vẫn giữ
     L.m.hp = S.dt.mhp * .5; const da = S.da; chay(S, .3, R); assert.equal(S.dt.ruong, 5); assert.ok(S.da - da >= 25 && S.da - da <= 50); assert.ok((S.kho['nhua.0'] || 0) <= 5);
     // hạ gục: chắc chắn thêm 2 Nhựa, chờ 24 giờ, vắng mặt vẫn tính giờ
@@ -109,4 +109,7 @@ test('bí cảnh Diệt Thế: từ thế giới 10, đội 10 người, bản �
     S.dt.nghi = {}; S.bc.nghi = {}; dau(); assert.equal(C.lapDoi(S, R, 'bi'), false); S.dt.tat = true; S.r.dt.luot = null; for (const h of S.thoSan) h.r.bc = false; chay(S, 30, R, () => S.r.bi.luot); assert.ok(S.r.bi.luot); assert.equal(S.r.dt.luot, null);
   } finally { DIET_THE.atk = goc; }
   assert.equal(docLuu(JSON.stringify({ ...JSON.parse(chuoiLuu(S)), dt: { mhp: 'x' } })).dt, null);
+  // bản lưu cũ: máu mới, giữ phần trăm máu và số rương; tuần Nguyệt Thực (TUAN_DAU + 3) gấp rưỡi
+  const cu = docLuu(JSON.stringify({ ...JSON.parse(chuoiLuu(S)), v: 20, bc: { tuan: 2976, mhp: Math.round(7.5e8 * HE_TG[7]), hp: Math.round(7.5e8 * HE_TG[7]) / 4, ruong: 7 }, dt: { mhp: 381.5e9, hp: 0, cho: 500, ruong: 10, ha: 1 } }));
+  assert.deepEqual([cu.bc.mhp, Math.round(cu.bc.hp), cu.bc.ruong, cu.dt.mhp, cu.dt.hp, cu.dt.cho], [900e9, 225e9, 7, 381.5e12, 0, 500]);
 });

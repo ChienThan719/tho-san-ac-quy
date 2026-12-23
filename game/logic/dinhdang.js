@@ -4,7 +4,7 @@ export const so = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.
 export const soLe = n => { const [a, b] = String(Math.round(n * 100) / 100).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (b ? ',' + b : ''); };
 export const soGon = n => {
   for (const [m, ten] of [[1e9, 'Tỷ'], [1e6, 'Tr']]) {
-    if (n >= m) return String(Math.floor(n / m * 100) / 100).replace('.', ',') + ' ' + ten;
+    if (n >= m) return soLe(n >= m * 1000 ? Math.floor(n / m) : Math.floor(n / m * 100) / 100) + ' ' + ten;   // từ 1.000 Tỷ thì bỏ phần lẻ
   }
   return so(n);
 };

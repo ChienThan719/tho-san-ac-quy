@@ -1,12 +1,36 @@
-// Đo sức đội 10 người (cấp 100, sao 5, đồ +20, Thần V, phát triển 4) trước boss thế giới, chạy bằng luật thật của game.
-// node tools/do-boss.mjs <nui|ngau|cong>…: đồ Núi Lửa, đồ bậc 6 dòng ngẫu nhiên, đồ bậc 6 đủ dòng công. Đổi thế giới và sức công ở vòng lặp cuối.
-const G='../game/';
-const T=await import(G+'logic/thosan.js'),{banMoi}=await import(G+'logic/luu.js'),TB=await import(G+'logic/trangbi.js'),BC=await import(G+'logic/bicanh.js'),{DIET_THE}=await import(G+'data/bicanh.js'),{KHO_DONG}=await import(G+'data/trangbi.js');
-const rnd=s=>()=>(s=s*16807%2147483647)/2147483647,NC=['hp','sat','mood','sta'],O=['wpn','arm','pant','glv','nek','ring'],giua=it=>TB.dongCua(it).map(d=>Math.round((d[1]+d[2])/2)),CONG=['atk','aspd','cdmg','stBoss','hutMau'];
-const lap=(s,tg,bo)=>{const R=rnd(s*7+1),S=banMoi();S.da=1e5;S.ct.hall=4;for(let i=0;i<10;i++)T.trieuHoi(S,1,R);S.den=1e12;S.tg=tg;S.vang=1e12;for(const x of['food','tavern','inn','temple','altar'])S.ct[x]=5;
- S.thoSan.forEach((h,i)=>{h.o='tran';h.nghe=['war','arc','mag','kni','ass'][i%5];h.sao=5;h.cap=100;h.tb={};let id=h.id*100;for(const o of O){const w=o==='wpn',b6=w||bo!=='nui';const it={id:id++,k:b6?'thu':'nui',o,l:w||!b6?'cong':'tuy',...(w?{n:h.nghe}:{}),b:b6?6:5,q:2,en:20};
-   if(b6&&!w){const k=Object.keys(KHO_DONG);it.d=bo==='cong'?[...CONG]:Array.from({length:5},()=>k.splice(Math.floor(R()*k.length),1)[0])}it.p=giua(it);it.th=5;it.pt=4;it.ta='congLy';h.tb[o]=it}
-  h.vang=1e10;const c=T.chiSo(h);for(const x of NC)h[x]=c[x]});return[S,R]};
-for(const bo of process.argv.slice(2))for(const tg of [10,15,20])for(const atk of [18e6,25e6,35e6,50e6]){DIET_THE.atk=atk;const kq=[];
- for(let s=1;s<=2;s++){const[S,R]=lap(s,tg,bo);S.bc=null;let t=0,L=null,song=[],dau=0;for(;t<700;t+=.2){T.buocTran(S,.2,R);const l=S.r.dt.luot;if(l?.m){if(!L){L=l;dau=t}const n=BC.dangTrongBC(S,'dt').filter(h=>!h.chet).length;for(const k of [60,120,180,240,298])if(Math.abs(t-dau-k)<.11)song.push(n)}else if(L)break}
-  kq.push(`${L?.ids.length} người, ${(t-dau).toFixed(0)}s, còn sống ${song.join('/')}, gây ${((S.dt.mhp-S.dt.hp)/S.dt.mhp*100).toFixed(1)}%`)}console.log(bo,'TG',tg,'công',atk/1e6,'tr |',kq.join(' | '))}
+// Đo một lượt đánh boss tuần (bi, 4 người mạnh nhất) hoặc boss thế giới (dt, 10 người) bằng luật thật của game. Máu boss đặt rất lớn để đo đủ lượt.
+// node tools/do-boss.mjs <mức đội> <bi|dt> [trạng thái 0-3] [hạt] [công ×] [thế giới] ; thêm biến THUONG=1 để đo đội dòng ngẫu nhiên, số ở giữa.
+// In ra: sát thương cả lượt và mỗi giây (tỉ), số lượt để hạ với máu trong game, ai gục ở giây thứ mấy, phần HP mất mỗi cú đập (giữa, 90%).
+const g = new URL('../game/', import.meta.url).href;
+const [T, N, TB, D, BC, BD, L, F] = await Promise.all(['logic/thosan.js', 'logic/san.js', 'logic/trangbi.js', 'data/trangbi.js', 'logic/bicanh.js', 'data/bicanh.js', 'logic/luu.js', 'logic/nguc.js'].map(f => import(g + f)));
+// n: tới nghề mấy; k: khu của giáp, trang sức; vk: khu của vũ khí; ng: đã qua hết các bậc Ngục
+const M = {
+  n2nui: { tg: 6, n: 2, k: 'nui', vk: 'nui' }, n2b6: { tg: 7, n: 2, k: 'thu', vk: 'thu' }, n3b6: { tg: 8, n: 3, k: 'thu', vk: 'thu' },
+  n3b7: { tg: 9, n: 3, k: 'nguyet', vk: 'nguyet', ng: 1 }, n4b7: { tg: 10, n: 4, k: 'nguyet', vk: 'nguyet', ng: 1 }, n4b8: { tg: 10, n: 4, k: 'nguyet', vk: 'diet', ng: 1 },
+};
+const [muc, k = 'bi', tt = 0, hat = 1, cong = 1, tg0] = process.argv.slice(2), m0 = M[muc], thuong = !!process.env.THUONG, DT = 1 / 30;
+if (!m0 || !BC.BANG_BC[k]) { console.log('Mức đội: ' + Object.keys(M).join(', ') + '; boss: bi, dt'); process.exit(1); }
+const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, R = rnd(+hat * 7919 + 13), NC = ['hp', 'sat', 'mood', 'sta'], NG = ['war', 'arc', 'mag', 'kni', 'ass'], CONG = ['atk', 'aspd', 'cdmg', 'stBoss', 'crit'];
+const S = L.banMoi(); S.da = 1e6; S.ct.hall = 5; T.trieuHoi(S, 10, R); S.den = 1e12; S.gio = 100; S.tuHoc = false; S.tg = +(tg0 || m0.tg); S.vang = 1e12; if (m0.ng) S.ng.cao = Array.from({ length: S.tg }, () => 50); T.CONG_TRAN.v = F.congTran(S);
+S.thoSan = S.thoSan.slice(0, 10);
+S.thoSan.forEach((h, i) => {
+  const j = Math.floor(i / 5) * 2 + +hat; Object.assign(h, { o: 'tran', nghe: NG[i % 5], sao: 5, cap: 100, kn: [10, 5, 10], tb: {}, diem: Array(10).fill(thuong ? 2 : 4), n2: { i: (j + i) % 3, cap: 30 }, vang: 1e10 });
+  if (m0.n > 2) h.n3 = { i: (j * 2 + i) % 3, cap: 30 }; if (m0.n > 3) h.n4 = { i: (j + i) % 2, cap: Array(7).fill(10), chon: Array(7).fill(0) }; let id = h.id * 100;
+  for (const o in D.O_TB) {
+    const w = o === 'wpn', md = D.KHONG_REN[o], kk = w ? m0.vk : md ? 'nui' : m0.k; if (thuong && md) continue;
+    const it = { id: id++, k: kk, o, l: w || kk === 'nui' ? 'cong' : 'tuy', ...(w ? { n: h.nghe } : {}), b: D.KHU_TB[kk].bac || 5, q: thuong ? 2 : 4, en: 20, th: 5, pt: 4, ta: 'congLy' };
+    if (it.l === 'tuy') { it.d = [...CONG]; if (thuong) { const K = Object.keys(TB.loaiCua(it).kho); it.d = CONG.map(() => K.splice(Math.floor(R() * K.length), 1)[0]); } }
+    it.p = TB.dongCua(it).map(d => thuong ? Math.round((d[1] + d[2]) / 2) : d[2]); h.tb[o] = it;
+  }
+});
+const B = BC.BANG_BC[k], tuan = BD.TUAN_DAU + +tt; if (k === 'dt') BC.songLai(S); BC.tuanMoi(S, tuan); S.bc.tat = true; const X = BC.boBC(S, k), mau = X.mhp; X.hp = X.mhp = 1e18; X.tat = true; N.luc(S);
+const doi = S.thoSan.map(h => [T.dpsThe(h), h]).sort((a, b) => b[0] - a[0]).slice(0, B.doi).map(x => x[1]); S.r[k].luot = { ids: doi.map(h => h.id), w: 9, t: B.danh, m: null, vong: null, vung: [] };
+for (const h of S.thoSan) { const c = T.chiSo(h); for (const x of NC) h[x] = c[x]; h.r = { x: 0, y: 0, c: 'tran', st: 'trong', d: [], t: 1e9, tg: 1e9, dich: 'hall', mat: 1, buoc: 0, danh: 0, noi: null }; if (doi.includes(h)) Object.assign(h.r, BC.choBC(h, k), { c: k, st: 'bc', bc: k, t: .3, dich: null, cho: true }); }
+let t = 0, dat = false; const chet = [], mat = [];
+while (S.r[k].luot && t < B.danh + 5) {
+  t += DT; T.CONG_TRAN.v = F.congTran(S); const lu = S.r[k].luot; if (lu.m && !dat) { lu.m.atk *= +cong; dat = true; } const truoc = lu.vong?.t <= DT ? doi.map(h => [h, h.hp]) : [];
+  T.buocThoSan(S, DT, R); BC.buocBC(S, DT, R, tuan); for (const [h, a] of truoc) if (a > h.hp) mat.push((a - h.hp) / T.chiSo(h).hp);
+  for (const h of doi) if (h.chet && !chet.some(x => x[0] === h)) chet.push([h, t]);
+}
+const st = Object.values(X.st).reduce((a, b) => a + b, 0), so = x => +x.toFixed(4); mat.sort((a, b) => a - b);
+console.log(JSON.stringify({ muc, thuong, k, tt: +tt, hat: +hat, cong: +cong, tg: S.tg, st: so(st / 1e9), dps: so(st / B.danh / 1e9), luot: so(mau / st), chet: chet.map(([h, x]) => `${h.nghe} ${Math.round(x)}s`), mat: [.5, .9].map(p => so(mat[Math.floor(mat.length * p)] || 0)), ai: doi.map(h => `${h.nghe}${h.n2.i}${h.n3?.i ?? ''}${h.n4?.i ?? ''} ${so((X.st[h.id] || 0) / B.danh / 1e9)}`) }));

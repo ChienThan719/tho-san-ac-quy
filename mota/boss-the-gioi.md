@@ -7,7 +7,7 @@ Cây cổ thụ mục rỗng, bên trong cháy âm ỉ, đối nghịch với C�
 ## Luật
 
 - Mở từ **thế giới 10**, nút **Diệt Thế** hiện cạnh nút Bí cảnh trên bản đồ.
-- Máu 2,5 tỉ × hệ số máu của thế giới, DEF 120 × hệ số công thủ. Máu **không hồi theo tuần**; đánh dần tới khi hạ. Hạ xong **24 giờ** sau nó mọc lại, vắng mặt vẫn tính giờ.
+- Máu 2.500 tỉ × hệ số máu của thế giới (người dùng chốt 24/12/2026; 381.500 tỉ ở thế giới 10), DEF 120 × hệ số công thủ. Máu **không hồi theo tuần**; đánh dần tới khi hạ. Hạ xong **24 giờ** sau nó mọc lại, vắng mặt vẫn tính giờ.
 - Đội **10 người**, mỗi lượt **5 phút**, xong nghỉ **30 phút** (chỉ nghỉ với boss này). Thị trấn ít hơn 10 người đủ sức thì đi hết.
 - Đội tự lập khi có từ 60% số người cần đang rảnh; ai rảnh sau thì vào thêm trong 2 phút chờ. Hai bí cảnh không đánh cùng lúc, boss thế giới được lập đội trước. Đang gọi boss Hư Không thì để đánh xong đã.
 - Cứ 6 giây, rễ trồi lên dưới chân **3 người** cùng lúc, báo trước bằng vòng đỏ 1,5 giây.
@@ -20,4 +20,4 @@ Cây cổ thụ mục rỗng, bên trong cháy âm ỉ, đối nghịch với C�
 
 ## Còn chờ
 
-- **Sức công đang để tạm 9 triệu** (× hệ số), bằng boss tuần. Người dùng dặn: đo và chốt chỉ số sau khi có nghề 2, 3, 4. Khi đó chạy `node tools/do-boss.mjs ngau cong` (đội 10 người đồ bậc 6, in ra số người còn sống theo từng phút và % máu gây được). Số đo thử 22/12/2026 ở thế giới 10, đội 10 người: đồ bậc 6 dòng ngẫu nhiên gây khoảng 1% máu mỗi lượt, đủ dòng công khoảng 6%, chưa ai gục.
+- **Sức công đang để tạm 9 triệu** (× hệ số), bằng boss tuần. Người dùng dặn: đo và chốt chỉ số sau khi có nghề 2, 3, 4. Chạy `node tools/do-boss.mjs n4b7 dt 0 1 <công ×>`. Với máu mới, số lượt để hạ ở thế giới 10 (đội tối đa / dòng ngẫu nhiên): nghề 3 đồ bậc 7 22 / 831, nghề 4 đồ bậc 7 10 / 335, nghề 4 vũ khí bậc 8 5 / 176. Số đo thử 22/12/2026 ở thế giới 10, với máu cũ 2,5 tỉ, đội 10 người: đồ bậc 6 dòng ngẫu nhiên gây khoảng 1% máu mỗi lượt, đủ dòng công khoảng 6%, chưa ai gục.

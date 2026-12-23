@@ -56,6 +56,6 @@ test('ngày đêm và cách viết số', () => {
   assert.deepEqual([0, 839, 840, 1199].map(laDem), [false, false, true, true]);
   assert.deepEqual([0, 420, 839.9, 840, 1020, 1199.9, 1200].map(dongHo), ['06:00', '12:00', '17:59', '18:00', '00:00', '05:59', '06:00']);
   assert.equal(doToi(400), 0); assert.equal(doToi(1000), 1); assert.equal(doToi(840), .5); assert.ok(Math.abs(doToi(1199.99) - doToi(0)) < .01);
-  assert.equal(so(1234567), '1.234.567'); assert.equal(soGon(6250000), '6,25 Tr'); assert.equal(soGon(500), '500');
+  assert.equal(so(1234567), '1.234.567'); assert.equal(soGon(6250000), '6,25 Tr'); assert.equal(soGon(381500.99e9), '381.500 Tỷ'); assert.equal(soGon(500), '500');
   assert.equal(phanTram(.0515), '5,15%'); assert.equal(phutGiay(61), '1:01');
 });

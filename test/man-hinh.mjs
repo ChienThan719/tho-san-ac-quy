@@ -217,6 +217,7 @@ async function may(ten, viewport) {
   assert.deepEqual(loi, [], ten); await c.close(); console.log(ten, 'ok');
 }
 const hen = setTimeout(() => { console.error('Quá 5 phút'); process.exit(1); }, 300000);
-try { await Promise.all([may('dien-thoai', { width: 390, height: 844 }), may('ipad', { width: 1180, height: 820 }), may('ipad-doc', { width: 820, height: 1180 })]); }
+const MAN = { 'dien-thoai': [390, 844], ipad: [1180, 820], 'ipad-doc': [820, 1180] }, chi = process.argv.slice(2);   // ghi tên màn thì chỉ chạy màn đó, đỡ tốn bộ nhớ
+try { await Promise.all(Object.keys(MAN).filter(k => !chi.length || chi.includes(k)).map(k => may(k, { width: MAN[k][0], height: MAN[k][1] }))); }
 catch (e) { console.error(e); process.exitCode = 1; }
 clearTimeout(hen); await b.close(); m.close();
