@@ -13,4 +13,6 @@ export const heHP = S => he(S, TG_KHO.hp), heCong = S => he(S, TG_KHO.cong), heV
 // Tỉ lệ rơi đồ của quái so với bảng gốc: thế giới 0 là 50%, mỗi thế giới +5%, từ thế giới 10 mỗi thế giới +1%
 export const ROI_TG = { goc: .5, moi: .05, sau: .01 };
 export const heRoi = S => +(ROI_TG.goc + ROI_TG.moi * Math.min(S.tg || 0, TG_KHO.tu - 1) + ROI_TG.sau * buoc(S)).toFixed(2);
+// Số đặt riêng cho từng thế giới (H: từ thế giới tu trở đi), hết mảng thì lấy số cuối rồi tăng theo hệ số he (heHP hoặc heCong)
+export const theoTG = (H, S, he, tu) => { const n = H.length - 1, i = Math.max(0, S.tg - tu); return i <= n ? H[i] : H[n] * he(S) / he({ tg: tu + n }); };
 export const bacTG = S => Math.min(BAC_MAX, S.tg || 0);

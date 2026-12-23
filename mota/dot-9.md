@@ -191,7 +191,7 @@ Vậy công tạm quá thấp, và khi có nghề 4 thì máu cũng thấp. Đ�
 - **Máu [đã chốt 24/12/2026]:** boss tuần đặt riêng từng thế giới (`mota/bi-canh.md`), boss thế giới 2.500 tỉ × hệ số (`mota/boss-the-gioi.md`).
 - **Công [đã chốt 24/12/2026]:** boss tuần 13 / 53 / 62 / 240 / 258 tỉ ở thế giới 6 → 10, boss thế giới 2,7 tỉ × hệ số.
 - **Boss tuần:** đo lại sức công, cũng theo mức 50% HP, với 4 người đội chuẩn ở thế giới 6 (chưa có thưởng Ngục).
-- **Boss Hư Không:** giữ số đã chốt ở thế giới 5. Đo xem đội chuẩn đi được tới thế giới mấy rồi báo, không tự đổi.
+- **Boss Hư Không [đã chốt 24/12/2026]:** thế giới 5 giữ nguyên, từ thế giới 6 máu và công riêng từng thế giới (`mota/boss-hu-khong.md`). Kế hoạch lúc đó: giữ số đã chốt ở thế giới 5. Đo xem đội chuẩn đi được tới thế giới mấy rồi báo, không tự đổi.
 - **Ngục Sâu:** không đo lại, số đã chốt.
 
 Con số cuối cùng sẽ gửi người dùng xem trước khi ghi vào game.

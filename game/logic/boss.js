@@ -1,7 +1,7 @@
 // Hai boss đánh ở miệng núi lửa: Núi Lửa (nui) và Hư Không (hu). Trận đang đánh nằm ở S.r.boss (không lưu), k là loại boss.
 // Có lưu: S.bossCho, S.huCho là số giây còn chờ để gọi lại từng boss; S.huHa là số lần đã hạ boss Hư Không.
 import { BOSS, HU, BO, TG_HU } from '../data/boss.js';
-import { heHP, heCong, heVang } from '../data/thegioi.js';
+import { heHP, heCong, heVang, theoTG } from '../data/thegioi.js';
 import { sanDuoc } from './thegioi.js';
 import { laKhu, HANG, CHAM, CHAY_QUAI } from '../data/quai.js';
 import { trongTran, quyetDinh, noi } from './thosan.js';
@@ -42,17 +42,20 @@ export function buocDanhBoss(S, h, dt, R) {
   const D = b.de.filter(m => m.hp > 0), gan = D.find(m => m.bam === h.id); danhMotCon(S, h, gan || (D.length && h.id % 2 ? D.reduce((a, c) => xa(c, r) < xa(a, r) ? c : a) : b.m), dt, R);
 }
 // Boss mạnh lên và thưởng nhiều vàng, EXP hơn theo thế giới, như quái thường.
-function raBoss(b, g, gHP) {
-  const BOSS = BO[b.k];
+// Boss Hư Không từ thế giới 6 có máu, công riêng từng thế giới (theo), còn lại là số gốc × hệ số.
+export function sucBoss(S, k) { const B = BO[k], t = B.theo; return t && S.tg >= t.tu ? { hp: theoTG(t.hp, S, heHP, t.tu), atk: theoTG(t.atk, S, heCong, t.tu) } : { hp: B.hp * heHP(S), atk: B.atk * heCong(S) }; }
+function raBoss(S, b) {
+  const BOSS = BO[b.k], g = heCong(S), { hp, atk } = sucBoss(S, b.k);
   Object.assign(b, { st: 'danh', t: BOSS.danh, giam: BOSS.giam.moi });
-  b.m = { boss: true, k: b.k, ten: BOSS.ten, id: 0, khu: BOSS.khu, loai: -1, hang: 'boss', hp: Math.round(BOSS.hp * gHP), mhp: Math.round(BOSS.hp * gHP), goc: BOSS.atk * g, atk: BOSS.atk * g, def: BOSS.def * g, x: B.x, y: B.y, mat: -1, t: BOSS.nhip, st: {}, bam: null, trung: 0, danh: 0, buoc: 0, nguyen: 0, bao: 0 };
+  b.m = { boss: true, k: b.k, ten: BOSS.ten, id: 0, khu: BOSS.khu, loai: -1, hang: 'boss', hp: Math.round(hp), mhp: Math.round(hp), goc: atk, atk, def: BOSS.def * g, x: B.x, y: B.y, mat: -1, t: BOSS.nhip, st: {}, bam: null, trung: 0, danh: 0, buoc: 0, nguyen: 0, bao: 0 };
 }
 // Đệ của boss: ra theo mốc máu, bám mỗi con một người, không rơi đồ và không cho vàng, EXP.
 function buocDe(S, b, dt, R) {
-  const D = BO[b.k].de; if (!D) return; const m = b.m, g = heCong(S), ds = dangDanh(S).filter(h => !h.chet);
+  const D = BO[b.k].de; if (!D) return; const m = b.m, g = heCong(S), deHP = Math.round(D.hp * m.mhp / BO[b.k].hp), deATK = D.atk * m.goc / BO[b.k].atk,   // đệ giữ tỉ lệ với boss ở mọi thế giới
+    ds = dangDanh(S).filter(h => !h.chet);
   while (b.goi < Math.round(1 / D.moi) - 1 && m.hp <= m.mhp * (1 - (b.goi + 1) * D.moi) + 1e-6) {
     b.goi++; S.r.tin.push(`${BO[b.k].ten} gọi ${D.n} đệ tới giúp!`);
-    for (let i = 0; i < D.n; i++) { const a = (i + R() * .5) / D.n * 6.28, hp = Math.round(D.hp * heHP(S)); b.de.push({ de: true, id: S.r.id++, ten: D.ten, khu: BOSS.khu, loai: 4 + i % 2, hang: 'de', hp, mhp: hp, atk: D.atk * g, def: D.def * g, x: B.x + Math.cos(a) * B.rx * .5, y: B.y + Math.sin(a) * B.ry * .5, mat: 1, t: 1 + R(), bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 }); }
+    for (let i = 0; i < D.n; i++) { const a = (i + R() * .5) / D.n * 6.28; b.de.push({ de: true, id: S.r.id++, ten: D.ten, khu: BOSS.khu, loai: 4 + i % 2, hang: 'de', hp: deHP, mhp: deHP, atk: deATK, def: D.def * g, x: B.x + Math.cos(a) * B.rx * .5, y: B.y + Math.sin(a) * B.ry * .5, mat: 1, t: 1 + R(), bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 }); }
   }
   b.de = b.de.filter(q => q.hp > 0);
   for (const q of b.de) {
@@ -93,7 +96,7 @@ export function thangBoss(S, m, ke, R = Math.random) {
 }
 export function buocBoss(S, dt, R = Math.random) {
   S.bossCho = Math.max(0, S.bossCho - dt); S.huCho = Math.max(0, S.huCho - dt); const b = S.r?.boss; if (!b) return; const BOSS = BO[b.k];
-  b.t -= dt; if (b.st === 'cho') { if (b.t <= 0) { raBoss(b, heCong(S), heHP(S)); S.r.tin.push(`${BOSS.ten} đã xuất hiện!`); } return; }
+  b.t -= dt; if (b.st === 'cho') { if (b.t <= 0) { raBoss(S, b); S.r.tin.push(`${BOSS.ten} đã xuất hiện!`); } return; }
   if (b.t <= 0) { S.r.tin.push(`Hết giờ, ${BOSS.ten} đã bỏ đi`); return ket(S, false, R); }
   buocDe(S, b, dt, R); buocCon(S, b, dt, R);
 }

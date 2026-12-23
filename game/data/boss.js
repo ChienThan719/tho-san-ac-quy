@@ -10,7 +10,8 @@ export const BOSS = {
 };
 // Boss Hư Không: thay boss Núi Lửa từ thế giới 5, đánh cùng chỗ. Số người dùng chốt 22/12/2026 (mota/boss-hu-khong.md; BOSS_HU trong solieu-moi.js).
 export const HU = {
-  ten: 'Kẻ Canh Cổng Hư Không', khu: 'nui', hp: 4200000, atk: 16630000, def: 120, nhip: 6,
+  ten: 'Kẻ Canh Cổng Hư Không', khu: 'nui', hp: 4200000, atk: 16630000, def: 120, nhip: 6,   // máu, công này chỉ cho thế giới 5 (× hệ số)
+  theo: { tu: 6, hp: [7e9, 26e9, 38e9, 220e9, 650e9], atk: [13e9, 53e9, 62e9, 240e9, 258e9] },   // máu, công thật ở thế giới 6 → 10, từ 11 tăng theo hệ số; đệ tăng cùng tỉ lệ. Người dùng chốt 24/12/2026
   cho: 60, danh: 600, nghi: 300, capTu: 67, nguoi: 2,
   rut: .55, hoi: .6,                          // thợ săn dưới 55% HP thì về chữa; trên 60% là quay lại
   giam: BOSS.giam, gian: BOSS.gian,

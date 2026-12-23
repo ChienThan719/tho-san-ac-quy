@@ -3,7 +3,7 @@
 // S.dt (có lưu): như trên nhưng không có tuan; cho: giây còn chờ sống lại sau khi bị hạ, ha: số lần đã hạ.
 // S.r[k] (không lưu): { quai, bay, luot }. luot: { ids, w: giây chờ gom, t: giây còn lại, m: boss hoặc null, vong: { t, ds: các vòng đỏ }, vung: các vũng độc }. h.r.bc: mã bí cảnh của đội đang ở.
 import { BI_CANH, DIET_THE, TRANG_THAI, TT_DT, TG_BC, TG_DT, TUAN_DAU, CANH_BC } from '../data/bicanh.js';
-import { heHP, heCong, TG_MAX } from '../data/thegioi.js';
+import { heHP, heCong, TG_MAX, theoTG } from '../data/thegioi.js';
 import { NC } from '../data/thosan.js';
 import { chiSo, trongTran, quyetDinh, dpsThe, noi, coDat } from './thosan.js';
 import { luc, trungDon, danhMotCon, nhipDanh } from './san.js';
@@ -22,8 +22,7 @@ export const trangThaiBC = (S, k) => k === 'dt' ? TT_DT : trangThaiTuan(S.bc.tua
 // Nghỉ của từng người và giờ sống lại của boss thế giới, chạy cả khi vắng mặt
 export const tatNghi = (S, giay) => { for (const W of [S.bc, S.dt]) if (W) { for (const k in W.nghi) if ((W.nghi[k] -= giay) <= 0) delete W.nghi[k]; if (W.cho > 0) W.cho = Math.max(0, W.cho - giay); } };
 // Máu, công boss tuần ở thế giới đang mở: thế giới 6 → 10 mỗi nơi một số riêng, sau đó tăng theo hệ số của thế giới. Boss thế giới: số gốc × hệ số.
-const theoTG = (H, S, he) => { const n = H.length - 1, i = Math.max(0, S.tg - TG_BC); return i <= n ? H[i] : H[n] * he(S) / he({ tg: TG_BC + n }); };
-export const mauTuan = S => theoTG(BI_CANH.hp, S, heHP), congBoss = (S, k) => k === 'dt' ? DIET_THE.atk * heCong(S) : theoTG(BI_CANH.atk, S, heCong);
+export const mauTuan = S => theoTG(BI_CANH.hp, S, heHP, TG_BC), congBoss = (S, k) => k === 'dt' ? DIET_THE.atk * heCong(S) : theoTG(BI_CANH.atk, S, heCong, TG_BC);
 export function tuanMoi(S, tuan) {
   if (S.r?.bi?.luot) ketLuot(S, 'bi'); const mhp = Math.round(mauTuan(S) * (trangThaiTuan(tuan).mau || 1));
   return S.bc = { tuan, hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: S.bc?.nghi || {}, tat: !!S.bc?.tat };

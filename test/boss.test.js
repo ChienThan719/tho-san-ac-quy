@@ -50,7 +50,7 @@ function doiHu(R, n = 10) {
 }
 
 test('boss Hư Không: số liệu, thay boss Núi Lửa từ thế giới 5, đòn mất nửa HP, đệ ra theo mốc 20%', () => {
-  const { BOSS_HU: M, TG_SAU } = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return {BOSS_HU,TG_SAU}')(), { tuTheGioi, loi, ...con } = M; for (const k in con) assert.deepEqual(HU[k], con[k], k); assert.equal(HU.thuong.loi, loi); assert.equal(TG_MAX, TG_SAU.toiDa); assert.equal(HE_TG[6], 47.5);
+  const { BOSS_HU: M, TG_SAU } = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return {BOSS_HU,TG_SAU}')(), { tuTheGioi, loi, ...con } = M; for (const k in con) assert.deepEqual(HU[k], con[k], k); assert.equal(HU.thuong.loi, loi); assert.deepEqual([5, 6, 10, 12].map(tg => { const s = B.sucBoss({ tg }, 'hu'); return [Math.round(s.hp / 1e6), Math.round(s.atk / 1e6)]; }), [[150, 592], [7000, 13000], [650000, 258000], [1300000, 361200]]); assert.equal(TG_MAX, TG_SAU.toiDa); assert.equal(HE_TG[6], 47.5);
   const S = { tg: tuTheGioi - 1, huHa: 0 }; assert.deepEqual(B.goiDuoc(S), ['nui']); S.tg++; assert.deepEqual(B.goiDuoc(S), ['hu', 'nui']); S.huHa = 1; assert.deepEqual(B.goiDuoc(S), ['hu']);
   const R = rnd(8), V = doiHu(R); assert.equal(B.goiBoss(V, R, 'xxx'), false); assert.ok(B.goiBoss(V, R)); assert.equal(V.r.boss.k, 'hu'); chay(V, 90, R, () => V.r.boss.m && B.dangDanh(V).length === 10); const m = V.r.boss.m;
   for (const h of V.thoSan) { const c = T.chiSo(h), q = N.satThuong(m.atk, c.def) / c.hp; assert.ok(q > (h.nghe === 'kni' ? .43 : .47) && q < .53, h.nghe + ' ' + q); }   // Hiệp sĩ có thêm 10% HP từ Kiên Thủ

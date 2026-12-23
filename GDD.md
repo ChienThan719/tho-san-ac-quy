@@ -415,7 +415,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 ## 6. Nội dung chiến đấu
 
-- ✅ **Boss Hư Không** (thay Kẻ Giữ Cửa của game cũ, chốt 22/12/2026, `mota/boss-hu-khong.md`): từ thế giới 5 thay boss Núi Lửa. Máu 4.200.000, công 16.630.000 (nhân hệ số thế giới), 6 giây một đòn, cứ mất 20% máu gọi 8 đệ. 10% rơi Lõi thế giới.
+- ✅ **Boss Hư Không** (thay Kẻ Giữ Cửa của game cũ, chốt 22/12/2026, `mota/boss-hu-khong.md`): từ thế giới 5 thay boss Núi Lửa. Thế giới 5: máu 4.200.000, công 16.630.000 (nhân hệ số thế giới). Thế giới 6 → 10 (chốt 24/12/2026): máu 7 / 26 / 38 / 220 / 650 tỉ, công 13 / 53 / 62 / 240 / 258 tỉ, sau đó tăng theo hệ số; đệ tăng cùng tỉ lệ, 6 giây một đòn, cứ mất 20% máu gọi 8 đệ. 10% rơi Lõi thế giới.
 - ✅ **Ngục Sâu** (duyệt và làm 23/12/2026, `mota/dot-8.md`, số ở `NGUC` trong `solieu-moi.js`): đội 4 người, mỗi lượt 1 Chìa khóa Ngục (Thủ lĩnh rơi 30%). Bậc 0–50 theo thế giới, mỗi bậc 50 tầng, mỗi 5 tầng một Cai Ngục, tầng 50 là Chúa Ngục, có nút tự động đột kích tầng tiếp.
   - Bậc 0–5 dùng số thường. Từ bậc 6 máu Chúa Ngục bằng **1%** sát thương đội mạnh nhất **có nghề 2** ở bậc đó gây ra trong 5 phút (người dùng chốt 23/12/2026, có nghề 3, 4 hay đồ mới cũng không đo lại), và mỗi tầng qua lần đầu cộng cả thị trấn **+0,5% ATK và DEF** vĩnh viễn.
   - Rơi Đá Nâng Cấp, Đá Bóng Tối, Đai; từ bậc 5 thêm Cổ Thư, Đá Thức Tỉnh của nhánh nghề 3 đã chọn. Quái Ngục né 10% → 30%.
@@ -476,6 +476,6 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
 7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
-9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); còn 9c (đo, chốt boss), làm sau Đợt 10.
+9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); 9c (đo, chốt boss tuần, boss thế giới, boss Hư Không) xong 24/12/2026, làm sau Đợt 10.
 10. ✅ **Trang bị bậc 7, vũ khí bậc 8:** `mota/dot-10.md`. Sức boss tuần và boss thế giới đã đo, chốt 24/12/2026.
 11. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

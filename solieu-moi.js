@@ -1265,7 +1265,8 @@ const TG={he:[1,3,7.2,14.3,24,35.6],can:[1,2,3,4,10],thucTinh:{vang:[5000,10000,
 
 // Boss Hư Không và Lõi thế giới (Đợt 6c, người dùng chốt 22/12/2026, mô tả ở mota/boss-hu-khong.md). Máu tính để 10 người đồ Đầm Lầy bậc 5 +20 Tuyệt phẩm dòng tối đa hạ trong khoảng 8 phút;
 // công là số cố định (có trừ phòng thủ), mỗi đòn làm đội đó mất khoảng 50% HP. Mọi số nhân hệ số thế giới. de: đệ ra mỗi khi boss mất 20% máu. rut, hoi: dưới rut thì về chữa, trên hoi thì đánh tiếp.
-const BOSS_HU={ten:'Kẻ Canh Cổng Hư Không',tuTheGioi:5,hp:4200000,atk:16630000,def:120,nhip:6,cho:60,danh:600,nghi:300,capTu:67,nguoi:2,rut:0.55,hoi:0.6,
+// theo: máu, công thật ở thế giới 6 → 10, từ 11 tăng theo hệ số; đệ tăng cùng tỉ lệ với boss (người dùng duyệt 24/12/2026). hp, atk ngoài chỉ cho thế giới 5.
+const BOSS_HU={theo:{tu:6,hp:[7e9,26e9,38e9,220e9,650e9],atk:[13e9,53e9,62e9,240e9,258e9]},ten:'Kẻ Canh Cổng Hư Không',tuTheGioi:5,hp:4200000,atk:16630000,def:120,nhip:6,cho:60,danh:600,nghi:300,capTu:67,nguoi:2,rut:0.55,hoi:0.6,
  de:{ten:'Đệ Hư Không',moi:0.2,n:8,hp:27600,atk:750,def:96,nhip:1.5},loi:0.1};
 // Thế giới 6 → 50: mỗi thế giới có 1 Lõi duy nhất, chỉ mở được thế giới ngay sau. Hệ số thế giới 6 → 9 nhân thêm max(0,1; 2 × 0,7^(n − 1)) như game cũ, từ 10 theo TG_KHO. Nguyên liệu tối đa bậc 5, thức tỉnh tối đa 5 lần.
 const TG_SAU={toiDa:50,bacToiDa:5,saoToiDa:5,loiMoiLan:1};
