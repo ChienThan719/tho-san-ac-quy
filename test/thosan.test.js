@@ -16,8 +16,9 @@ const doc = (f, ten) => { const s = '\n' + readFileSync(new URL('../' + f, impor
 const rnd = (s = 7) => () => (s = s * 16807 % 2147483647) / 2147483647;
 const chay = (S, giay, R, moi = () => {}, buoc = .1) => { for (let t = 0; t < giay; t += buoc) { T.buocTran(S, buoc, R); moi(); } };
 
-test('15 hướng nghề 2 đều có đủ hình nam, nữ', () => {
-  for (const k in D.NGHE2) D.NGHE2[k].forEach((_, i) => { const s = SKIN[k][i]; assert.ok(s.w >= 64 && s.h >= 64 && s.x + 64 <= s.w && s.y + 64 <= s.h, k + i); for (const g of ['male', 'female']) assert.ok(existsSync(new URL(`../game/art/skin/${k}-${i}-${g}.webp`, import.meta.url)), k + i + g); });
+test('15 hướng nghề 2, 15 nhánh nghề 3, 10 hướng nghề 4 đều có đủ hình nam, nữ', () => {
+  const co = (k, i) => { const s = SKIN[k][i]; assert.ok(s && s.w >= 64 && s.h >= 64 && s.x + 64 <= s.w && s.y + 64 <= s.h, k + i); for (const g of ['male', 'female']) assert.ok(existsSync(new URL(`../game/art/skin/${k}-${i}${s.chung ? '' : '-' + g}.png`, import.meta.url)), k + i + g); };
+  for (const k in D.NGHE2) { D.NGHE2[k].forEach((_, i) => { co(k, i); D.NGHE3[k].forEach((_, j) => co(k, SKIN[k][`b${j}-${i}`] ? `b${j}-${i}` : 'b' + j)); }); D.NGHE4[k].forEach((_, i) => co(k, 'c' + i)); }
 });
 
 test('số liệu thợ săn khớp game cũ và số mới', () => {

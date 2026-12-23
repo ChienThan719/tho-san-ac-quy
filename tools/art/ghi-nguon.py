@@ -7,11 +7,11 @@ c = [dict(ten=a, tg=b, gp=g, link=l) for a, b, g, l in json.load(open(P('tools/a
 c += [dict(ten='Thợ săn và trang bị: Universal LPC Spritesheet Character Generator', tg=TG_LPC, gp='CC-BY-SA 3.0 / OGA-BY 3.0 / GPL 3.0 (tùy từng lớp)', link='github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator'),
       dict(ten='Font Baloo 2 và Nunito', tg='Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)', gp='SIL Open Font License 1.1', link='fonts.google.com'),
       dict(ten='18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 15 icon nghề 2, 15 icon nghề 3, 10 icon nghề 4, icon Ngọc Truyền Kỳ, 6 icon vật phẩm nâng trang bị, 5 icon vũ khí và 5 icon giáp, trang sức bậc 6, 9 loài quái, 6 boss (Núi Lửa, Hư Không, Cự Thú Nuốt Trăng, Cổ Thụ Diệt Thế, Cai Ngục, Chúa Ngục), 6 icon vật phẩm Ngục Sâu, icon Nhựa Diệt Thế, 18 nguyên liệu, 6 tinh chất quái, 4 nguyên liệu Cự Thú, icon Tinh chất và Lõi thế giới, 12 icon trang bị, 2 viên đá, 15 icon kỹ năng, 24 icon món ăn uống, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh', tg='Chủ dự án tạo bằng Google Gemini cho game này', gp='dùng riêng cho game này, phi thương mại', link='thietke/')]
-# Skin nghề 2: gộp các bộ cùng giấy phép vào một mục
+# Skin nghề 2, 3, 4: gộp các bộ cùng giấy phép vào một mục
 skin = {}
 for n in json.load(open(P('tools/art/goc/lpc-skin.json'), encoding='utf8')):
     m = skin.setdefault(' / '.join(sorted(n['gp'].split(' / '))), (dict(), dict())); m[0].update(dict.fromkeys(n['bo'])); m[1].update(dict.fromkeys(n['tg'].split(', ')))
-for i, (gp, (bo, tg)) in enumerate(sorted(skin.items())): c.insert(-2, dict(ten=f"Skin nghề 2 từ LPC, nhóm {i + 1}: {', '.join(sorted(bo))}", tg=', '.join(tg), gp=gp, link='github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator'))
+for i, (gp, (bo, tg)) in enumerate(sorted(skin.items())): c.insert(-2, dict(ten=f"Skin nghề 2, 3, 4 từ LPC, nhóm {i + 1}: {', '.join(sorted(bo))}", tg=', '.join(tg), gp=gp, link='github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator'))
 with open(P('CREDITS.md'), 'w', encoding='utf8') as f:
     f.write('# Ghi nguồn\n\nHình và chữ dùng trong Thợ Săn Ác Quỷ. Tạo tự động bởi `tools/art/ghi-nguon.py`; danh sách này cũng hiện trong game ở Cài đặt → Ghi nguồn.\n\nHình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa giữ nguyên giấy phép của từng bộ.\n')
     for n in c: f.write(f"\n## {n['ten']}\n\n- **Tác giả:** {n['tg']}\n- **Giấy phép:** {n['gp']}\n- **Nguồn:** {n['link']}\n")

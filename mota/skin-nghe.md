@@ -1,6 +1,6 @@
 # Đổi skin khi học nghề
 
-**Trạng thái:** đã duyệt A–E. S1 (15 bộ nghề 2, khung rộng) **đã xong**; S2 (món thêm của nghề 3, nghề 4) chưa làm. Chỉ đổi hình, không đổi chỉ số.
+**Trạng thái:** đã duyệt A–E. **Đã xong** cả S1 (15 bộ nghề 2, khung rộng) và S2 (món thêm của nghề 3, nghề 4). Chỉ đổi hình, không đổi chỉ số.
 
 Người dùng yêu cầu: thợ săn đổi hình khi học nghề, ví dụ Chiến binh học hướng 1 của nghề 2 thì hai tay cầm hai kiếm.
 
@@ -38,11 +38,11 @@ Người dùng yêu cầu: thợ săn đổi hình khi học nghề, ví dụ Ch
 
 | Nghề | Nhánh 1 | Nhánh 2 | Nhánh 3 |
 |---|---|---|---|
-| Chiến binh | Chiến Tướng: áo choàng đỏ của tướng | Kiếm Khí Sư: lưỡi kiếm ánh xanh | Cuồng Phong: khăn quàng bay |
-| Cung thủ | Du Ca: mũ lông vũ | Độc Xạ: khăn che mặt xanh độc | Huyền Xạ: vai giáp tối |
-| Pháp sư | Triệu Linh Sư: vai áo lông thú | Ma Hóa Sư: sừng | Mộng Yểm Sư: áo choàng tím rách |
-| Hiệp sĩ | Hộ Vệ: vai giáp lớn | Thần Phạt: áo choàng vàng | Hành Hình: mũ trùm đen |
-| Sát thủ | Phá Trận Thương: vai giáp | Vong Linh Thương: choàng rách xanh xám | Long Kỵ: giáp vai đỏ, sừng rồng |
+| Chiến binh | Chiến Tướng: áo choàng đỏ của tướng | Kiếm Khí Sư: vũ khí nào cũng ánh xanh | Cuồng Phong: khăn quàng xanh ngọc, đuôi khăn bay |
+| Cung thủ | Du Ca: mũ lông vũ | Độc Xạ: khăn xanh độc che nửa mặt | Huyền Xạ: vai giáp tối |
+| Pháp sư | Triệu Linh Sư: vai áo lông thú | Ma Hóa Sư: sừng đỏ | Mộng Yểm Sư: áo choàng tím rách |
+| Hiệp sĩ | Hộ Vệ: vai giáp lớn màu xanh thép | Thần Phạt: áo choàng vàng | Hành Hình: mũ trùm đen |
+| Sát thủ | Phá Trận Thương: vai giáp vàng đồng | Vong Linh Thương: choàng rách xanh xám | Long Kỵ: giáp vai đỏ, sừng rồng |
 
 ## 3. Nghề 4: thêm 1 món nổi bật
 
@@ -61,6 +61,8 @@ Người dùng yêu cầu: thợ săn đổi hình khi học nghề, ví dụ Ch
 - Tay trái của Song Kiếm Khách là thanh kiếm thứ hai vẽ sau lưng người, lệch nhịp với tay phải.
 - Khung hình rộng theo vũ khí của từng bộ (64 đến 122 điểm ảnh). Hiệp sĩ chưa có nghề 2 cũng dùng khung rộng: kiếm không còn bị cắt cụt lúc chém và hiện cả lúc đi (trước đây lúc đi mất kiếm).
 - Pháp sư nghề 2 chĩa gậy tới trước khi đánh, vì gậy của bộ LPC không có động tác giơ tay làm phép.
+- Món của nghề 3 và nghề 4 đeo chồng lên bộ nghề 2, ráp được với mọi hướng. Mũ của Du Ca, Hành Hình, Tử Thần Sứ thay mũ của bộ nghề 2; vương miện đội chồng lên mũ, riêng Chúa Tể là Thiết Kỵ thì bỏ mũ có chùm lông.
+- Áo choàng, đuôi khăn, vầng sáng, vòng sáng trên đầu là hình tự vẽ trong `cat-skin.mjs`, vì áo choàng của bộ LPC nhìn ngang gần như không thấy.
 - Không dùng kiếm phát sáng `glowsword` vì giống kiếm trong phim khác.
 - Ảnh chân dung ở danh sách giữ nguyên; thẻ thợ săn dùng hình bản đồ nên đổi theo nghề.
 

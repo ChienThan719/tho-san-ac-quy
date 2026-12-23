@@ -116,17 +116,18 @@
   ]
  },
  {
-  "tg": "bluecarrot16",
-  "gp": "OGA-BY 3.0",
-  "bo": [
-   "hat/accessory/horns_upward"
-  ]
- },
- {
   "tg": "Matthew Krohn (makrohn), Johannes Sjölund (wulax), JaidynReiman",
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
   "bo": [
    "arms/bracers"
+  ]
+ },
+ {
+  "tg": "bluecarrot16",
+  "gp": "OGA-BY 3.0",
+  "bo": [
+   "hat/accessory/horns_downward",
+   "hat/accessory/horns_upward"
   ]
  },
  {
@@ -308,6 +309,41 @@
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
   "bo": [
    "shield/round"
+  ]
+ },
+ {
+  "tg": "Johannes Sjölund (wulax), Matthew Krohn (Makrohn), JaidynReiman",
+  "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
+  "bo": [
+   "hat/cloth/leather_cap"
+  ]
+ },
+ {
+  "tg": "bluecarrot16, JaidynReiman",
+  "gp": "OGA-BY 3.0 / GPL 3.0",
+  "bo": [
+   "shoulders/mantal"
+  ]
+ },
+ {
+  "tg": "DarkwallLKE, Charles Sanchez (CharlesGabriel)",
+  "gp": "CC-BY-SA 3.0 / GPL 3.0",
+  "bo": [
+   "hat/formal/crown"
+  ]
+ },
+ {
+  "tg": "ElizaWy, Stephen Challener (Redshrike), JaidynReiman",
+  "gp": "OGA-BY 3.0",
+  "bo": [
+   "body/wings/feathered"
+  ]
+ },
+ {
+  "tg": "ElizaWy, JaidynReiman",
+  "gp": "OGA-BY 3.0",
+  "bo": [
+   "body/wings/bat"
   ]
  }
 ]

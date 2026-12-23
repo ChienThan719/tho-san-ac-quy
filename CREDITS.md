@@ -106,69 +106,75 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Giấy phép:** CC-BY-SA 3.0 / OGA-BY 3.0 / GPL 3.0 (tùy từng lớp)
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 1: hat/helmet/barbarian, hat/helmet/greathelm
+## Skin nghề 2, 3, 4 từ LPC, nhóm 1: hat/helmet/barbarian, hat/helmet/greathelm
 
 - **Tác giả:** bluecarrot16, JaidynReiman, Napsio (Vitruvian Studio)
 - **Giấy phép:** CC-BY 3.0 / CC-BY 4.0 / GPL 2.0 / GPL 3.0 / OGA-BY 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 2: dress/kimono/normal, dress/kimono/sleeves, hat/headband/thick
+## Skin nghề 2, 3, 4 từ LPC, nhóm 2: dress/kimono/normal, dress/kimono/sleeves, hat/headband/thick
 
 - **Tác giả:** JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)
 - **Giấy phép:** CC-BY 3.0+ / GPL 3.0 / OGA-BY 3.0+
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 3: weapon/magic/crystal, weapon/magic/diamond, weapon/magic/gnarled, weapon/magic/loop
+## Skin nghề 2, 3, 4 từ LPC, nhóm 3: weapon/magic/crystal, weapon/magic/diamond, weapon/magic/gnarled, weapon/magic/loop
 
 - **Tác giả:** bluecarrot16
 - **Giấy phép:** CC-BY 4.0 / GPL 3.0 / OGA-BY 3.0+
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 4: torso/jacket/frock, weapon/polearm/dragonspear, weapon/polearm/spear, weapon/ranged/bow
+## Skin nghề 2, 3, 4 từ LPC, nhóm 4: torso/jacket/frock, weapon/polearm/dragonspear, weapon/polearm/spear, weapon/ranged/bow
 
 - **Tác giả:** Daniel Eddeland (daneeklu), gr3yh47, Johannes Sjölund (wulax), Pierre Vigier (pvigier), bluecarrot16, Inboxninja
 - **Giấy phép:** CC-BY-SA 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 5: hat/magic/wizard, shield/kite
+## Skin nghề 2, 3, 4 từ LPC, nhóm 5: hat/magic/wizard, shield/kite
 
 - **Tác giả:** Michael Whitlock (bigbeargames), Tuomo Untinen (reemax), JaidynReiman, DarkwallLKE
 - **Giấy phép:** CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 6: feet/boots/basic, hat/accessory/plumage_legion, hat/helmet/legion
+## Skin nghề 2, 3, 4 từ LPC, nhóm 6: feet/boots/basic, hat/accessory/plumage_legion, hat/helmet/legion
 
 - **Tác giả:** JaidynReiman, bluecarrot16, Nila122, Matthew Krohn (makrohn), Johannes Sjölund (wulax)
 - **Giấy phép:** CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0 / OGA-BY 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 7: neck/scarf
+## Skin nghề 2, 3, 4 từ LPC, nhóm 7: neck/scarf
 
 - **Tác giả:** Nila122, JaidynReiman, Johannes Sjölund (wulax), Stephen Challener (Redshrike)
 - **Giấy phép:** CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0 / OGA-SA 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 8: weapon/polearm/halberd
+## Skin nghề 2, 3, 4 từ LPC, nhóm 8: hat/formal/crown, weapon/polearm/halberd
 
-- **Tác giả:** Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia)
+- **Tác giả:** Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia), DarkwallLKE, Charles Sanchez (CharlesGabriel)
 - **Giấy phép:** CC-BY-SA 3.0 / GPL 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 9: arms/armour/plate, arms/bracers, arms/hands/gloves, cape/solid, cape/tattered, feet/armour/plate, hat/cloth/hood, hat/headband/tied, hat/helmet/armet, legs/armour/plate, legs/pants, legs/skirts/plain, quiver, shield/round, shoulders/pauldrons, torso/armour/leather, torso/armour/plate, torso/clothes/longsleeve, weapon/ranged/bow
+## Skin nghề 2, 3, 4 từ LPC, nhóm 9: arms/armour/plate, arms/bracers, arms/hands/gloves, cape/solid, cape/tattered, feet/armour/plate, hat/cloth/hood, hat/cloth/leather_cap, hat/headband/tied, hat/helmet/armet, legs/armour/plate, legs/pants, legs/skirts/plain, quiver, shield/round, shoulders/pauldrons, torso/armour/leather, torso/armour/plate, torso/clothes/longsleeve, weapon/ranged/bow
 
-- **Tác giả:** bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White, Michael Whitlock (bigbeargames), Nila122, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Ahmad3366, DarkwallLKE, Tuomo Untinen (reemax)
+- **Tác giả:** bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White, Michael Whitlock (bigbeargames), Nila122, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Ahmad3366, DarkwallLKE, Tuomo Untinen (reemax), Matthew Krohn (Makrohn)
 - **Giấy phép:** CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 10: hat/cloth/bandana, shoulders/epaulets, weapon/blunt/mace, weapon/sword/longsword
+## Skin nghề 2, 3, 4 từ LPC, nhóm 10: hat/cloth/bandana, shoulders/epaulets, weapon/blunt/mace, weapon/sword/longsword
 
 - **Tác giả:** Matthew Krohn (makrohn), JaidynReiman, Marcel van de Steeg (MadMarcel), Johannes Sjölund (wulax), bluecarrot16
 - **Giấy phép:** CC-BY-SA 3.0 / OGA-BY 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Skin nghề 2 từ LPC, nhóm 11: hat/accessory/horns_upward, shield/heater/original, weapon/sword/arming, weapon/sword/longsword_alt
+## Skin nghề 2, 3, 4 từ LPC, nhóm 11: shoulders/mantal
 
-- **Tác giả:** ElizaWy; walk and down by JaidynReiman, bluecarrot16, ElizaWy, JaidynReiman, Sander Frenken (castelonia), Pierre Vigier and DCSS artists (see https://github.com/crawl/tiles/blob/master/ARTISTS.md)
+- **Tác giả:** bluecarrot16, JaidynReiman
+- **Giấy phép:** GPL 3.0 / OGA-BY 3.0
+- **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+
+## Skin nghề 2, 3, 4 từ LPC, nhóm 12: body/wings/bat, body/wings/feathered, hat/accessory/horns_downward, hat/accessory/horns_upward, shield/heater/original, weapon/sword/arming, weapon/sword/longsword_alt
+
+- **Tác giả:** ElizaWy; walk and down by JaidynReiman, bluecarrot16, ElizaWy, JaidynReiman, Sander Frenken (castelonia), Pierre Vigier and DCSS artists (see https://github.com/crawl/tiles/blob/master/ARTISTS.md), Stephen Challener (Redshrike)
 - **Giấy phép:** OGA-BY 3.0
 - **Nguồn:** github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 

@@ -10,20 +10,23 @@ const so = c => parseInt(c.slice(1), 16), bangMau = (m, k) => new Map(m.base.map
 // áo mũ Pháp sư: nhuộm tím sang chàm cho khớp chân dung; gậy và đá phép giữ nguyên
 const cham = { get: c => { const r = c >> 16, g = c >> 8 & 255, b = c & 255; return r > g * 1.15 && b > g * 1.15 ? Math.round(r * .3 + b * .12) << 16 | Math.round(b * .42) << 8 | Math.round(b * .85) : undefined; } };
 const DO = ['wpn', 'arm', 'pant', 'glv'], lopDo = (h, o) => o + (h.tb?.[o] ? 1 : 0);   // đang mặc đồ Rừng Sương thì dùng lớp 1
-// có nghề 2 thì hình theo hướng nghề 2, không theo trang bị; chưa có thì như cũ, riêng Hiệp sĩ lấy kiếm khung rộng
-const boCua = h => h.n2 ? h.n2.i : 'goc', khoaCua = h => [h.nghe, h.gt, h.da, h.toc, ...h.n2 ? ['n', h.n2.i] : DO.map(o => lopDo(h, o))].join('_');
+// có nghề 2 thì hình theo nghề, không theo trang bị: [bộ nghề 2, món thêm nghề 3, món thêm nghề 4]; chưa có thì như cũ, riêng Hiệp sĩ lấy kiếm khung rộng
+const boCua = h => { const S = SKIN[h.nghe] || {}, i = h.n2?.i, b = 'b' + h.n3?.i; return (h.n2 ? [i, S[b + '-' + i] ? b + '-' + i : b, 'c' + h.n4?.i] : ['goc']).map(k => S[k] ? String(k) : ''); };
+const khoaCua = h => [h.nghe, h.gt, h.da, h.toc, ...h.n2 ? ['n', ...boCua(h)] : DO.map(o => lopDo(h, o))].join('_');
 const MAT = [[0xff3d62, 0xeba0e0], [0x532421, 0x710862], [0xcb4a39, 0xb90da0]];   // Pháp sư nghề 2 dùng dáng của Sát thủ: đổi lại màu mắt
 
 export function sanSang(h) {
   const k = khoaCua(h); if (dangLam.has(k)) return dangLam.get(k);
-  const bo = boCua(h), K = SKIN[h.nghe]?.[bo], N = !!h.n2, than = (N && h.nghe === 'mag' ? 'ass' : h.nghe) + '_' + h.gt;
-  const viec = Promise.all([nap(`thosan/${than}.png`), K && nap(`skin/${h.nghe}-${bo}-${h.gt}.webp`)]).then(([im, sk]) => {
+  const bo = boCua(h), KS = bo.map(b => b && SKIN[h.nghe][b]), co = KS.filter(Boolean), lon = f => Math.max(...co.map(f)), N = !!h.n2, than = (N && h.nghe === 'mag' ? 'ass' : h.nghe) + '_' + h.gt;
+  const viec = Promise.all([nap(`thosan/${than}.png`), ...bo.map((b, q) => b && nap(`skin/${h.nghe}-${b}${KS[q].chung ? '' : '-' + h.gt}.png`))]).then(([im, ...sk]) => {
+    // khung chung vừa cho mọi lớp skin
+    const x = lon(k => k.x), y = lon(k => k.y), K = co.length ? { x, y, w: x + lon(k => k.w - k.x), h: y + lon(k => k.h - k.y) } : null, cot = K && sk[0].width / KS[0].w;
     const L = LOP[than], W = im.width, tao = (w = W, c1 = 192) => { const c = document.createElement('canvas'); c.width = w; c.height = c1; return c; };
-    const o = K ? tao(sk.width, K.h * 2) : tao(), g = o.getContext('2d'), t = tao(), tg = t.getContext('2d', { willReadFrequently: true }), da = bangMau(MAU.skin, h.da), toc = bangMau(MAU.hair, h.toc), ao = h.nghe === 'mag' ? cham : null;
+    const o = K ? tao(cot * K.w, K.h * 2) : tao(), g = o.getContext('2d'), t = tao(), tg = t.getContext('2d', { willReadFrequently: true }), da = bangMau(MAU.skin, h.da), toc = bangMau(MAU.hair, h.toc), ao = h.nghe === 'mag' ? cham : null;
     if (N && h.nghe === 'mag') for (const [a, b] of MAT) da.set(a, b);
     // có khung rộng thì chép từng ô 64 × 64 vào đúng chỗ trong khung
-    const chep = (a, y) => { if (!K) g.drawImage(a, 0, y, W, 192, 0, 0, W, 192); else for (let c = 0; c < sk.width / K.w; c++) for (let r = 0; r < 2; r++) g.drawImage(a, c * 64, y + r * 64, 64, 64, c * K.w + K.x, r * K.h + K.y, 64, 64); };
-    const nhom = n => sk && g.drawImage(sk, 0, n * 2 * K.h, sk.width, 2 * K.h, 0, 0, sk.width, 2 * K.h);
+    const chep = (a, y) => { if (!K) g.drawImage(a, 0, y, W, 192, 0, 0, W, 192); else for (let c = 0; c < cot; c++) for (let r = 0; r < 2; r++) g.drawImage(a, c * 64, y + r * 64, 64, 64, c * K.w + K.x, r * K.h + K.y, 64, 64); };
+    const nhom = (q, n) => { const k = KS[q]; if (k) for (let c = 0; c < cot; c++) for (let r = 0; r < 2; r++) g.drawImage(sk[q], c * k.w, (n * 2 + r) * k.h, k.w, k.h, c * K.w + K.x - k.x, r * K.h + K.y - k.y, k.w, k.h); };   // q: 0 bộ nghề 2, 1 nghề 3, 2 nghề 4; n: 0 sau lưng, 1 giữa thân và đầu, 2 mũ, 3 trước cùng
     const lop = (ten, i, mau) => {
       const r = L[ten]?.[i] ?? -1; if (r < 0) return;
       if (!mau) { chep(im, r * 192); return; }
@@ -33,10 +36,14 @@ export function sanSang(h) {
       tg.putImageData(d, 0, 0); chep(t, 0);
     };
     o.k = K || { w: 64, h: 64, x: 0, y: 0 };
-    if (N) { nhom(0); lop('body0', 1, da); nhom(1); lop('head0', 1, da); if (!K.trum) lop('hair0', 1, toc); nhom(2); xong.set(k, o); return o; }
+    if (N) {
+      const mu = [2, 1].find(q => KS[q]?.boMu?.includes(h.n2.i)) || 0;   // mũ của ai được đội
+      for (const q of [2, 0, 1]) nhom(q, 0); lop('body0', 1, da); for (const q of [0, 1, 2]) nhom(q, 1); lop('head0', 1, da); if (!KS[mu].trum) lop('hair0', 1, toc);
+      if (!mu) nhom(0, 2); nhom(2, 2); nhom(1, 2); for (const q of [0, 1, 2]) nhom(q, 3); xong.set(k, o); return o;
+    }
     const W1 = K ? '' : lopDo(h, 'wpn'), mauAo = n => n.endsWith('0') ? ao : null;
-    nhom(0); for (const n of [W1, 'helm0', lopDo(h, 'arm')]) lop(n, 0, n === W1 ? null : mauAo(n));
-    lop('body0', 1, da); for (const n of [lopDo(h, 'pant'), lopDo(h, 'arm'), 'belt0', lopDo(h, 'glv')]) lop(n, 1, mauAo(n)); lop('head0', 1, da); lop('hair0', 1, toc); lop('helm0', 1, ao); lop(W1, 1); nhom(2);
+    nhom(0, 0); for (const n of [W1, 'helm0', lopDo(h, 'arm')]) lop(n, 0, n === W1 ? null : mauAo(n));
+    lop('body0', 1, da); for (const n of [lopDo(h, 'pant'), lopDo(h, 'arm'), 'belt0', lopDo(h, 'glv')]) lop(n, 1, mauAo(n)); lop('head0', 1, da); lop('hair0', 1, toc); lop('helm0', 1, ao); lop(W1, 1); nhom(0, 3);
     xong.set(k, o); return o;
   });
   viec.catch(() => dangLam.delete(k)); dangLam.set(k, viec); return viec;
@@ -64,6 +71,6 @@ export function khung(h) {
 // Vẽ người vào canvas của thẻ: 'mat' = nửa người trên, 'than' = cả người.
 export async function veNguoi(c, h, kieu) {
   const o = await sanSang(h).catch(() => null); if (!o || !c.isConnected) return;
-  const g = c.getContext('2d'), [x, y, w] = kieu !== 'than' ? [15, 11, 32] : h.n2 ? [4, 3, 59] : [8, 10, 52]; g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
+  const g = c.getContext('2d'), [x, y, w] = kieu !== 'than' ? [15, 11, 32] : h.n4 ? [-1, 0, 67] : h.n2 ? [4, 3, 59] : [8, 10, 52]; g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
   const { w: kw, h: kh, x: kx, y: ky } = o.k, z = c.width / w; g.drawImage(o, 0, 0, kw, kh, -(x + kx) * z, -(y + ky) * z, kw * z, kh * z);
 }
