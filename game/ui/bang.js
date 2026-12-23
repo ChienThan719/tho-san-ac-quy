@@ -80,12 +80,17 @@ export const bangXayDung = S => ({
 });
 
 const CHU = ['Vừa', 'Lớn', 'Rất lớn'];
-export function bangCaiDat(S, { ma, loi, hoiXoa } = {}) {
+export function bangCaiDat(S, { ma, loi, hoiXoa, loiQua, qua } = {}) {
   const d = S.caiDat;
   return { ten: 'Cài đặt', html: `
   <h3>Hiển thị</h3>
   <div class="dong"><span>Cỡ chữ</span><div class="chon" role="group" aria-label="Cỡ chữ">${CHU.map((t, i) => `<button data-act="chu:${i}" aria-pressed="${d.chu === i}">${t}</button>`).join('')}</div></div>
   <div class="dong"><span>Giảm hiệu ứng<small>Tắt khói, lửa cháy và chuyển động</small></span><button class="gat" role="switch" data-act="hieuung" aria-checked="${d.giamHieuUng}" aria-label="Giảm hiệu ứng"><i></i></button></div>
+  <h3>Mã quà</h3>
+  <label for="maqua">Nhập mã quà</label>
+  <textarea id="maqua" rows="2" placeholder="QUA-" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+  ${loiQua ? `<p class="loi" role="alert">${loiQua}</p>` : ''}${qua ? `<p role="status">Đã nhận: ${qua.map(([t, n]) => `${so(n)} ${t}`).join(', ')}.</p>` : ''}
+  <button class="nut chinh" data-act="nhanqua">Nhận quà</button>
   <h3>Sao lưu</h3>
   <p class="phu">Game tự lưu trên máy này. Chép mã sao lưu và cất ở ứng dụng Ghi chú để giữ an toàn hoặc chuyển sang máy khác.</p>
   <button class="nut" data-act="saoluu">Tạo mã sao lưu</button>

@@ -440,7 +440,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
 - **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**, **Sổ tay quái vật**.
 - **Vắng mặt:** khi quay lại nhận 50% thu nhập, tối đa 8 giờ.
-- **Code quà tặng** (`RWD`): chỉ được thêm vào cuối danh sách.
+- ✅ **Mã quà** (`RWD` cũ; bản tạm 24/12/2026): tạo ở trang `game/giftcode.html`, nhập trong Cài đặt; mỗi mã nhận một lần trong một bản lưu, có thể đặt hạn. Danh sách quà ở `data/maqua.js`, chỉ được thêm vào cuối.
 
 ## 8. Giao diện
 

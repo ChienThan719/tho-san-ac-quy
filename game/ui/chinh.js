@@ -21,6 +21,7 @@ import { nang } from '../logic/thitran.js';
 import { nau } from '../logic/bep.js';
 import { nangCS, DS_4CT } from '../logic/nangct.js';
 import { pha, nangThuoc } from '../logic/thuoc.js';
+import { nhanQua } from '../logic/maqua.js';
 import { BP } from '../data/biphap.js';
 import { datBP, datLaiBP } from '../logic/biphap.js';
 import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3, hoanNghe4, doiNut } from '../logic/hocvien.js';
@@ -263,6 +264,11 @@ const LENH = {
   chodi: v => { const [id, t] = v.split('/'), h = tim(S, id); if (t === 'co' && choDi(S, h)) { luu(); moBang('thosan'); bao(h.ten + ' đã rời thị trấn' + (nhanTinhThe(h) ? ', nhận 1 Tinh thể cộng điểm' : '')); } else { tam = { the: 'quanly', hoi: t === 'hoi' }; veBang(true); } },
   chu: i => { S.caiDat.chu = +i; caiDat(); luu(); veBang(true); },
   hieuung: () => { S.caiDat.giamHieuUng = !S.caiDat.giamHieuUng; caiDat(); luu(); veBang(true); },
+  nhanqua: () => {
+    const nhap = $('maqua').value;
+    try { tam = { qua: nhanQua(S, nhap) }; luu(); thanhTren(); veBang(true); bao('Đã nhận quà'); }
+    catch (e) { tam = { loiQua: nhap.trim() ? e.message : 'Hãy dán mã quà vào ô trên trước' }; veBang(true); $('maqua').value = nhap; }
+  },
   saoluu: () => { tam = { ma: taoMa(S) }; veBang(true); },
   chepma: async () => { try { await navigator.clipboard.writeText(tam.ma); bao('Đã chép mã sao lưu'); } catch { $('ma').focus(); $('ma').select(); bao('Mã đã được chọn. Bấm giữ rồi chọn Sao chép.'); } },
   khoiphuc: () => {

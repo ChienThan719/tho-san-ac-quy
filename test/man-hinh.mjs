@@ -210,6 +210,9 @@ async function may(ten, viewport) {
   await p.evaluate(() => { TSAQ.S.tg = 0; });
   // cài đặt, sao lưu rồi khôi phục
   await bam('tab:caidat'); await bam('chu:2'); await chup('6-cai-dat'); await tran('Cài đặt chữ lớn');
+  // mã quà: tạo ở giftcode.html, nhập trong game
+  const q = await c.newPage(); q.on('pageerror', e => loi.push(String(e))); await q.goto(url.replace(/[^/]*$/, 'giftcode.html')); await q.click('[data-act=them]'); await q.selectOption('#loai2', 'nhua.0'); await q.fill('#luong2', '7'); await q.click('[data-act=tao]'); const maQua = await q.textContent('#kq code'); await q.fill('#xem', maQua); assert.match(await q.textContent('#trong'), /10\.000 Vàng, 100 Đá quý, 7 Nhựa Diệt Thế · không hạn/); await q.waitForTimeout(300); await q.screenshot({ path: `${anh}${ten}-15-tao-ma-qua.png`, fullPage: true }); assert.ok(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await q.close();
+  await p.fill('#maqua', 'QUA-SAI'); await bam('nhanqua'); assert.match(await p.textContent('.loi'), /Mã quà không đúng/); await p.fill('#maqua', maQua); await bam('nhanqua'); assert.match(await p.textContent('#noidung'), /Đã nhận: 10\.000 Vàng/); assert.equal(await p.evaluate(() => TSAQ.S.kho['nhua.0'] >= 7), true); await chup('15b-nhap-ma'); await tran('Nhập mã quà');
   await p.evaluate(() => { TSAQ.S.vang = 777; for (const h of TSAQ.S.thoSan) h.tui = {}; }); await bam('saoluu'); const ma = await p.inputValue('#ma');
   await p.evaluate(() => { TSAQ.S.vang = 1; TSAQ.S.gio = 1000; });
   await p.fill('#nhapma', 'sai'); await bam('khoiphuc'); assert.match(await p.textContent('.loi'), /không phải/);

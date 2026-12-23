@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo mã quà Thợ Săn Ác Quỷ</title>
+<meta name="claude:search" content="Trang tạo mã quà (giftcode) cho game Thợ Săn Ác Quỷ. Chọn vàng, đá quý hoặc vật phẩm, đặt số lượng, hạn dùng và số mã rồi bấm tạo; chép mã và nhập trong Cài đặt của game. Có ô xem bên trong một mã và danh sách mã đã tạo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="art/app-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root { color-scheme: dark; --than: #17110d; --go: #231a13; --go2: #30241a; --vien: #5b4632; --chu: #f6ead3; --mo: #c4b49d; --vang: #e9b44c }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--than); color: var(--chu); font: 16px/1.5 Nunito, system-ui, sans-serif }
+main { max-width: 1040px; margin: auto; padding: 20px 16px 48px }
+header { display: flex; gap: 16px; align-items: center; margin-bottom: 20px } header img { width: 84px; height: 84px; border-radius: 16px }
+h1, h2 { font-family: 'Baloo 2', Nunito, sans-serif; line-height: 1.1; margin: 0; text-wrap: balance } h1 { font-size: 34px } h2 { font-size: 22px; color: var(--vang); margin: 0 0 10px } p { margin: 4px 0 }
+.cot { display: grid; gap: 28px } @media (min-width: 860px) { .cot { grid-template-columns: 1fr 1fr; gap: 40px } }
+small, .phu { color: var(--mo); font-size: 14px }
+label { display: block; font-weight: 700; margin: 12px 0 4px }
+input, select, textarea, button { font: 16px/1.3 Nunito, system-ui, sans-serif; color: var(--chu); background: var(--go); border: 1px solid var(--vien); border-radius: 6px; min-height: 44px; padding: 8px 10px; width: 100% }
+textarea { resize: vertical; font-family: ui-monospace, monospace }
+:focus-visible { outline: 2px solid var(--vang); outline-offset: 2px }
+button { width: auto; cursor: pointer; background: var(--go2); font-weight: 700 } button:disabled { opacity: .5 } .chinh { width: 100%; background: var(--vang); color: #24160a; border-color: var(--vang); margin-top: 16px }
+.mon { display: grid; grid-template-columns: minmax(0, 1fr) 112px 44px; gap: 6px; margin-bottom: 6px } .mon button { padding: 0 }
+.doi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.ma { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--vien) } .ma code { font: 700 15px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; user-select: all } .ma small { grid-column: 1 }
+.loi { color: #ffb3a4 } section + section { margin-top: 28px }
+</style>
+</head>
+<body>
+<main>
+<header><img src="art/app-192.png" alt=""><div><h1>Tạo mã quà</h1><p class="phu">Tạo xong, vào game: Cài đặt → Mã quà.</p></div></header>
+<div class="cot">
+<div>
+  <section><h2>Phần thưởng</h2><div id="ds"></div><button id="them" data-act="them">Thêm phần thưởng</button>
+  <div class="doi"><div><label for="han">Hạn dùng</label><select id="han"><option value="0">Không hạn</option><option value="1">1 ngày</option><option value="7">7 ngày</option><option value="30">30 ngày</option></select></div>
+  <div><label for="so">Số mã</label><input id="so" type="number" inputmode="numeric" min="1" max="50" value="1"></div></div>
+  <p class="phu">Mỗi mã nhận được một lần trong một bản lưu.</p>
+  <button class="chinh" data-act="tao">Tạo mã</button><p id="loi" class="loi" role="alert"></p></section>
+  <section><h2>Xem trong mã có gì</h2><textarea id="xem" rows="2" aria-label="Dán mã cần xem" placeholder="QUA-" spellcheck="false"></textarea><p id="trong" role="status"></p></section>
+</div>
+<section><h2>Mã đã tạo</h2><p class="phu" id="tin" role="status"></p><div id="kq"></div></section>
+</div>
+</main>
+<script type="module">
+import { QUA, MA_QUA } from './data/maqua.js';
+import { taoQua, docQua, tenQua } from './logic/maqua.js';
+const $ = i => document.getElementById(i), KHOA = 'tsaq-maqua', so = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+let ds = [['vang', 10000], ['da', 100]], lich = []; try { const x = JSON.parse(localStorage.getItem(KHOA)); if (Array.isArray(x)) lich = x.filter(m => typeof m === 'string'); } catch {}
+const nho = () => { try { localStorage.setItem(KHOA, JSON.stringify(lich)); } catch {} };
+const ngay = t => new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+const ta = m => { const q = docQua(m); return q.qua.map(([k, n]) => so(n) + ' ' + tenQua(k)).join(', ') + (q.han ? (q.han < Date.now() ? ' · đã hết hạn ' : ' · hạn ') + ngay(q.han) : ' · không hạn'); };
+const veDs = () => { $('ds').innerHTML = ds.map(([k, n], i) => `<div class="mon"><select id="loai${i}" data-i="${i}" aria-label="Loại quà ${i + 1}">${QUA.map(([q, t]) => `<option value="${q}" ${q === k ? 'selected' : ''}>${t}</option>`).join('')}</select><input id="luong${i}" data-i="${i}" type="number" inputmode="numeric" min="1" value="${n || ''}" aria-label="Số lượng ${i + 1}"><button data-act="bot:${i}" aria-label="Bỏ phần thưởng ${i + 1}" ${ds.length < 2 ? 'disabled' : ''}>✕</button></div>`).join(''); $('them').disabled = ds.length >= MA_QUA.soMon; };
+const veLich = () => { const l = lich.filter(m => { try { return !!docQua(m); } catch { return false; } }); $('kq').innerHTML = l.map(m => `<div class="ma"><code>${m}</code><button data-act="chep:${m}">Chép</button><small>${ta(m)}</small></div>`).join('') + (l.length ? '<button data-act="xoa" style="margin-top:12px">Xóa danh sách</button>' : ''); if (!l.length) $('tin').textContent = 'Chưa có mã nào.'; };
+const xem = () => { const v = $('xem').value.trim(); try { $('trong').textContent = v && ta(v); $('trong').className = ''; } catch (e) { $('trong').textContent = e.message; $('trong').className = 'loi'; } };
+const LENH = {
+  them: () => { const co = new Set(ds.map(d => d[0])); ds.push([QUA.find(q => !co.has(q[0]))[0], 1]); veDs(); },
+  bot: i => { ds.splice(i, 1); veDs(); },
+  tao: () => { $('loi').textContent = ''; try { const n = Number($('so').value); if (!Number.isInteger(n) || n < 1 || n > 50) throw new Error('Số mã từ 1 đến 50'); if (new Set(ds.map(d => d[0])).size < ds.length) throw new Error('Có hai phần thưởng trùng loại'); const h = +$('han').value, m = Array.from({ length: n }, () => taoQua(ds, h && Date.now() + h * 864e5)); lich = [...m, ...lich].slice(0, 200); nho(); veLich(); $('tin').textContent = `Vừa tạo ${n} mã, nằm trên cùng. Danh sách chỉ lưu trong trình duyệt này.`; } catch (e) { $('loi').textContent = e.message; } },
+  chep: async (m, b) => { try { await navigator.clipboard.writeText(m); b.textContent = 'Đã chép'; setTimeout(() => { b.textContent = 'Chép'; }, 1500); } catch { getSelection().selectAllChildren(b.previousElementSibling); $('tin').textContent = 'Mã đã được chọn. Bấm giữ rồi chọn Sao chép.'; } },
+  xoa: (_, b) => { if (b.dataset.chac) { lich = []; nho(); veLich(); } else { b.dataset.chac = 1; b.textContent = 'Bấm lần nữa để xóa'; } },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const i = b.dataset.act.indexOf(':'), a = b.dataset.act; LENH[i < 0 ? a : a.slice(0, i)](i < 0 ? '' : a.slice(i + 1), b); chup(); });
+document.addEventListener('input', e => { const i = e.target.dataset.i; if (i != null) ds[i] = [$('loai' + i).value, Number($('luong' + i).value)]; else if (e.target.id === 'xem') xem(); chup(); });
+const chup = () => window.claude?.hot?.snapshot(() => ({ ds, han: $('han').value, so: $('so').value, xem: $('xem').value }));
+const mo = d => { if (Array.isArray(d?.ds) && d.ds.length) { ds = d.ds; $('han').value = d.han; $('so').value = d.so; $('xem').value = d.xem; } veDs(); veLich(); xem(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(mo) : mo(window.claude?.hot?.data);
+</script>
+</body>
+</html>

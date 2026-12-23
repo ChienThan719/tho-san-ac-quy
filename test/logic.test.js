@@ -59,3 +59,12 @@ test('ngày đêm và cách viết số', () => {
   assert.equal(so(1234567), '1.234.567'); assert.equal(soGon(6250000), '6,25 Tr'); assert.equal(soGon(381500.99e9), '381.500 Tỷ'); assert.equal(soGon(500), '500');
   assert.equal(phanTram(.0515), '5,15%'); assert.equal(phutGiay(61), '1:01');
 });
+
+test('mã quà: tạo, đọc, nhận một lần, hết hạn, gõ sai; tên khớp vật phẩm trong game', async () => {
+  const { QUA, MA_QUA } = await import('../game/data/maqua.js'), Q = await import('../game/logic/maqua.js'), V = await import('../game/data/trangbi.js'), { docKho } = await import('../game/logic/thosan.js'), L = await import('../game/logic/luu.js');
+  for (const [k, t] of QUA) if (k.includes('.')) { assert.equal(t, V.tenVP(k)); assert.deepEqual(docKho({ [k]: 1 }), { [k]: 1 }); } assert.equal(new Set(QUA.map(q => q[0])).size, QUA.length);
+  for (let i = 0; i < 300; i++) { const qua = Array.from({ length: 1 + i % MA_QUA.soMon }, (_, j) => [QUA[(i * 7 + j) % QUA.length][0], 1 + Math.floor(10 ** (i % 13) * (j + 1) / 13)]), m = Q.taoQua(qua); assert.deepEqual(Q.docQua(m).qua, qua); }
+  const S = L.banMoi(), v = S.vang, m = Q.taoQua([['vang', 5000], ['tinhThe', 2], ['cothu.14', 300]], 0, 77); assert.deepEqual(Q.nhanQua(S, ' ' + m.toLowerCase().replaceAll('-', ' ')), [['Vàng', 5000], ['Tinh thể cộng điểm', 2], ['Cổ Thư Long Kỵ', 300]]); assert.deepEqual([S.vang - v, S.tinhThe, S.kho['cothu.14'], S.maQua], [5000, 2, 300, [77]]);
+  assert.throws(() => Q.nhanQua(S, m), /đã nhận rồi/); assert.throws(() => Q.nhanQua(L.docLuu(L.chuoiLuu(S)), m), /đã nhận rồi/); const t = Date.UTC(2026, 11, 24), h = Q.taoQua([['da', 9]], t); assert.throws(() => Q.nhanQua(S, h, t + 36e5 + 1), /hết hạn/); assert.equal(Q.nhanQua(S, h, t)[0][1], 9);
+  for (let i = 4; i < m.length; i++) if (m[i] !== '-') assert.throws(() => Q.docQua(m.slice(0, i) + (m[i] === '7' ? '8' : '7') + m.slice(i + 1)), /không đúng/); for (const x of ['', 'QUA-', 'TSAQ1.abc', m.slice(0, -2)]) assert.throws(() => Q.docQua(x), /không đúng/); assert.throws(() => Q.taoQua([['vang', 0]]));
+});
