@@ -7,7 +7,7 @@ Bậc 6 (mục 1 và 3) đã làm. Bậc 7 (mục 2 và 4) là vũ khí đặc b
 Số do người dùng đưa 22/12/2026. Rèn ở Lò rèn, khu đồ **Cự Thú**, hiện ra từ thế giới 6.
 
 - **Nguyên liệu mỗi cây:** 5 Huyết Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa. Phân rã trả lại một nửa (Huyết Tinh trả 2).
-- **Giá:** 1.968.300 vàng món Thường ở +0. Chất lượng ra ngẫu nhiên như đồ khác.
+- **Giá:** 19.683.000 vàng món Thường ở +0. Chất lượng ra ngẫu nhiên như đồ khác.
 - **Nâng cấp:** cường hóa, Thần, phát triển, tiềm ẩn theo công thức chung. Phát triển dùng tinh chất Ma Hỏa.
 - **DPS trong các dòng chiêu** là sát thương mỗi giây của đòn thường, đã gồm chí mạng. Chiêu vẫn trừ DEF, hưởng dòng bỏ qua DEF và dòng sát thương lên quái.
 - Đánh lan trúng mọi con trong bán kính 130. Aura độc kích hoạt lại thì tính lại 7 giây.
@@ -57,7 +57,7 @@ Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là
 | Sát thương lên boss; lên Thú nhân; lên Xác sống; lên Ác quỷ (bốn dòng riêng) | 30–45 |
 
 - **Đã bỏ** (người dùng chốt): hồi HP, phản sát thương, giảm sát thương từ boss, kinh nghiệm. Sát thương kỹ năng 20–35% tạm bỏ 23/12/2026. Giảm hồi chiêu 5–10% chờ người dùng quyết (`mota/dot-7.md`, mục F).
-- **Nguyên liệu:** giáp 5 Thạch Tinh Cự Thú, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp; trang sức 5 Độc Tinh Cự Thú và 150 mỗi loại trong 6 tinh chất quái. Giá món Thường: giáp 1.640.250, trang sức 1.312.200 vàng. Phát triển dùng tinh chất Ma Giáp.
+- **Nguyên liệu:** giáp 5 Thạch Tinh Cự Thú, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp; trang sức 5 Độc Tinh Cự Thú và 150 mỗi loại trong 6 tinh chất quái. Giá món Thường: giáp 16.402.500, trang sức 13.122.000 vàng. Phát triển dùng tinh chất Ma Giáp.
 - **Giới hạn chung:** né tối đa 50%, chí mạng tối đa 100%, mức hao không xuống dưới 0.
 
 **Đổi bằng đá quý** (Lò rèn, Nâng trang bị, Đổi dòng; cho mọi đồ bậc 6 đang mặc, giá như game cũ):
@@ -79,7 +79,3 @@ Phong cách diệt thế (gỗ cháy, than đỏ, nứt vỡ). ATK bằng 1,5 l�
 | | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
 |---|---|---|---|---|---|
 | ATK | 359.640 | 431.568 | 323.676 | 395.604 | 395.604 |
-
-## 6. Còn chờ
-
-- Giá mới của đồ bậc 6, 7 (đề xuất ở `mota/dot-10.md`, mục 4).

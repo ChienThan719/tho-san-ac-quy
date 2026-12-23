@@ -1,6 +1,6 @@
 # Đợt 10: Trang bị bậc 7 và bậc 8
 
-**Trạng thái:** đồ bậc 7 (23/12/2026) và vũ khí bậc 8 (24/12/2026) đã chốt và đã làm. Còn chờ số giá mới của đồ bậc 6, 7 (mục 4), rồi đo và chốt sức boss (9c của `mota/dot-9.md`), để boss tính theo đồ mạnh nhất.
+**Trạng thái:** đồ bậc 7 (23/12/2026) và vũ khí bậc 8 (24/12/2026) đã chốt và đã làm. Tiếp theo: đo và chốt sức boss (9c của `mota/dot-9.md`), để boss tính theo đồ mạnh nhất.
 
 **[đã chốt]** là số người dùng đã đưa hoặc đã duyệt. **[đề xuất]** là Claude đề xuất, chờ duyệt.
 
@@ -12,7 +12,7 @@
 | B | Giáp, trang sức bậc 7 | [đã chốt] số chính gấp 1,5 lần bậc 6, 5 dòng ngẫu nhiên, % cộng thẳng thêm 5–10 điểm (mục 2) |
 | C | Hiệu ứng bộ | [đã chốt] kiểu Trăng che (mục 2) |
 | D | Vũ khí bậc 8 | [đã chốt] ATK ×1,5 và 5 dòng như bậc 7 thêm 5 điểm % (sát thương chí mạng thêm 10), chiêu Diệt Thế 3.000% DPS, giá 177.147.000 vàng (mục 3, 4) |
-| E | Nguyên liệu, giá | [đã chốt] 5 Nguyệt Tinh mỗi món. Giá vàng bậc 6, 7: người dùng muốn nâng lên, số mới là [đề xuất] (mục 4) |
+| E | Nguyên liệu, giá | [đã chốt] 5 Nguyệt Tinh mỗi món, giá vàng gấp 3 bậc 6 (mục 4) |
 | F | Đổi nguyên liệu Cự Thú | [đã chốt] 2 viên đổi 1 viên loại khác; 3 viên đổi 1 Nguyệt Tinh (mục 4) |
 | G | Dòng giảm hồi chiêu 5–10% | [đã chốt] thêm vào kho dòng của nhẫn và dây chuyền bậc 7, tổng tối đa 20% |
 
@@ -141,27 +141,16 @@ Trạng thái của bậc 8 dùng chung số với bậc 7 (mục 1).
 
 Hai lần chạy cùng một người có thể chênh tới 0,5. Phép đo dùng quái máu vô tận nên chưa tính phần riêng của Sát thủ (quái dưới 20% HP) và phần choáng của Pháp sư.
 
-## 4. Nguyên liệu và giá
+## 4. Nguyên liệu và giá [đã chốt]
 
 | Món | Nguyên liệu | Giá món Thường |
 |---|---|---|
-| Vũ khí bậc 7 | 5 Nguyệt Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa | 5.904.900 |
-| Giáp bậc 7 | 5 Nguyệt Tinh, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp | 4.920.750 |
-| Trang sức bậc 7 | 5 Nguyệt Tinh, 150 mỗi loại trong 6 tinh chất quái | 3.936.600 |
-| Vũ khí bậc 8 | 10 Nhựa Diệt Thế, 1.500 Cuồng Thú, 1.500 Oán Hồn, 1.500 Ma Hỏa | 177.147.000 [đã chốt] |
+| Vũ khí bậc 7 | 5 Nguyệt Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa | 59.049.000 |
+| Giáp bậc 7 | 5 Nguyệt Tinh, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp | 49.207.500 |
+| Trang sức bậc 7 | 5 Nguyệt Tinh, 150 mỗi loại trong 6 tinh chất quái | 39.366.000 |
+| Vũ khí bậc 8 | 10 Nhựa Diệt Thế, 1.500 Cuồng Thú, 1.500 Oán Hồn, 1.500 Ma Hỏa | 177.147.000 |
 
-**Giá mới cho đồ bậc 6, 7 [đề xuất, chưa vào game].** Người dùng thấy giá đang quá rẻ và muốn đổi, chưa đưa số. Đề xuất nhân 10 như bậc 8, mỗi bậc vẫn đắt gấp 3 bậc trước:
-
-| Món Thường | Đang dùng | Đề xuất ×10 | Mức nhẹ hơn ×5 |
-|---|---|---|---|
-| Vũ khí bậc 6 | 1.968.300 | 19.683.000 | 9.841.500 |
-| Giáp bậc 6 | 1.640.250 | 16.402.500 | 8.201.250 |
-| Trang sức bậc 6 | 1.312.200 | 13.122.000 | 6.561.000 |
-| Vũ khí bậc 7 | 5.904.900 | 59.049.000 | 29.524.500 |
-| Giáp bậc 7 | 4.920.750 | 49.207.500 | 24.603.750 |
-| Trang sức bậc 7 | 3.936.600 | 39.366.000 | 19.683.000 |
-
-Một thợ săn kiếm khoảng 2,2 triệu vàng mỗi giờ ở thế giới 6 và 3,3 triệu ở thế giới 10 (đo thử), nên theo giá ×10 thì vũ khí bậc 6 mất khoảng 9 giờ săn, bậc 7 khoảng 18 giờ, bậc 8 khoảng 54 giờ.
+Giá vàng của đồ bậc 6, 7 người dùng nâng gấp 10 ngày 24/12/2026, mỗi bậc vẫn đắt gấp 3 bậc trước. Bậc 6: vũ khí 19.683.000, giáp 16.402.500, trang sức 13.122.000. Một thợ săn kiếm khoảng 2,2 triệu vàng mỗi giờ ở thế giới 6 và 3,3 triệu ở thế giới 10 (đo thử), nên vũ khí bậc 6 mất khoảng 9 giờ săn, bậc 7 khoảng 18 giờ, bậc 8 khoảng 54 giờ.
 
 - **Mở:** bậc 7 hiện ở Lò rèn từ thế giới 6, bậc 8 từ thế giới 10.
 - **Đổi nguyên liệu Cự Thú** (Kho, ngăn Vật phẩm): 2 viên Huyết Tinh, Thạch Tinh hoặc Độc Tinh đổi 1 viên loại khác trong ba loại đó; 3 viên bất kỳ trong ba loại đổi 1 Nguyệt Tinh. Không đổi ngược. Chọn được nhiều loại đem đổi cùng lúc, game lấy ở loại đang còn nhiều nhất.

@@ -1286,14 +1286,14 @@ const ROI_TG={goc:0.5,moi:0.05,sau:0.01};
 // Vũ khí bậc 6 thường (người dùng chốt 22/12/2026, mô tả ở mota/do-bac-6.md). atk: món Thường ở +0, đã riêng từng nghề. chung: 4 dòng mọi nghề; rieng: dòng (Duy nhất) theo nghề, he là số lần DPS đòn thường.
 const VK6={atk:{war:163760,kni:186098,arc:148878,mag:171210,ass:171210},chung:{cdmg:[25,40],atk:[11,23],xuyen:[30,50],stQuai:[20,35]},
  rieng:{war:{x3:[15,30]},kni:{auraDoc:[15,25]},arc:{muaDoc:[25,35]},mag:{lanNguyen:[5,15]},ass:{nanhDoc:[15,25]}},he:{auraDoc:4,muaDoc:4,lanNguyen:8,nanhDoc:10},aura:{tg:7,nhip:2,def:1},
- nl:{huyettinh:5,cuongthu:300,oanhon:300,mahoa:300},gia:1968300};
+ nl:{huyettinh:5,cuongthu:300,oanhon:300,mahoa:300},gia:19683000};   // giá đồ bậc 6, 7 người dùng nâng gấp 10 ngày 24/12/2026
 
 // Giáp và trang sức bậc 6 (người dùng chốt số chính và kho dòng 22/12/2026; mỗi món 5 dòng khác nhau, nhiều món cùng dòng thì cộng dồn).
 // Số chính là món Thường ở +0. Dòng phụ quay ngẫu nhiên từ kho, đơn vị %, lấy từ SB game cũ, riêng atk, def, hp đổi thành 17–30.
 const TB6={giap:{cs:'def',arm:75925,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:768711},
  soDong:5,kho:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],hutMau:[10,20],eva:[10,15],giamST:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],stBoss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
  choQuyet:{cdr:[5,10],skd:[20,35]}, // chưa có trong game. cdr giảm hồi chiêu: chốt 23/12/2026 cho nhẫn và dây chuyền bậc 7 (TB7), đồ bậc 6 không có. skd sát thương kỹ năng: người dùng tạm bỏ 23/12/2026
- nlGiap:{thachtinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{doctinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150},gia:{giap:1640250,trangSuc:1312200}};
+ nlGiap:{thachtinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{doctinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150},gia:{giap:16402500,trangSuc:13122000}};
 // Đổi dòng đồ bậc 6, trả bằng đá quý, giá như game cũ (swC, qrC, idCost): đổi 1 dòng, đổi chất lượng, quay lại % (mỗi dòng khóa thêm 50%).
 const DOI={tuBac:6,dong:40,chat:70,phanTram:70,khoa:0.5};
 
@@ -1305,7 +1305,7 @@ const BI_CANH={hp:500e6,atk:9e6,def:120,doi:4,danh:180,nghi:1800,nhip:6,bao:1.5,
 const DIET_THE={hp:2.5e9,atk:9e6,def:120,doi:10,danh:300,nghi:1800,hoi:86400,nhip:6,bao:1.5,tam:130,vong:3,ruong:10,haRuong:0,haDa:100,haNL:2,qua:{nl:[1,1],tiLe:0.3,da:[5,10],tthe:1,nangcap:1}};
 
 // Bậc đồ (người dùng chốt 22/12/2026): bậc 7 là vũ khí đặc biệt và bộ giáp, trang sức đặc biệt; bậc 8 là vũ khí Diệt Thế từ boss thế giới. Chưa làm vào game.
-const VK7={atk:{war:239760,kni:287712,arc:215784,mag:263736,ass:263736},dong:{cdmg:[50,80],atk:[15,28],xuyen:[35,55],stQuai:[25,40],trangThai:[15,25]},gia:5904900,nl:{nguyettinh:5,cuongthu:300,oanhon:300,mahoa:300}};
+const VK7={atk:{war:239760,kni:287712,arc:215784,mag:263736,ass:263736},dong:{cdmg:[50,80],atk:[15,28],xuyen:[35,55],stQuai:[25,40],trangThai:[15,25]},gia:59049000,nl:{nguyettinh:5,cuongthu:300,oanhon:300,mahoa:300}};
 // Trạng thái riêng của nghề khi cầm vũ khí bậc 7 (người dùng chốt 23/12/2026, mota/dot-10.md), kéo dài tg giây. nghe: phần chung của nghề; nghe2, nghe3: thứ tự như SK2, SK3. x: nhân vào số của kỹ năng ("tăng"), them: cộng thẳng ("tăng thêm"), dat: đổi thành.
 // tgMinh: giây thêm chỉ cho người thi triển. haiDon: nhân cả hai đòn của kỹ năng 1. stDon: nhân vào đòn thường của Kiếm Khí Phi Không.
 const TT7={tg:10,nghe:{war:{def:-0.1},kni:{hutMau:0.1},arc:{tocDanhX:1.8},mag:{crit:0.1},ass:{giamSTNhan:0.1}},
@@ -1314,7 +1314,7 @@ const TT7={tg:10,nghe:{war:{def:-0.1},kni:{hutMau:0.1},arc:{tocDanhX:1.8},mag:{c
 // Giáp, trang sức bậc 7 (chốt 23/12/2026): số chính ×1,5 bậc 6; kho dòng như TB6, đầu dưới +5, đầu trên +10 điểm %; cdr giảm hồi chiêu chỉ có ở nhẫn, dây chuyền, không tăng theo cường hóa.
 // bo: đếm trên áo, quần, găng, nhẫn, dây chuyền. 3 món: HP dưới nguong thì khiên bằng khien HP trong tg giây, hồi cho giây. 5 món: mỗi chuKy giây có tg giây luôn chí mạng, thêm cdmg sát thương chí mạng.
 const TB7={x:1.5,giap:{cs:'def',arm:113888,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:1153067},soDong:5,them:[5,10],cdr:{so:[5,10],o:['ring','nek'],toiDa:0.2},bo:{3:{nguong:0.3,khien:0.25,tg:6,cho:45},5:{chuKy:20,tg:5,cdmg:0.5}},
- gia:{giap:4920750,trangSuc:3936600},nlGiap:{nguyettinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{nguyettinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150}};
+ gia:{giap:49207500,trangSuc:39366000},nlGiap:{nguyettinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{nguyettinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150}};
 // Đổi viên Cự Thú trong Kho (chốt 23/12/2026): khac viên lấy 1 viên loại khác trong ba loại, nguyettinh viên bất kỳ lấy 1 Nguyệt Tinh; không đổi ngược
 const DOI_CUTHU={loai:['huyettinh','thachtinh','doctinh'],khac:2,nguyettinh:3};
 const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},dong:{cdmg:[60,90],atk:[20,33],xuyen:[40,60],stQuai:[30,45],trangThai:[20,30],dietThe:[10,20]},gia:177147000,nl:{nhua:10,cuongthu:1500,oanhon:1500,mahoa:1500},tg:10,
