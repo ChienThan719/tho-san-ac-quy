@@ -11,7 +11,7 @@
 | A | Trạng thái của vũ khí bậc 7 | [đã chốt] số riêng cho từng hướng nghề 2 và nhánh nghề 3, 10 giây (mục 1) |
 | B | Giáp, trang sức bậc 7 | [đã chốt] số chính gấp 1,5 lần bậc 6, 5 dòng ngẫu nhiên, % cộng thẳng thêm 5–10 điểm (mục 2) |
 | C | Hiệu ứng bộ | [đã chốt] kiểu Trăng che (mục 2) |
-| D | Vũ khí bậc 8 | [đã chốt] ATK ×1,5 và 5 dòng như bậc 7 thêm 5 điểm %; [đề xuất] số của chiêu Diệt Thế, giá (mục 3, 4) |
+| D | Vũ khí bậc 8 | [đã chốt] ATK ×1,5 và 5 dòng như bậc 7 thêm 5 điểm % (sát thương chí mạng thêm 10); [đề xuất] số của chiêu Diệt Thế, giá (mục 3, 4) |
 | E | Nguyên liệu, giá | [đã chốt] 5 Nguyệt Tinh mỗi món, giá vàng gấp 3 bậc 6 (mục 4) |
 | F | Đổi nguyên liệu Cự Thú | [đã chốt] 2 viên đổi 1 viên loại khác; 3 viên đổi 1 Nguyệt Tinh (mục 4) |
 | G | Dòng giảm hồi chiêu 5–10% | [đã chốt] thêm vào kho dòng của nhẫn và dây chuyền bậc 7, tổng tối đa 20% |
@@ -109,11 +109,11 @@ Vì không tính vũ khí nên người dùng vũ khí bậc 8 sau này vẫn h�
 |---|---|---|---|---|---|
 | ATK [đã chốt] | 359.640 | 431.568 | 323.676 | 395.604 | 395.604 |
 
-**5 dòng [đã chốt 24/12/2026]:** giống bậc 7, mỗi đầu thêm 5 điểm %.
+**5 dòng [đã chốt 24/12/2026]:** giống bậc 7, mỗi đầu thêm 5 điểm %, riêng sát thương chí mạng thêm 10.
 
 | Dòng | Bậc 7 | Bậc 8 |
 |---|---|---|
-| Sát thương chí mạng | 50–80% | 55–85% |
+| Sát thương chí mạng | 50–80% | 60–90% |
 | Tổng ATK | 15–28% | 20–33% |
 | (Duy nhất) bỏ qua DEF của quái | 35–55% | 40–60% |
 | (Duy nhất) sát thương lên quái, trừ boss | 25–40% | 30–45% |
@@ -136,9 +136,9 @@ Trạng thái của bậc 8 dùng chung số với bậc 7 (mục 1).
 | Chiêu Diệt Thế | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
 |---|---|---|---|---|---|
 | Không có chiêu | ×1,6 / 1,6 | ×1,7 / 1,7 | ×1,6 / 1,6 | ×1,7 / 1,9 | ×1,7 / 1,7 |
-| 2.000% DPS | ×1,8 / 2,1 | ×2,0 / 2,1 | ×1,9 / 2,2 | ×1,9 / 2,0 | ×1,8 / 1,8 |
-| **3.000% DPS (đề xuất)** | ×1,9 / 2,3 | ×2,1 / 2,3 | ×2,0 / 2,6 | ×2,0 / 2,1 | ×1,9 / 1,9 |
-| 4.000% DPS | ×2,1 / 2,5 | ×2,3 / 2,4 | ×2,1 / 2,9 | ×2,0 / 2,2 | ×2,0 / 2,0 |
+| 2.000% DPS | ×1,8 / 2,1 | ×2,0 / 2,1 | ×1,9 / 2,3 | ×1,9 / 2,0 | ×1,8 / 1,8 |
+| **3.000% DPS (đề xuất)** | ×2,0 / 2,3 | ×2,2 / 2,3 | ×2,0 / 2,6 | ×2,0 / 2,1 | ×1,9 / 1,9 |
+| 4.000% DPS | ×2,1 / 2,6 | ×2,3 / 2,4 | ×2,1 / 2,9 | ×2,1 / 2,2 | ×2,0 / 2,0 |
 
 Chọn 3.000% vì cả 5 nghề đều mạnh khoảng gấp đôi khi đánh boss. Số chênh khoảng 0,1 giữa hai lần chạy.
 
