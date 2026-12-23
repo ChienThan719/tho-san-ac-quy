@@ -478,4 +478,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); 9c (đo, chốt boss tuần, boss thế giới, boss Hư Không) xong 24/12/2026, làm sau Đợt 10.
 10. ✅ **Trang bị bậc 7, vũ khí bậc 8:** `mota/dot-10.md`. Sức boss tuần và boss thế giới đã đo, chốt 24/12/2026.
-11. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.
+11. **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, chờ duyệt.
+12. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
