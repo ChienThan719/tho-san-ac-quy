@@ -1,7 +1,7 @@
 // Trang bị: rèn, cộng chỉ số, mua, góp, cường hóa, phân rã. Không đụng giao diện.
 // Một món: { id, k: khu, o: ô, l: loại, n?: nghề (vũ khí), b: bậc, q: chất lượng, p: [số của từng dòng phụ], nh?: nhóm quái của dòng stNhom, en: cường hóa, khoa?, moi?, d?: tên từng dòng nếu dòng ngẫu nhiên, dq và dd của logic/doidong.js, và th, pt, ta, tm của logic/nangdo.js }. Trong kho ở S.tb, đang mặc ở h.tb[ô].
 // h.mua: id món đã trả tiền, đang tới Shop lấy; món đó vẫn nằm trong S.tb.
-import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG6, DONG, KHONG_TANG, NHOM_QUAI, VK_HOP, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NHAN_CT, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM, KHO_DONG, SO_DONG6 } from '../data/trangbi.js';
+import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG6, DONG, KHONG_TANG, NHOM_QUAI, VK_HOP, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NHAN_CT, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM, KHO_DONG, SO_DONG6, KHONG_REN } from '../data/trangbi.js';
 import { tra, nhanVang } from './kinhte.js';
 import { soLe } from './dinhdang.js';
 import { nhanPT, congNang, chuNang, docNang } from './nangdo.js';
@@ -34,15 +34,17 @@ export function tongTB(h) {
 export const canRen = (k, o, l, b = 0) => { const L = LOAI[k][nhomCua(o)][l], t = o === 'wpn' && KHU_TB[k].themVK; return L.can ? L.can.map(x => [...x]) : [...NL_LOAI[k][L.nl].map((x, i) => [x + '.' + b, Math.ceil((L.ct || CONG_THUC[o])[i] * NHAN_CT[b])]), ...(t ? [[t[0] + '.0', t[1]]] : [])]; };
 export const renDuoc = (S, k, o, l, b = 0) => Math.min(...canRen(k, o, l, b).map(([k, n]) => Math.floor((S.kho[k] || 0) / n)));
 const bot = (S, k, n) => { if (!(S.kho[k] -= n)) delete S.kho[k]; };
+// Tạo một món với chất lượng, dòng phụ ngẫu nhiên rồi cất vào Kho. mau: { k, o, l, n?, b }, tu: chất lượng thấp nhất có thể ra
+export function taoMon(S, mau, R, tu = 0) {
+  let r = R() * CHAT.slice(tu).reduce((a, c) => a + c[3], 0), q = tu; while (q < CHAT.length - 1 && r >= CHAT[q][3]) r -= CHAT[q++][3];
+  const it = { id: S.idTb++, ...mau, q, p: [], en: 0, moi: true }; if (loaiCua(it).kho) it.d = quayTen(R); for (const x of dongCua(it)) { it.p.push(quaySo(x, R)); if (x[0] === 'stNhom') it.nh = Math.floor(R() * NHOM_QUAI.length); }
+  S.tb.push(it); return it;
+}
 export function ren(S, k, o, l, n, sl = 1, R = Math.random, b = 0) {
   const rieng = KHU_TB[k]?.bac; b = rieng ?? b;
-  if (!TEN_MON[k]?.[o]?.[l] || o === 'wpn' && !VU_KHI[n] || !Number.isInteger(sl) || sl < 1 || rieng == null && !(b in NHAN_CT) || renDuoc(S, k, o, l, b) < sl) return [];
+  if (KHONG_REN[o] || !TEN_MON[k]?.[o]?.[l] || o === 'wpn' && !VU_KHI[n] || !Number.isInteger(sl) || sl < 1 || rieng == null && !(b in NHAN_CT) || renDuoc(S, k, o, l, b) < sl) return [];
   for (const [x, c] of canRen(k, o, l, b)) bot(S, x, c * sl);
-  return Array.from({ length: sl }, () => {
-    let r = R() * 100, q = 0; while (q < CHAT.length - 1 && r >= CHAT[q][3]) r -= CHAT[q++][3];
-    const it = { id: S.idTb++, k, o, l, ...(o === 'wpn' ? { n } : {}), b, q, p: [], en: 0, moi: true }; if (loaiCua(it).kho) it.d = quayTen(R); for (const x of dongCua(it)) { it.p.push(quaySo(x, R)); if (x[0] === 'stNhom') it.nh = Math.floor(R() * NHOM_QUAI.length); }
-    S.tb.push(it); return it;
-  });
+  return Array.from({ length: sl }, () => taoMon(S, { k, o, l, ...(o === 'wpn' ? { n } : {}), b }, R));
 }
 
 // --- mua và mặc ---

@@ -9,8 +9,9 @@ import { chiSo, trongTran, quyetDinh, dpsThe, noi, coDat } from './thosan.js';
 import { luc, trungDon, danhMotCon, nhipDanh } from './san.js';
 import { duCap } from './boss.js';
 import { tenVP } from '../data/trangbi.js';
+import { NGUC } from '../data/nguc.js';
 
-export const BANG_BC = { bi: BI_CANH, dt: DIET_THE }, tenBC = k => BANG_BC[k]?.ten || '';
+export const BANG_BC = { bi: BI_CANH, dt: DIET_THE }, tenBC = k => k === 'ng' ? 'quái trong Ngục Sâu' : BANG_BC[k]?.ten || '';
 export const boBC = (S, k) => k === 'dt' ? S.dt : S.bc;   // phần có lưu của một bí cảnh
 const loi = k => k === 'dt' ? 'dt' : 'bc';               // tiền tố lời thoại
 // ngày trên máy → số thứ tự tuần, tuần bắt đầu thứ Hai
@@ -37,7 +38,7 @@ export function lapDoi(S, R, k = 'bi') {
   const doi = ds.map(h => [dpsThe(h), h]).sort((a, b) => b[0] - a[0]).slice(0, can).map(x => x[1]); L.luot = { ids: doi.map(h => h.id), w: B.gom, t: B.danh, m: null, vong: null, vung: [] };
   for (const h of doi) choVao(S, k, h, R); return true;
 }
-export const choBC = (h, k = 'bi') => { const a = h.id * 2.4, { bai } = BANG_BC[k]; return { x: bai.x + Math.cos(a) * bai.rx * .6, y: bai.y + 40 + Math.sin(a) * bai.ry * .7 }; };
+export const choBC = (h, k = 'bi') => { const a = h.id * 2.4, { bai } = BANG_BC[k] || NGUC; return { x: bai.x + Math.cos(a) * bai.rx * .6, y: bai.y + 40 + Math.sin(a) * bai.ry * .7 }; };
 // Người trong đội cần hồi gì trước khi vào; undefined là đủ
 export const canHoi = h => { const c = chiSo(h); return NC.filter(k => h[k] < c[k] * .9).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0]; };
 export function buocDanhBC(S, h, dt, R) { const r = h.r, k = r.bc, m = S.r[k].luot.m;

@@ -1,7 +1,10 @@
+import { DS_NHANH3 } from './nguc.js';
 // Số liệu trang bị. Lấy từ solieu-moi.js (TBLOAI, CH) và solieu-cu.js (QL, RC, ENS, giá trong MAIN); test/trangbi.test.js kiểm tra.
 export const VU_KHI = { war: 'Kiếm', arc: 'Cung', mag: 'Trượng', kni: 'Khiên', ass: 'Thương' };
-export const O_TB = { wpn: 'Vũ khí', arm: 'Áo giáp', pant: 'Quần', glv: 'Găng tay', nek: 'Dây chuyền', ring: 'Nhẫn' };   // Mũ và Đai chờ boss, Ngục Sâu
-export const NHOM_TB = { wpn: ['Vũ khí', ['wpn']], giap: ['Giáp', ['arm', 'pant', 'glv']], suc: ['Trang sức', ['nek', 'ring']] };
+export const O_TB = { wpn: 'Vũ khí', helm: 'Mũ', arm: 'Áo giáp', pant: 'Quần', glv: 'Găng tay', nek: 'Dây chuyền', ring: 'Nhẫn', belt: 'Đai' };
+export const KHONG_REN = { helm: 'Mũ rơi khi hạ boss Hư Không.', belt: 'Đai rơi ở Ngục Sâu.' };   // không rèn được, chỉ nhặt; chưa có bậc 6. Số Mũ như Áo giáp, Đai như Dây chuyền
+export const MU_HU = { tiLe: .15, k: 'nui', b: 5 };   // boss Hư Không rơi Mũ
+export const NHOM_TB = { wpn: ['Vũ khí', ['wpn']], giap: ['Giáp', ['helm', 'arm', 'pant', 'glv']], suc: ['Trang sức', ['nek', 'ring', 'belt']] };
 export const nhomCua = o => Object.keys(NHOM_TB).find(k => NHOM_TB[k][1].includes(o));
 export const TEN_CS = { atk: 'ATK', def: 'DEF', hp: 'HP' };
 // Ba khu đồ và đồ Cự Thú bậc 6. mau: màu khung, gia: hệ số giá so với Rừng Sương, them: nguyên liệu thêm cho vũ khí, bac: đồ chỉ có đúng một bậc.
@@ -59,9 +62,10 @@ export const DONG = {
 };
 export const KHONG_TANG = Object.keys(DONG).filter(k => DONG[k]('').startsWith(DUY));   // dòng (Duy nhất) không tăng theo cường hóa, không cộng dồn
 export const HE_SO_O = { pant: .75, glv: .75 }, HE_SO_NGHE = { war: 1, kni: 1.1, mag: 1, arc: 1.1, ass: .8 }, MOI_BAC = 3;
-export const GIA_TB = { wpn: 900, arm: 750, pant: 750, glv: 750, nek: 600, ring: 600 };   // vàng, bậc 0 món Thường
+export const GIA_TB = { wpn: 900, arm: 750, pant: 750, glv: 750, nek: 600, ring: 600, helm: 750, belt: 600 };   // vàng, bậc 0 món Thường
 // Nguyên liệu: [thường 1, thường 2, hiếm] của loài trong LOAI
-export const CONG_THUC = { wpn: [12, 12, 4], arm: [12, 10, 3], pant: [10, 10, 3], glv: [10, 8, 2], nek: [10, 10, 3], ring: [10, 8, 2] };
+// Mũ, Đai: chỉ để tính nguyên liệu trả lại khi phân rã
+export const CONG_THUC = { wpn: [12, 12, 4], arm: [12, 10, 3], pant: [10, 10, 3], glv: [10, 8, 2], nek: [10, 10, 3], ring: [10, 8, 2], helm: [12, 10, 3], belt: [10, 10, 3] };
 export const NHAN_CT = [1, 1.5, 2, 3, 4, 6];                          // số nguyên liệu theo bậc 0 → 5, dùng nguyên liệu cùng bậc, làm tròn lên
 export const NL_LOAI = { rung: [['long', 'nanh', 'mat'], ['da', 'nga', 'khuyen']], dam: [['vai', 'xuong', 'tim'], ['tro', 'xich', 'den']], nui: [['sung', 'than', 'matlua'], ['vay', 'danong', 'loi']] };
 // Chất lượng: [tên, hệ số chỉ số và giá, màu, % ra]
@@ -74,6 +78,8 @@ export const TEN_MON = { rung: {
   glv: { cong: ['Găng Vuốt Sói', 'Đầu ngón gắn vuốt, đừng gãi đầu khi đeo.'], thu: ['Găng Da Heo', 'Đỡ một nhát búa mà tay chỉ hơi tê.'] },
   nek: { cong: ['Chuỗi Nanh Sói', 'Mỗi chiếc nanh là một đêm mất ngủ.'], thu: ['Chuỗi Ngà Heo', 'Nặng cổ, nhưng đeo vào thấy vững dạ.'] },
   ring: { cong: ['Nhẫn Mắt Sói', 'Trong tối, viên đá như đang nhìn lại bạn.'], thu: ['Nhẫn Khuyên Đồng', 'Từng nằm trên mũi trư nhân. Đã rửa kỹ.'] },
+  helm: { cong: ['Mũ Tai Sói', 'Đội vào là muốn hú một tiếng.'], thu: ['Mũ Sọ Heo', 'Cứng đầu theo đúng nghĩa đen.'] },
+  belt: { cong: ['Đai Đuôi Sói', 'Cái đuôi sau lưng thỉnh thoảng tự vẫy.'], thu: ['Đai Da Heo', 'Thắt chặt mấy cũng không sợ đứt.'] },
 }, dam: {
   wpn: { cong: ['Xương Mục', 'Mài từ xương dưới đầm. Đánh trúng là lạnh buốt.'], thu: ['Xích Hồn', 'Quấn xích của hồn ma, tự biết tìm kẻ nó ghét.'] },
   arm: { cong: ['Áo Vải Liệm', 'Khâu lại từ vải liệm. Đừng hỏi của ai.'], thu: ['Áo Xích Gỉ', 'Gỉ thật, nhưng chưa ai đâm thủng.'] },
@@ -81,6 +87,8 @@ export const TEN_MON = { rung: {
   glv: { cong: ['Găng Xương Khô', 'Năm ngón xương ốp ngoài năm ngón tay.'], thu: ['Găng Tro Hồn', 'Nắm tay lại là thấy khói xám bay ra.'] },
   nek: { cong: ['Chuỗi Tim Khô', 'Thỉnh thoảng nó vẫn đập một nhịp.'], thu: ['Chuỗi Đèn Hồn', 'Đốm sáng xanh bên trong không bao giờ tắt.'] },
   ring: { cong: ['Nhẫn Đốt Xương', 'Vừa khít ngón tay. Hơi đáng ngờ.'], thu: ['Nhẫn Mắt Xích', 'Một mắt xích gỉ, bẻ cong lại thành nhẫn.'] },
+  helm: { cong: ['Mũ Sọ Đầm', 'Hai hốc mắt vẫn còn rỉ nước.'], thu: ['Mũ Tro Hồn', 'Đội lâu sẽ nghe thấy tiếng thì thầm.'] },
+  belt: { cong: ['Đai Xương Sống', 'Từng đốt một, đếm đủ mười hai.'], thu: ['Đai Xích Gỉ', 'Từng khóa một tù nhân. Giờ khóa cái quần.'] },
 }, nui: {
   wpn: { cong: ['Sừng Lửa', 'Cán bọc da, vì phần còn lại nóng bỏng tay.'], thu: ['Lõi Dung Nham', 'Cắm xuống tuyết là tuyết sôi lên.'] },
   arm: { cong: ['Áo Than Quỷ', 'Càng đánh hăng, áo càng đỏ rực.'], thu: ['Áo Vảy Dung Nham', 'Từng lớp đá đen, khe nứt còn âm ỉ cháy.'] },
@@ -88,6 +96,8 @@ export const TEN_MON = { rung: {
   glv: { cong: ['Găng Vuốt Quỷ', 'Cào một cái, để lại năm vệt cháy.'], thu: ['Găng Đá Nóng', 'Bắt tay ai cũng làm người ta giật mình.'] },
   nek: { cong: ['Chuỗi Sừng Cháy', 'Mùi khét nhẹ, lâu rồi cũng quen.'], thu: ['Chuỗi Lõi Đá', 'Ấm áp trước ngực, như có thêm một trái tim.'] },
   ring: { cong: ['Nhẫn Mắt Lửa', 'Con mắt trên nhẫn vẫn đảo quanh tìm mồi.'], thu: ['Nhẫn Vảy Đen', 'Một chiếc vảy nhỏ, cứng hơn cả búa thợ rèn.'] },
+  helm: { cong: ['Mũ Sừng Quỷ', 'Qua cửa nhớ cúi đầu.'], thu: ['Mũ Dung Nham', 'Ấm đầu, theo nghĩa tốt.'] },
+  belt: { cong: ['Đai Lửa Quỷ', 'Khóa đai cháy âm ỉ, đừng ngồi gần rơm.'], thu: ['Đai Vảy Rồng Đá', 'Nặng tới mức phải tập đi lại từ đầu.'] },
 }, thu: { wpn: { cong: ['Cự Thú', 'Tôi trong máu Cự Thú. Đêm trăng đỏ, nó khẽ rung lên.'] },
   arm: { tuy: ['Áo Cự Thú', 'Mỗi chiếc vảy to bằng bàn tay, còn hằn vết trăng.'] }, pant: { tuy: ['Quần Cự Thú', 'Da dày đến mức kim khâu gãy ba lần.'] }, glv: { tuy: ['Găng Cự Thú', 'Nắm tay lại nghe như đá nghiến vào nhau.'] },
   nek: { tuy: ['Chuỗi Răng Cự Thú', 'Chỉ một chiếc răng thôi, mà đã nặng trĩu cổ.'] }, ring: { tuy: ['Nhẫn Mắt Cự Thú', 'Trăng tròn thì con ngươi trong nhẫn mở ra.'] } } };
@@ -109,8 +119,13 @@ export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùn
   ...Object.fromEntries([['cuongthu', 'Tinh chất Cuồng Thú'], ['thietbi', 'Tinh chất Thiết Bì'], ['oanhon', 'Tinh chất Oán Hồn'], ['tukhi', 'Tinh chất Tử Khí'], ['mahoa', 'Tinh chất Ma Hỏa'], ['magiap', 'Tinh chất Ma Giáp']].map(([k, ten]) => [k, { ten, gia: 160, tc: true, ta: 'Dùng để phát triển trang bị từ bậc 5.' }])),
   huyettinh: { ten: 'Huyết Tinh Cự Thú', gia: 0, ta: 'Phát triển vũ khí, rèn vũ khí bậc 6. Rơi ở Bí cảnh tuần Trăng Máu.' }, thachtinh: { ten: 'Thạch Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn áo, quần, găng bậc 6. Rơi ở Bí cảnh tuần Trăng Đá.' },
   doctinh: { ten: 'Độc Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn nhẫn, dây chuyền bậc 6. Rơi ở Bí cảnh tuần Trăng Độc.' }, nguyettinh: { ten: 'Nguyệt Tinh Cự Thú', gia: 0, ta: 'Để rèn trang bị bậc 7 ở đợt sau. Rơi ở Bí cảnh tuần Nguyệt Thực.' },
-  nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Để rèn vũ khí bậc 8 ở đợt sau. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' } };   // tc: tinh chất quái, thợ săn nhặt rồi bán ở Chợ
+  nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Để rèn vũ khí bậc 8 ở đợt sau. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' },
+  chia: { ten: 'Chìa khóa Ngục', gia: 0, ta: 'Mỗi lượt xuống Ngục Sâu tốn 1 chìa. Rơi từ Thủ lĩnh.' },
+  // truyền thừa (tt): nhanh là mỗi nhánh nghề 3 một loại, 'cothu.7' là của nhánh số 7
+  thuctinh: { ten: 'Đá Thức Tỉnh', gia: 0, tt: true, nhanh: true, ta: 'Để nhận nghề 3 ở đợt sau. Rơi ở Ngục Sâu từ bậc 5.' }, cothu: { ten: 'Cổ Thư', gia: 0, tt: true, nhanh: true, ta: 'Để nâng nghề 3 ở đợt sau. Rơi ở Ngục Sâu từ bậc 5.' },
+  toanthu: { ten: 'Cổ Thư Toàn Năng', gia: 0, tt: true, ta: 'Dùng thay Cổ Thư của nhánh bất kỳ. Rơi từ Chúa Ngục từ bậc 5.' }, biphap: { ten: 'Bí Pháp', gia: 0, tt: true, ta: 'Để học Bí Pháp ở đợt sau. Rơi từ Cai Ngục và Chúa Ngục.' } };   // tc: tinh chất quái, thợ săn nhặt rồi bán ở Chợ
 // Tên của 'dathan.2' là "Đá Thần III"
-export const tenVP = id => { const [k, b] = id.split('.'), v = VAT_PHAM[k]; return v.ten + (v.so ? ' ' + ['I', 'II', 'III', 'IV', 'V'][b] : ''); };
+export const tenVP = id => { const [k, b] = id.split('.'), v = VAT_PHAM[k]; return v.ten + (v.nhanh ? ' ' + DS_NHANH3[b] : v.so ? ' ' + ['I', 'II', 'III', 'IV', 'V'][b] : ''); };
+export const soLoai = k => VAT_PHAM[k]?.nhanh ? DS_NHANH3.length : VAT_PHAM[k]?.so || 1;
 export const ROI_DA = { thuong: [.01, .002, 1, 1], do: [.01, .002, 1, 1], xanh: [.01, .1, 1, 1], tinhanh: [.25, .03, 1, 2], thulinh: [1, .2, 3, 5] };   // [tỉ lệ đá cường hóa, tỉ lệ đá ánh sáng, số đá cường hóa ít nhất, nhiều nhất]
 export const SHOP_SANG = { gia: 5000, moiNgay: 10 }, MUA_TG = 1.5;     // giây đứng mua ở Shop

@@ -14,6 +14,7 @@ import { ROI_NANG, HIEU_TA } from '../data/nangdo.js';
 import { tungChieu, noiTai } from './chieu.js';
 import { AN_KY } from '../data/kynang.js';
 import { duAnKy } from './hocvien.js';
+import { NGUC } from '../data/nguc.js';
 
 const BAI = { rx: 620, ry: 320 };   // bãi săn hình bầu dục quanh KHU[khu].bai
 export const trongBai = (p, khu) => Math.hypot((p.x - KHU[khu].bai.x) / BAI.rx, (p.y - KHU[khu].bai.y) / BAI.ry) <= 1.001;
@@ -21,7 +22,7 @@ const vaoBai = (p, khu) => { const TAM = KHU[khu].bai, k = Math.hypot((p.x - TAM
 export function choSan(R, khu) { const TAM = KHU[khu].bai, a = R() * 6.283, k = Math.sqrt(R()); return { x: TAM.x + Math.cos(a) * BAI.rx * k, y: TAM.y + Math.sin(a) * BAI.ry * k }; }
 
 // S.r: id quái kế tiếp, tin chờ báo, trận boss (logic/boss.js), và mỗi khu { quai, sinh, bay }
-export const luc = S => S.r ||= { id: 1, tin: [], boss: null, bi: { quai: [], bay: [], luot: null }, dt: { quai: [], bay: [], luot: null }, ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
+export const luc = S => S.r ||= { id: 1, tin: [], boss: null, bi: { quai: [], bay: [], luot: null }, dt: { quai: [], bay: [], luot: null }, ng: { quai: [], bay: [], luot: null, kq: null }, ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
 export const taiKhu = (S, k) => luc(S)[k];
 export const khuCua = h => h.khu || khuTheoCap(h.cap);   // khu được giao, không thì tự chọn theo cấp
 export const dangSan = (S, k) => S.thoSan.filter(h => h.r?.st === 'san' && (!k || h.r.c === k));
@@ -50,7 +51,7 @@ export function trungDon(S, m, h, R) {
   const c = chiSo(h), t = TINH_CACH[h.tc][2], r = h.r; if (R() * 100 < c.eva) return bay(S, m.khu, r, 50, 'Né', '#bfe3ff');
   if (!(r.mien > 0) && c.db.hySinh && R() < c.db.hySinh) r.mien = HIEU_TA.mien; if (r.mien > 0) return bay(S, m.khu, r, 50, 'Miễn nhiễm', '#ffe9a8');
   let d = satThuong(m.atk, c.def) * (1 + (t.taken || 0)) * (1 - (c.db.giamThan || 0)) * (1 - (c.db.danhDu || 0)); if (c.db.giamST && R() < c.db.giamST) d *= 1 - HIEU_LUC.giamST;
-  if (c.giap) (m.ai || m).cham = { t: c.kn[1].tgGiam, he: c.giap }; if (c.kn[2].tiLeChan && R() < c.kn[2].tiLeChan) d *= 1 - c.kn[2].chanPhan; d *= 1 - (c.n2.giamSTNhan || 0);
+  if (c.giap) (m.ai || m).cham = { t: c.kn[1].tgGiam, he: c.giap }; if (c.kn[2].tiLeChan && R() < c.kn[2].tiLeChan) d *= 1 - c.kn[2].chanPhan; d *= (1 - (c.n2.giamSTNhan || 0)) * (r.ng?.nhan ?? 1);
   if (r.khien) { const do_ = Math.min(r.khien.hp, d); d -= do_; if ((r.khien.hp -= do_) <= 0) r.khien = null; }
   h.hp -= d; h.mood = Math.max(0, h.mood - hao(h, c, 'moodD'));
   bay(S, m.khu, r, 50, d ? '-' + Math.round(d) : 'Đỡ', d ? '#ff9a8c' : '#8fd0ff'); if (h.hp <= 0) veLinhHon(S, h, R, tenQuai(m));
@@ -69,10 +70,12 @@ function buocQuai(S, m, dt, R, ds) {
 // --- thợ săn ---
 // Một cú trúng quái: chí mạng, dòng phụ trang bị, hút máu. Trả về sát thương gây ra.
 // Nhân theo mục tiêu, chung cho đòn thường và chiêu vũ khí; bỏ qua một phần DEF.
-export const nhanMT = (h, m, c) => { const E = c.db; return (1 + (m.boss || m.de ? 0 : c.nhom[nhomQuai(m.loai)])) * (1 + (m.boss ? E.stBoss || 0 : E.stQuai || 0)) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1) * (m.cham ? 1 + (c.kn[2].stThemQuaiBiCham || 0) : 1) * (m.them ? 1 + m.them.he : 1); };
+export const nhanMT = (h, m, c) => { const E = c.db; return (1 + (m.boss || m.de ? 0 : c.nhom[nhomQuai(m.loai)])) * (1 + (m.boss ? E.stBoss || 0 : E.stQuai || 0)) * (m.nguyen > 0 ? 1 + HIEU_LUC.nguyen.them : 1) * (E.tracAn && h.hp < c.hp * E.tracAn ? 1 + HIEU_TA.tracAn : 1) * (m.cham ? 1 + (c.kn[2].stThemQuaiBiCham || 0) : 1) * (m.them ? 1 + m.them.he : 1) * (h.r?.ng?.gay ?? 1); };
+export const neDon = m => m.ne > 0 && Math.random() < m.ne;   // chỉ quái trong Ngục Sâu biết né
 export const defCon = (m, c) => m.def * (1 - (c.db.xuyen || 0));
-export const matMau = (S, h, m, c, d, chu, mau, to) => { if (c.db.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * c.db.hutMau); m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id; bay(S, m.khu, m, 52 * HANG[m.hang].to, chu + Math.round(d), mau, to); return d; };
+export const matMau = (S, h, m, c, d, chu, mau, to) => { if (!d) { bay(S, m.khu, m, 52 * HANG[m.hang].to, 'Né', '#bfe3ff'); return 0; } if (c.db.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * c.db.hutMau); m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id; bay(S, m.khu, m, 52 * HANG[m.hang].to, chu + Math.round(d), mau, to); return d; };
 function trung(S, h, m, c, R) {
+  if (neDon(m)) return matMau(S, h, m, c, 0);
   const E = c.db, cm = E.luonCrit || R() * 100 < c.crit, x3 = E.x3 && R() < E.x3;
   const d = satThuong(c.atk, defCon(m, c)) * (cm ? 1 + c.cdmg / 100 : 1) * (1 + (E.stThem || 0)) * nhanMT(h, m, c) * (x3 ? 3 : 1) * (cm ? 1 : m.giam || 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (1 + (c.stThuong || 0)), z = c.kn[2];
   if (z.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * z.hutMau); if (cm && z.congDon) h.r.satY = { n: Math.min(z.congDon, (h.r.satY?.n || 0) + 1), t: z.tgTocDanh };
@@ -82,14 +85,17 @@ function trung(S, h, m, c, R) {
   if (c.n2.donTayTrai && m.hp > 0) { const t = d * c.n2.donTayTrai; if (z.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(t, m.hp) * z.hutMau); matMau(S, h, m, c, t, '', '#ffb08a'); }   // Song Thủ Kiếm
 }
 // Chiêu của vũ khí bậc 6 và kỹ năng tính theo DPS, không ăn theo Cuồng nộ (def: DEF còn lại, 0 là bỏ qua): he lần DPS đòn thường (đã gồm chí mạng trung bình), vẫn trừ DEF và tính dòng theo mục tiêu.
-export function chieu(S, h, m, c, he, mau, def = defCon(m, c)) {
+// chac: bỏ qua né tránh
+export function chieu(S, h, m, c, he, mau, def = defCon(m, c), chac = false) {
+  if (!chac && neDon(m)) return matMau(S, h, m, c, 0);
   const p = Math.min(100, c.crit) / 100, cd = c.cdmg / 100, giam = (p * (1 + cd) + (1 - p) * (m.giam || 1)) / (1 + p * cd);
   return matMau(S, h, m, c, satThuong(dpsThuong({ ...c, aspd: c.aspdGoc, stThuong: 0 }) * he, def) * nhanMT(h, m, c) * giam, '', mau, true);
 }
 // Mọi con còn sống quanh điểm p, kể cả boss và đệ
 export const quanh = (S, k, p) => [...taiKhu(S, k).quai, ...(k === BOSS.khu && S.r.boss ? [S.r.boss.m, ...S.r.boss.de] : CANH_BC.includes(k) ? [S.r[k].luot?.m] : [])].filter(m => m && m.hp > 0 && Math.hypot(m.x - p.x, (m.y - p.y) / .6) <= HIEU_LUC.tam);
 function danhLan(S, h, k, p, c, he, mau) { const ds = quanh(S, k, p), b = taiKhu(S, k).bay; for (const m of ds) chieu(S, h, m, c, he, mau); b.push({ x: p.x, y: p.y, vong: HIEU_LUC.tam, mau, chu: '', t: 0 }); return ds; }
-export const haGuc = (S, ds, h, R) => { for (const m of new Set(ds)) if (m.hp <= 0 && !m.de) (m.boss ? thangBoss : haQuai)(S, m, h, R); };
+// Đệ của boss và quái trong Ngục tính riêng, ở logic/boss.js và logic/nguc.js
+export const haGuc = (S, ds, h, R) => { for (const m of new Set(ds)) if (m.hp <= 0 && !m.de && !m.ng) (m.boss ? thangBoss : haQuai)(S, m, h, R); };
 // Choáng, hóa đá: boss miễn. Giảm tốc đánh và nhận thêm sát thương: không cộng dồn, giữ mức mạnh hơn.
 export const lamChoang = (m, tg, da) => { if (m.boss) return; m.choang = Math.max(m.choang || 0, tg); if (da) m.hoaDa = tg; };
 export const datMuc = (m, k, t, he) => { if (!m[k] || he >= m[k].he) m[k] = { t: he === m[k]?.he ? Math.max(t, m[k].t) : t, he }; };
@@ -166,6 +172,7 @@ export function haQuai(S, m, ke, R = Math.random) {
   if (m.hang === 'thulinh') luc(S).tin.push(`${ke.ten} hạ gục ${tenQuai(m)}!`);
   roiDo(S, m, ke, R); if (ke.r && !ke.chet && R() < .08) noi(ke, 'ha', R);
   const [p, n] = DA_ROI[m.hang]; if (R() < p) { S.da += n; luc(S).tin.push(`${ke.ten} nhặt được ${n} đá quý`); }
+  if (m.hang === 'thulinh' && R() < NGUC.chia) { S.kho['chia.0'] = (S.kho['chia.0'] || 0) + 1; luc(S).tin.push(`${ke.ten} nhặt được Chìa khóa Ngục`); }   // không nhân tỉ lệ rơi của thế giới
 }
 const RIENG = ['tinhanh', 'thulinh'];   // không tính vào số quái của khu
 export function buocKhu(S, dt, R = Math.random) {

@@ -1,7 +1,7 @@
 // Lò rèn, Shop trang bị, phần trang bị trong Kho và các thẻ: chế tạo, một món, chọn đồ cho một người.
 // U là trạng thái giao diện (không lưu): { lr, viec: cách nâng đang xem, them: có dùng vật phẩm tăng tỉ lệ, khoaD: các dòng đang khóa khi quay lại %, khu: khu đồ ở Lò rèn, nhom, hid, o, sang, sl, kho, loc, locKhu, xep, chon, hoi, bac: bậc đang xem ở Lò rèn và Kho, ra: id các món vừa rèn }.
 import { bacTG } from '../data/thegioi.js';
-import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, TEN_MON, CHAT, VAT_PHAM, tenVP, SHOP_SANG, CH, DONG, KHO_DONG, NHOM_QUAI, KHONG_TANG, nhanPhu } from '../data/trangbi.js';
+import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, TEN_MON, CHAT, VAT_PHAM, tenVP, SHOP_SANG, CH, DONG, KHO_DONG, NHOM_QUAI, KHONG_TANG, nhanPhu, KHONG_REN, soLoai } from '../data/trangbi.js';
 import { NGUYEN_LIEU, QUAI, KHU, DS_KHU, khuCuaQuai, nhomQuai, TG_QUAI_MOI, QUAI_MOI } from '../data/quai.js';
 import { NGHE } from '../data/thosan.js';
 import * as T from '../logic/trangbi.js';
@@ -38,8 +38,8 @@ const TIN_THU = { wpn: ' Cần Huyết Tinh Cự Thú, rơi ở Bí cảnh tuầ
 const chuLoai = L => L.kho ? 'dòng ngẫu nhiên' : 'loại ' + L.ten;
 function luoiChe(S, U) {
   if (KHU_TB[U.khu].bac && S.tg < TG_QUAI_MOI) U.khu = 'rung'; if (!LOAI[U.khu][U.nhom]) U.nhom = 'wpn'; const rieng = KHU_TB[U.khu].bac, b = rieng ?? bacU(S, U);   // đồ Cự Thú chỉ có một bậc
-  const ds = NHOM_TB[U.nhom][1].flatMap(o => (o === 'wpn' ? Object.keys(VU_KHI) : ['']).flatMap(n => Object.keys(LOAI[U.khu][U.nhom]).map(l => ({ k: U.khu, o, l, n, b, q: 2, en: 0 }))));
-  return nhom('Khu', 'khutb', khuTB(S), U.khu) + nhom('Nhóm', 'nhomtb', DS_NHOM, U.nhom) + (rieng ? '' : chonBac(S, U)) + `<div class="luoi">${ds.map(it => { const n = T.renDuoc(S, it.k, it.o, it.l, it.b); return oMon(it, `che:${it.k}/${it.o}/${it.l}/${it.n}`, n ? '' : 'thieunl', `${cs(it)}<br>${n ? 'Rèn được ' + so(n) : 'Thiếu nguyên liệu'}`); }).join('')}</div><p class="phu">Đồ ${KHU_TB[U.khu].ten}, bậc ${b}.${rieng ? TIN_THU[U.nhom] : U.khu === 'nui' && U.nhom === 'wpn' ? ' Vũ khí khu này cần thêm 1 Tinh chất boss, rơi ra khi hạ boss.' : ''} Rèn xong đồ vào Kho, rồi bạn chọn người mua.</p>`;
+  const ds = NHOM_TB[U.nhom][1].filter(o => !KHONG_REN[o]).flatMap(o => (o === 'wpn' ? Object.keys(VU_KHI) : ['']).flatMap(n => Object.keys(LOAI[U.khu][U.nhom]).map(l => ({ k: U.khu, o, l, n, b, q: 2, en: 0 }))));
+  return nhom('Khu', 'khutb', khuTB(S), U.khu) + nhom('Nhóm', 'nhomtb', DS_NHOM, U.nhom) + (rieng ? '' : chonBac(S, U)) + `<div class="luoi">${ds.map(it => { const n = T.renDuoc(S, it.k, it.o, it.l, it.b); return oMon(it, `che:${it.k}/${it.o}/${it.l}/${it.n}`, n ? '' : 'thieunl', `${cs(it)}<br>${n ? 'Rèn được ' + so(n) : 'Thiếu nguyên liệu'}`); }).join('')}</div><p class="phu">Đồ ${KHU_TB[U.khu].ten}, bậc ${b}.${rieng ? TIN_THU[U.nhom] : U.khu === 'nui' && U.nhom === 'wpn' ? ' Vũ khí khu này cần thêm 1 Tinh chất boss, rơi ra khi hạ boss.' : ''} Rèn xong đồ vào Kho, rồi bạn chọn người mua.${NHOM_TB[U.nhom][1].filter(o => KHONG_REN[o]).map(o => ' ' + KHONG_REN[o]).join('')}</p>`;
 }
 export function theChe(S, U, id) {
   const [k, o, l, n] = id.split('/'), b = KHU_TB[k].bac ?? bacU(S, U), it = { k, o, l, n, b, q: 2, en: 0 }, L = T.loaiCua(it), max = T.renDuoc(S, k, o, l, b);
@@ -127,8 +127,8 @@ export function theSam(S, id) {
 
 // --- Kho ---
 export function bangKho(S, U, nl) {
-  const t = { tb: khoTB, nl: khoNL, vp: khoVP }[U.kho](S, U, nl);
-  return { ten: 'Kho', html: nhom('Ngăn', 'kho', [['tb', `Trang bị ${S.tb.length || ''}`], ['nl', 'Nguyên liệu'], ['vp', 'Vật phẩm']], U.kho) + t };
+  const t = { tb: khoTB, nl: khoNL, vp: khoVP, tt: khoTT }[U.kho](S, U, nl);
+  return { ten: 'Kho', html: nhom('Ngăn', 'kho', [['tb', `Trang bị ${S.tb.length || ''}`], ['nl', 'Nguyên liệu'], ['vp', 'Vật phẩm'], ['tt', 'Truyền thừa']], U.kho) + t };
 }
 function khoTB(S, U) {
   if (!S.tb.length) return `<div class="sapco">${icon('kho')}<h3>Chưa có trang bị</h3><p>Đồ rèn xong sẽ nằm ở đây.</p></div><button class="nut chinh" data-act="ct:smith">Tới Lò rèn</button>`;
@@ -142,7 +142,10 @@ function khoNL(S, U, nl) {
   const chiTiet = () => `<h3>${v.ten}</h3>${dong('Loại', (v.hiem ? 'Hiếm' : 'Thường') + ', bậc ' + nl.split('.')[1])}${dong('Rơi từ', S.tg >= TG_QUAI_MOI ? QUAI[QUAI_MOI + nhomQuai(v.quai)] + ' ở cả ba khu' : `${QUAI[v.quai]} ở ${KHU[khuCuaQuai(v.quai)].ten}`)}${dong('Giá mua của thợ săn', vang(giaNL(nl)))}${dong('Dùng để rèn', v.quai === 0 ? 'Đồ loại Công, vũ khí loại Tốc đánh' : v.quai === 1 ? 'Đồ loại Thủ, vũ khí loại Công' : `Đồ ${KHU[khuCuaQuai(v.quai)].ten} loại ${v.quai % 2 ? 'Thủ' : 'Công'}`)}`;
   return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (S.tg >= TG_QUAI_MOI ? '<h3>Tinh chất quái</h3>' + Object.entries(VAT_PHAM).filter(([, x]) => x.tc).map(([k, x], i) => `<div class="dong"><span>${hinhNL(k + '.0')} ${x.ten}<small>Rơi từ ${QUAI[QUAI_MOI + (i >> 1)]}. Phát triển đồ ${KHU[DS_KHU[i >> 1]].ten}, rèn đồ bậc 6.</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('') : '') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
 }
-const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id] || 0)}</b></div>`)).join('');
+const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc && !x.tt).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id] || 0)}</b></div>`)).join('');
+
+// Đồ cho nghề 3 và Bí Pháp: chỉ hiện loại đang có
+const khoTT = S => Object.entries(VAT_PHAM).filter(([, x]) => x.tt).flatMap(([k, v]) => Array.from({ length: soLoai(k) }, (_, b) => k + '.' + b).filter(id => S.kho[id] > 0).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id])}</b></div>`)).join('') || '<div class="sapco"><h3>Chưa có gì</h3><p>Cổ Thư, Đá Thức Tỉnh và Bí Pháp rơi ở Ngục Sâu.</p></div><button class="nut chinh" data-act="nguc">Mở Ngục Sâu</button>';
 
 // Chữ thay đổi liên tục: số vàng cần góp, nguyên liệu theo số lượng đang chọn.
 export function capNhatTB(S, U, goc) {

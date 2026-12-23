@@ -1302,3 +1302,11 @@ const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},nl:{nhua
 
 // Đá Hy Vọng rơi mỗi lần hạ boss Hư Không (người dùng chốt 22/12/2026)
 const HY_VONG_HU=3;
+
+// Ngục Sâu (đợt 8a, chốt 23/12/2026). quai: bậc 0 → 5 [máu, công quái thường tầng 1, máu Chúa Ngục].
+// mauChua: từ bậc 6, máu Chúa Ngục = 1% sát thương đội 4 người mạnh nhất ở bậc đó gây ra trong 5 phút.
+const NGUC = {
+  tang: 50, doi: 4, chia: .3, hoi: .3, tuCong: 6, cong: .005, phanTram: .01,
+  quai: [[900, 80, 610e3], [9000, 560, 6.1e6], [27000, 2900, 18e6], [97000, 27000, 66e6], [365000, 510000, 248e6], [950000, 4.4e6, 650e6]],
+  mauChua: { 6: 16.3e9, 7: 17.2e9, 8: 18.1e9, 9: 19.2e9, 10: 18.5e9, 15: 18.8e9, 20: 20.2e9, 30: 23.8e9, 50: 31.7e9 },
+};

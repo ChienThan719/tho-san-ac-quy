@@ -11,6 +11,7 @@ import { nhipMoi } from './vangmat.js';
 import { docBC, docDT } from './bicanh.js';
 import { KHO_DONG } from '../data/trangbi.js';
 import { TG_MAX } from '../data/thegioi.js';
+import { ngucMoi, docNguc, chiaBu } from './nguc.js';
 
 // thue: thuế đang cộng dồn, thueT: giây tới lần thu; dem, demTL: số quái đã hạ từng loại từ lần xét Tinh anh, Thủ lĩnh trước
 const TIEN = { thue: 0, thueT: THU_THUE, dem: [0, 0], haQuai: 0 };
@@ -20,7 +21,7 @@ function boSkd(it) {
   const i = Array.isArray(it?.d) ? it.d.indexOf('skd') : -1; if (i < 0) return it; const d = Object.keys(KHO_DONG).find(k => !it.d.includes(k)), [a, b] = KHO_DONG[d];
   return { ...it, d: it.d.map((x, j) => j === i ? d : x), p: it.p.map((x, j) => j === i ? Math.round(a + (b - a) * Math.min(1, Math.max(0, (x - 20) / 15))) : x) };
 }
-export const PHIEN_BAN = 16;
+export const PHIEN_BAN = 17;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -39,6 +40,7 @@ export const CHUYEN_DOI = {
   13: S => ({ ...S, bc: null }),   // Bí cảnh
   14: S => ({ ...S, tuHoc: true }),   // Học viện; cấp kỹ năng của từng người do docThoSan đặt là 1
   15: S => ({ ...S, tb: (Array.isArray(S.tb) ? S.tb : []).map(boSkd), thoSan: (Array.isArray(S.thoSan) ? S.thoSan : []).map(h => h && ({ ...h, tb: Object.fromEntries(Object.entries(h.tb || {}).map(([o, it]) => [o, boSkd(it)])) })) }),   // nghề 2 (h.n2, h.ak chưa có thì thôi), bỏ dòng skd
+  16: S => ({ ...S, ng: ngucMoi() }),   // Ngục Sâu
 };
 
 export const banMoi = () => ({
@@ -52,6 +54,7 @@ export const banMoi = () => ({
   bossCho: 0, huCho: 0, huHa: 0,   // giây còn chờ để gọi boss Núi Lửa, boss Hư Không; số lần đã hạ boss Hư Không
   bc: null,        // Bí cảnh boss tuần, xem logic/bicanh.js
   dt: null,        // Bí cảnh boss thế giới, cùng file
+  ng: ngucMoi(),   // Ngục Sâu, xem logic/nguc.js
   bep: bepMoi(),   // món đã nấu ở bốn nơi phục vụ
   tuHoc: true,     // đủ vàng thì thợ săn tự đi học kỹ năng
   tb: [], idTb: 1, sang: { ngay: '', n: 0 },   // trang bị trong kho, số thứ tự món, số Đá Ánh Sáng đã mua hôm nay
@@ -86,7 +89,8 @@ export function docLuu(chuoi) {
   const sang = { ngay: String(S.sang?.ngay || '').slice(0, 10), n: Math.floor(soDuong(S.sang?.n, 0)) };
   delete S.r; const n = S.nhip || {}, so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Number.isFinite(v) && v > 0));
   const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl) };
-  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho: docKho(S.kho), bep: docBep(S.bep), tuHoc: S.tuHoc !== false, bc: docBC(S.bc), dt: docDT(S.dt), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  const kho = docKho(S.kho); if (chiaBu(S.ng)) kho['chia.0'] = (kho['chia.0'] || 0) + 1;
+  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho, ng: docNguc(S.ng), bep: docBep(S.bep), tuHoc: S.tuHoc !== false, bc: docBC(S.bc), dt: docDT(S.dt), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng } };
 }
 

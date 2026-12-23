@@ -1,6 +1,6 @@
 // Bí cảnh và boss tuần Cự Thú Nuốt Trăng. Số người dùng chốt 22/12/2026 (BI_CANH trong solieu-moi.js, mô tả ở mota/bi-canh.md).
 // Máu giữ nguyên cả tuần, thứ Hai đổi trạng thái và hồi đầy. Đội tối đa 4 người, mỗi lượt 3 phút, xong thì từng người nghỉ 30 phút.
-export const TG_BC = 6, TG_DT = 10, CANH_BC = ['dt', 'bi'];   // hai bí cảnh, mỗi cái một bản đồ riêng: boss thế giới (dt, được lập đội trước) và boss tuần (bi)
+export const TG_BC = 6, TG_DT = 10, CANH_BC = ['dt', 'bi'], CANH_RIENG = [...CANH_BC, 'ng'];   // hai bí cảnh, mỗi cái một bản đồ riêng: boss thế giới (dt, được lập đội trước) và boss tuần (bi). CANH_RIENG thêm Ngục Sâu (ng, logic/nguc.js)
 export const BI_CANH = {
   ten: 'Cự Thú Nuốt Trăng', hp: 5e8, atk: 9e6, def: 120,   // nhân hệ số thế giới lúc bắt đầu tuần (máu) và lúc vào đánh (công, thủ)
   doi: 4, danh: 180, gom: 240, nghi: 1800,          // người mỗi đội; giây: mỗi lượt, chờ cả đội tới, nghỉ sau lượt

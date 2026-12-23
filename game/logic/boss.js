@@ -8,7 +8,8 @@ import { trongTran, quyetDinh, noi } from './thosan.js';
 import { luc, nhipDanh, trungDon, danhMotCon, nhanEXP, heSoEXP, heVangRieng } from './san.js';
 import { nhanVang } from './kinhte.js';
 import { ROI_BOSS } from '../data/nangdo.js';
-import { tenVP } from '../data/trangbi.js';
+import { tenVP, MU_HU } from '../data/trangbi.js';
+import { taoMon, tenMon } from './trangbi.js';
 
 const B = BOSS.bai, xa = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const duCap = (S, h) => h.o === 'tran' && !h.veCho && h.cap >= BOSS.capTu && !h.viec && sanDuoc(S, h);
@@ -85,8 +86,8 @@ export function thangBoss(S, m, ke, R = Math.random) {
   if (S.r.boss?.m !== m) return; const BOSS = BO[S.r.boss.k], T = BOSS.thuong, g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0), them = (k, n) => { S.kho[k] = (S.kho[k] || 0) + n; }; ke.ha++;
   for (const h of S.thoSan) { const q = (m.st[h.id] || 0) / tong; if (!q) continue; nhanVang(S, h, T.vang * g * q * heVangRieng(h)); nhanEXP(S, h, T.xp * g * q * heSoEXP(h.cap, BOSS.khu)); }
   const sang = R() < T.sang, coLoi = !T.loi || S.loi === S.tg, loi = !coLoi && R() < T.loi; if (loi) S.loi = S.tg;   // mỗi thế giới chỉ có 1 Lõi
-  them('tinh.0', T.tinh); them('cuong.0', T.cuong); if (sang) them('sang.0', 1); S.da += T.da; const roi = ROI_BOSS[S.r.boss.k].filter(x => x[2] >= 1 || R() < x[2]); for (const [id, n] of roi) them(id, n); ket(S, true, R, loi, coLoi);
-  S.r.tin.push(`Hạ được ${BOSS.ten}! Nhận ${T.tinh} Tinh chất, ${T.cuong} đá cường hóa, ${T.da} đá quý` + roi.map(([id, n]) => `, ${n} ${tenVP(id)}`).join('') + (sang ? ', 1 Đá Ánh Sáng' : '') + (loi ? `, Lõi thế giới ${S.tg}!` : ''));
+  them('tinh.0', T.tinh); them('cuong.0', T.cuong); if (sang) them('sang.0', 1); S.da += T.da; const roi = ROI_BOSS[S.r.boss.k].filter(x => x[2] >= 1 || R() < x[2]); for (const [id, n] of roi) them(id, n); const mu = S.r.boss.k === 'hu' && R() < MU_HU.tiLe ? taoMon(S, { k: MU_HU.k, o: 'helm', l: R() < .5 ? 'cong' : 'thu', b: MU_HU.b }, R) : null; ket(S, true, R, loi, coLoi);
+  S.r.tin.push(`Hạ được ${BOSS.ten}! Nhận ${T.tinh} Tinh chất, ${T.cuong} đá cường hóa, ${T.da} đá quý` + roi.map(([id, n]) => `, ${n} ${tenVP(id)}`).join('') + (sang ? ', 1 Đá Ánh Sáng' : '') + (mu ? ', ' + tenMon(mu) : '') + (loi ? `, Lõi thế giới ${S.tg}!` : ''));
 }
 export function buocBoss(S, dt, R = Math.random) {
   S.bossCho = Math.max(0, S.bossCho - dt); S.huCho = Math.max(0, S.huCho - dt); const b = S.r?.boss; if (!b) return; const BOSS = BO[b.k];

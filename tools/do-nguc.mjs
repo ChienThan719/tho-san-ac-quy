@@ -1,0 +1,39 @@
+// Đo Ngục Sâu: đội trung bình của từng thế giới đi từ tầng 1 thì tới đâu, và máu Chúa Ngục nên là bao nhiêu (1% đội mạnh nhất đánh 5 phút).
+// Chạy: node tools/do-nguc.mjs [doi | manh] [số lần]. Đo lại khi có đồ hoặc nghề mới, rồi đề xuất số cho MAU_CHUA trong data/nguc.js.
+import * as D from '../game/data/trangbi.js';
+import * as W from '../game/data/thegioi.js';
+import { NGUC } from '../game/data/nguc.js';
+import * as T from '../game/logic/thosan.js';
+import * as N from '../game/logic/san.js';
+import * as TB from '../game/logic/trangbi.js';
+import * as G from '../game/logic/nguc.js';
+import { banMoi } from '../game/logic/luu.js';
+const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, NC = ['hp', 'sat', 'mood', 'sta'], NG = ['war', 'arc', 'mag', 'kni', 'ass'], KHO = Object.keys(D.KHO_DONG);
+// đội trung bình: đồ chất lượng Thường, dòng phụ ở giữa, không Mũ và Đai
+const TB_ = [{ tg: 0, k: 'rung', b: 0, en: 10, kn: [2, 2, 2] }, { tg: 1, k: 'dam', b: 1, en: 10, kn: [4, 3, 4] }, { tg: 2, k: 'dam', b: 2, en: 10, kn: [6, 5, 6] }, { tg: 3, k: 'dam', b: 3, en: 15, kn: [8, 5, 8] }, { tg: 4, k: 'nui', b: 4, en: 15, kn: [10, 5, 10] }, { tg: 5, k: 'nui', b: 5, en: 15, kn: [10, 5, 10], n2: 1 }, { tg: 6, k: 'nui', b: 6, en: 20, th: 3, pt: 2, kn: [10, 5, 10], n2: 30 }];
+function mac(h, o, nghe, i2, R) {
+  Object.assign(h, { nghe, sao: Math.min(5, o.tg), cap: 100, kn: o.kn, tb: {}, tc: 0 }); if (o.max) h.diem = h.diem.map(() => 4); if (o.n2) h.n2 = { i: i2, cap: o.n2 }; let id = 1;
+  for (const s in D.O_TB) {
+    if (D.KHONG_REN[s] && !o.max) continue; const w = s === 'wpn', b6 = o.b === 6 && !D.KHONG_REN[s], it = { id: id++, k: b6 ? 'thu' : o.k, o: s, l: w ? 'cong' : b6 ? 'tuy' : 'cong', ...(w ? { n: nghe } : {}), b: b6 ? 6 : Math.min(5, o.b), q: o.max ? 4 : 2, en: o.en };
+    if (o.th) it.th = o.th; if (o.pt) it.pt = o.pt; if (o.max) it.ta = 'congLy'; if (b6 && !w) { const k = [...KHO]; it.d = o.max ? ['atk', 'aspd', 'cdmg', 'stBoss', 'crit'] : Array.from({ length: 5 }, () => k.splice(Math.floor(R() * k.length), 1)[0]); it.nh = 0; }
+    it.p = TB.dongCua(it).map(d => o.max ? d[2] : Math.round((d[1] + d[2]) / 2)); h.tb[s] = it;
+  }
+  for (const k of NC) h[k] = T.chiSo(h)[k];
+}
+function taoDoi(o, nghe, R) { const S = banMoi(); S.da = 1e5; S.ct.hall = 5; T.trieuHoi(S, 10, R); S.den = 1e12; S.gio = 100; S.tuHoc = false; S.tg = o.tg; S.thoSan = S.thoSan.filter(h => h.o === 'tran').slice(0, nghe.length); S.thoSan.forEach((h, i) => mac(h, o, nghe[i], i % 3, R)); return S; }
+const [viec = 'doi', lan = 5] = process.argv.slice(2);
+if (viec === 'doi') for (const o of TB_) for (const nghe of [['kni', 'arc', 'mag', 'ass'], ['war', 'arc', 'mag', 'ass'], ['arc', 'arc', 'mag', 'ass']]) {
+  const kq = []; for (let l = 0; l < +lan; l++) {
+    const R = rnd(l * 37 + 11), S = taoDoi(o, nghe, R); S.ng.cao = Array(o.tg).fill(o.tg > 6 ? 50 : 0).map(() => 50); S.ng.bac = o.tg; S.kho['chia.0'] = 1; S.ng.doi[0] = S.thoSan.map(h => h.id); if (!G.vaoNguc(S, R)) throw Error(G.chanVao(S)); let t = 0;
+    while (S.r.ng.luot) { S.gio = 100; if (S.r.ng.luot.vao) t += .1; T.buocTran(S, .1, R); S.r.tin = []; } kq.push([S.r.ng.kq.qua, Math.round(t), S.r.ng.kq.vi]);
+  }
+  console.log(`bậc ${o.tg} ${nghe.join('+').padEnd(16)} tầng ${kq.map(k => k[0]).join(' ')} · ${kq.map(k => Math.round(k[1] / Math.max(1, k[0]))).join(' ')} giây/tầng · ${[...new Set(kq.map(k => k[2]))].join(', ')}`);
+}
+else for (const tg of [6, 7, 8, 9, 10, 15, 20, 30, 50]) {   // buff tính tới giữa bậc đang đánh
+  const o = { tg, k: 'nui', b: 6, en: 20, th: 5, pt: 4, kn: [10, 5, 10], n2: 30, max: true }, ds = [];
+  for (const nghe of NG) ds.push(Math.max(...[0, 1, 2].map(i => {
+    const R = rnd(7), S = taoDoi(o, [nghe], R), h = S.thoSan[0]; h.n2.i = i; N.taiKhu(S, 'dam'); h.r = { c: 'dam', st: 'ranh', x: 1000, y: 600, t: 0 }; const m = Object.assign(N.sinhQuai(S, () => .5, { loai: 2, hang: 'thulinh' }), { x: 1020, y: 600, hp: 1e18, mhp: 1e18, def: 65 * W.heCong(S), boss: true }); S.r.dam.quai = [m]; let tt = 0;
+    for (let t = 0; t < 40; t += .05) { h.r.st = 'ranh'; h.r.t = 99; T.buocThoSan(S, .05, R); h.r.t = Math.max(0, tt - .05); N.danhMotCon(S, h, m, .05, R); tt = h.r.t; h.sta = h.sat = 1e12; h.hp = T.chiSo(h).hp; } return (m.st[h.id] || 0) / 40;
+  })));
+  const M = ds.sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b), buff = 1 + ((tg - 6) * 25 + 24.5) / 100; console.log('bậc', tg, 'đội', M.toExponential(3), 'mỗi giây, Chúa Ngục', (M * buff * NGUC.giayChua * .01 / 1e9).toFixed(1), 'tỉ, đang đặt', (G.soQuai(tg, 50, 'chua').hp / 1e9).toFixed(1));
+}

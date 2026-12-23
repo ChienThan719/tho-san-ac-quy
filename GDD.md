@@ -341,7 +341,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 ## 5. Trang bị và Lò rèn ⭐
 
-- **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`.
+- **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`. Mũ và Đai không rèn được: Đai rơi ở Ngục Sâu, Mũ rơi từ boss Hư Không 15% (đồ Núi Lửa bậc 5).
 - **Chế tạo:** theo bậc, công thức tăng theo bậc (`RC`, `RCT`). Mỗi bậc chế được 2 loại thường và 1 loại hiếm.
 - **Chất lượng và dòng phụ** (`QL`, `SUBW/SUBR/SUBK`, `NSUB`): dòng phụ theo từng ô. Có khóa dòng và roll giá trị bằng đá quý. Có "Đổi 1 dòng".
   - **Trang bị chia theo loại (chốt 22/12/2026):** bảng đủ ở `mota/dot-5.md` mục 2, số ở `solieu-moi.js` (`TBLOAI`). Mỗi bậc ×3, bậc 0 → 5. Đồ Rừng Sương màu xanh lá, 1 dòng phụ cố định +1–5% ở mọi bậc. Vẫn quay chất lượng.
@@ -414,8 +414,10 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 ## 6. Nội dung chiến đấu
 
 - ✅ **Boss Hư Không** (thay Kẻ Giữ Cửa của game cũ, chốt 22/12/2026, `mota/boss-hu-khong.md`): từ thế giới 5 thay boss Núi Lửa. Máu 4.200.000, công 16.630.000 (nhân hệ số thế giới), 6 giây một đòn, cứ mất 20% máu gọi 8 đệ. 10% rơi Lõi thế giới.
-- **Ngục Sâu** (`DG*`): đánh theo tầng. Chìa khóa, Chúa Ngục, rương huy hiệu, 3 đội hình đặt sẵn, né vòng đỏ.
-- **Thử thách tuần** (`WKR`): 4 luật xoay vòng.
+- ✅ **Ngục Sâu** (duyệt và làm 23/12/2026, `mota/dot-8.md`, số ở `NGUC` trong `solieu-moi.js`): đội 4 người, mỗi lượt 1 Chìa khóa Ngục (Thủ lĩnh rơi 30%). Bậc 0–50 theo thế giới, mỗi bậc 50 tầng, mỗi 5 tầng một Cai Ngục, tầng 50 là Chúa Ngục, có nút tự động đột kích tầng tiếp.
+  - Bậc 0–5 dùng số thường. Từ bậc 6 máu Chúa Ngục bằng **1%** sát thương đội mạnh nhất ở bậc đó gây ra trong 5 phút, và mỗi tầng qua lần đầu cộng cả thị trấn **+0,5% ATK và DEF** vĩnh viễn.
+  - Rơi Đá Nâng Cấp, Đá Bóng Tối, Đai, Bí Pháp; từ bậc 5 thêm Cổ Thư, Đá Thức Tỉnh của nhánh nghề 3 đã chọn. Quái Ngục né 10% → 30%.
+- ✅ **Thử thách tuần:** 4 luật xoay vòng, mỗi ngày 1 lượt không tốn chìa, qua tầng 5 được 1 Huy hiệu, 5 Huy hiệu đổi 1 Đai từ Hiếm trở lên.
 - ◻ **Quái công thành** (`SG*`): 3 đợt, 4 cổng, tháp canh.
 - ✅ **Bí cảnh, boss tuần Cự Thú Nuốt Trăng** (trước gọi là boss thế giới, đổi tên 22/12/2026): từ thế giới 6, bản đồ riêng, máu 500 triệu × hệ số thế giới, giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.
 - ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài (chưa nhân tỉ lệ rơi theo thế giới): quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
@@ -471,5 +473,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
 7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
-8. **Ngục Sâu.** Nghề 3, Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
+8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** nghề 3; **8c** Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

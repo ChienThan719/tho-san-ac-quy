@@ -5,10 +5,10 @@ import { KY_NANG, NGHE2 } from '../data/thosan.js';
 import { HIEU_LUC } from '../data/trangbi.js';
 import { kn } from './kynang.js';
 import { noi } from './thosan.js';
-import { bay, taiKhu, quanh, matMau, nhanMT, defCon, satThuong, chieu, haGuc, lamChoang, datMuc } from './san.js';
+import { bay, taiKhu, quanh, matMau, nhanMT, defCon, neDon, satThuong, chieu, haGuc, lamChoang, datMuc } from './san.js';
 
 const chung = c => (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + c.skd);   // như đòn thường, thêm sát thương kỹ năng
-const motDon = (h, m, c, he, R) => { const cm = R() * 100 < c.crit; return satThuong(c.atk * he, defCon(m, c)) * (cm ? 1 + c.cdmg / 100 : m.giam || 1) * nhanMT(h, m, c) * chung(c); };
+const motDon = (h, m, c, he, R) => { if (neDon(m)) return 0; const cm = R() * 100 < c.crit; return satThuong(c.atk * he, defCon(m, c)) * (cm ? 1 + c.cdmg / 100 : m.giam || 1) * nhanMT(h, m, c) * chung(c); };
 // Mỗi số trong he là một đòn theo ATK, chí mạng riêng; hiện một số tổng.
 const gay = (S, h, m, c, he, mau, R) => matMau(S, h, m, c, he.reduce((a, x) => a + motDon(h, m, c, x, R), 0), '', mau, true);
 const DANH = {
@@ -32,7 +32,7 @@ function danh2(S, h, m, c, x) {
   const r = h.r; if (x.mienNhiem) { r.mien = Math.max(r.mien || 0, x.mienNhiem); r.an = { t: x.mienNhiem, hoi: x.hoiHPMoiGiay }; return []; }
   if (x.dot) { r.keo = { k: m.khu, p: { x: m.x, y: m.y }, n: x.dot, nhip: N2.nhipDot, t: 0, he: x.dpsMoiDot, cham: x.giamTocDanh && [x.tgGiam, x.giamTocDanh] }; return []; }
   const mau = hinh2(S, h, m.khu, m); if (x.vung) return lan(S, h, m.khu, m, c, x.dps, false, mau);
-  const con = m.hp, d = chieu(S, h, m, c, x.dps * (1 + c.skd), mau); if (x.hoiHPTheoST) h.hp = Math.min(c.hp, h.hp + Math.min(d, con) * x.hoiHPTheoST); if (x.choang || x.hoaDa) lamChoang(m, x.choang || x.hoaDa, !!x.hoaDa); return [m];
+  const con = m.hp, d = chieu(S, h, m, c, x.dps * (1 + c.skd), mau, undefined, x.boQuaNe); if (x.hoiHPTheoST) h.hp = Math.min(c.hp, h.hp + Math.min(d, con) * x.hoiHPTheoST); if (d && (x.choang || x.hoaDa)) lamChoang(m, x.choang || x.hoaDa, !!x.hoaDa); return [m];
 }
 // Một đợt của Vạn Tiễn, Băng Phong Bão (đứng yên ở p) hoặc Toàn Phong Thương (theo người xoay, p rỗng)
 export function buocKeo(S, h, c, dt, R) {
