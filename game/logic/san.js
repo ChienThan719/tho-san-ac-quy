@@ -3,6 +3,7 @@ import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_AN
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { ROI_DA, HIEU_LUC, tenVP } from '../data/trangbi.js';
 import { TT7, TEN_TT, BO7 } from '../data/nguyetthuc.js';
+import { CHIEU8 } from '../data/vukhi8.js';
 import { heHP, heCong, heVang, heRoi, THUC_TINH } from '../data/thegioi.js';
 import { laDem } from './thoigian.js';
 import { nhanVang } from './kinhte.js';
@@ -116,6 +117,12 @@ export const haGuc = (S, ds, h, R) => { for (const m of new Set(ds)) if (m.hp <=
 export const lamChoang = (m, tg, da) => { if (m.boss) return; m.choang = Math.max(m.choang || 0, tg); if (da) m.hoaDa = tg; };
 export const lamHoang = (S, m, tg) => { if (m.boss || m.hp <= 0) return; m.hoang = Math.max(m.hoang || 0, tg); bay(S, m.khu, m, 66 * HANG[m.hang].to, 'Hoảng loạn', '#c79bff'); };
 export const datMuc = (m, k, t, he) => { if (!m[k] || he >= m[k].he) m[k] = { t: he === m[k]?.he ? Math.max(t, m[k].t) : t, he }; };
+// Chiêu Diệt Thế của vũ khí bậc 8: đánh lan quanh m, kèm phần riêng của nghề. p: chỗ vẽ, Tường Tro Tàn dựng quanh Hiệp sĩ khi đứng gần
+function dietThe(S, h, m, c) {
+  const x = CHIEU8[h.nghe], ds = quanh(S, m.khu, m), p = x.khien && xa(h.r, m) < 60 ? h.r : m; taiKhu(S, m.khu).bay.push({ x: p.x, y: p.y, tu: { x: h.r.x, y: h.r.y }, kieu: x.kieu, vong: HIEU_LUC.tam, mau: x.mau, chu: '', t: 0 });
+  for (const q of ds) { if (!chieu(S, h, q, c, CHIEU8.dps * (x.nhan && !q.boss && q.hp < q.mhp * x.nguong ? x.nhan : 1), x.mau)) continue; if (x.them) datMuc(q, 'them', x.tg, x.them); if (x.giamAtk) datMuc(q, 'suy', x.tg, x.giamAtk); if (x.choang) lamChoang(q, x.choang); }
+  if (x.khien) datKhien(h.r, c.hp * x.khien, x.tg); return ds;
+}
 // Đòn đánh thường: có dòng đòn kép thì trúng 2 lần, mỗi lần 100% sát thương (kỹ năng không tính).
 export function danhThuong(S, h, m, c, R) {
   const r = h.r, E = c.db, L = HIEU_LUC, bao = (chu, mau) => bay(S, m.khu, r, 66, chu, mau);
@@ -130,6 +137,7 @@ export function danhThuong(S, h, m, c, R) {
   if (E.muaDoc && R() < E.muaDoc) { bao('Mưa độc', '#8fe06a'); ds.push(...danhLan(S, h, m.khu, m, c, L.muaDoc.he, '#8fe06a')); }
   if (E.lanNguyen && R() < E.lanNguyen) { bao('Nguyền rủa', '#c79bff'); ds.push(...danhLan(S, h, m.khu, m, c, L.lanNguyen.he, '#c79bff')); }
   if (E.nanhDoc && m.hp > 0 && R() < E.nanhDoc) { bao('Nanh độc', '#8fe06a'); chieu(S, h, m, c, L.nanhDoc.he, '#8fe06a'); }
+  if (E.dietThe && R() < E.dietThe) { bao(CHIEU8[h.nghe].ten, CHIEU8[h.nghe].mau); ds.push(...dietThe(S, h, m, c)); }
   if (h.n2) ds.push(...noiTai(S, h, m, c, R)); if (h.n4) ds.push(...noiTai4(S, h, m, c, R));
   haGuc(S, ds, h, R);
 }

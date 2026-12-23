@@ -1,5 +1,6 @@
 import { DS_NHANH3 } from './nguc.js';
 import { TEN_TT, TT7 } from './nguyetthuc.js';
+import { CHIEU8 } from './vukhi8.js';
 // Số liệu trang bị. Lấy từ solieu-moi.js (TBLOAI, CH) và solieu-cu.js (QL, RC, ENS, giá trong MAIN); test/trangbi.test.js kiểm tra.
 export const VU_KHI = { war: 'Kiếm', arc: 'Cung', mag: 'Trượng', kni: 'Khiên', ass: 'Thương' };
 export const O_TB = { wpn: 'Vũ khí', helm: 'Mũ', arm: 'Áo giáp', pant: 'Quần', glv: 'Găng tay', nek: 'Dây chuyền', ring: 'Nhẫn', belt: 'Đai' };
@@ -8,8 +9,8 @@ export const MU_HU = { tiLe: .15, k: 'nui', b: 5 };   // boss Hư Không rơi M�
 export const NHOM_TB = { wpn: ['Vũ khí', ['wpn']], giap: ['Giáp', ['helm', 'arm', 'pant', 'glv']], suc: ['Trang sức', ['nek', 'ring', 'belt']] };
 export const nhomCua = o => Object.keys(NHOM_TB).find(k => NHOM_TB[k][1].includes(o));
 export const TEN_CS = { atk: 'ATK', def: 'DEF', hp: 'HP' };
-// Ba khu đồ, đồ Cự Thú bậc 6 và đồ Nguyệt Thực bậc 7. mau: màu khung, gia: hệ số giá so với Rừng Sương, them: nguyên liệu thêm cho vũ khí, bac: đồ chỉ có đúng một bậc.
-export const KHU_TB = { rung: { ten: 'Rừng Sương', mau: '#4fae5a', gia: 1 }, dam: { ten: 'Đầm Lầy', mau: '#a56ae0', gia: 1.5 }, nui: { ten: 'Núi Lửa', mau: '#e6b93c', gia: 3, themVK: ['tinh', 1] }, thu: { ten: 'Cự Thú', mau: '#e2553f', gia: 3, bac: 6 }, nguyet: { ten: 'Nguyệt Thực', mau: '#8a86ff', gia: 3, bac: 7 } };
+// Ba khu đồ, đồ Cự Thú bậc 6, đồ Nguyệt Thực bậc 7 và vũ khí Diệt Thế bậc 8 (giá người dùng chốt 24/12/2026). tu: hiện ở Lò rèn từ thế giới này, không ghi là từ TG_QUAI_MOI. mau: màu khung, gia: hệ số giá so với Rừng Sương, them: nguyên liệu thêm cho vũ khí, bac: đồ chỉ có đúng một bậc.
+export const KHU_TB = { rung: { ten: 'Rừng Sương', mau: '#4fae5a', gia: 1 }, dam: { ten: 'Đầm Lầy', mau: '#a56ae0', gia: 1.5 }, nui: { ten: 'Núi Lửa', mau: '#e6b93c', gia: 3, themVK: ['tinh', 1] }, thu: { ten: 'Cự Thú', mau: '#e2553f', gia: 3, bac: 6 }, nguyet: { ten: 'Nguyệt Thực', mau: '#8a86ff', gia: 3, bac: 7 }, diet: { ten: 'Diệt Thế', mau: '#ff8a3c', gia: 30, bac: 8, tu: 10 } };
 // Kho dòng của giáp và trang sức bậc 6 (người dùng chốt 22/12/2026): mỗi món SO_DONG6 dòng khác nhau, nhiều món cùng dòng thì cộng dồn. nhom0 → nhom2: thứ tự NHOM_QUAI.
 export const SO_DONG6 = 5, KHO_DONG = { atk: [17, 30], def: [17, 30], hp: [17, 30], aspd: [10, 20], crit: [10, 15], cdmg: [30, 35], hutMau: [10, 20], eva: [10, 15], giamST: [15, 20], spd: [10, 20], moodD: [10, 20], satD: [10, 20], staD: [10, 20], stBoss: [30, 45], nhom0: [30, 45], nhom1: [30, 45], nhom2: [30, 45], gold: [10, 20] };
 // Bậc 7 (chốt 23/12/2026): đầu dưới +5, đầu trên +10 điểm %; nhẫn và dây chuyền có thêm dòng giảm hồi chiêu
@@ -42,6 +43,8 @@ export const LOAI = {
   nguyet: { wpn: { cong: { ...CONG, cs: 'atk', nghe: { war: 239760, kni: 287712, arc: 215784, mag: 263736, ass: 263736 }, phu: [['cdmg', 50, 80], ['atk', 15, 28], ['xuyen', 35, 55], ['stQuai', 25, 40], ['trangThai', 15, 25]], can: [['nguyettinh.0', 5], ['cuongthu.0', 300], ['oanhon.0', 300], ['mahoa.0', 300]], pt: 'mahoa' } },
     giap: { tuy: { ten: 'Ngẫu nhiên', cs: 'def', mot: 113888, kho: KHO_DONG7, phu: [], can: [['nguyettinh.0', 5], ['thietbi.0', 300], ['tukhi.0', 300], ['magiap.0', 300]], pt: 'magiap' } },
     suc: { tuy: { ten: 'Ngẫu nhiên', cs: 'hp', mot: 1153067, kho: KHO_SUC7, phu: [], can: [['nguyettinh.0', 5], ['cuongthu.0', 150], ['thietbi.0', 150], ['oanhon.0', 150], ['tukhi.0', 150], ['mahoa.0', 150], ['magiap.0', 150]], pt: 'magiap' } } },
+  // Vũ khí bậc 8 (người dùng chốt 24/12/2026, mota/dot-10.md mục 3), chưa có giáp và trang sức. trangThai dùng chung số với bậc 7, dietThe: chiêu ở data/vukhi8.js
+  diet: { wpn: { cong: { ...CONG, cs: 'atk', nghe: { war: 359640, kni: 431568, arc: 323676, mag: 395604, ass: 395604 }, phu: [['cdmg', 60, 90], ['atk', 20, 33], ['xuyen', 40, 60], ['stQuai', 30, 45], ['trangThai', 20, 30], ['dietThe', 10, 20]], can: [['nhua.0', 10], ['cuongthu.0', 1500], ['oanhon.0', 1500], ['mahoa.0', 1500]], pt: 'mahoa' } } },
 };
 // Dòng thứ 3 của vũ khí Núi Lửa theo nghề. Dòng không có số (0, 0) chỉ là có hay không.
 export const DONG3 = {
@@ -65,6 +68,7 @@ export const DONG = {
   ...Object.fromEntries(NHOM_QUAI.map((t, i) => ['nhom' + i, v => `+${v}% sát thương lên ${t}`])),
   cdmg: v => `+${v}% sát thương chí mạng`, xuyen: v => `${DUY}Khi tấn công bỏ qua ${v}% DEF của quái`, stQuai: v => `${DUY}+${v}% sát thương lên quái, trừ boss`,
   cdr: v => `Giảm ${v}% hồi chiêu của mọi kỹ năng`, trangThai: (v, nh, n) => `${DUY}Khi tấn công có ${v}% vào ${TEN_TT[n] || 'trạng thái của nghề'} trong ${TT7.tg} giây`,
+  dietThe: (v, nh, n) => `${DUY}Khi tấn công có ${v}% tung ${CHIEU8[n]?.ten || 'chiêu Diệt Thế'}: ${CHIEU8.chu}${n ? ', ' + CHIEU8[n].ta : ''}`,
   auraDoc: v => `${DUY}Khi tấn công có ${v}% tỏa Aura độc 7 giây: DEF +100%, mỗi 2 giây gây 400% DPS xung quanh`, muaDoc: v => `${DUY}Khi tấn công có ${v}% gọi Mưa độc: đánh lan 400% DPS`,
   lanNguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: đánh lan 800% DPS`, nanhDoc: v => `${DUY}Khi tấn công có ${v}% thi triển Nanh độc: 1.000% DPS lên một mục tiêu`,
 };
@@ -78,7 +82,7 @@ export const NHAN_CT = [1, 1.5, 2, 3, 4, 6];                          // số ng
 export const NL_LOAI = { rung: [['long', 'nanh', 'mat'], ['da', 'nga', 'khuyen']], dam: [['vai', 'xuong', 'tim'], ['tro', 'xich', 'den']], nui: [['sung', 'than', 'matlua'], ['vay', 'danong', 'loi']] };
 // Chất lượng: [tên, hệ số chỉ số và giá, màu, % ra]
 export const CHAT = [['Rất kém', .75, '#8a9199', 10], ['Kém', .9, '#b9c0c7', 20], ['Thường', 1, '#3fae4f', 45], ['Hiếm', 1.1, '#5a9cf0', 20], ['Tuyệt phẩm', 1.25, '#c07aec', 5]];
-// Tên món (tự đặt): đuôi theo ô và loại, rồi một câu mô tả (vũ khí Nguyệt Thực: mỗi nghề một câu)
+// Tên món (tự đặt): đuôi theo ô và loại, rồi một câu mô tả (vũ khí Nguyệt Thực, Diệt Thế: mỗi nghề một câu)
 export const TEN_MON = { rung: {
   wpn: { nhanh: ['Nanh Sói', 'Gọn tay, vung nhanh hơn cả sói vồ mồi.'], cong: ['Ngà Heo', 'Gắn ngà trư nhân. Hơi thô nhưng đánh đau.'] },
   arm: { cong: ['Áo Lông Sói', 'Nhẹ và ấm, hợp với người thích ra tay trước.'], thu: ['Áo Da Heo', 'Da trư nhân ép nhiều lớp, húc không thủng.'] },
@@ -111,9 +115,10 @@ export const TEN_MON = { rung: {
   nek: { tuy: ['Chuỗi Răng Cự Thú', 'Chỉ một chiếc răng thôi, mà đã nặng trĩu cổ.'] }, ring: { tuy: ['Nhẫn Mắt Cự Thú', 'Trăng tròn thì con ngươi trong nhẫn mở ra.'] } },
   nguyet: { wpn: { cong: ['Nguyệt Thực', { war: 'Tinh thể nuốt ánh trăng, chém một nhát trời tối thêm chút.', arc: 'Dây cung làm từ gân thú, bắn xa đến tận ngày mai.', mag: 'Lõi tinh thể vẫn phát sáng, dù chủ nhân đã hết phép.', kni: 'Hứng trọn ánh trăng lẫn đòn đánh, đều không kêu ca.', ass: 'Mũi thương lạnh như đêm cuối, đâm đâu tối đó.' }] },
     arm: { tuy: ['Giáp Nguyệt Thực', 'Áo giáp phủ tinh thể, mặc vào trông như đêm có gai.'] }, pant: { tuy: ['Quần Nguyệt Thực', 'Vải dệt từ bóng tối, chạy nhanh mà chẳng thấy đường.'] }, glv: { tuy: ['Găng Nguyệt Thực', 'Đầu ngón phủ tinh thể, bắt tay cũng cần cẩn thận.'] },
-    nek: { tuy: ['Dây Chuyền Nguyệt Thực', 'Mảnh trăng hóa đá, đeo lâu vẫn chẳng thấy trăng về.'] }, ring: { tuy: ['Nhẫn Nguyệt Thực', 'Viên tinh thể nhỏ xíu, giá trị thì không nhỏ chút nào.'] } } };
+    nek: { tuy: ['Dây Chuyền Nguyệt Thực', 'Mảnh trăng hóa đá, đeo lâu vẫn chẳng thấy trăng về.'] }, ring: { tuy: ['Nhẫn Nguyệt Thực', 'Viên tinh thể nhỏ xíu, giá trị thì không nhỏ chút nào.'] } },
+  diet: { wpn: { cong: ['Diệt Thế', { war: 'Nhựa cây cháy ngàn năm, chém xong còn thơm mùi khét.', arc: 'Cánh cung kết từ nhựa đen, kéo mạnh là nghe tiếng rừng than.', mag: 'Tàn lửa trong lõi chưa tắt, phép thuật cũng chưa chịu nghỉ.', kni: 'Nhựa cổ thụ hóa cứng, đỡ đòn tốt hơn đỡ lời chê.', ass: 'Đầu thương còn âm ỉ, kẻ địch chạm vào thường hối hận.' }] } } };
 export const THU_TRUOC = ['war', 'kni'];                               // nghề hợp giáp và trang sức loại Thủ; ba nghề kia hợp loại Công
-export const VK_HOP = { rung: { '': 'nhanh' }, dam: { '': 'cong' }, nui: { '': 'cong', war: 'thu', arc: 'thu' }, thu: { '': 'cong' }, nguyet: { '': 'cong' } };   // loại vũ khí nên dùng, '' là mặc định
+export const VK_HOP = { rung: { '': 'nhanh' }, dam: { '': 'cong' }, nui: { '': 'cong', war: 'thu', arc: 'thu' }, thu: { '': 'cong' }, nguyet: { '': 'cong' }, diet: { '': 'cong' } };   // loại vũ khí nên dùng, '' là mặc định
 
 // --- cường hóa ---
 export const CH = { max: 20, tut: 10, sang: .1 };                      // từ +tut trở lên mà trượt thì tụt 1 cấp; sang: Đá Ánh Sáng cộng thẳng tỉ lệ
@@ -130,7 +135,7 @@ export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùn
   ...Object.fromEntries([['cuongthu', 'Tinh chất Cuồng Thú'], ['thietbi', 'Tinh chất Thiết Bì'], ['oanhon', 'Tinh chất Oán Hồn'], ['tukhi', 'Tinh chất Tử Khí'], ['mahoa', 'Tinh chất Ma Hỏa'], ['magiap', 'Tinh chất Ma Giáp']].map(([k, ten]) => [k, { ten, gia: 160, tc: true, ta: 'Dùng để phát triển trang bị từ bậc 5.' }])),
   huyettinh: { ten: 'Huyết Tinh Cự Thú', gia: 0, ta: 'Phát triển vũ khí, rèn vũ khí bậc 6. Rơi ở Bí cảnh tuần Trăng Máu.' }, thachtinh: { ten: 'Thạch Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn áo, quần, găng bậc 6. Rơi ở Bí cảnh tuần Trăng Đá.' },
   doctinh: { ten: 'Độc Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn nhẫn, dây chuyền bậc 6. Rơi ở Bí cảnh tuần Trăng Độc.' }, nguyettinh: { ten: 'Nguyệt Tinh Cự Thú', gia: 0, ta: 'Rèn trang bị bậc 7. Rơi ở Bí cảnh tuần Nguyệt Thực, cũng đổi được từ ba loại Cự Thú kia.' },
-  nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Để rèn vũ khí bậc 8 ở đợt sau. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' },
+  nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Rèn vũ khí bậc 8. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' },
   chia: { ten: 'Chìa khóa Ngục', gia: 0, ta: 'Mỗi lượt xuống Ngục Sâu tốn 1 chìa. Rơi từ Thủ lĩnh.' },
   // truyền thừa (tt): nhanh là mỗi nhánh nghề 3 một loại, 'cothu.7' là của nhánh số 7
   thuctinh: { ten: 'Đá Thức Tỉnh', gia: 0, tt: true, nhanh: true, ta: 'Để nhận nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ boss Hư Không từ thế giới 6.' }, cothu: { ten: 'Cổ Thư', gia: 100, tt: true, nhanh: true, ta: 'Để nâng nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ quái từ thế giới 6.' },

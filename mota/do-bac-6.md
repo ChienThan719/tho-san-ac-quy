@@ -72,9 +72,9 @@ Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là
 
 Số chính, dòng và hiệu ứng bộ chốt 23/12/2026, xem `mota/dot-10.md`.
 
-## 5. Vũ khí bậc 8: Diệt Thế, chưa làm
+## 5. Vũ khí bậc 8: Diệt Thế, đã làm
 
-Phong cách diệt thế (gỗ cháy, than đỏ, nứt vỡ). ATK bằng 1,5 lần vũ khí bậc 7. Rèn bằng 10 Nhựa Diệt Thế rơi từ boss thế giới (`mota/boss-the-gioi.md`). 5 dòng như bậc 7 thêm 5 điểm % (sát thương chí mạng 60–90%), cộng 1 dòng độc nhất, xem `mota/dot-10.md` mục 3.
+Phong cách diệt thế (gỗ cháy, than đỏ, nứt vỡ). ATK bằng 1,5 lần vũ khí bậc 7. Rèn bằng 10 Nhựa Diệt Thế rơi từ boss thế giới (`mota/boss-the-gioi.md`). 5 dòng như bậc 7 thêm 5 điểm % (sát thương chí mạng 60–90%), cộng 1 dòng độc nhất là chiêu Diệt Thế, giá 177.147.000 vàng, xem `mota/dot-10.md` mục 3.
 
 | | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
 |---|---|---|---|---|---|
@@ -82,4 +82,4 @@ Phong cách diệt thế (gỗ cháy, than đỏ, nứt vỡ). ATK bằng 1,5 l�
 
 ## 6. Còn chờ
 
-- Số của chiêu Diệt Thế và giá vũ khí bậc 8 (đề xuất ở `mota/dot-10.md`, mục 3).
+- Giá mới của đồ bậc 6, 7 (đề xuất ở `mota/dot-10.md`, mục 4).

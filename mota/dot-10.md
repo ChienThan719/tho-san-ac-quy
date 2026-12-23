@@ -1,6 +1,6 @@
 # Đợt 10: Trang bị bậc 7 và bậc 8
 
-**Trạng thái:** đồ bậc 7 đã chốt và đã làm (23/12/2026). Còn vũ khí bậc 8 (mục 3), rồi đo và chốt sức boss (9c của `mota/dot-9.md`), để boss tính theo đồ mạnh nhất.
+**Trạng thái:** đồ bậc 7 (23/12/2026) và vũ khí bậc 8 (24/12/2026) đã chốt và đã làm. Còn chờ số giá mới của đồ bậc 6, 7 (mục 4), rồi đo và chốt sức boss (9c của `mota/dot-9.md`), để boss tính theo đồ mạnh nhất.
 
 **[đã chốt]** là số người dùng đã đưa hoặc đã duyệt. **[đề xuất]** là Claude đề xuất, chờ duyệt.
 
@@ -11,8 +11,8 @@
 | A | Trạng thái của vũ khí bậc 7 | [đã chốt] số riêng cho từng hướng nghề 2 và nhánh nghề 3, 10 giây (mục 1) |
 | B | Giáp, trang sức bậc 7 | [đã chốt] số chính gấp 1,5 lần bậc 6, 5 dòng ngẫu nhiên, % cộng thẳng thêm 5–10 điểm (mục 2) |
 | C | Hiệu ứng bộ | [đã chốt] kiểu Trăng che (mục 2) |
-| D | Vũ khí bậc 8 | [đã chốt] ATK ×1,5 và 5 dòng như bậc 7 thêm 5 điểm % (sát thương chí mạng thêm 10); [đề xuất] số của chiêu Diệt Thế, giá (mục 3, 4) |
-| E | Nguyên liệu, giá | [đã chốt] 5 Nguyệt Tinh mỗi món, giá vàng gấp 3 bậc 6 (mục 4) |
+| D | Vũ khí bậc 8 | [đã chốt] ATK ×1,5 và 5 dòng như bậc 7 thêm 5 điểm % (sát thương chí mạng thêm 10), chiêu Diệt Thế 3.000% DPS, giá 177.147.000 vàng (mục 3, 4) |
+| E | Nguyên liệu, giá | [đã chốt] 5 Nguyệt Tinh mỗi món. Giá vàng bậc 6, 7: người dùng muốn nâng lên, số mới là [đề xuất] (mục 4) |
 | F | Đổi nguyên liệu Cự Thú | [đã chốt] 2 viên đổi 1 viên loại khác; 3 viên đổi 1 Nguyệt Tinh (mục 4) |
 | G | Dòng giảm hồi chiêu 5–10% | [đã chốt] thêm vào kho dòng của nhẫn và dây chuyền bậc 7, tổng tối đa 20% |
 
@@ -101,9 +101,9 @@
 - **3 món:** HP xuống dưới 30% thì nhận khiên bằng 25% HP trong 6 giây, hồi 45 giây.
 - **5 món:** khi đi đánh, cứ 20 giây lại có 5 giây mọi đòn chắc chắn chí mạng và +50% sát thương chí mạng.
 
-Vì không tính vũ khí nên người dùng vũ khí bậc 8 sau này vẫn hưởng đủ bộ.
+Vì không tính vũ khí nên người dùng vũ khí bậc 8 vẫn hưởng đủ bộ.
 
-## 3. Vũ khí bậc 8: Diệt Thế (chưa làm)
+## 3. Vũ khí bậc 8: Diệt Thế [đã chốt, đã làm]
 
 | | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
 |---|---|---|---|---|---|
@@ -119,37 +119,49 @@ Vì không tính vũ khí nên người dùng vũ khí bậc 8 sau này vẫn h�
 | (Duy nhất) sát thương lên quái, trừ boss | 25–40% | 30–45% |
 | (Duy nhất) tỉ lệ vào trạng thái của nghề | 15–25% | 20–30% |
 
-**Dòng thứ 6, độc nhất: chiêu Diệt Thế.** Có thêm dòng này là [đã chốt], số là [đề xuất]: khi tấn công có 10–20% tung ra, gây **3.000% DPS** cả vùng, kèm một phần riêng theo nghề. Không tăng theo cường hóa, không cộng dồn.
+**Dòng thứ 6, độc nhất: chiêu Diệt Thế.** [đã chốt 24/12/2026] Khi tấn công có 10–20% tung ra, gây **3.000% DPS** cả vùng, kèm một phần riêng theo nghề. Không tăng theo cường hóa, không cộng dồn.
 
 | Nghề | Tên | Hình | Phần riêng |
 |---|---|---|---|
 | Chiến binh | **Nhát Chém Tận Thế** | mặt đất nứt toác, lửa phụt lên | quái trúng nhận thêm 10% sát thương trong 5 giây |
-| Hiệp sĩ | **Tường Tro Tàn** | vòng tro than dựng lên quanh mình | khiên bằng 15% HP trong 5 giây |
+| Hiệp sĩ | **Tường Tro Tàn** | vòng tro than dựng lên quanh mình (đứng xa thì quanh mục tiêu) | khiên bằng 15% HP trong 5 giây |
 | Cung thủ | **Mưa Sao Tàn** | mưa than đỏ từ trời | quái trúng giảm 15% ATK trong 5 giây |
 | Pháp sư | **Mặt Trời Đen** | quả cầu đen hút rồi nổ | quái trúng bị choáng 2 giây, boss miễn |
 | Sát thủ | **Gai Diệt Thế** | rễ gai cháy đâm từ dưới lên | gấp đôi sát thương lên quái còn dưới 20% HP, trừ boss |
 
 Trạng thái của bậc 8 dùng chung số với bậc 7 (mục 1).
 
-**Đo thử trên bản sao** (cách đo như mục 5, giáp và trang sức đều bậc 7, nghề 4 đủ cây, mỗi lần 60 giây, chưa tính phần riêng của chiêu). Số là sát thương so với cùng người cầm vũ khí bậc 7, đánh 1 boss / 4 quái:
+**Đo bằng code thật** (thế giới 10, giáp và trang sức đều bậc 7, mọi món +20, nghề 4 đủ cây, mỗi lần 60 giây, trung bình 6 lần chạy mỗi nghề). Số là sát thương so với cùng người cầm vũ khí bậc 7:
 
-| Chiêu Diệt Thế | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
+| | Chiến binh | Hiệp sĩ | Cung thủ | Pháp sư | Sát thủ |
 |---|---|---|---|---|---|
-| Không có chiêu | ×1,6 / 1,6 | ×1,7 / 1,7 | ×1,6 / 1,6 | ×1,7 / 1,9 | ×1,7 / 1,7 |
-| 2.000% DPS | ×1,8 / 2,1 | ×2,0 / 2,1 | ×1,9 / 2,3 | ×1,9 / 2,0 | ×1,8 / 1,8 |
-| **3.000% DPS (đề xuất)** | ×2,0 / 2,3 | ×2,2 / 2,3 | ×2,0 / 2,6 | ×2,0 / 2,1 | ×1,9 / 1,9 |
-| 4.000% DPS | ×2,1 / 2,6 | ×2,3 / 2,4 | ×2,1 / 2,9 | ×2,1 / 2,2 | ×2,0 / 2,0 |
+| Đánh 1 boss | ×2,1 | ×2,1 | ×2,1 | ×2,0 | ×1,9 |
+| Đánh 4 quái | ×2,6 | ×2,2 | ×2,7 | ×2,1 | ×1,9 |
+| DPS trên thẻ (chỉ đòn thường) | ×1,6 | ×1,6 | ×1,6 | ×1,6 | ×1,6 |
 
-Chọn 3.000% vì cả 5 nghề đều mạnh khoảng gấp đôi khi đánh boss. Số chênh khoảng 0,1 giữa hai lần chạy.
+Hai lần chạy cùng một người có thể chênh tới 0,5. Phép đo dùng quái máu vô tận nên chưa tính phần riêng của Sát thủ (quái dưới 20% HP) và phần choáng của Pháp sư.
 
-## 4. Nguyên liệu và giá [đã chốt, trừ bậc 8]
+## 4. Nguyên liệu và giá
 
 | Món | Nguyên liệu | Giá món Thường |
 |---|---|---|
 | Vũ khí bậc 7 | 5 Nguyệt Tinh Cự Thú, 300 tinh chất Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa | 5.904.900 |
 | Giáp bậc 7 | 5 Nguyệt Tinh, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp | 4.920.750 |
 | Trang sức bậc 7 | 5 Nguyệt Tinh, 150 mỗi loại trong 6 tinh chất quái | 3.936.600 |
-| Vũ khí bậc 8 | 10 Nhựa Diệt Thế [đã chốt], 300 Cuồng Thú, 300 Oán Hồn, 300 Ma Hỏa [đề xuất] | 17.714.700 [đề xuất] |
+| Vũ khí bậc 8 | 10 Nhựa Diệt Thế, 1.500 Cuồng Thú, 1.500 Oán Hồn, 1.500 Ma Hỏa | 177.147.000 [đã chốt] |
+
+**Giá mới cho đồ bậc 6, 7 [đề xuất, chưa vào game].** Người dùng thấy giá đang quá rẻ và muốn đổi, chưa đưa số. Đề xuất nhân 10 như bậc 8, mỗi bậc vẫn đắt gấp 3 bậc trước:
+
+| Món Thường | Đang dùng | Đề xuất ×10 | Mức nhẹ hơn ×5 |
+|---|---|---|---|
+| Vũ khí bậc 6 | 1.968.300 | 19.683.000 | 9.841.500 |
+| Giáp bậc 6 | 1.640.250 | 16.402.500 | 8.201.250 |
+| Trang sức bậc 6 | 1.312.200 | 13.122.000 | 6.561.000 |
+| Vũ khí bậc 7 | 5.904.900 | 59.049.000 | 29.524.500 |
+| Giáp bậc 7 | 4.920.750 | 49.207.500 | 24.603.750 |
+| Trang sức bậc 7 | 3.936.600 | 39.366.000 | 19.683.000 |
+
+Một thợ săn kiếm khoảng 2,2 triệu vàng mỗi giờ ở thế giới 6 và 3,3 triệu ở thế giới 10 (đo thử), nên theo giá ×10 thì vũ khí bậc 6 mất khoảng 9 giờ săn, bậc 7 khoảng 18 giờ, bậc 8 khoảng 54 giờ.
 
 - **Mở:** bậc 7 hiện ở Lò rèn từ thế giới 6, bậc 8 từ thế giới 10.
 - **Đổi nguyên liệu Cự Thú** (Kho, ngăn Vật phẩm): 2 viên Huyết Tinh, Thạch Tinh hoặc Độc Tinh đổi 1 viên loại khác trong ba loại đó; 3 viên bất kỳ trong ba loại đổi 1 Nguyệt Tinh. Không đổi ngược. Chọn được nhiều loại đem đổi cùng lúc, game lấy ở loại đang còn nhiều nhất.
@@ -174,7 +186,7 @@ Chọn 3.000% vì cả 5 nghề đều mạnh khoảng gấp đôi khi đánh bo
 
 ## 6. Màn hình
 
-- **Lò rèn, Shop trang bị, Kho:** thêm khu đồ **Nguyệt Thực** (khung tím trăng).
+- **Lò rèn, Shop trang bị, Kho:** thêm khu đồ **Nguyệt Thực** (khung tím trăng) và **Diệt Thế** (khung cam than, chỉ có vũ khí).
 - **Bảng món đồ:** dưới các dòng phụ là hiệu ứng bộ, ghi đang mặc mấy món; phần chưa đủ thì mờ.
 - **Kho, ngăn Vật phẩm:** viên Cự Thú có nút **Đổi**, mở thẻ chọn loại muốn lấy, loại đem đổi và số lượng.
 - **Bản đồ:** đang trong trạng thái thì quanh người có quầng trăng tím; lúc trăng che kín của bộ 5 món thì quầng sáng lên. Bật "Giảm hiệu ứng" thì chỉ hiện chữ.
@@ -182,13 +194,14 @@ Chọn 3.000% vì cả 5 nghề đều mạnh khoảng gấp đôi khi đánh bo
 ## 7. Chia đợt
 
 - **Đợt 10 (đã xong):** vũ khí, giáp, trang sức bậc 7, hiệu ứng bộ, đổi nguyên liệu, dòng giảm hồi chiêu.
-- **Sau đợt này:** vũ khí bậc 8 (mục 3), rồi **9c**: đo và chốt sức boss.
+- **Vũ khí bậc 8 (đã xong 24/12/2026):** mục 3.
+- **Sau đợt này:** **9c**, đo và chốt sức boss.
 
 Mũ và Đai vẫn dừng ở bậc 5.
 
 ## 8. Hình và chữ (đã có)
 
-- `thietke/icon-trangbi78.jpeg`: 5 × 3, nền xanh lá. Hàng 1 vũ khí Nguyệt Thực, hàng 2 vũ khí Diệt Thế (bậc 8, chưa dùng), hàng 3 giáp và trang sức Nguyệt Thực. Cắt bằng `node tools/art/cat-trangbi.mjs icon-trangbi78`.
+- `thietke/icon-trangbi78.jpeg`: 5 × 3, nền xanh lá. Hàng 1 vũ khí Nguyệt Thực, hàng 2 vũ khí Diệt Thế (bậc 8), hàng 3 giáp và trang sức Nguyệt Thực. Cắt bằng `node tools/art/cat-trangbi.mjs icon-trangbi78`.
 - `thietke/ten-trangbi78.txt`: mô tả 10 món Nguyệt Thực, tên và mô tả 5 vũ khí Diệt Thế.
 
 ## 9. Phần kỹ thuật và kiểm tra

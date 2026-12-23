@@ -16,7 +16,7 @@ Cây cổ thụ mục rỗng, bên trong cháy âm ỉ, đối nghịch với C�
 
 - Mỗi 10% máu mất được 1 rương, 10 rương mỗi lần cây mọc. Mỗi rương: 30% ra 1 **Nhựa Diệt Thế**, 5–10 đá quý, 1 Tinh thể cường hóa, 1 Đá Nâng Cấp.
 - Hạ gục: chắc chắn 2 Nhựa Diệt Thế và 100 đá quý. Trung bình mỗi lần hạ được 5 Nhựa.
-- Nhựa Diệt Thế để rèn vũ khí bậc 8 (`mota/do-bac-6.md`, mục 5).
+- Nhựa Diệt Thế để rèn vũ khí bậc 8, 10 Nhựa một cây (`mota/dot-10.md`, mục 3).
 
 ## Còn chờ
 

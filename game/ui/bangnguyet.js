@@ -1,14 +1,15 @@
-// Giao diện riêng của đồ bậc 7 Nguyệt Thực: trạng thái của vũ khí và hiệu ứng bộ trên bảng món đồ, thẻ Đổi viên Cự Thú.
+// Giao diện riêng của đồ bậc 7 Nguyệt Thực: trạng thái của vũ khí (bậc 8 cũng có) và hiệu ứng bộ trên bảng món đồ, thẻ Đổi viên Cự Thú.
 // U.doi (không lưu): { lay: loại muốn lấy, tu: các loại đem đổi }, số lượng dùng chung U.sl.
 import { TT7, TEN_TT, BO7, DOI_CT } from '../data/nguyetthuc.js';
 import { VAT_PHAM, KHU_TB } from '../data/trangbi.js';
 import { chuTT, chuKNTT, CHU_BO, demBo, giaDoi, nguonDoi, toiDaDoi, tinhDoi } from '../logic/nguyetthuc.js';
+import { loaiCua } from '../logic/trangbi.js';
 import { so } from '../logic/dinhdang.js';
 import { hinhNL } from './icon.js';
 
 // h: người đang mặc, không có thì hiện đủ mọi hướng
 export function khoiTT(it, h) {
-  if (it.k !== BO7.k || it.o !== 'wpn') return ''; const ds = chuKNTT(it.n, h);
+  if (!loaiCua(it).phu.some(([d]) => d === 'trangThai')) return ''; const ds = chuKNTT(it.n, h);
   return `<div class="dongphu trang"><p class="chinh">Trạng thái ${TEN_TT[it.n]}, ${TT7.tg} giây</p><p>◆ ${chuTT(it.n)}</p>${ds.map(([ten, chu]) => `<p>◆ ${ten}: ${chu}</p>`).join('')}${ds.length ? '' : '<p class="phu">Có nghề 2, nghề 3 thì kỹ năng đó cũng mạnh lên.</p>'}</div>`;
 }
 export function khoiBo(it, h) {

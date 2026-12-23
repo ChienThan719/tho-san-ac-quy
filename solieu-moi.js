@@ -1317,7 +1317,8 @@ const TB7={x:1.5,giap:{cs:'def',arm:113888,glv:0.75,pant:0.75},trangSuc:{cs:'hp'
  gia:{giap:4920750,trangSuc:3936600},nlGiap:{nguyettinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{nguyettinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150}};
 // Đổi viên Cự Thú trong Kho (chốt 23/12/2026): khac viên lấy 1 viên loại khác trong ba loại, nguyettinh viên bất kỳ lấy 1 Nguyệt Tinh; không đổi ngược
 const DOI_CUTHU={loai:['huyettinh','thachtinh','doctinh'],khac:2,nguyettinh:3};
-const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},dong:{cdmg:[60,90],atk:[20,33],xuyen:[40,60],stQuai:[30,45],trangThai:[20,30]},nl:{nhua:10}};   // chốt 24/12/2026: 5 dòng như bậc 7 thêm 5 điểm % (cdmg thêm 10), thêm 1 dòng độc nhất (chiêu Diệt Thế, số còn chờ, xem mota/dot-10.md mục 3)
+const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},dong:{cdmg:[60,90],atk:[20,33],xuyen:[40,60],stQuai:[30,45],trangThai:[20,30],dietThe:[10,20]},gia:177147000,nl:{nhua:10,cuongthu:1500,oanhon:1500,mahoa:1500},tg:10,
+ chieu:{dps:30,war:{them:0.1,tg:5},kni:{khien:0.15,tg:5},arc:{giamAtk:0.15,tg:5},mag:{choang:2},ass:{nguong:0.2,nhan:2}}};   // chốt 24/12/2026: 5 dòng như bậc 7 thêm 5 điểm % (cdmg thêm 10), dòng độc nhất dietThe: tỉ lệ tung chiêu Diệt Thế, dps là số lần DPS đòn thường
 
 // Đá Hy Vọng rơi mỗi lần hạ boss Hư Không (người dùng chốt 22/12/2026)
 const HY_VONG_HU=3;
