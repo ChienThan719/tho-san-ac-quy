@@ -12,6 +12,7 @@ import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, CONG_TRAN, 
 import { thanhVien, tuanCua } from './bicanh.js';
 import { sanDuoc } from './thegioi.js';
 import { nhanVang } from './kinhte.js';
+import { themSach } from './nangct.js';
 import { taoMon } from './trangbi.js';
 
 const B = NGUC.bai, LANH_DAO = TINH_CACH.findIndex(t => t[0] === 'Nhà lãnh đạo'), GANH_NANG = TINH_CACH.findIndex(t => t[0] === 'Gánh nặng');
@@ -126,7 +127,7 @@ function thuong(S, L, m, R) {
     const cu = S.nhip.xp[h.id]; L.vang += nhanVang(S, h, v / ds.length * heVangRieng(h)); nhanEXP(S, h, x / ds.length); L.xp += x / ds.length; if (cu == null) delete S.nhip.xp[h.id]; else S.nhip.xp[h.id] = cu;
   }
   const T = THUONG_NG[m.hang]; if (!T) return; const s = sachNg(L.b, m.hang); for (const id in T.do) tay(S, L, id, T.do[id]);
-  tay(S, L, 'cothu.' + S.ng.nhanh, s.sach); tay(S, L, 'toanthu.0', s.toanNang); if (m.hang === 'chua' && L.b >= N4.roi.tuBac) tay(S, L, 'ngoctk.0', N4.roi.chua); if (L.b >= NGUC.tuSach && R() < T.thucTinh) tay(S, L, 'thuctinh.' + S.ng.nhanh, 1);
+  tay(S, L, 'cothu.' + S.ng.nhanh, themSach(s.sach, R)); tay(S, L, 'toanthu.0', s.toanNang); if (m.hang === 'chua' && L.b >= N4.roi.tuBac) tay(S, L, 'ngoctk.0', N4.roi.chua); if (L.b >= NGUC.tuSach && R() < T.thucTinh) tay(S, L, 'thuctinh.' + S.ng.nhanh, 1);
   if (R() < T.dai) { taoDai(S, L.b, R); L.dai++; } bay(S, 'ng', m, 150, `Hạ ${m.ten}!`, '#ffd45a', true);
 }
 function quaTang(S, L, R) {

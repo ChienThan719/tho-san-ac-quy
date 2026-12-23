@@ -1207,17 +1207,20 @@ const THUOC={
  mayMan: {n:'Thuốc may mắn', nguyenLieuX:2, tg:[60,90,120,150,180,210], cd:300},
  toiDaMoiLoai:5};
 
+// Tiệm thuốc (người dùng duyệt 24/12/2026): pha như nấu món (20 nguyên liệu thường cùng bậc ra 10 chai, bậc 0 bán vô hạn).
+// Nâng cấp thuốc: mỗi cấp thêm 20% lượng hồi gốc của Thuốc hồi máu, giá lên cấp n là gia × tang^(n − 1) vàng.
+const NANG_THUOC={max:100,moi:0.2,gia:10000,tang:1.08};
+
 // Tòa thị chính + 4 công trình mở bằng nó. Mỗi công trình 3 cấp (c1–c3), mỗi cấp mở 1 chỉ số.
 // Giá trị ở lv n = lv1 + moiLv × (n − 1). Tỉ lệ dạng thập phân (0.0515 = 5,15%).
 // Tòa thị chính: cấp 0 → 7, gộp Hội quán. Công trình khác không vượt cấp Tòa thị chính.
 // Giá nâng Tòa thị chính: cấp 1–5 vàng + nguyên liệu cùng bậc; cấp 6 + nguyên liệu hiếm; cấp 7 + 10 Tinh chất boss (người dùng chốt 22/12/2026).
-// Nâng lv 4 công trình: trả vàng, tăng dần (số chưa chốt).
 const TTC={maxCap:7,gopHoiQuan:true,gioiHanCongTrinhKhac:true,moCongTrinh:{1:'bank',2:'library',3:'spring',4:'stele'},
  giaNang:{ // Claude đề xuất (người dùng giao quyền chọn)
   vang:[2000,10000,50000,250000,1250000,6250000,31250000], // cấp 1 → 7
   nguyenLieu:[{loai:'thường',bac:1,sl:100},{loai:'thường',bac:2,sl:100},{loai:'thường',bac:3,sl:100},{loai:'thường',bac:4,sl:100},{loai:'thường',bac:5,sl:100},{loai:'hiếm',bac:5,sl:50},{loai:'boss',bac:0,sl:10}]},
  moChiSo:{c1:'khi mở công trình',c2:6,c3:7}}; // c2/c3 của 4 công trình mở khi Tòa thị chính cấp 6/7
-// Giá nâng 1 lv chỉ số của 4 công trình (vàng): 1.000 × 1,03^(lv − 1). Claude đề xuất.
+// Giá nâng 1 lv chỉ số của 4 công trình (vàng): 1.000 × 1,03^(lv − 1). Người dùng duyệt 24/12/2026.
 const TTC4GIA=lv=>Math.round(1000*Math.pow(1.03,lv-1));
 // Vật phẩm nâng cấp mới
 // Quái từ thế giới 6 rơi Cổ Thư vào túi thợ săn, bán cho thị trấn; ai hạ cũng ngẫu nhiên 1 trong 15 nhánh. gia: vàng một quyển (người dùng chốt)

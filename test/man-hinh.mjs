@@ -31,7 +31,7 @@ async function may(ten, viewport) {
   // bảng trượt lên từ dưới, rộng hết màn, nằm ngay trên thanh tab
   assert.ok(await p.evaluate(() => { const r = document.getElementById('bang').getBoundingClientRect(), d = document.getElementById('duoi').getBoundingClientRect(); return r.left === 0 && Math.round(r.right) === innerWidth && Math.abs(r.bottom - d.top) < 2 && r.top > innerHeight * .3; }));
   await tran('Xây dựng');
-  await bam('ct:bank'); await chup('4-ngan-hang'); await tran('Ngân hàng');
+  await bam('ct:bank'); assert.match(await p.textContent('#noidung'), /Cần Tòa thị chính cấp 1/); await chup('4-ngan-hang'); await tran('Ngân hàng');
   await bam('ve'); await bam('ct:food'); await tran('Quán ăn');
   // thợ săn: chưa có ai, triệu hồi 10 người, 4 người vào thị trấn
   await bam('tab:thosan'); assert.match(await p.textContent('#noidung'), /Chưa có thợ săn/); await bam('ct:hall');
@@ -56,7 +56,7 @@ async function may(ten, viewport) {
   // chạm vào thợ săn: mở thanh lệnh của Linh, nằm trên thanh tab, không tràn
   const thanh = async n => { assert.ok(await p.evaluate(() => { const r = document.getElementById('lenh').getBoundingClientRect(), d = document.getElementById('duoi').getBoundingClientRect(); return !document.getElementById('lenh').hidden && r.bottom <= d.top && r.left >= 0 && r.right <= innerWidth && r.top > 60; }), ten + ' thanh lệnh ' + n); await tran('Thanh lệnh ' + n); };
   await thanh('5 nhóm'); assert.equal(await p.locator('#lenh [data-act^="lenh:nhom/"]').count(), 5); await chup('5i-thanh-lenh');
-  await bam('lenh:nhom/do'); assert.ok(await p.locator('#lenh .cheo').count() >= 1); await bam('lenh:mua'); assert.match(await p.textContent('#lenh'), /Kho chưa có/); await thanh('Đồ đạc');
+  await bam('lenh:nhom/do'); await bam('lenh:mua'); assert.match(await p.textContent('#lenh'), /Kho chưa có/); await thanh('Đồ đạc');
   await bam('lenh:nhom/'); await bam('lenh:nhom/quan'); await thanh('Quản lý'); await chup('5j-quan-ly'); await p.evaluate(() => { document.documentElement.dataset.chu = 2; }); await thanh('Quản lý, chữ lớn'); await p.evaluate(() => { document.documentElement.dataset.chu = 1; });
   await bam('lenh:nhom/'); await bam('lenh:nhom/hoc'); await bam('lenh:kn');
   // Học viện: 3 kỹ năng của đúng người, góp vàng rồi nâng, công tắc tự học
@@ -120,6 +120,10 @@ async function may(ten, viewport) {
   const cu = await p.evaluate(() => { const S = TSAQ.S, cu = JSON.stringify({ ct: S.ct, kho: S.kho }); S.ct.hall = S.ct.food = S.ct.temple = 5; S.kho['long.1'] = 60; S.kho['da.2'] = 45; S.bep.food.co = [0, 35, 4, 0, 0, 0]; S.bep.food.tu = false; return cu; });
   await bam('ve'); await bam('ct:food'); assert.equal(await p.locator('.monan').count(), 6); await bam('nau:food/2/1'); assert.equal(await p.evaluate(() => TSAQ.S.bep.food.co[2]), 14); assert.ok(await p.locator('[data-act="nau:food/2/10"]').isDisabled()); await p.locator('.monan').first().scrollIntoViewIfNeeded(); await chup('9d-nau-mon'); await tran('Nấu món');
   await bam('tunau:food'); assert.equal(await p.getAttribute('[data-act="tunau:food"]', 'aria-checked'), 'true'); await bam('ve'); await bam('ct:temple'); await p.locator('.monan').last().scrollIntoViewIfNeeded(); await chup('9e-dien-tho'); await tran('Điện thờ');
+  // Tiệm thuốc và bốn công trình mới: pha, bật tắt, nâng; chữ lớn không tràn
+  const vangThuoc = await p.evaluate(() => { const S = TSAQ.S, v = S.vang; S.ct.hall = 7; S.ct.shop = 2; S.kho['long.1'] = 60; S.vang = 5e6; S.thuoc.tu = false; for (const h of S.thoSan) h.no = 1; return v; }), lon = async n => { await p.evaluate(() => { document.documentElement.dataset.chu = 2; }); await tran(n + ', chữ lớn'); await p.evaluate(() => { document.documentElement.dataset.chu = 1; }); };
+  await bam('ve'); await bam('ct:shop'); await bam('bacth:1'); assert.equal(await p.locator('.monan').count(), 5); await bam('pha:sucManh/1/1'); assert.equal(await p.evaluate(() => TSAQ.S.thuoc.co.sucManh[1]), 10); await chup('9f-tiem-thuoc'); await tran('Tiệm thuốc'); await bam('muath:sucManh'); assert.equal(await p.getAttribute('[data-act="muath:sucManh"]', 'aria-checked'), 'true'); await bam('nangth:10'); assert.match(await p.textContent('#noidung'), /Cấp 10 \/ 100 · hồi thêm 200%/); await p.evaluate(() => document.querySelector('.nangcs').scrollIntoView({ block: 'center' })); await chup('9g-nang-thuoc'); await lon('Tiệm thuốc');
+  await bam('ve'); await bam('ct:stele'); await bam('nangcs:stele/1/10'); await bam('nangcs:stele/1/1'); assert.match(await p.textContent('#noidung'), /Cấp 11 \/ 300 · đang \+6,65%/); await chup('9h-bia-da'); await tran('Bia đá'); await lon('Bia đá'); await p.evaluate(v => { const S = TSAQ.S; S.cs.stele[1] = 0; S.vang = v; S.thuoc.tu = true; S.thuoc.bat.sucManh = false; S.thuoc.cap = 0; for (const h of S.thoSan) h.no = 0; }, vangThuoc);
   await p.evaluate(cu => { const S = TSAQ.S, c = JSON.parse(cu); S.ct = c.ct; S.kho = c.kho; }, cu); await bam('dong');
   // trang bị: rèn 2 món bằng thanh kéo, góp cho người đang nợ mua, mặc vào, cường hóa, phân rã
   const hid = await p.evaluate(() => { const S = TSAQ.S, h = S.thoSan.find(h => h.o === 'tran' && !h.chet), w = [['long.0', 60], ['nanh.0', 60], ['mat.0', 20], ['da.0', 60], ['nga.0', 60], ['khuyen.0', 20], ['cuong.0', 40], ['sang.0', 3]]; S.kho = Object.fromEntries(w); S.vang = 9000; h.vang = 50; h.no = 400; h.hp = 1e9; TSAQ.nghe = h.nghe; return h.id; }), nghe = await p.evaluate(() => TSAQ.nghe);

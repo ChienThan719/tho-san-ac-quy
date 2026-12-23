@@ -9,12 +9,14 @@ import { dangBay } from './trangbi.js';
 import { KHU, laKhu } from '../data/quai.js';
 import { khuCua } from './san.js';
 import { sanDuoc } from './thegioi.js';
+import { canThuoc, bacBan } from './thuoc.js';
+import { DS_THUOC } from '../data/thuoc.js';
 import { so } from './dinhdang.js';
 
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
 export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
 // Nút chưa có trong game mới: lý do hiện khi bấm.
-const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc' };
+const CHUA = {};
 const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
 
 // Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
@@ -71,6 +73,12 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   if (ten === 'ban') {
     if (!coHang(h)) return { ok: false, linh: `Túi của ${n} trống trơn, chưa có gì để bán ạ.` };
     h.diBan = true; doiNgay(); return { ok: true, linh: `Dạ, ${n} sẽ mang đồ ra ${CONG_TRINH.market.ten}${luc}.` };
+  }
+  if (ten === 'thuoc') {
+    if (!DS_THUOC.some(k => S.thuoc.bat[k])) return { ok: false, linh: 'Tiệm thuốc đang tắt hết các loại ạ. Hội trưởng bật lại trong bảng Tiệm thuốc nhé.' };
+    const ds = canThuoc(S, h); if (!ds.length) return { ok: false, linh: `Túi thuốc của ${n} đầy rồi ạ.` };
+    if (!coHang(h) && !ds.some(k => bacBan(S, h, k, 0) >= 0)) return { ok: false, linh: `${n} chưa đủ tiền, hoặc tiệm đang hết thuốc ạ.` };
+    h.diThuoc = true; doiNgay(); return { ok: true, linh: `Dạ, ${n} sẽ tới ${CONG_TRINH.shop.ten}${luc}.` };
   }
   if (ten === 'khu') {
     if (p !== 'tu' && !laKhu(p)) return { ok: false, linh: 'Khu này chưa có ạ.' };

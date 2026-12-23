@@ -1,8 +1,8 @@
-# Đợt 11: bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng (chờ duyệt)
+# Đợt 11: bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng (duyệt 24/12/2026; 11a đã làm)
 
 Mục tiêu: mọi công trình trên bản đồ đều có tác dụng thật, và có việc để làm giữa các lần đánh boss.
 
-Ký hiệu: **[cũ]** số của game cũ, **[chốt]** số người dùng đã chốt trong `GDD.md`, **[đề xuất]** Claude đề xuất, chờ duyệt.
+Ký hiệu: **[cũ]** số của game cũ, **[chốt]** số người dùng đã chốt trong `GDD.md`, **[đề xuất]** Claude đề xuất, người dùng duyệt 24/12/2026.
 
 Chia làm 3 lần, mỗi lần chơi được ngay:
 
@@ -32,7 +32,7 @@ Chia làm 3 lần, mỗi lần chơi được ngay:
 | | Nhận Tinh thể cường hóa: cơ hội thêm 1 viên | 5,15% | 0,15% | 200 | 35% |
 | Thư viện tri thức | EXP nhận | 10% | 0,5% | 200 | 109,5% |
 | | Ấn Ký nhận | 5,15% | 0,15% | 200 | 35% |
-| | Cổ Thư: cơ hội thêm 1 quyển | 5,15% | 0,15% | 200 | 35% |
+| | Cổ Thư nhận | 5,15% | 0,15% | 200 | 35% |
 | Suối nước sinh mệnh | No đủ, Tâm trạng, Thể lực tối đa | 5,15% | 0,15% | 200 | 35% |
 | | HP | 5,15% | 0,15% | 200 | 35% |
 | | DEF | 5,15% | 0,15% | 200 | 35% |
@@ -41,7 +41,7 @@ Chia làm 3 lần, mỗi lần chơi được ngay:
 | | Sát thương chí mạng (cộng thẳng điểm %) | 5,15% | 0,15% | 300 | 50% |
 
 - ATK (Bia đá), HP, DEF ở đây là **% cộng thêm** [chốt]: cộng chung với % của trang bị, Bí Pháp, Ngục, kỹ năng rồi mới nhân một lần.
-- **Giá nâng** cấp n: 1.000 × 1,03^(n − 1) vàng, số Claude đề xuất trước đây, chưa chốt. Đo thử đội thường 10 người:
+- **Giá nâng** cấp n: 1.000 × 1,03^(n − 1) vàng, [chốt]. Đo thử đội thường 10 người:
 
 | Thế giới | Thị trấn thu mỗi phút | Nâng 1 chỉ số lên 200 (12,3 triệu) | Nâng 1 chỉ số lên 300 (237 triệu) |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Chia làm 3 lần, mỗi lần chơi được ngay:
 | 7 | 60.000 vàng | khoảng 3,5 giờ | khoảng 65 giờ |
 | 10 | 88.000 vàng | khoảng 2,5 giờ | khoảng 45 giờ |
 
-  Đủ cả 12 chỉ số tốn khoảng 820 triệu vàng, tức hơn 150 giờ ở thế giới 10. Mình thấy vừa, đề xuất **giữ giá này**.
+  Đủ cả 12 chỉ số tốn khoảng 820 triệu vàng, tức hơn 150 giờ ở thế giới 10. Giữ giá này [chốt].
 - **Giao diện:** bấm công trình ra bảng 3 chỉ số. Mỗi dòng có tên, cấp, số đang có, giá và nút **+1**, **+10**. Chỉ số chưa mở thì mờ, ghi "Cần Tòa thị chính cấp 6".
 
 ## 2. Ảnh hưởng tới sức boss (mục A)
@@ -89,13 +89,13 @@ Năm loại, mỗi người mang tối đa 5 chai mỗi loại [chốt]. Bậc t
 
   Cấp 50 hồi khoảng 24% HP cho người 13 triệu HP ở thế giới 6. Cấp 100 hồi khoảng 14–24% HP cho đội ở thế giới 10. Trong game chỉ hiện số của cấp hiện tại.
 - **Ai trả tiền:** thợ săn tự mua bằng vàng riêng, tiền về thị trấn [chốt].
-- **Lúc mua** [đề xuất]: đang ở thị trấn, bán hàng xong, và mua rồi vẫn còn đủ tiền cho 5 lượt dịch vụ. Không mua chịu.
+- **Lúc mua** [đề xuất]: đang ở thị trấn, một loại còn từ 2 chai trở xuống, không nợ, và mua rồi vẫn còn đủ tiền cho 5 lượt dịch vụ. Không mua chịu. Tiệm từ cấp 1 trở lên thì không bán thuốc bậc 0 nữa, để túi 5 chai không bị chiếm chỗ.
 - **Lúc uống** [đề xuất], tự động:
-  - Hồi máu: HP dưới 40%.
+  - Hồi máu: HP dưới 40%. Riêng boss Hư Không uống khi dưới 60%, vì ở trận đó thợ săn rút về chữa từ 55%.
   - Sức mạnh, Tốc độ, Phòng ngự: chỉ khi đánh Thủ lĩnh, boss, bí cảnh, Ngục Sâu, để khỏi phí tiền vào quái thường.
   - May mắn: khi bắt đầu săn ở khu săn.
 - **Công tắc** ở Tiệm thuốc: bật tắt từng loại cho cả thị trấn. Bật sẵn Hồi máu, bốn loại kia tắt sẵn [đề xuất].
-- Thanh lệnh của Linh: nút mua thuốc hiện đang gạch chéo thì mở ra.
+- Thanh lệnh của Linh: nút **Thuốc** gọi người đó đi mua ngay, không chừa tiền.
 
 ## 4. Bảng tin làng (11b)
 

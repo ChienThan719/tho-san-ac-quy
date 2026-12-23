@@ -106,8 +106,8 @@ test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán
   const R = rnd(11), S = doi(1, R), h = S.thoSan[0];
   // nút chưa có: không làm gì, thợ săn đáp câu tiếc
   assert.match(Lh.lamLenh(S, h, 'mua', R).linh, /Kho chưa có/); assert.equal(Lh.lamLenh(S, h, 'ren', R).mo, 'ren');
-  assert.equal(Lh.lamLenh(S, h, 'kn', R).mo, 'hoc'); assert.equal(Lh.lamLenh(S, h, 'nguc', R).mo, 'nguc'); assert.equal(Lh.lamLenh(S, h, 'bp', R).muc, 'biphap'); { const k = Lh.lamLenh(S, h, 'thuoc', R); assert.equal(k.ok, false); assert.ok(k.tiec); }
-  assert.ok(Lh.nutCua(S, h, 'do').find(b => b.v === 'thuoc').lk); assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'ban').lk);
+  assert.equal(Lh.lamLenh(S, h, 'kn', R).mo, 'hoc'); assert.equal(Lh.lamLenh(S, h, 'nguc', R).mo, 'nguc'); assert.equal(Lh.lamLenh(S, h, 'bp', R).muc, 'biphap'); { h.vang = 0; assert.equal(Lh.lamLenh(S, h, 'thuoc', R).ok, false); h.vang = 100; assert.equal(Lh.lamLenh(S, h, 'thuoc', R).ok, true); assert.ok(h.diThuoc); delete h.diThuoc; }
+  assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'thuoc').lk); assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'ban').lk);
   assert.ok(D.DAP_TIEC.includes(Lh.cauDap(h, 'tiec', R))); h.mood = 0; assert.ok(D.DAP_MET.includes(Lh.cauDap(h, 'nhan', R))); h.mood = T.chiSo(h).mood;
   // sinh hoạt: đầy thì từ chối, thiếu thì đi
   assert.equal(Lh.lamLenh(S, h, 'song/sat', R).ok, false); h.sat = 10; assert.equal(Lh.lamLenh(S, h, 'song/sat', R).ok, true); assert.equal(h.goi, 'sat');

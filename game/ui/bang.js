@@ -1,7 +1,7 @@
 // Nội dung các bảng. Mỗi hàm nhận trạng thái, trả về { ten, html }. Chỉ gọi lại khi dữ liệu đổi.
 import { CONG_TRINH, NHOM_CT, DICH_VU_TG, DICH_VU, GIA_DICH_VU } from '../data/congtrinh.js';
 import { NGUON } from '../data/nguon.js';
-import { capCT, daMo, gioiHanCap, hangDangBan, chiSo4CT, giaTriChiSo, capTTC, xetNang } from '../logic/thitran.js';
+import { capCT, daMo, gioiHanCap, hangDangBan, chiSo4CT, capTTC, xetNang } from '../logic/thitran.js';
 import { so, soLe, phanTram } from '../logic/dinhdang.js';
 import { BEP, NAU } from '../data/bep.js';
 import { bacBep, xetNau } from '../logic/bep.js';
@@ -16,6 +16,7 @@ import { N3 } from '../data/kynang.js';
 import { heHP, heCong, heVang, heRoi, bacTG, BAC_MAX, TG_KHO } from '../data/thegioi.js';
 import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
 import { bangHocVien } from './banghocvien.js';
+import { bangThuoc, bangChiSo } from './bangthuoc.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
 const vang = n => `${icon('vang')} ${typeof n === 'number' ? so(n) : n}`;
@@ -32,10 +33,7 @@ function thucDon(S, id) {
 function hang(S, id) {
   if (BEP[id]) return thucDon(S, id);
   const h = hangDangBan(S, id); if (!h) return '';
-  let t = '';
-  if (id === 'altar') t = dong('Sống lại với', phanTram(h.hp) + ' HP') + dong('Thời gian hồi sinh', h.tg + ' giây');
-  else t = dong('Thuốc đang bán', '5 loại, bậc ' + h.bac);
-  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${t}${dong('Giá mỗi lần', vang(h.gia))}${id === 'altar' ? khoiPhucVu(id) : ''}`;
+  return `<h3>Đang phục vụ: bậc ${h.bac}</h3>${dong('Sống lại với', phanTram(h.hp) + ' HP')}${dong('Thời gian hồi sinh', h.tg + ' giây')}${dong('Giá mỗi lần', vang(h.gia))}${khoiPhucVu(id)}`;
 }
 
 function khoiTG(S, hoi) {
@@ -64,24 +62,20 @@ export function bangVangMat(S, kq) {
     ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
     <button class="nut chinh" data-act="dong">Tiếp tục</button>` };
 }
-function bangChiSo(S, id) {
-  const ds = chiSo4CT(S, id); if (!ds.length) return '';
-  return '<h3>Hiệu quả cho mọi thợ săn</h3>' + ds.map(c => dong(`${c.ten}<small>${phanTram(giaTriChiSo(c, 1))} lúc đầu, tối đa ${phanTram(giaTriChiSo(c, c.maxLv))}</small>`,
-    c.mo ? 'Đã mở' : `${icon('khoa')} cấp ${c.moO}`, c.mo ? '' : 'khoa')).join('') + '<p class="phu">Cấp mở khóa tính theo Tòa thị chính.</p>';
-}
+const daMoCS = (S, id) => { const ds = chiSo4CT(S, id); return `Đã mở ${ds.filter(c => c.mo).length}/${ds.length} chỉ số`; };
 
 export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG, n2 } = {}) {
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
-    : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
-  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'aca' ? bangHocVien(S, U, n2) + khoiPhucVu(id) : id === 'tree' || id === 'train' ? khoiViec(S, id) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
+    : c.moO ? `<p class="nhan">${daMoCS(S, id)}</p>` : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
+  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'aca' ? bangHocVien(S, U, n2) + khoiPhucVu(id) : id === 'tree' || id === 'train' ? khoiViec(S, id) : id === 'shop' ? bangThuoc(S, U) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
 }
 
 export const bangXayDung = S => ({
   ten: 'Xây dựng',
   html: NHOM_CT.map(([n, ten]) => `<h3>${ten}</h3><div class="luoi">` + Object.entries(CONG_TRINH).filter(([, c]) => c.nhom === n).map(([id, c]) => {
     const mo = daMo(S, id);
-    return `<button class="o ${mo ? '' : 'khoa'}" data-act="ct:${id}"><canvas data-hinh="${id}${mo || !c.moO ? '' : '_khoa'}" width="144" height="120"></canvas><b>${c.ten}</b><small>${mo ? c.coCap ? 'Cấp ' + capCT(S, id) : 'Xem thông tin' : 'Cần Tòa thị chính cấp ' + c.moO}</small></button>`;
+    return `<button class="o ${mo ? '' : 'khoa'}" data-act="ct:${id}"><canvas data-hinh="${id}${mo || !c.moO ? '' : '_khoa'}" width="144" height="120"></canvas><b>${c.ten}</b><small>${mo ? c.moO ? daMoCS(S, id) : c.coCap ? 'Cấp ' + capCT(S, id) : 'Xem thông tin' : 'Cần Tòa thị chính cấp ' + c.moO}</small></button>`;
   }).join('') + '</div>').join(''),
 });
 

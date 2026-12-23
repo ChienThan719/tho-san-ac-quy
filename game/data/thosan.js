@@ -110,6 +110,10 @@ export const SUC_CHUA = { dau: 4, moiCap: 2 };    // người trong thị trấn
 
 // Lời bong bóng, soạn bằng ChatGPT (thietke/loi-bong-bong.txt). Bỏ câu Ít ra nó không đánh trả vì bù nhìn đang đánh trả.
 export const LOI = {
+  // Tiệm thuốc: thietke/loi-dot11.txt
+  muaThuoc: ['Có thuốc rồi, giờ thì yên tâm!', 'Túi thuốc đầy, túi tiền vơi!', 'Thuốc mới, hy vọng vị dễ uống!', 'Bà chủ bán hàng mát tay thật!', 'Chuẩn bị sẵn vẫn hơn nằm đất!', 'Lần này ta mua đủ dùng rồi!', 'Thuốc tốt thế này, đáng từng xu!', 'Mong là không phải dùng đến!'],
+  uongThuoc: ['Khà! Khỏe lại rồi, đánh tiếp thôi!', 'Thuốc đắng thật, quỷ còn đắng hơn!', 'Uống một ngụm, sống thêm một trận!', 'Suýt nữa thì phải về nằm dưỡng sức!', 'Hồi sức xong, tới lượt các ngươi!', 'Vị thuốc này tỉnh cả linh hồn!', 'Còn thở là còn đánh được!', 'May mà ta nhớ mang thuốc theo!'],
+  thieuThuoc: ['Ví ta cũng cần được chữa trị!', 'Thiếu vài đồng, đau lòng thật đấy!', 'Bà chủ, cho ta ghi nợ nhé?', 'Chắc phải đi săn kiếm thêm rồi!', 'Thuốc ngay trước mắt, tiền thì không!', 'Giá mà quái vật biết rơi tiền!', 'Thôi, uống nước lã cầm cự vậy!', 'Hôm nay ví ta còn yếu hơn ta!'],
   // Học viện, lúc tung chiêu và lúc nhận nghề 2: thietke/loi-hoc-vien.txt
   // nghề 4: thietke/loi-nghe4.txt. duocGiup: vừa được đồng đội tăng sức hoặc che chở
   nghe4Moi: ['Cuối cùng ta cũng tới đỉnh!', 'Nghề này sinh ra cho ta!', 'Từ nay gọi ta là huyền thoại!', 'Bao năm khổ luyện, đáng thật!', 'Đám quái vật hết ngày yên ổn!', 'Ta đã chờ ngày này lâu rồi!', 'Đỉnh cao cũng chỉ vậy thôi à?', 'Giờ thì ai dám cản ta?', 'Lưng đau, nhưng nghề vẫn lên!', 'Từ nay tiền thưởng phải tăng!'],

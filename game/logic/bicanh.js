@@ -8,6 +8,7 @@ import { NC } from '../data/thosan.js';
 import { chiSo, trongTran, quyetDinh, dpsThe, noi, coDat } from './thosan.js';
 import { luc, trungDon, danhMotCon, nhipDanh } from './san.js';
 import { duCap } from './boss.js';
+import { themVien } from './nangct.js';
 import { tenVP } from '../data/trangbi.js';
 import { NGUC } from '../data/nguc.js';
 import { N4 } from '../data/kynang.js';
@@ -49,9 +50,9 @@ export function buocDanhBC(S, h, dt, R) { const r = h.r, k = r.bc, m = S.r[k].lu
   if (!r.noi && R() < dt * .03) noi(h, loi(k) + 'Danh', R); danhMotCon(S, h, m, dt, R); }
 
 function moRuong(S, k, n, R, themNL = 0) {
-  const T = trangThaiBC(S, k), Q = BANG_BC[k].qua, ng = ([a, b]) => a + Math.floor(R() * (b - a + 1)), them = (k, v) => { if (v) S.kho[k] = (S.kho[k] || 0) + v; }; let nl = themNL, da = 0;
-  for (let i = 0; i < n; i++) { if (!Q.tiLe || R() < Q.tiLe) nl += ng(Q.nl); da += ng(Q.da); } them(T.nl + '.0', nl); them('tthe.0', Q.tthe * n); them('nangcap.0', Q.nangcap * n); S.da += da;
-  return '+' + [...(nl ? [`${nl} ${tenVP(T.nl + '.0')}`] : []), ...(n ? [`${da} đá quý`, `${Q.tthe * n} Tinh thể cường hóa`, `${Q.nangcap * n} Đá Nâng Cấp`] : [])].join(', ');
+  const T = trangThaiBC(S, k), Q = BANG_BC[k].qua, ng = ([a, b]) => a + Math.floor(R() * (b - a + 1)), them = (k, v) => { if (v) S.kho[k] = (S.kho[k] || 0) + v; }; let nl = themNL, da = 0, tthe = Q.tthe * n;
+  for (let i = 0; i < n; i++) { if (!Q.tiLe || R() < Q.tiLe) nl += ng(Q.nl); da += ng(Q.da); tthe += themVien('tthe.0', R); } them(T.nl + '.0', nl); them('tthe.0', tthe); them('nangcap.0', Q.nangcap * n); S.da += da;
+  return '+' + [...(nl ? [`${nl} ${tenVP(T.nl + '.0')}`] : []), ...(n ? [`${da} đá quý`, `${tthe} Tinh thể cường hóa`, `${Q.nangcap * n} Đá Nâng Cấp`] : [])].join(', ');
 }
 // Ghi máu và sát thương của lượt đang đánh vào phần có lưu, phát rương theo mốc
 function ghiMau(S, k, m, R) {

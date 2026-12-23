@@ -327,7 +327,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     // chữ giữ nguyên cỡ trên màn hình, dù phóng to hay thu nhỏ
     const [px, py] = raMan(c.x, c.y + 14), co = 12 + S.caiDat.chu * 1.5, mo = daMo(S, c.id);
     if (px < -90 || px > W + 90 || py < -30 || py > H + 30) return;
-    const chu = c.ten, phu = !mo ? 'Mở ở Tòa thị chính cấp ' + c.moO : c.coCap ? 'Cấp ' + capCT(S, c.id) : '';
+    const chu = c.ten, phu = !mo ? 'Mở ở Tòa thị chính cấp ' + c.moO : c.coCap && !c.moO ? 'Cấp ' + capCT(S, c.id) : '';
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = `700 ${co}px Nunito, sans-serif`; const w1 = g.measureText(chu).width;
     g.font = `700 ${co - 2}px Nunito, sans-serif`; const w2 = phu ? g.measureText(phu).width : 0;

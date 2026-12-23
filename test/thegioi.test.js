@@ -60,3 +60,35 @@ test('đồ bậc 1: nguyên liệu bậc 1 nhiều gấp rưỡi, giá gấp ba
   S.ct.food = 2; S.bep.food.co = [0, 9, 9, 0, 0, 0]; assert.deepEqual([100, 270, 5000].map(vang => T.bacMua(S, { vang }, 'food')), [0, 1, 2]); S.bep.food.co[2] = 0; assert.equal(T.bacMua(S, { vang: 5000 }, 'food'), 1);
   S.kho['da.1'] = 95; S.vang = 2000; assert.ok(xetNang(S, 'hall').duoc); assert.ok(nang(S, 'hall')); assert.equal(S.ct.hall, 1);
 });
+
+// --- Đợt 11a: bốn công trình mới, Tiệm thuốc ---
+const M11 = () => new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return {THUOC,NANG_THUOC,TTC4GIA}')();
+const motNguoi = async (nghe = 'arc') => { const S = banMoi(); let s = 5; const R = () => (s = s * 16807 % 2147483647) / 2147483647; S.den = 1e12; T.trieuHoi(S, 1, R); const h = S.thoSan[0]; Object.assign(h, { nghe, tc: 0, cap: 50 }); const c = T.chiSo(h); for (const k of ['hp', 'sat', 'mood', 'sta']) h[k] = c[k]; return [S, h, R]; };
+test('bốn công trình: giá, mở theo Tòa thị chính, cộng chung với % khác, lưu và đọc lại', async () => {
+  const C = await import('../game/logic/nangct.js'), N = await import('../game/logic/san.js'), M = M11(), [S, h, R] = await motNguoi();
+  assert.equal(C.xetCS(S, 'stele', 1).duoc, false); S.vang = 1e12; assert.equal(C.nangCS(S, 'bank', 0), 0); S.ct.hall = 7;
+  for (const n of [1, 2, 50, 200]) { S.cs.bank[0] = n - 1; assert.equal(C.xetCS(S, 'bank', 0).gia, M.TTC4GIA(n)); } assert.deepEqual([C.nangCS(S, 'bank', 0, 10), S.cs.bank[0], C.xetCS(S, 'bank', 0).duoc], [1, 200, false]);
+  S.vang = 1500; S.cs.stele[1] = 0; assert.equal(C.nangCS(S, 'stele', 1), 1); assert.equal(S.vang, 500); assert.equal(C.nangCS(S, 'stele', 1), 0);
+  T.datCong(S); const a0 = (S.cs.stele[1] = 0, T.datCong(S), T.chiSo(h)); S.ng.cao = [0, 0, 0, 0, 0, 0, 20]; S.cs.stele = [300, 300, 300]; S.cs.spring = [200, 200, 200]; T.datCong(S); const c = T.chiSo(h);
+  assert.ok(Math.abs(c.atk / a0.atk - 1.6) < .01, 'Ngục 10% và Bia đá 50% cộng lại, không nhân'); assert.ok(Math.abs(c.hp / a0.hp - 1.35) < .01 && Math.abs(c.sat / a0.sat - 1.35) < .01 && Math.abs(c.def / a0.def - 1.45) < .02); assert.ok(Math.abs(c.cdmg - a0.cdmg - 50) < .01 && Math.abs(c.spd - a0.spd - 60 * (c.spd - a0.spd) / 60) < .01 && c.spd > a0.spd); assert.equal(c.atkGoc, a0.atkGoc);
+  S.cs.library = [200, 200, 200]; T.datCong(S); h.cap = 1; h.xp = 0; N.nhanEXP(S, h, 4); assert.ok(Math.abs(h.xp - 4 * 2.095) < .01); assert.ok(Math.abs(N.heVangRieng(h) - 1.35) < 1e-9); assert.equal(C.themSach(300, () => 0), 405); assert.deepEqual([C.themVien('cuong.0', () => .9), C.themVien('sang.0', () => 0)], [0, 0]); S.cs.bank[1] = 200; T.datCong(S); assert.deepEqual([C.themVien('cuong.0', () => .34), C.themVien('cuong.0', () => .36)], [1, 0]);
+  h.hp = T.chiSo(h).hp; const L = docLuu(chuoiLuu(S)); assert.deepEqual(L.cs, S.cs); assert.equal(L.thoSan[0].hp, h.hp, 'HP cao hơn nhờ công trình không bị cắt khi đọc lại'); S.cs.bank = [999, -1, 'x']; assert.deepEqual(docLuu(chuoiLuu(S)).cs.bank, [200, 0, 0]);
+  T.datCong(banMoi()); assert.deepEqual(T.CONG_TRAN.p, {});
+});
+test('Tiệm thuốc: số liệu, pha, mua có chừa tiền, tự uống, nâng cấp', async () => {
+  const D = await import('../game/data/thuoc.js'), P = await import('../game/logic/thuoc.js'), N = await import('../game/logic/san.js'), M = M11(), [S, h, R] = await motNguoi();
+  assert.deepEqual(D.NANG_THUOC, M.NANG_THUOC); assert.deepEqual([D.THUOC.mau.hp, D.THUOC.tocDo.x, D.THUOC.sucManh.he, D.THUOC.phongNgu.he, D.THUOC.mayMan.tg], [M.THUOC.mau.hp, M.THUOC.tocDo.tocDanhVaChayX, M.THUOC.sucManh.atk, M.THUOC.phongNgu.def, M.THUOC.mayMan.tg]); for (const k of D.DS_THUOC) assert.deepEqual([D.THUOC[k].ten, D.THUOC[k].cd], [M.THUOC[k].n, M.THUOC[k].cd]); assert.equal(D.MANG_THUOC.mang, M.THUOC.toiDaMoiLoai);
+  // pha: bậc theo cấp tiệm, tự pha chừa 50 nguyên liệu, chỉ pha loại đang bật
+  S.ct.hall = S.ct.shop = 2; S.kho = { 'long.1': 200, 'da.2': 60, 'long.3': 500 }; assert.equal(P.pha(S, 'mau', 3, 1), false); P.buocThuoc(S); assert.deepEqual(S.thuoc.co.mau, [0, 20, 0, 0, 0, 0]); assert.deepEqual([S.kho['long.1'], S.kho['da.2'], S.thuoc.co.tocDo[1]], [160, 60, 0]); assert.ok(P.pha(S, 'mau', 2, 3)); assert.equal(S.kho['da.2'], undefined);
+  // mua: bậc cao nhất đủ tiền sau khi chừa 5 lượt dịch vụ; lệnh của người chơi thì không chừa
+  h.vang = 449 + 270; assert.equal(P.nenMua(S, h), false); h.vang = 450 + 810 + 270; assert.ok(P.nenMua(S, h)); assert.equal(P.muaThuoc(S, h, P.giuLai(S)), 2); assert.deepEqual([h.chai.mau, h.vang], [[2, 1], 450]); h.vang = 1e6; P.muaThuoc(S, h, 0); assert.equal(h.chai.mau.length, 5); assert.equal(P.nenMua(S, h), false); assert.equal(P.muaThuoc(S, h, 0), 0);
+  // uống: dưới 40% HP, chai bậc cao trước, chờ 20 giây; thuốc tăng sức chỉ khi gặp địch lớn
+  N.luc(S); h.r = { x: 0, y: 0, c: 'rung', st: 'san', noi: {} }; const c = { hp: 1e6 }; h.hp = 5e5; P.uongThuoc(S, h, c, R); assert.equal(h.hp, 5e5); h.hp = 3e5; P.uongThuoc(S, h, c, R); P.uongThuoc(S, h, c, R); assert.equal(h.hp, 332000); assert.equal(h.chai.mau.length, 4); P.troiThuoc(h.r, 20); S.thuoc.cap = 50; P.uongThuoc(S, h, c, R); assert.equal(h.hp, 332000 + 32000 * 11);
+  h.chai = { sucManh: [5], mayMan: [0], tocDo: [5], phongNgu: [5] }; P.uongThuoc(S, h, c, R); assert.deepEqual(Object.keys(h.r.thuoc), ['mayMan']); assert.equal(P.heNhat(h), 2); const a = T.chiSo(h); S.r.rung.quai.push({ id: 7, hp: 1, hang: 'thulinh' }); h.r.mt = 7; P.uongThuoc(S, h, c, R); const b = T.chiSo(h); assert.ok(Math.abs(b.atk / a.atk - 1.35) < .01 && Math.abs(b.def / a.def - 1.35) < .02 && Math.abs(a.aspd / b.aspd - 1.35) < .01 && Math.abs(b.spd / a.spd - 1.35) < .01); assert.equal(b.aspdGoc, a.aspdGoc); P.troiThuoc(h.r, 15.1); assert.equal(T.chiSo(h).atk, a.atk);
+  // nâng cấp thuốc: tổng giá; bản lưu
+  S.thuoc.cap = 0; S.vang = 1e9; assert.equal(P.nangThuoc(S, 25), 25); assert.ok(Math.abs(1e9 - S.vang - 731059) < 20); h.chai = { mau: [2, 9, 1, 1, 1, 1, 1], la: [1] }; S.thuoc.bat.sucManh = true; const L = docLuu(chuoiLuu(S)); assert.deepEqual(L.thuoc, S.thuoc); assert.deepEqual(L.thoSan[0].chai, { mau: [2, 1, 1, 1, 1] });
+});
+test('thợ săn tự ghé Tiệm thuốc khi đủ tiền rồi mới đi săn', async () => {
+  const [S, h, R] = await motNguoi(); h.vang = 5000; let mua = false; for (let i = 0; i < 1200 && h.r?.st !== 'san'; i++) { T.buocTran(S, .1, R); if (h.r.dich === 'shop' && h.r.st === 'trong') { mua = true; assert.equal(T.trangThai(h), 'Đang mua thuốc'); } }
+  assert.ok(mua); assert.equal(h.r.st, 'san'); assert.equal(h.chai.mau.length, 5); assert.ok(h.vang >= 450);
+});

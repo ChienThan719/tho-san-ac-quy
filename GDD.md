@@ -277,7 +277,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
     - ✅ Nguyên liệu để làm đồ lấy từ đồ rơi của quái cùng bậc: 20 nguyên liệu thường → 10 phần, nấu xong ngay, không giới hạn số phần, có tự nấu. Bậc 0 bán vô hạn. Điện thờ theo cùng luật (chốt 22/12/2026, `mota/nau-mon.md`).
   - **Điện thờ** bán đồ hồi HP trong 10 giây.
   - **Thánh đàn** hồi sinh thợ săn đã chết.
-  - **Tiệm thuốc** bán 5 loại thuốc. Mỗi loại, mỗi thợ săn mang tối đa **5 chai** trong túi.
+  - ✅ **Tiệm thuốc** bán 5 loại thuốc. Mỗi loại, mỗi thợ săn mang tối đa **5 chai** trong túi. Pha bằng nguyên liệu như nấu món (20 nguyên liệu thường cùng bậc ra 10 chai, bậc 0 bán vô hạn). **Nâng cấp thuốc:** tối đa cấp 100, mỗi cấp thêm 20% lượng hồi gốc của Thuốc hồi máu, giá lên cấp n là 10.000 × 1,08^(n − 1) vàng (chốt 24/12/2026, `mota/dot-11.md`).
 
   | Bậc | 0 | 1 | 2 | 3 | 4 | 5 |
   |---|---|---|---|---|---|---|
@@ -332,7 +332,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | 🪨 Bia đá dũng cảm | c2 | ATK +% | 5,15% | +0,15% | 300 | 50% |
   | 🪨 Bia đá dũng cảm | c3 | Sát thương chí mạng +% | 5,15% | +0,15% | 300 | 50% |
 
-  - **Giá nâng mỗi lv:** trả bằng vàng, giá lv n = 1.000 × 1,03^(n − 1) (Claude đề xuất). Ví dụ: lv1 1.000; lv50 ≈ 4.256; lv100 ≈ 18.659; lv150 ≈ 81.799; lv200 ≈ 358.598; lv300 ≈ 6,9 triệu. Tổng để nâng 1 chỉ số lên lv200 ≈ 12,3 triệu; lên lv300 ≈ 237 triệu.
+  - **Giá nâng mỗi lv:** trả bằng vàng, giá lv n = 1.000 × 1,03^(n − 1) (chốt 24/12/2026). Ví dụ: lv1 1.000; lv50 ≈ 4.256; lv100 ≈ 18.659; lv150 ≈ 81.799; lv200 ≈ 358.598; lv300 ≈ 6,9 triệu. Tổng để nâng 1 chỉ số lên lv200 ≈ 12,3 triệu; lên lv300 ≈ 237 triệu.
 - **Kinh tế:** vàng thị trấn và vàng riêng của từng thợ săn. **Mọi khoản vàng thợ săn tiêu** (dịch vụ ở công trình, mua đồ, mua thuốc, cường hóa, rèn đồ…) **đều chảy về vàng thị trấn, đủ 100%.** Ngoài ra thị trấn nhận **thưởng săn quái** khi quái bị hạ (tên cũ: thuế; không trừ vàng thợ săn). Có quyên góp theo mức `DONV` (1.000 / 10.000 / 100.000 / 1.000.000).
 - **Cây thị trấn** (`TGB`, `TGC`, `TGU`): 9 nút chia 3 nhánh, nâng bằng 🏅 Danh vọng.
 - **Nhà riêng** (`HML`, `HMS`): mở ở cấp 30, nghỉ hồi thể lực ×1,5.
@@ -478,5 +478,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); 9c (đo, chốt boss tuần, boss thế giới, boss Hư Không) xong 24/12/2026, làm sau Đợt 10.
 10. ✅ **Trang bị bậc 7, vũ khí bậc 8:** `mota/dot-10.md`. Sức boss tuần và boss thế giới đã đo, chốt 24/12/2026.
-11. **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, chờ duyệt.
+11. **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, duyệt 24/12/2026. **11a** (xong 24/12/2026) bốn công trình mới và Tiệm thuốc; còn 11b, 11c.
 12. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

@@ -73,6 +73,9 @@ export const CHI_SO_4CT = {
     { ten: 'ATK', lv1: 0.0515, moiLv: 0.0015, maxLv: 300 },
     { ten: 'Sát thương chí mạng', lv1: 0.0515, moiLv: 0.0015, maxLv: 300 }],
 };
+// Khóa của từng chỉ số trong CONG_TRAN.p (logic/nangct.js); nc là cả No đủ, Tâm trạng, Thể lực
+export const KHOA_CS = { bank: ['gold', 'cuong', 'tthe'], spring: ['nc', 'hp', 'def'], library: ['exp', 'ak', 'sach'], stele: ['spd', 'atk', 'cdmg'] };
+export const GIA_CS = { goc: 1000, tang: 1.03 };   // giá lên cấp n: goc × tang^(n − 1) vàng
 // Chỉ số thứ 2 và thứ 3 mở khi Tòa thị chính đạt cấp này.
 export const MO_CHI_SO = [null, 6, 7];
 
