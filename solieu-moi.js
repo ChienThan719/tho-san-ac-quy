@@ -1287,7 +1287,7 @@ const VK6={atk:{war:163760,kni:186098,arc:148878,mag:171210,ass:171210},chung:{c
 // Số chính là món Thường ở +0. Dòng phụ quay ngẫu nhiên từ kho, đơn vị %, lấy từ SB game cũ, riêng atk, def, hp đổi thành 17–30.
 const TB6={giap:{cs:'def',arm:75925,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:768711},
  soDong:5,kho:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],hutMau:[10,20],eva:[10,15],giamST:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],stBoss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
- choQuyet:{cdr:[5,10],skd:[20,35]}, // chưa có trong game. cdr giảm hồi chiêu: game cũ chỉ có ở nhẫn và dây chuyền, người dùng chưa chốt. skd sát thương kỹ năng: người dùng tạm bỏ 23/12/2026
+ choQuyet:{cdr:[5,10],skd:[20,35]}, // chưa có trong game. cdr giảm hồi chiêu: chốt 23/12/2026 cho nhẫn và dây chuyền bậc 7 (TB7), đồ bậc 6 không có. skd sát thương kỹ năng: người dùng tạm bỏ 23/12/2026
  nlGiap:{thachtinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{doctinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150},gia:{giap:1640250,trangSuc:1312200}};
 // Đổi dòng đồ bậc 6, trả bằng đá quý, giá như game cũ (swC, qrC, idCost): đổi 1 dòng, đổi chất lượng, quay lại % (mỗi dòng khóa thêm 50%).
 const DOI={tuBac:6,dong:40,chat:70,phanTram:70,khoa:0.5};
@@ -1301,6 +1301,14 @@ const DIET_THE={hp:2.5e9,atk:9e6,def:120,doi:10,danh:300,nghi:1800,hoi:86400,nhi
 
 // Bậc đồ (người dùng chốt 22/12/2026): bậc 7 là vũ khí đặc biệt và bộ giáp, trang sức đặc biệt; bậc 8 là vũ khí Diệt Thế từ boss thế giới. Chưa làm vào game.
 const VK7={atk:{war:239760,kni:287712,arc:215784,mag:263736,ass:263736},dong:{cdmg:[50,80],atk:[15,28],xuyen:[35,55],stQuai:[25,40],trangThai:[15,25]}};
+// Trạng thái riêng của nghề khi cầm vũ khí bậc 7 (người dùng chốt 23/12/2026, mota/dot-10.md), kéo dài tg giây. nghe: phần chung của nghề; nghe2, nghe3: thứ tự như SK2, SK3. x: nhân vào số của kỹ năng ("tăng"), them: cộng thẳng ("tăng thêm"), dat: đổi thành.
+// tgMinh: giây thêm chỉ cho người thi triển. haiDon: nhân cả hai đòn của kỹ năng 1. Kiếm Khí Phi Không (war, nghe3 thứ 2) chưa có số, đề xuất dat 1.
+const TT7={tg:10,nghe:{war:{def:-0.1},kni:{hutMau:0.1},arc:{tocDanhX:1.8},mag:{crit:0.1},ass:{giamSTNhan:0.1}},
+ nghe2:{war:[{x:{donTayTrai:1.2}},{x:{dps:5.2}},{dat:{tiLe:1},x:{dps:1.5}}],kni:[{them:{mienNhiem:6}},{haiDon:2.5},{them:{stThemNhan:0.05}}],arc:[{x:{dpsMoiDot:4.5}},{x:{dps:4}},{x:{dps:3}}],mag:[{x:{dpsMoiDot:4.7}},{x:{dps:4}},{x:{dps:4.2}}],ass:[{haiDon:2.5},{x:{dps:5}},{x:{dpsMoiNhip:4.5}}]},
+ nghe3:{war:[{tgMinh:10},null,{x:{dpsMoiNhip:4}}],kni:[{tgMinh:10},{x:{dpsX:2},dat:{nhip:1},giamSTNhan:0.15},{them:{tg:10}}],arc:[{them:{hoiHPNoDuTamTrang:0.04}},{x:{dpsMoiNhip:5}},{dat:{tiLeBoQuaNeVaDEF:1}}],mag:[{x:{stGoc:1.1}},{them:{giamAtkQuaiQuanh:0.05}},{x:{atk:14}}],ass:[{x:{dps:4}},{x:{dps:4.5}},{x:{dpsMoiNhip:4}}]}};
+// Giáp, trang sức bậc 7 (chốt 23/12/2026): số chính ×1,5 bậc 6; kho dòng như TB6, đầu dưới +5, đầu trên +10 điểm %; cdr giảm hồi chiêu chỉ có ở nhẫn, dây chuyền, không tăng theo cường hóa.
+// bo: đếm trên áo, quần, găng, nhẫn, dây chuyền. 3 món: HP dưới nguong thì khiên bằng khien HP trong tg giây, hồi cho giây. 5 món: mỗi chuKy giây có tg giây luôn chí mạng, thêm cdmg sát thương chí mạng.
+const TB7={x:1.5,giap:{cs:'def',arm:113888,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:1153067},soDong:5,them:[5,10],cdr:{so:[5,10],o:['ring','nek'],toiDa:0.2},bo:{3:{nguong:0.3,khien:0.25,tg:6,cho:45},5:{chuKy:20,tg:5,cdmg:0.5}}};
 const VK8={atk:{war:359640,kni:431568,arc:323676,mag:395604,ass:395604},nl:{nhua:10}};   // dòng phụ theo phong cách diệt thế, chờ người dùng chốt
 
 // Đá Hy Vọng rơi mỗi lần hạ boss Hư Không (người dùng chốt 22/12/2026)

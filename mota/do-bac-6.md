@@ -39,7 +39,7 @@ Số người dùng đưa 22/12/2026. Mỗi cây có 5 dòng giống nhau ở m�
 
 Dòng: CRIT DMG +50–80%; tổng ATK +15–28%; (Duy nhất) bỏ qua 35–55% DEF của quái; (Duy nhất) +25–40% sát thương lên quái, trừ boss; (Duy nhất) khi tấn công có 15–25% vào trạng thái riêng của nghề.
 
-Hiệu ứng của trạng thái gắn với nghề 2 và nghề 3 nên chờ Đợt 7 và Đợt 8. Tên và hiệu ứng chưa chốt.
+Hiệu ứng của trạng thái chốt 23/12/2026, xem `mota/dot-10.md`.
 
 ## 3. Giáp và trang sức (đã làm)
 
@@ -70,7 +70,7 @@ Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là
 
 ## 4. Giáp và trang sức bậc 7: bộ đặc biệt, chưa làm
 
-Chưa có số chính, dòng và nguyên liệu, chờ người dùng.
+Số chính, dòng và hiệu ứng bộ chốt 23/12/2026, xem `mota/dot-10.md`.
 
 ## 5. Vũ khí bậc 8: Diệt Thế, chưa làm
 
@@ -82,5 +82,5 @@ Phong cách diệt thế (gỗ cháy, than đỏ, nứt vỡ). ATK bằng 1,5 l�
 
 ## 6. Còn chờ
 
-- Vũ khí bậc 7: nguyên liệu, giá, tên và hiệu ứng của trạng thái.
+- Đồ bậc 7: nguyên liệu và giá (đề xuất ở `mota/dot-10.md`).
 - Đổi nguyên liệu Cự Thú.
