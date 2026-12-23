@@ -182,3 +182,12 @@ input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; 
 .kn > div { flex: 1; min-width: 0 } .hocvien .gia { margin: 6px 0 } .hocvien .kn .nut { width: auto; min-width: 150px; margin: 0 0 4px }
 .hkn.n2 { background-image: url(../art/icon-nghe2.webp) } .hkn.n3 { background-image: url(../art/icon-nghe3.webp) } .n2luoi { display: grid; gap: 8px; margin-bottom: 12px } .n2luoi > div { padding: 10px; background: #211d1a; border: 1px solid #4b4034; border-radius: 6px } .n2luoi .hkn { float: left; margin: 0 12px 6px 0 } .n2luoi .phu { clear: both } #noidung .n2luoi p { margin: 0 0 8px; line-height: 1.35 } .n2luoi .nut { margin: 0 }
 @media (min-width: 760px) { .n2luoi { grid-template-columns: repeat(3, 1fr) } .n2luoi > div { display: flex; flex-direction: column } .n2luoi .hkn { float: none; margin: 0 0 6px } .n2luoi .phu { flex: 1 } .n2luoi .doi { grid-template-columns: 1fr } }
+/* Nghề 4: art/icon-nghe4.webp, 3 × 4 */
+.hkn.n4 { background-image: url(../art/icon-nghe4.webp); background-size: 300% 400% } .nl.ngoctk { background: url(../art/icon-nghe4.webp) 50% 100% / 300% 400% no-repeat }
+.hkn.o4 { display: grid; place-items: center; background: var(--than) } .hkn.o4 svg { width: 60%; fill: #e9c98a }
+.cay4 { display: grid; gap: 8px; margin-bottom: 12px } .dong4 > small { display: block; margin-bottom: 4px; color: var(--mo) } #noidung .dong4 p { margin: 0 } .dong4.khoa { opacity: .55 }
+.nut4s { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px }
+.nut4s button { display: flex; gap: 8px; align-items: center; min-width: 0; min-height: 56px; padding: 6px; text-align: left; font: inherit; line-height: 1.2; color: inherit; background: #211d1a; border: 2px solid #4b4034; border-radius: 6px; cursor: pointer }
+.nut4s button.co { background: #33271a; border-color: #e9b44c } .nut4s button[aria-expanded="true"] { box-shadow: 0 0 0 2px #f6ead2 } .nut4s .hkn { width: 44px; height: 44px } .nut4s span:not(.hkn) { min-width: 0; overflow-wrap: anywhere } .nut4s small { display: block; margin-top: 2px; color: var(--mo) }
+.ct4 { padding: 10px; background: #211d1a; border: 1px solid #6d5d43; border-radius: 6px } #noidung .ct4 p { margin: 0 0 8px; line-height: 1.35 } .ct4 .nut { margin: 0 } #noidung .kn .nut4phu { margin-top: 8px; padding-top: 8px; border-top: 1px solid #3a2c1f }
+@media (min-width: 760px) { .n2luoi.hai4 { grid-template-columns: repeat(2, 1fr) } }

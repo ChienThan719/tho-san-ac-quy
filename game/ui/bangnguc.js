@@ -1,4 +1,5 @@
 // Bảng Ngục Sâu và ô Ngục trên bản đồ. Số chạy liên tục có data-ng, ghi bởi capNhatNg để không phải dựng lại.
+import { N4 } from '../data/kynang.js';
 import { NGUC, CANH_NG, canhTang, HANG_NG, THUONG_NG, THU_THACH, NHANH3, DS_NHANH3 } from '../data/nguc.js';
 import { tenVP } from '../data/trangbi.js';
 import { NGHE } from '../data/thosan.js';
@@ -19,7 +20,7 @@ export function bangKetNguc(S) {
 }
 export function bangNguc(S, { lui } = {}) {
   const N = S.ng, L = S.r?.ng?.luot, cao = bacCao(S), b = Math.min(N.bac, cao), qua = daQua(S, b), doi = doiDang(S), nguoi = coTheChon(S), luat = THU_THACH.luat[luatTuan(Date.now())], chan = chanVao(S), chanT = chanVao(S, true), T = THUONG_NG;
-  const sach = h => { const s = sachNg(b, h), t = T[h]; return [...Object.entries(t.do), ...(s.sach ? [['cothu.' + N.nhanh, s.sach]] : []), ...(s.toanNang ? [['toanthu.0', s.toanNang]] : [])].map(([id, n]) => dong(`${hinhNL(id)} ${tenVP(id)}`, so(n))).join('') + (b >= NGUC.tuSach ? dong(`${hinhNL('thuctinh.0')} ${tenVP('thuctinh.' + N.nhanh)}`, t.thucTinh < 1 ? `${t.thucTinh * 100}% ra 1` : '1') : '') + dong('Đai bậc ' + Math.min(5, b), t.dai < 1 ? `${t.dai * 100}% ra 1` : '1') + dong('Đá quý, lần đầu qua', t.da); };
+  const sach = h => { const s = sachNg(b, h), t = T[h]; return [...Object.entries(t.do), ...(s.sach ? [['cothu.' + N.nhanh, s.sach]] : []), ...(s.toanNang ? [['toanthu.0', s.toanNang]] : [])].map(([id, n]) => dong(`${hinhNL(id)} ${tenVP(id)}`, so(n))).join('') + (b >= NGUC.tuSach ? dong(`${hinhNL('thuctinh.0')} ${tenVP('thuctinh.' + N.nhanh)}`, t.thucTinh < 1 ? `${t.thucTinh * 100}% ra 1` : '1') : '') + (h === 'chua' && b >= N4.roi.tuBac ? dong(`${hinhNL('ngoctk.0')} ${tenVP('ngoctk.0')}`, N4.roi.chua) : '') + dong('Đai bậc ' + Math.min(5, b), t.dai < 1 ? `${t.dai * 100}% ra 1` : '1') + dong('Đá quý, lần đầu qua', t.da); };
   return { ten: 'Ngục Sâu', html: `
     ${L ? `<h3>${L.luat != null ? 'Thử thách tuần' : 'Ngục'} bậc ${L.b}</h3><p data-ng="luot"></p>${gat('ngauto', N.auto, 'Tự động đột kích tầng tiếp', 'Tắt thì qua mỗi tầng đội đứng chờ bạn.')}
       ${L.st === 'doi' ? '<button class="nut chinh" data-act="ngtiep">Đánh tiếp</button>' : ''}<button class="nut" data-act="canh:ng">Xem đội trong Ngục</button>${lui ? '<p>Rút lui thì giữ đồ đã nhặt, chìa không trả lại.</p><div class="doi"><button class="nut" data-act="nghoi">Ở lại</button><button class="nut nguy" data-act="nglui">Rút lui</button></div>' : '<button class="nut" data-act="nghoi:co">Rút lui</button>'}`

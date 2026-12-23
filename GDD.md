@@ -97,7 +97,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | Sát thủ | **Chém vòng cung**: hồi 6 giây ở mọi cấp. Đánh diện rộng 300% → 1200% DPS. | **Tập trung**: hồi 16 → 10,8 giây. CRIT +12% → +20% trong 7 giây. | **Sát Ý**: sát thương chí mạng +20% → 60%. Mỗi lần chí mạng, tốc đánh +3% → 6% trong 3 giây, cộng dồn tối đa 3 lần. |
 
   - **Vượt giới hạn:** né tránh và CRIT cộng thêm từ kỹ năng **không bị tính vào giới hạn**. Game cũ giới hạn né tránh 50% và CRIT 100%. Phần cộng từ kỹ năng được cộng sau khi đã áp giới hạn.
-- **Nghề 4** (cây kỹ năng; **cách nâng: chưa chốt**). Nguồn: `thietke/nghe4.xlsx` (người dùng điền). Số liệu dạng bảng: `SK4` trong `solieu-moi.js`.
+- **Nghề 4** (cây kỹ năng; nhận nghề tốn 500.000 Ấn Ký và 10 Ngọc Truyền Kỳ, lên cấp n của một nút tốn 10.000 × n Ấn Ký, luật ở `NGHE4_LUAT` trong `solieu-moi.js`). Nguồn: `thietke/nghe4.xlsx` (người dùng điền). Số liệu dạng bảng: `SK4` trong `solieu-moi.js`.
  - Mỗi nghề gốc có **2 hướng** nghề 4; mỗi thợ săn chỉ chọn **1 hướng**.
  - Điều kiện học: nghề 2 và nghề 3 đều ít nhất cấp 1. Nghề 4 là cây riêng, không đi tiếp từ nhánh nghề 3.
  - Cây có 7 dòng, số nút mỗi dòng: 1 – 3 – 2 – 3 – 2 – 3 – 2. **Mỗi dòng chỉ chọn 1 nút.** Mọi nút 10 cấp. Số ghi dạng cấp 1 → cấp 10.
@@ -475,5 +475,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
 7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
-9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`, chờ duyệt.
+9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7); còn 9b (dòng 2, 4, 6) và 9c (đo, chốt boss).
 10. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

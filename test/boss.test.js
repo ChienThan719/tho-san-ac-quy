@@ -84,7 +84,7 @@ test('bí cảnh: tuần và trạng thái, đội 4 người, giữ máu, rươ
     chay(S, 185, R, () => !S.r.bi.luot); assert.ok(S.bc.hp < S.bc.mhp * .746 && S.bc.hp > 0); assert.equal(Object.keys(S.bc.nghi).length, 4); assert.ok(S.thoSan.every(h => h.r.c !== 'bi')); chay(S, 20, R); assert.equal(S.r.bi.luot, null); assert.ok(C.hangTuan(S)[0][1] > 0);
     const m2 = docLuu(chuoiLuu(S)); assert.deepEqual([m2.bc.hp, m2.bc.ruong, m2.bc.nghi], [S.bc.hp, 2, S.bc.nghi]); nhanVangMat(S, 1800); assert.deepEqual(S.bc.nghi, {});
     // hạ gục: đủ 10 mốc và 5 rương thêm, tuần này không vào nữa
-    chay(S, 200, R, () => S.r.bi.luot?.m); S.r.bi.luot.m.hp = 1; const kho = S.kho[nl], d2 = S.da; chay(S, 20, R, () => S.bc.hp <= 0); chay(S, .5, R); assert.deepEqual([S.bc.ruong, S.r.bi.luot], [10, null]); const them = S.kho[nl] - kho; assert.ok(them >= 39 && them <= 65, them); assert.ok(S.da - d2 >= 165); S.bc.nghi = {}; chay(S, 5, R); assert.equal(S.r.bi.luot, null);
+    chay(S, 200, R, () => S.r.bi.luot?.m); S.r.bi.luot.m.hp = 1; const kho = S.kho[nl], d2 = S.da; chay(S, 20, R, () => S.bc.hp <= 0); chay(S, .5, R); assert.deepEqual([S.bc.ruong, S.r.bi.luot], [10, null]); const them = S.kho[nl] - kho; assert.ok(them >= 39 && them <= 65, them); assert.ok(S.da - d2 >= 165); assert.equal(S.kho['ngoctk.0'], 3, 'Ngọc Truyền Kỳ'); S.bc.nghi = {}; chay(S, 5, R); assert.equal(S.r.bi.luot, null);
     // tuần mới: đổi trạng thái, máu đầy
     C.buocBC(S, .1, R, tuan + 1); assert.deepEqual([S.bc.tuan, S.bc.ruong, S.bc.hp === S.bc.mhp], [tuan + 1, 0, true]);
     // boss mạnh thì cả đội gục, linh hồn về Thánh đàn, lượt kết thúc

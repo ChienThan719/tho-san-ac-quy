@@ -71,3 +71,7 @@ test('Mũ như Áo giáp, Đai như Dây chuyền, không rèn được; bản l
   const cu = JSON.parse(chuoiLuu(S)); cu.v = 16; delete cu.ng; assert.deepEqual(docLuu(JSON.stringify(cu)).ng, G.ngucMoi()); cu.v = 17; cu.kho = { 'cothu.14': 5, 'cothu.15': 5, 'chia.0': 2, 'long.7': 1 }; cu.ng = { cao: [99, 7, 'x'], doi: [[1, 1, 'a', 2, 3, 4, 5]], chon: 9, tu: 12, nhanh: 20, auto: false, huy: -1, dang: 2, ngay: '2026-12-23' };
   const m = docLuu(JSON.stringify(cu)); delete m.kho['biphap.0']; assert.deepEqual(m.kho, { 'cothu.14': 5, 'chia.0': 2 }); assert.deepEqual(m.ng, { ...G.ngucMoi(), cao: [0, 7, 0], doi: [[1, 2, 3, 4], [], []], auto: false });
 });
+
+test('hạ Chúa Ngục từ bậc 6 được 1 Ngọc Truyền Kỳ', () => {
+  for (const [b, n] of [[5, undefined], [6, 1]]) { const [S, R] = doi(['kni', 'arc', 'mag', 'ass']); S.tg = b; for (const h of S.thoSan) h.sao = b; S.ng.cao = [...Array(b).fill(50), 49]; S.ng.bac = b; S.kho = { 'chia.0': 1 }; assert.ok(G.vaoNguc(S, R), G.chanVao(S)); toiCua(S, R); assert.equal(S.r.ng.luot.tang, 50); giet(S, R); assert.equal(S.kho['ngoctk.0'], n, 'bậc ' + b); }
+});

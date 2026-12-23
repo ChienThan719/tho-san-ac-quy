@@ -13,6 +13,7 @@ export const hinhMon = it => { const i = O_ICON.indexOf(it.o === 'wpn' ? it.n : 
 export const hinhKN = (nghe, i) => `<span class="hkn" aria-hidden="true" style="background-position:${i * 50}% ${Object.keys(KY_NANG).indexOf(nghe) * 25}%"></span>`;
 export const hinhKN2 = (nghe, i) => hinhKN(nghe, i).replace('hkn', 'hkn n2');   // hướng i của nghề 2, art/icon-nghe2.webp
 export const hinhKN3 = (nghe, i) => hinhKN(nghe, i).replace('hkn', 'hkn n3');   // nhánh i của nghề 3, art/icon-nghe3.webp
+export const hinhKN4 = (nghe, i) => { const n = Object.keys(KY_NANG).indexOf(nghe) * 2 + i; return `<span class="hkn n4" aria-hidden="true" style="background-position:${n % 3 * 50}% ${Math.floor(n / 3) / 3 * 100}%"></span>`; };   // hướng i của nghề 4, art/icon-nghe4.webp 3 × 4, ô 11 là Ngọc Truyền Kỳ
 export const hinhNL = id => { const i = NL.indexOf(id.split('.')[0]); if (i < 0) return id.startsWith('loitg.') ? '<span class="nl loitg" aria-hidden="true"></span>' : id.startsWith('tinh.') ? '<span class="nl tinhboss" aria-hidden="true"></span>' : `<span class="nl vp ${id.split('.')[0]}" aria-hidden="true"></span>`; return `<span class="nl" aria-hidden="true" style="background-position:${i % 6 * 20}% ${Math.floor(i / 6) * 50}%"></span>`; };
 // món bậc b của một nơi phục vụ, thứ tự trong art/icon-monan.webp như BEP
 export const hinhMA = (id, b) => `<span class="hma" aria-hidden="true" style="background-position:${b * 20}% ${DS_BEP.indexOf(id) / 3 * 100}%"></span>`;

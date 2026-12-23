@@ -1,10 +1,29 @@
-# Đợt 9: Nghề 4 và chốt sức boss (chờ duyệt)
+# Đợt 9: Nghề 4 và chốt sức boss
+
+**Trạng thái:** phần **9a đã làm** (23/12/2026): nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7. Dòng 2, 4, 6 hiện "Chờ phần sau", tạm bỏ qua khi xét mở dòng (dòng 3 cần dòng 1 cấp 5, dòng 5 cần dòng 3, dòng 7 cần dòng 5). Còn **9b** (dòng 2, 4, 6) và **9c** (đo, chốt sức boss).
+
+**Đo thật ở 9a** (`node tools/do-nguc.mjs nghe4`): dòng 1 và 7 cấp 10, đồ bậc 6 +20 dòng ở giữa, nghề 2 và 3 cấp 30, trung bình 3 cặp nhánh. Số là sát thương so với cùng người chưa có nghề 4, đánh 1 con / 4 con.
+
+| Hướng | Chưa có dòng 7 | Lựa chọn A | Lựa chọn B |
+|---|---|---|---|
+| Kiếm Thánh | ×1,55 / 1,44 | ×1,41 / 2,31 | ×1,29 / 1,24 |
+| Thống Soái (chỉ tính bản thân) | ×1,05 / 1,05 | ×1,10 / 1,10 | ×1,05 / 1,05 |
+| Phục Thù Giả | ×1,11 / 1,08 | ×1,16 / 1,11 | ×1,47 / 1,31 |
+| Tinh Xạ Thủ | ×1,15 / 1,40 | ×1,25 / 1,66 | ×1,19 / 1,50 |
+| Ma Lực Tông Sư | ×1,36 / 1,39 | ×1,76 / 1,78 | ×1,25 / 1,30 |
+| Nguyên Tố Sư | ×1,08 / 1,03 | ×1,13 / 1,07 | ×1,16 / 1,15 |
+| Thẩm Phán | ×1,09 / 1,09 | ×1,09 / 1,11 | ×1,24 / 1,25 |
+| Thánh Tế Sư | ×1,00 | ×1,04 / 0,99 | ×1,00 |
+| Chúa Tể | ×1,22 / 1,33 | ×1,37 / 1,58 | ×2,32 / 3,07 |
+| Tử Thần Sứ | ×1,13 / 1,23 | ×1,21 / 1,31 | ×1,29 / 1,48 |
+
+Hai nút dòng 7 làm người học **yếu đi** so với chưa học: Kiếm Ảnh Tùy Thân và Lôi Cầu Hấp Thu.
 
 Mục tiêu: thợ săn đã có nghề 2 và nghề 3 học tiếp cây kỹ năng nghề 4, có 10 hướng. Xong thì đo và chốt sức các boss như đã dặn.
 
 Ký hiệu: **[đã chốt]** số và luật người dùng đã điền trong `thietke/nghe4.xlsx` (`SK4` trong `solieu-moi.js`, bảng đầy đủ ở mục Nghề 4 của `GDD.md`), **[đề xuất]** Claude đề xuất, chờ duyệt.
 
-## 0. Cần người dùng chọn
+## 0. Các lựa chọn (F người dùng chốt; các mục còn lại làm theo đề xuất)
 
 | | Chuyện | Đề xuất |
 |---|---|---|

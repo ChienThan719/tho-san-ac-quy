@@ -1,5 +1,5 @@
 // Đo Ngục Sâu: đội trung bình của từng thế giới đi từ tầng 1 thì tới đâu, và máu Chúa Ngục nên là bao nhiêu (1% đội mạnh nhất đánh 5 phút).
-// Chạy: node tools/do-nguc.mjs [doi | manh | nghe3] [số lần]. nghe3: sát thương 15 nhánh nghề 3 cấp 30 trên 1 con và trên đám 4 con, so với cùng người chưa có nghề 3. Chỉ để tham khảo: số trong data/nguc.js đã chốt theo DPS nghề 2.
+// Chạy: node tools/do-nguc.mjs [doi | manh | nghe3 | nghe4] [số lần]. nghe4: 10 hướng nghề 4 (dòng 1 và 7 cấp 10) so với cùng người có nghề 2, 3 cấp 30. nghe3: sát thương 15 nhánh nghề 3 cấp 30 trên 1 con và trên đám 4 con, so với cùng người chưa có nghề 3. Chỉ để tham khảo: số trong data/nguc.js đã chốt theo DPS nghề 2.
 import * as D from '../game/data/trangbi.js';
 import * as W from '../game/data/thegioi.js';
 import { NGUC } from '../game/data/nguc.js';
@@ -30,12 +30,13 @@ if (viec === 'doi') for (const o of TB_) for (const nghe of [['kni', 'arc', 'mag
   }
   console.log(`bậc ${o.tg} ${nghe.join('+').padEnd(16)} tầng ${kq.map(k => k[0]).join(' ')} · ${kq.map(k => Math.round(k[1] / Math.max(1, k[0]))).join(' ')} giây/tầng · ${[...new Set(kq.map(k => k[2]))].join(', ')}`);
 }
-else if (viec === 'nghe3') {
-  const { NGHE2, NGHE3 } = await import('../game/data/thosan.js'), do1 = (nghe, i2, i3, con, giay = 240) => {
-    const R = rnd(7), S = taoDoi({ tg: 6, k: 'nui', b: 6, en: 20, th: 5, pt: 4, kn: [10, 5, 10], n2: 30, max: true }, [nghe], R), h = S.thoSan[0]; h.n2.i = i2; if (i3 != null) h.n3 = { i: i3, cap: 30 }; N.taiKhu(S, 'dam'); h.khu = 'dam'; h.r = { c: 'dam', st: 'san', x: 1000, y: 600, t: 0, d: [], danh: 0 };
+else if (viec === 'nghe3' || viec === 'nghe4') {
+  const { NGHE2, NGHE3, NGHE4 } = await import('../game/data/thosan.js'), do1 = (nghe, i2, i3, con, n4 = null, giay = 240) => {
+    const R = rnd(7), S = taoDoi({ tg: 6, k: 'nui', b: 6, en: 20, th: 5, pt: 4, kn: [10, 5, 10], n2: 30, max: viec === 'nghe3' }, [nghe], R), h = S.thoSan[0]; h.n2.i = i2; if (n4) h.n4 = { i: n4[0], cap: [10, 0, 0, 0, 0, 0, n4[1] < 0 ? 0 : 10], chon: [0, 0, 0, 0, 0, 0, Math.max(0, n4[1])] }; if (i3 != null) h.n3 = { i: i3, cap: 30 }; N.taiKhu(S, 'dam'); h.khu = 'dam'; h.r = { c: 'dam', st: 'san', x: 1000, y: 600, t: 0, d: [], danh: 0 };
     S.r.dam.quai = Array.from({ length: con }, (_, j) => Object.assign(N.sinhQuai(S, () => .5, { loai: 2, hang: 'thulinh' }), { x: 1020 + j * 15, y: 600 + j * 8, hp: 1e18, mhp: 1e18, def: 65 * W.heCong(S), boss: true, atk: 0 })); let tt = 0;
     for (let t = 0; t < giay; t += .05) { h.r.st = 'ranh'; h.r.t = 99; T.buocThoSan(S, .05, R); h.r.st = 'san'; C.buocN3(S, h, T.chiSo(h), .05, R); h.r.t = Math.max(0, tt - .05); N.danhMotCon(S, h, S.r.dam.quai[0], .05, R); tt = h.r.t; for (const q of S.r.dam.quai) N.nhipDanh(q, .05); h.sta = h.sat = h.mood = 1e12; h.hp = T.chiSo(h).hp; } return S.r.dam.quai.reduce((a, m) => a + (m.st[h.id] || 0), 0) / giay; };
-  for (const nghe of NG) for (const i3 of [0, 1, 2]) console.log(NGHE3[nghe][i3][4].padEnd(16), [0, 1, 2].map(i2 => `${NGHE2[nghe][i2][4]} ×${[1, 4].map(n => (do1(nghe, i2, i3, n) / do1(nghe, i2, null, n)).toFixed(2)).join(' / ')}`).join(' · '));
+  if (viec === 'nghe4') for (const nghe of NG) for (const i of [0, 1]) console.log(NGHE4[nghe][i].ten.padEnd(15), [-1, 0, 1].map(b => (b < 0 ? 'chưa dòng 7' : NGHE4[nghe][i].b[b][0]) + ' ×' + [1, 4].map(n => ([0, 1, 2].reduce((a, k) => a + do1(nghe, k, k, n, [i, b]) / do1(nghe, k, k, n), 0) / 3).toFixed(2)).join(' / ')).join(' · '));
+  else for (const nghe of NG) for (const i3 of [0, 1, 2]) console.log(NGHE3[nghe][i3][4].padEnd(16), [0, 1, 2].map(i2 => `${NGHE2[nghe][i2][4]} ×${[1, 4].map(n => (do1(nghe, i2, i3, n) / do1(nghe, i2, null, n)).toFixed(2)).join(' / ')}`).join(' · '));
 }
 else for (const tg of [6, 7, 8, 9, 10, 15, 20, 30, 50]) {   // buff tính tới giữa bậc đang đánh
   const o = { tg, k: 'nui', b: 6, en: 20, th: 5, pt: 4, kn: [10, 5, 10], n2: 30, max: true }, ds = [];

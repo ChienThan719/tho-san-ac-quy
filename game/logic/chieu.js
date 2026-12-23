@@ -1,15 +1,16 @@
 // Tung chiêu khi đánh quái và boss. Không đụng giao diện.
 // h.r.cd: giây hồi còn lại của kỹ năng 1, 2 và kỹ năng nghề 2. h.r.hl: giây hiệu lực còn lại. h.r.keo: chiêu nhiều đợt đang chạy. h.r.an: Thánh Ân. h.r.cd[3], h.r.keo3: của nghề 3. h.r.n3: giây hiệu lực còn lại của Lốc Xoáy Thép, Phán Quyết Bóng Tối; h.r.n3t: giây tới nhịp kế. h.r.lenh, kg, xt: { t, he } thêm ATK, bớt sát thương nhận. h.r.ca: đang chờ Khúc Ca, h.r.linh: linh thú vừa đánh. h.r.choN2: giây chờ giữa hai lần nội tại nghề 2. h.r.nghiC: nghỉ giữa hai chiêu. Đều không lưu.
-import { HOC, N2, N3, PHONG_THU, MAU_CHIEU } from '../data/kynang.js';
-import { KY_NANG, NGHE2, NGHE3 } from '../data/thosan.js';
+// Nghề 4: h.r.cd[4], h.r.keo4; h.r.phuc giây còn lại của Tiễn Phục Thù; h.r.an4, cau { n, t } số Ấn, số quả cầu mana; h.r.ngon { t, n } ngọn lửa băng; h.r.hap { t, he, giam } Hấp Chú; nhận từ đồng đội: h.r.trieu, kien, thanh, song { t, he } (sát thương chí mạng, bớt sát thương nhận, ATK, hồi HP).
+import { HOC, N2, N3, SK4, PHONG_THU, MAU_CHIEU } from '../data/kynang.js';
+import { KY_NANG, NGHE2, NGHE3, NGHE4 } from '../data/thosan.js';
 import { HIEU_LUC } from '../data/trangbi.js';
 import { kn } from './kynang.js';
 import { noi, chiSo } from './thosan.js';
-import { bay, taiKhu, quanh, matMau, nhanMT, defCon, neDon, satThuong, chieu, haGuc, lamChoang, lamHoang, datMuc } from './san.js';
+import { bay, taiKhu, quanh, matMau, nhanMT, defCon, neDon, satThuong, chieu, haGuc, lamChoang, lamHoang, datMuc, datKhien, cdMT } from './san.js';
 
 const chung = c => (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + c.skd);   // như đòn thường, thêm sát thương kỹ năng
 // xuyen: bỏ qua DEF và né tránh
-const motDon = (h, m, c, he, R, xuyen) => { if (!xuyen && neDon(m)) return 0; const cm = R() * 100 < c.crit; return satThuong(c.atk * he, xuyen ? 0 : defCon(m, c)) * (cm ? 1 + c.cdmg / 100 : m.giam || 1) * nhanMT(h, m, c) * chung(c); };
+const motDon = (h, m, c, he, R, xuyen) => { if (!xuyen && neDon(m)) return 0; const cm = R() * 100 < c.crit; return satThuong(c.atk * he, xuyen ? 0 : defCon(m, c)) * (cm ? 1 + cdMT(m, c) : m.giam || 1) * nhanMT(h, m, c) * chung(c); };
 // Mỗi số trong he là một đòn theo ATK, chí mạng riêng; hiện một số tổng.
 const gay = (S, h, m, c, he, mau, R) => matMau(S, h, m, c, he.reduce((a, x) => a + motDon(h, m, c, x, R), 0), '', mau, true);
 const DANH = {
@@ -33,14 +34,14 @@ const lan = (S, h, k, p, c, he, xuyen, mau, chac) => { const ds = quanh(S, k, p)
 // Chiêu chủ động. Trả về các con trúng ngay. nhan: phần sát thương khi linh thú lặp lại; o: chỗ ghi chiêu nhiều đợt
 function danh2(S, h, m, c, x, nhan = 1, o = 'keo') {
   const r = h.r; if (x.mienNhiem) { r.mien = Math.max(r.mien || 0, x.mienNhiem); r.an = { t: x.mienNhiem, hoi: x.hoiHPMoiGiay }; return []; }
-  if (x.dot) { r[o] = { k: m.khu, p: { x: m.x, y: m.y }, n: x.dot, nhip: N2.nhipDot, t: 0, he: x.dpsMoiDot * nhan, kieu: HINH2[h.nghe][h.n2.i], cham: x.giamTocDanh && [x.tgGiam, x.giamTocDanh] }; return []; }
+  if (x.dot) { r[o] = { k: m.khu, p: { x: m.x, y: m.y }, n: x.dot, nhip: N2.nhipDot, t: 0, he: x.dpsMoiDot * nhan * (c.tang || 1), kieu: HINH2[h.nghe][h.n2.i], cham: x.giamTocDanh && [x.tgGiam, x.giamTocDanh] }; return []; }
   const mau = hinh2(S, h, m.khu, m); if (x.vung) return lan(S, h, m.khu, m, c, x.dps * nhan, false, mau);
   const con = m.hp, d = chieu(S, h, m, c, x.dps * nhan * (1 + c.skd), mau, undefined, x.boQuaNe); if (x.hoiHPTheoST) h.hp = Math.min(c.hp, h.hp + Math.min(d, con) * x.hoiHPTheoST); if (d && (x.choang || x.hoaDa)) lamChoang(m, x.choang || x.hoaDa, !!x.hoaDa); return [m];
 }
-// Một đợt của chiêu nhiều đợt: đứng yên ở p (Vạn Tiễn, Băng Phong Bão, Bình Độc), bám theo con quái p (Long Viêm) hoặc theo người xoay khi p rỗng (Toàn Phong Thương, Lốc Xoáy Thép). o: 'keo' của nghề 2, 'keo3' của nghề 3
+// Một đợt của chiêu nhiều đợt: đứng yên ở p (Vạn Tiễn, Băng Phong Bão, Bình Độc), bám theo con quái p (Long Viêm) hoặc theo người xoay khi p rỗng (Toàn Phong Thương, Lốc Xoáy Thép). o: 'keo' của nghề 2, 'keo3' của nghề 3, 'keo4' của nghề 4
 export function buocKeo(S, h, c, dt, R, o = 'keo') {
-  const r = h.r, k = r[o]; if (h.chet || r.c !== k.k || !(o === 'keo' ? h.n2 : h.n3)) { r[o] = null; return; } if ((k.t -= dt) > 1e-9) return; k.t += k.nhip;
-  const p = k.p || r, ds = lan(S, h, k.k, p, c, k.he, k.xuyen, veHinh(S, h, k.k, p, k.kieu), k.chac); for (const q of ds) { if (k.cham) datMuc(q, 'cham', ...k.cham); if (k.yeu) datMuc(q, 'yeu', ...k.yeu); } if (--k.n <= 0) r[o] = null; haGuc(S, ds, h, R);
+  const r = h.r, k = r[o]; if (h.chet || r.c !== k.k || !(o === 'keo' ? h.n2 : o === 'keo4' ? h.n4 : h.n3)) { r[o] = null; return; } if ((k.t -= dt) > 1e-9) return; k.t += k.nhip;
+  const p = k.p || r, mau = veHinh(S, h, k.k, p, k.kieu), ds = k.he ? lan(S, h, k.k, p, c, k.he, k.xuyen, mau, k.chac) : quanh(S, k.k, p); for (const q of ds) { if (k.cham) datMuc(q, 'cham', ...k.cham); if (k.yeu) datMuc(q, 'yeu', ...k.yeu); if (k.suy) datMuc(q, 'suy', ...k.suy); if (k.chu) datMuc(q, 'chu', ...k.chu); } if (--k.n <= 0) r[o] = null; haGuc(S, ds, h, R);
 }
 // Nội tại chạy sau mỗi đòn thường. Trả về các con trúng thêm.
 export function noiTai(S, h, m, c, R) {
@@ -53,10 +54,11 @@ export function noiTai(S, h, m, c, R) {
 // --- nghề 3 ---
 // Bản thân và đồng đội còn sống ở gần, cùng cảnh
 const ganDay = (S, h) => S.thoSan.filter(q => q.r && !q.chet && q.r.c === h.r.c && Math.hypot(q.r.x - h.r.x, (q.r.y - h.r.y) / .6) <= N3.tam);
+const giup = (S, h, R) => { const ds = ganDay(S, h); for (const q of ds) if (q !== h && !q.r.noi && R() < .1) noi(q, 'duocGiup', R); return ds; };
 const choCaDoi = x => x.atkDongDoi || x.giamSTNhanDongDoi || x.tiLeMoiGiay;   // chiêu tăng sức, không cần ngắm
 function danh3(S, h, m, c, x, R) {
   const r = h.r, k = m.khu, kieu = HINH3[h.nghe][h.n3.i];
-  if (x.atkDongDoi || x.giamSTNhanDongDoi) { veHinh(S, h, k, r, kieu); for (const q of ganDay(S, h)) datMuc(q.r, x.atkDongDoi ? 'lenh' : 'kg', x.tg, x.atkDongDoi || x.giamSTNhanDongDoi); return []; }
+  if (x.atkDongDoi || x.giamSTNhanDongDoi) { veHinh(S, h, k, r, kieu); for (const q of giup(S, h, R)) datMuc(q.r, x.atkDongDoi ? 'lenh' : 'kg', x.tg, x.atkDongDoi || x.giamSTNhanDongDoi); return []; }
   if (x.tiLeMoiGiay) { veHinh(S, h, k, r, kieu); r.n3 = x.tg; r.n3t = 1; return []; }
   if (x.nhip) { if (x.giamSTNhan) r.n3 = x.tg; r.keo3 = { k, p: x.giamSTNhan ? null : x.boQuaNe ? { x: m.x, y: m.y } : m, n: Math.round(x.tg / x.nhip), nhip: x.nhip, t: 0, he: x.dpsMoiNhip, xuyen: !!x.boQuaDEF, chac: !!x.boQuaNe, yeu: x.giamNeVaAtkQuai && [1, x.giamNeVaAtkQuai], kieu }; return []; }
   const mau = veHinh(S, h, k, m, kieu);
@@ -77,18 +79,60 @@ export function buocN3(S, h, c, dt, R) {
   r.n3t += x.nhip; veHinh(S, h, r.c, r, 'nhac'); const n = x.hoiHPNoDuTamTrang;
   for (const q of ganDay(S, h)) { if (q.r.ca > 0) continue; q.r.ca = x.nhip - .5; const d = chiSo(q); for (const k of ['hp', 'sat', 'mood']) q[k] = Math.min(d[k], q[k] + d[k] * n); bay(S, r.c, q.r, 66, '♪ +' + Math.round(d.hp * n), '#8df0b0'); }   // mỗi người chỉ nhận của một Du Ca
 }
+// --- nghề 4 ---
+Object.assign(MAU2, { thienkiem: '#ffe9a8', trieu: '#ff6a4a', phuc: '#ff5a4a', sao: '#ffd98a', lua: '#ff8a3c', bangno: '#9fdcff', luabang: '#a8c8ff', bocpha: '#ffd45a', thanh: '#fff3c8', trambong: '#b58cff', hackich: '#8a4ae0', huyet: '#ff4a5a', dat: '#d83a4a' });
+const HINH4 = { war: ['thienkiem', 'trieu'], arc: ['phuc', 'sao'], mag: ['luabang', 'lua'], kni: ['bocpha', 'thanh'], ass: ['trambong', 'huyet'] };
+const muiPhuc = (S, h, m, c, he) => chieu(S, h, m, c, he * (1 + c.skd), veHinh(S, h, m.khu, m, 'phuc'));
+// Nội tại dòng 1 và dòng 7, chạy sau mỗi đòn thường. Trả về các con trúng thêm.
+export function noiTai4(S, h, m, c, R) {
+  const { i, k: x, b } = c.n4, r = h.r, kh = m.khu, song = m.hp > 0;
+  if (h.nghe === 'war') { if (!b?.tat || !song || R() >= b.tiLe) return []; chieu(S, h, m, c, x.dps * (1 - b.giam) * (1 + c.skd), veHinh(S, h, kh, m, 'thienkiem')); return [m]; }
+  if (h.nghe === 'arc') { if (!(r.phuc > 0) || !song) return []; muiPhuc(S, h, m, c, x.dps); return [m]; }
+  if (!x.tiLe || R() >= x.tiLe) return []; const he = 1 + (b?.stThem || 0);
+  if (h.nghe === 'mag') {
+    if (b?.nhip) r.ngon = { t: b.tg, n: r.ngon?.n ?? b.nhip }; if (song && R() < .5) { chieu(S, h, m, c, x.dpsLua * he * (1 + c.skd), veHinh(S, h, kh, m, 'lua')); return [m]; }
+    return lan(S, h, kh, m, c, x.dpsBang * he, false, veHinh(S, h, kh, m, 'bangno'));
+  }
+  if (h.nghe === 'ass') return lan(S, h, kh, m, c, x.dps * x.soNhat * he, true, veHinh(S, h, kh, m, 'trambong'));
+  r.an4 = { n: Math.min(x.toiDa, (r.an4?.n || 0) + 1), t: x.tg }; if (!b?.dps || r.an4.n < x.toiDa) return [];
+  r.an4 = null; bay(S, kh, r, 108, NGHE4.kni[i].b[0][0], MAU2.bocpha, true); return lan(S, h, kh, r, c, b.dps, false, veHinh(S, h, kh, r, 'bocpha'));
+}
+// Ngọn lửa băng của Hợp Nhất Lực
+export function buocN4(S, h, c, dt, R) {
+  const o = h.r.ngon, b = c.n4.b; if (h.chet || !b?.nhip) { h.r.ngon = null; return; } if ((o.n -= dt) > 1e-9) return; o.n += b.nhip; if (quanh(S, h.r.c, h.r).length) haGuc(S, lan(S, h, h.r.c, h.r, c, b.dps, false, veHinh(S, h, h.r.c, h.r, 'luabang')), h, R);
+}
+function danh4(S, h, m, c, R) {
+  const { i, k: x, b } = c.n4, r = h.r, kh = m.khu, p = { x: m.x, y: m.y };
+  if (h.nghe === 'ass' && !i) return lan(S, h, kh, m, c, b.dps * b.soNhat, true, veHinh(S, h, kh, m, 'hackich'));
+  if (h.nghe === 'arc' && !i) { r.phuc = x.tg + (b?.tgThem || 0); return []; }
+  if (h.nghe === 'arc') { const nhip = b?.nhip || x.nhip; r.keo4 = { k: kh, p, n: Math.round(x.tg / nhip), nhip, t: 0, he: x.dps * (1 + (b?.stThem || 0)), kieu: 'sao', suy: b?.giamAtkQuai && [nhip + .2, b.giamAtkQuai] }; return []; }
+  const mau = veHinh(S, h, kh, x.tang ? r : m, HINH4[h.nghe][i]);
+  if (x.cdmgDongDoi) { for (const q of giup(S, h, R)) { datMuc(q.r, 'trieu', x.tg, x.cdmgDongDoi + (b?.cdmgThem || 0)); if (b?.giamSTNhan) { datMuc(q.r, 'kien', x.tg, b.giamSTNhan); q.r.doc = null; } } return []; }
+  if (x.khien) { for (const q of giup(S, h, R)) { datKhien(q.r, chiSo(q).hp * x.khien, x.tg); if (b?.atk) datMuc(q.r, 'thanh', b.tg, b.atk); if (b?.hoi) datMuc(q.r, 'song', b.tg, b.hoi); } return []; }
+  if (x.cdmgNhan) { const ds = lan(S, h, kh, m, c, x.dps, false, mau); r.keo4 = { k: kh, p, n: x.tg, nhip: 1, t: 0, he: b?.nhip ? b.dps : 0, kieu: b?.nhip ? 'dat' : '', chu: [1.2, x.cdmgNhan], nen: true }; if (b?.atk) r.hap = { t: b.tg, he: b.atk, giam: b.giamSTNhan }; return ds; }
+  const he = x.dps * (1 - (b?.giam || 0)); if (b?.vung) return lan(S, h, kh, m, c, he, false, mau); chieu(S, h, m, c, he * (1 + c.skd), mau); return [m];
+}
+// Quả cầu mana: ai ở gần tung chiêu thì mỗi Ma Lực Tông Sư được 1 quả
+const themCau = (q, n) => { const x = SK4.mag[0].k; q.r.cau = { n: Math.min(x.toiDa, (q.r.cau?.n || 0) + n), t: x.tg }; };
+// Chiêu đánh thứ i tiêu quả cầu để mạnh hơn: trả về chỉ số đã tăng sát thương kỹ năng. tang: hệ số cho chiêu nhiều đợt, vì các đợt sau dùng chỉ số thường.
+function dungCau(h, c, i) {
+  const r = h.r, co = r.cau?.n || 0, { k: x, b } = c.n4; if (h.nghe !== 'mag' || c.n4.i !== 0 || i === 1 || !co) return c; let he = 0;
+  if (b?.khongTieu) he = i === 0 ? b.stMoiCau * co : 0; else { const n = Math.min(co, b?.tieu || 1); he = x.stThem * n; if (!(r.cau.n -= n)) r.cau = null; } return he ? { ...c, skd: (1 + c.skd) * (1 + he) - 1, tang: 1 + he } : c;
+}
 // Dùng chiêu đã hồi xong: phòng thủ khi HP thấp, còn lại khi đã tới tầm đánh. Trả về true nếu vừa tung chiêu.
 export function tungChieu(S, h, m, c, toiTam, R) {
-  const r = h.r, mau = MAU_CHIEU[h.nghe]; if (r.nghiC > 0) return false; r.cd ||= [0, 0, 0, 0]; r.hl ||= [0, 0]; const v = c.n3, tang3 = choCaDoi(v), thuTu = c.n2.mienNhiem ? [2, 1, 0] : [1, 0, 2]; if (v.cd) thuTu.splice(tang3 ? +!!c.n2.mienNhiem : 3, 0, 3);
+  const r = h.r, mau = MAU_CHIEU[h.nghe]; if (r.nghiC > 0) return false; r.cd ||= [0, 0, 0, 0, 0]; r.hl ||= [0, 0]; const v = c.n3, tang3 = choCaDoi(v), thuTu = c.n2.mienNhiem ? [2, 1, 0] : [1, 0, 2]; if (v.cd) thuTu.splice(tang3 ? +!!c.n2.mienNhiem : 3, 0, 3); const w = c.n4.chieu; if (w) thuTu.splice(+!!c.n2.mienNhiem, 0, 4);
   // Thánh Ân cứu mạng nên xét trước; chiêu tăng sức đi trước chiêu đánh
   for (const i of thuTu) {
-    const x = i === 3 ? v : i === 2 ? c.n2 : kn(h, i); if (!x.cd) continue; const thu = i === 2 ? !!x.mienNhiem : i === 1 && PHONG_THU.includes(h.nghe); if (i === 3 && x.giamSTNhanDongDoi && !(r.cd[3] > 0) && !ganDay(S, h).some(q => q.hp < chiSo(q).hp * HOC.thu)) continue; if (r.cd[i] > 0 || (thu ? h.hp >= c.hp * (i === 2 ? N2.thu : HOC.thu) : !toiTam)) continue;
-    const tg = i === 3 && x.toiDa ? 0 : (x.tg || x.mienNhiem || (x.dot ? (x.dot - 1) * N2.nhipDot : 0)) * (i === 1 && v.giapBangTgX || 1); r.cd[i] = x.cd * (1 + (c.bp['cd' + (i + 1)] || 0)) + tg; if (i < 2) r.hl[i] = tg; r.nghiC = HOC.giua; bay(S, m.khu, r, 108, i === 3 ? NGHE3[h.nghe][h.n3.i][0] : i === 2 ? NGHE2[h.nghe][h.n2.i][0] : KY_NANG[h.nghe][i][0], i === 3 ? MAU2[HINH3[h.nghe][h.n3.i]] || mau : i === 2 ? MAU2[HINH2[h.nghe][h.n2.i]] || mau : mau, true); if (!r.noi && R() < .1) noi(h, thu ? 'chieuThu' : 'chieu', R);
+    const x = i === 4 ? w : i === 3 ? v : i === 2 ? c.n2 : kn(h, i); if (!x.cd) continue; if (i === 4 && x.khien && !c.n4.b?.atk && !(r.cd[4] > 0) && !ganDay(S, h).some(q => q.hp < chiSo(q).hp * HOC.thu)) continue; const thu = i === 2 ? !!x.mienNhiem : i === 1 && PHONG_THU.includes(h.nghe); if (i === 3 && x.giamSTNhanDongDoi && !(r.cd[3] > 0) && !ganDay(S, h).some(q => q.hp < chiSo(q).hp * HOC.thu)) continue; if (r.cd[i] > 0 || (thu ? h.hp >= c.hp * (i === 2 ? N2.thu : HOC.thu) : !toiTam)) continue;
+    const tg = i === 3 && x.toiDa ? 0 : (x.tg || x.mienNhiem || (x.dot ? (x.dot - 1) * N2.nhipDot : 0)) * (i === 1 && v.giapBangTgX || 1) + (i === 4 && c.n4.b?.tgThem || 0); r.cd[i] = x.cd * (1 + (c.bp['cd' + (i + 1)] || 0)) + tg; if (i < 2) r.hl[i] = tg; r.nghiC = HOC.giua; const n4 = i === 4 && NGHE4[h.nghe][c.n4.i]; bay(S, m.khu, r, 108, n4 ? (x === c.n4.b ? n4.b[h.n4.chon[6]] : n4.k)[0] : i === 3 ? NGHE3[h.nghe][h.n3.i][0] : i === 2 ? NGHE2[h.nghe][h.n2.i][0] : KY_NANG[h.nghe][i][0], n4 ? MAU2[HINH4[h.nghe][c.n4.i]] : i === 3 ? MAU2[HINH3[h.nghe][h.n3.i]] || mau : i === 2 ? MAU2[HINH2[h.nghe][h.n2.i]] || mau : mau, true); if (!r.noi && R() < .1) noi(h, i === 4 ? 'chieu4' : thu ? 'chieuThu' : 'chieu', R); const ck = dungCau(h, c, i);
+    for (const q of ganDay(S, h)) if (q.nghe === 'mag' && q.n4?.i === 0) themCau(q, 1); if (i === 0 && c.n4.b?.cauThem && R() < c.n4.b.tiLe) themCau(h, c.n4.b.cauThem);
     // Linh Thú Song Hành: linh thú đánh lại ngay sau chủ; mục tiêu đơn đã chết thì chọn con gần đó
     const linh = [0, 2].includes(i) && v.stGoc && R() < v.tiLe ? v.stGoc : 0; if (linh) r.linh = .5;
-    if (i === 2) { if (!thu) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } const ds = [...danh2(S, h, m, c, x)], q = m.hp > 0 || x.vung || x.dot ? m : quanh(S, m.khu, m)[0]; if (linh && q) ds.push(...danh2(S, h, q, c, x, linh, 'keo3')); haGuc(S, ds, h, R); }
-    if (i === 3) { if (!tang3) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } haGuc(S, danh3(S, h, m, c, x, R), h, R); }
-    if (i === 0 && DANH[h.nghe]) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; taiKhu(S, m.khu).bay.push({ x: m.x, y: m.y, tu: { x: r.x, y: r.y }, kieu: h.nghe, vong: HIEU_LUC.tam, mau, chu: '', t: 0 }); const ds = [...DANH[h.nghe](S, h, m, c, x, mau, R)]; if (linh) ds.push(...DANH[h.nghe](S, h, m, c, { ...x, atkMoiLan: x.atkMoiLan * linh }, mau, R)); haGuc(S, ds, h, R); }
+    if (i === 2) { if (!thu) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } const ds = [...danh2(S, h, m, ck, x)], q = m.hp > 0 || x.vung || x.dot ? m : quanh(S, m.khu, m)[0]; if (linh && q) ds.push(...danh2(S, h, q, c, x, linh, 'keo3')); haGuc(S, ds, h, R); }
+    if (i === 3) { if (!tang3) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } haGuc(S, danh3(S, h, m, ck, x, R), h, R); }
+    if (i === 4) { if (!x.tang) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; } haGuc(S, danh4(S, h, m, c, R), h, R); }
+    if (i === 0 && DANH[h.nghe]) { r.danh = .5; r.mat = m.x > r.x ? 1 : -1; taiKhu(S, m.khu).bay.push({ x: m.x, y: m.y, tu: { x: r.x, y: r.y }, kieu: h.nghe, vong: HIEU_LUC.tam, mau, chu: '', t: 0 }); const ds = [...DANH[h.nghe](S, h, m, ck, x, mau, R)]; if (h.nghe === 'arc' && c.n4.b?.tat) { const q = m.hp > 0 ? m : quanh(S, m.khu, m)[0]; if (q) { muiPhuc(S, h, q, c, c.n4.k.dps * (1 + c.n4.b.stThem)); ds.push(q); } } if (linh) ds.push(...DANH[h.nghe](S, h, m, c, { ...x, atkMoiLan: x.atkMoiLan * linh }, mau, R)); haGuc(S, ds, h, R); }
     return true;
   }
   return false;

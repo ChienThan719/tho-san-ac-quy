@@ -123,6 +123,7 @@ export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùn
   chia: { ten: 'Chìa khóa Ngục', gia: 0, ta: 'Mỗi lượt xuống Ngục Sâu tốn 1 chìa. Rơi từ Thủ lĩnh.' },
   // truyền thừa (tt): nhanh là mỗi nhánh nghề 3 một loại, 'cothu.7' là của nhánh số 7
   thuctinh: { ten: 'Đá Thức Tỉnh', gia: 0, tt: true, nhanh: true, ta: 'Để nhận nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ boss Hư Không từ thế giới 6.' }, cothu: { ten: 'Cổ Thư', gia: 100, tt: true, nhanh: true, ta: 'Để nâng nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ quái từ thế giới 6.' },
+  ngoctk: { ten: 'Ngọc Truyền Kỳ', gia: 0, tt: true, ta: 'Để nhận nghề 4 ở Học viện. Rơi từ Chúa Ngục từ bậc 6, boss tuần và boss thế giới.' },
   toanthu: { ten: 'Cổ Thư Toàn Năng', gia: 0, tt: true, ta: 'Bù khi thiếu Cổ Thư của nhánh bất kỳ. Rơi từ Chúa Ngục từ bậc 5.' }, biphap: { ten: 'Bí Pháp', gia: 0, tt: true, ta: 'Điểm để học Bí Pháp ở thẻ thợ săn. Nhận khi triệu hồi hoặc khi có thợ săn tự tìm đến, bậc càng cao càng nhiều.' } };   // tc: tinh chất quái, thợ săn nhặt rồi bán ở Chợ
 // Tên của 'dathan.2' là "Đá Thần III"
 export const tenVP = id => { const [k, b] = id.split('.'), v = VAT_PHAM[k]; return v.ten + (v.nhanh ? ' ' + DS_NHANH3[b] : v.so ? ' ' + ['I', 'II', 'III', 'IV', 'V'][b] : ''); };

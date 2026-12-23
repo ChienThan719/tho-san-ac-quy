@@ -22,7 +22,7 @@ function boSkd(it) {
   const i = Array.isArray(it?.d) ? it.d.indexOf('skd') : -1; if (i < 0) return it; const d = Object.keys(KHO_DONG).find(k => !it.d.includes(k)), [a, b] = KHO_DONG[d];
   return { ...it, d: it.d.map((x, j) => j === i ? d : x), p: it.p.map((x, j) => j === i ? Math.round(a + (b - a) * Math.min(1, Math.max(0, (x - 20) / 15))) : x) };
 }
-export const PHIEN_BAN = 19;
+export const PHIEN_BAN = 20;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -44,6 +44,7 @@ export const CHUYEN_DOI = {
   16: S => ({ ...S, ng: ngucMoi() }),   // Ngục Sâu
   17: S => S,   // nghề 3 (h.n3 chưa có thì thôi)
   18: S => { const n = (Array.isArray(S.thoSan) ? S.thoSan : []).reduce((a, h) => a + (Array.isArray(h?.diem) ? BP.trieuHoi[bacCua(h)] || 0 : 0), 0); return { ...S, kho: { ...S.kho, ...(n ? { 'biphap.0': (S.kho?.['biphap.0'] || 0) + n } : {}) } }; },   // Bí Pháp: tính bù điểm triệu hồi cho người đang có
+  19: S => S,   // nghề 4 (h.n4 chưa có thì thôi)
 };
 
 export const banMoi = () => ({

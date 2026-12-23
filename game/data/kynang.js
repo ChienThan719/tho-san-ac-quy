@@ -36,3 +36,22 @@ export const N3 = { cap: 30, doi: 300, da: 5, gia: 175, tam: 250, xa: 95, tu: 6,
 // Ấn Ký: người cấp cap, thức tỉnh sao lần thì cứ exp EXP đổi 1. mo: để nhận nghề 2; lên cấp n tốn goc + moi × (n − 1)
 export const AN_KY = { exp: 100, cap: 100, sao: 5, mo: 100000, goc: 5000, moi: 2000 };
 export const giaKN = cap => 500 * (cap - 1) ** 2;   // vàng để lên cấp này, như game cũ
+// Nghề 4 (SK4 trong solieu-moi.js), mỗi nghề gốc 2 hướng; chữ ở NGHE4, DONG4 trong data/thosan.js. k: kỹ năng dòng 1, b: 2 lựa chọn của dòng 7.
+// tang: chiêu tăng sức, không cần ngắm; tat: lựa chọn này bỏ chiêu chủ động của dòng 1. atkMoiAn, cdmg…: 0,02 = 2%.
+export const SK4 = {
+  war: [{ k: { cd: [20, 15], dps: [35, 80] }, b: [{ vung: true, giam: [.7, .25] }, { tat: true, tiLe: [.16, .25], giam: .9 }] },
+    { k: { cd: [30, 22.5], tg: 30, tang: true, cdmgDongDoi: [.13, .4] }, b: [{ cdmgThem: [.13, .4] }, { giamSTNhan: [.11, .2] }] }],
+  arc: [{ k: { cd: [30, 22.5], tg: 10, tang: true, dps: [2.9, 6.5] }, b: [{ tgThem: [1, 10] }, { tat: true, stThem: [1.2, 3] }] },
+    { k: { cd: [20, 15], tg: 7, nhip: 1, dps: [2.4, 6] }, b: [{ stThem: [.06, .15], nhip: .7 }, { stThem: [.07, .25], giamAtkQuai: [.06, .15] }] }],
+  mag: [{ k: { tg: 30, toiDa: 5, stThem: [.14, .5] }, b: [{ tiLe: [.55, 1], cauThem: [1, 4], tieu: 2 }, { khongTieu: true, stMoiCau: [.01, .1] }] },
+    { k: { tiLe: .25, dpsLua: [1.8, 4.5], dpsBang: [.83, 2] }, b: [{ stThem: [.46, 1] }, { tg: 7, nhip: 2, dps: [1.15, 2.5] }] }],
+  kni: [{ k: { tiLe: [.16, .25], tg: 30, toiDa: 5, atkMoiAn: .02 }, b: [{ dps: [9.2, 20] }, { atkThem: .02, cdmg: [.13, .4] }] },
+    { k: { cd: [30, 22.5], tg: [5, 7.5], tang: true, khien: [.06, .15] }, b: [{ atk: [.055, .1], tg: 10 }, { hoi: .02, tg: 10 }] }],
+  ass: [{ k: { tiLe: .25, soNhat: 5, dps: [.35, .8] }, b: [{ stThem: [.16, .7] }, { cd: 10, soNhat: 5, dps: [2.4, 6] }] },
+    { k: { cd: [20, 15], tg: 7, dps: [7, 25], cdmgNhan: [.06, .15] }, b: [{ atk: [.065, .2], giamSTNhan: [.055, .1], tg: 7 }, { nhip: 1, dps: [1.25, 3.5] }] }],
+};
+// Dòng 3 và 5 giống nhau ở mọi nghề. Trong code dòng đánh số từ 0: 2 là dòng 3, 4 là dòng 5.
+export const CHUNG4 = { 2: [{ atk: [.23, .5] }, { hp: [.23, .5] }], 4: [{ cdmg: [.13, .4] }, { giamSTNhan: [.06, .15] }] };
+// cap: cấp tối đa mỗi nút; mo Ấn Ký và ngoc Ngọc Truyền Kỳ để nhận nghề; lên cấp n của một nút tốn gia × n Ấn Ký; doi: đá quý cho Lệnh Hoàn Nghề 4; doiNut: đá quý đổi nút trong dòng
+// moDong: dòng trên phải đạt cấp này mới mở dòng kế; dong: các dòng đã làm; roi: số Ngọc từ Chúa Ngục (từ bậc tuBac), boss tuần, boss thế giới
+export const N4 = { cap: 10, mo: 500000, ngoc: 10, gia: 10000, doi: 300, doiNut: 100, moDong: 5, dong: [0, 2, 4, 6], roi: { chua: 1, tuBac: 6, bi: 3, dt: 5 } };

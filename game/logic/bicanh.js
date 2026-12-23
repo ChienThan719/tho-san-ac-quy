@@ -10,6 +10,7 @@ import { luc, trungDon, danhMotCon, nhipDanh } from './san.js';
 import { duCap } from './boss.js';
 import { tenVP } from '../data/trangbi.js';
 import { NGUC } from '../data/nguc.js';
+import { N4 } from '../data/kynang.js';
 
 export const BANG_BC = { bi: BI_CANH, dt: DIET_THE }, tenBC = k => k === 'ng' ? 'quái trong Ngục Sâu' : BANG_BC[k]?.ten || '';
 export const boBC = (S, k) => k === 'dt' ? S.dt : S.bc;   // phần có lưu của một bí cảnh
@@ -54,7 +55,7 @@ function moRuong(S, k, n, R, themNL = 0) {
 function ghiMau(S, k, m, R) {
   const W = boBC(S, k), B = BANG_BC[k]; W.hp = Math.max(0, m.hp); for (const id in m.st) { W.st[id] = (W.st[id] || 0) + m.st[id]; } m.st = {};
   const moc = Math.min(B.ruong, Math.floor((1 - W.hp / W.mhp) * B.ruong + 1e-9)), n = moc - W.ruong; if (n > 0) { W.ruong = moc; S.r.tin.push(`${B.ten} mất ${moc * 100 / B.ruong}% máu! Nhận ${n} rương: ${moRuong(S, k, n, R)}`); }
-  if (W.hp <= 0) { S.da += B.haDa; S.r.tin.push(`Đã hạ gục ${B.ten}! +${B.haDa} đá quý, ${B.haRuong ? B.haRuong + ' rương: ' : ''}${moRuong(S, k, B.haRuong, R, B.haNL)}`); if (k === 'dt') { W.cho = B.hoi; W.ha++; } }
+  if (W.hp <= 0) { S.da += B.haDa; S.kho['ngoctk.0'] = (S.kho['ngoctk.0'] || 0) + N4.roi[k]; S.r.tin.push(`Đã hạ gục ${B.ten}! +${B.haDa} đá quý, ${N4.roi[k]} Ngọc Truyền Kỳ, ${B.haRuong ? B.haRuong + ' rương: ' : ''}${moRuong(S, k, B.haRuong, R, B.haNL)}`); if (k === 'dt') { W.cho = B.hoi; W.ha++; } }
 }
 export function ketLuot(S, k, chu, R = Math.random) {
   const L = S.r[k].luot; if (!L) return; const ds = thanhVien(S, k); S.r[k].luot = null; if (L.m) for (const id of L.ids) boBC(S, k).nghi[id] = BANG_BC[k].nghi; if (chu) S.r.tin.push(chu);
@@ -79,8 +80,8 @@ function buocMot(S, k, dt, R) {
   if (m.hp <= 0) { ketLuot(S, k, null, R); for (const h of trong) noi(h, loi(k) + 'Ha', R); return; } const pt = Math.round(W.hp / W.mhp * 1000) / 10 + '%';
   if (!trong.length) return ketLuot(S, k, `Cả đội gục trước ${B.ten}, boss còn ${pt.replace('.', ',')} máu`, R); if ((L.t -= dt) <= 0) { ketLuot(S, k, `Hết ${B.danh / 60} phút, đội rời bí cảnh. Boss còn ${pt.replace('.', ',')} máu`, R); for (const h of trong) if (R() < .5) noi(h, loi(k) + (trong.length === L.ids.length && R() < .2 ? 'Nguyen' : 'Het'), R); return; }
   // ds: các vòng cùng nổ một lúc, mỗi người chỉ trúng một lần
-  const trungVung = (ds, he) => { for (const h of trong) if (!h.chet && ds.some(v => Math.hypot(h.r.x - v.x, (h.r.y - v.y) / .6) <= B.tam)) trungDon(S, { ...m, ai: m, atk: m.atk * he }, h, R); }, nhip = nhipDanh(m, dt);
-  for (const v of L.vung) { v.t -= dt; if ((v.nhip -= dt) <= 0) { v.nhip += 1; trungVung([v], T.doc.he); } } L.vung = L.vung.filter(v => v.t > 0);
+  const trungVung = (ds, he, doc) => { for (const h of trong) if (!h.chet && !(doc && h.r.kien?.t > 0) && ds.some(v => Math.hypot(h.r.x - v.x, (h.r.y - v.y) / .6) <= B.tam)) trungDon(S, { ...m, ai: m, atk: m.atk * he }, h, R); }, nhip = nhipDanh(m, dt);
+  for (const v of L.vung) { v.t -= dt; if ((v.nhip -= dt) <= 0) { v.nhip += 1; trungVung([v], T.doc.he, true); } } L.vung = L.vung.filter(v => v.t > 0);
   if (L.vong) { if ((L.vong.t -= dt) <= 0) { const v = L.vong; L.vong = null; m.danh = .6; m.no = .45; m.noTai = v.ds; trungVung(v.ds, 1); if (T.doc) for (const { x, y } of v.ds) L.vung.push({ x, y, t: T.doc.tg, nhip: 1 }); } }
   else if ((m.t -= nhip) <= 0) {
     m.t = (T.nhip || B.nhip) - B.bao; const con = [...trong], nham = Array.from({ length: Math.min(B.vong || 1, con.length) }, () => con.splice(Math.floor(R() * con.length), 1)[0]); m.mat = nham[0].r.x > m.x ? 1 : -1;

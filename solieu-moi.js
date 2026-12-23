@@ -85,6 +85,8 @@ const SK3={
 
 // Nghề 4 (cây kỹ năng, cách nâng chưa chốt). Nguồn thietke/nghe4.xlsx. Mỗi dòng chọn 1 nút; dòng 4 theo nghề 2, dòng 6 theo nghề 3.
 // "so" = các khoảng [cấp 1, cấp 10] trích từ câu tác dụng, theo thứ tự xuất hiện.
+// Luật nghề 4 (đề xuất trong mota/dot-9.md, làm ở Đợt 9a). mo: Ấn Ký và Ngọc Truyền Kỳ để nhận nghề; lên cấp n của một nút tốn gia × n Ấn Ký; hoan, doiNut: đá quý; moDong: dòng trên phải đạt cấp này
+const NGHE4_LUAT={cap:10,mo:500000,ngoc:10,gia:10000,doi:300,doiNut:100,moDong:5,roi:{chua:1,tuBac:6,bi:3,dt:5}};
 const SK4={
  "chung": {
   "dong3": [

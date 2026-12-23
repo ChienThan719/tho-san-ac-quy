@@ -2,6 +2,7 @@
 // S.ng (có lưu): { cao: [tầng cao nhất đã qua của từng bậc], doi: 3 đội hình [id…], chon: đội hình đang dùng, bac, tu: tầng bắt đầu (0: tầng kế chưa qua), nhanh: nhánh Cổ Thư 0 → 14, auto: tự xuống tầng tiếp, tuVao: có chìa là tự vào, huy: Huy hiệu, ngay: ngày đánh thử thách gần nhất, dang: 1 đang đánh tốn chìa, 2 đang đánh thử thách (tắt game giữa chừng thì trả lại) }
 // S.r.ng (không lưu): { quai, bay, luot, kq: tổng kết lượt trước }. luot: { ids, b: bậc, tang, qua: tầng cao nhất đã qua, st: 'cho' | 'danh' | 'nghi' | 'doi', vao: đã bắt đầu, w: giây chờ gom, t: giây còn lại, luat: luật tuần hoặc null, giu: no đủ, tâm trạng, thể lực lúc vào, guc: id người đã gục, nhat, dai, da, vang, xp, moi }
 // Trên thợ săn lúc chạy: h.r.bc = 'ng', h.r.ng { gay, nhan } hệ số sát thương gây ra và phải chịu, h.r.doc trúng độc, h.r.ne đang chạy khỏi vòng đỏ.
+import { N4 } from '../data/kynang.js';
 import { LOI, TINH_CACH } from '../data/thosan.js';
 import { NGUC, QUAI_NG, MAU_CHUA, TANG_NG, HANG_NG, SO_NG, DOC_NG, NE_NG, DO_NG, THUONG_NG, THU_THACH, DS_NHANH3 } from '../data/nguc.js';
 import { NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
@@ -113,7 +114,7 @@ function buocQuaiNg(S, L, m, ds, dt, R) {
   const a = m.id * 2.4, tam = CHAM * (H.ten ? 1.5 : 1 + m.id % 3 * .3), p = { x: h.r.x + Math.cos(a) * tam, y: h.r.y + Math.sin(a) * tam * .6 }, d = Math.hypot(p.x - m.x, p.y - m.y);
   if (Math.hypot(h.r.x - m.x, h.r.y - m.y) > tam + 12) { const s = Math.min(CHAY_QUAI * 1.6 * dt, d); if (d > 0) { m.x += (p.x - m.x) / d * s; m.y += (p.y - m.y) / d * s; } m.buoc += dt * 8; return; }
   if (m.t > 0) return; m.t = NHIP_QUAI; m.danh = .45; const cu = h.hp; trungDon(S, m, h, R);
-  if (m.hang === 'thuong' && L.tang >= DOC_NG.tu && !h.chet && h.hp < cu) h.r.doc = { t: DOC_NG.tg, n: h.r.doc?.n ?? 1 };
+  if (m.hang === 'thuong' && L.tang >= DOC_NG.tu && !h.chet && h.hp < cu && !(h.r.kien?.t > 0)) h.r.doc = { t: DOC_NG.tg, n: h.r.doc?.n ?? 1 };
 }
 const tay = (S, L, id, n) => { if (n) { S.kho[id] = (S.kho[id] || 0) + n; L.nhat[id] = (L.nhat[id] || 0) + n; } };
 // Đai rơi ở Ngục: bậc món theo bậc Ngục, tối đa bậc 5
@@ -125,7 +126,7 @@ function thuong(S, L, m, R) {
     const cu = S.nhip.xp[h.id]; L.vang += nhanVang(S, h, v / ds.length * heVangRieng(h)); nhanEXP(S, h, x / ds.length); L.xp += x / ds.length; if (cu == null) delete S.nhip.xp[h.id]; else S.nhip.xp[h.id] = cu;
   }
   const T = THUONG_NG[m.hang]; if (!T) return; const s = sachNg(L.b, m.hang); for (const id in T.do) tay(S, L, id, T.do[id]);
-  tay(S, L, 'cothu.' + S.ng.nhanh, s.sach); tay(S, L, 'toanthu.0', s.toanNang); if (L.b >= NGUC.tuSach && R() < T.thucTinh) tay(S, L, 'thuctinh.' + S.ng.nhanh, 1);
+  tay(S, L, 'cothu.' + S.ng.nhanh, s.sach); tay(S, L, 'toanthu.0', s.toanNang); if (m.hang === 'chua' && L.b >= N4.roi.tuBac) tay(S, L, 'ngoctk.0', N4.roi.chua); if (L.b >= NGUC.tuSach && R() < T.thucTinh) tay(S, L, 'thuctinh.' + S.ng.nhanh, 1);
   if (R() < T.dai) { taoDai(S, L.b, R); L.dai++; } bay(S, 'ng', m, 150, `Hạ ${m.ten}!`, '#ffd45a', true);
 }
 function quaTang(S, L, R) {
