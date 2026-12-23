@@ -86,7 +86,7 @@ export const matMau = (S, h, m, c, d, chu, mau, to) => { if (!d) { bay(S, m.khu,
 function trung(S, h, m, c, R) {
   const xuyen = c.xuyen3 > 0 && R() < c.xuyen3; if (!xuyen && neDon(m)) return matMau(S, h, m, c, 0);
   const P = c.n4.p, E = c.db, cm = E.luonCrit || R() * 100 < c.crit, x3 = E.x3 && R() < E.x3;
-  const d = satThuong(c.atk * (xuyen ? 1 + (P.atkXuyen || 0) : 1), xuyen ? 0 : defCon(m, c)) * (cm ? 1 + cdMT(m, c) : 1) * (1 + (E.stThem || 0)) * nhanMT(h, m, c) * (x3 ? 3 : 1) * (cm ? 1 : m.giam || 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (1 + (c.stThuong || 0)), z = c.kn[2];
+  const d = satThuong(c.atk + (xuyen ? c.atkGoc * (P.atkXuyen || 0) : 0), xuyen ? 0 : defCon(m, c)) * (cm ? 1 + cdMT(m, c) : 1) * (1 + (E.stThem || 0)) * nhanMT(h, m, c) * (x3 ? 3 : 1) * (cm ? 1 : m.giam || 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (1 + (c.stThuong || 0)), z = c.kn[2];
   if (z.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * z.hutMau); if (cm && z.congDon) h.r.satY = { n: Math.min(z.congDon, (h.r.satY?.n || 0) + 1), t: z.tgTocDanh };
   if (c.choang && !m.boss && R() < c.choang) { m.choang = c.kn[1].choang; bay(S, m.khu, m, 66 * HANG[m.hang].to, 'Choáng', '#ffe07a'); }
   if (cm && E.tamLinh && !(h.r.tamLinh > 0) && R() < E.tamLinh) { h.r.tamLinh = HIEU_TA.tamLinh.cho; h.hp = Math.min(c.hp, h.hp + c.hp * HIEU_TA.tamLinh.hp); bay(S, m.khu, h.r, 66, 'Tâm Linh', '#8df0b0'); }

@@ -12,29 +12,29 @@
 | Tinh Xạ Thủ | ×1,15 / 1,40 | ×1,25 / 1,66 | ×1,19 / 1,50 |
 | Ma Lực Tông Sư | ×1,36 / 1,39 | ×1,76 / 1,78 | ×1,75 / 1,89 |
 | Nguyên Tố Sư | ×1,08 / 1,03 | ×1,13 / 1,07 | ×1,16 / 1,15 |
-| Thẩm Phán | ×1,09 / 1,09 | ×1,09 / 1,11 | ×1,24 / 1,25 |
-| Thánh Tế Sư | ×1,00 | ×1,04 / 0,99 | ×1,00 |
+| Thẩm Phán | ×1,05 / 1,05 | ×1,07 / 1,09 | ×1,16 / 1,17 |
+| Thánh Tế Sư | ×1,00 | ×1,02 / 0,98 | ×1,00 |
 | Chúa Tể | ×1,22 / 1,33 | ×1,37 / 1,58 | ×2,08 / 2,73 |
-| Tử Thần Sứ | ×1,13 / 1,23 | ×1,21 / 1,31 | ×1,29 / 1,48 |
+| Tử Thần Sứ | ×1,13 / 1,23 | ×1,18 / 1,28 | ×1,29 / 1,48 |
 
 Kiếm Ảnh Tùy Thân yếu hơn lúc chưa học khi đánh chậm, nhưng mạnh hơn khi có nhiều tốc đánh. Người dùng chốt 23/12/2026: giữ Kiếm Ảnh giảm 90%, Lôi Cầu Hấp Thu 30% mỗi quả, Hắc Kích thay hẳn nội tại Ảnh Tốc Liên Trảm.
 
-**Đo đủ cây ở 9b** (`node tools/do-nguc.mjs cay`): cả 7 dòng cấp 10, dòng 3 chọn ATK, dòng 5 chọn sát thương chí mạng, đánh 1 con, so với cùng người chưa có nghề 4.
+**Đo đủ cây ở 9b** (`node tools/do-nguc.mjs cay`): cả 7 dòng cấp 10, dòng 3 chọn ATK, dòng 5 chọn sát thương chí mạng, đánh 1 con, so với cùng người chưa có nghề 4. Đo lại sau khi mọi % ATK cộng chung.
 
 | Hướng | Thấp nhất | Cao nhất |
 |---|---|---|
-| Kiếm Thánh, Kiếm Thuật Thành Thạo | ×3,07 | ×3,18 |
-| Kiếm Thánh, **Cấm Kiếm** | ×7,19 | **×7,36** |
-| Thống Soái, Kiếm Thuật Thành Thạo | ×2,96 | ×3,10 |
-| Thống Soái, **Cấm Kiếm** | ×5,99 | **×6,25** |
-| Phục Thù Giả | ×2,13 | ×2,90 |
-| Tinh Xạ Thủ | ×2,20 | ×2,37 |
-| Ma Lực Tông Sư | ×2,99 | ×3,29 |
-| Nguyên Tố Sư | ×1,91 | ×2,08 |
-| Thẩm Phán | ×1,87 | ×2,60 |
-| Thánh Tế Sư | ×1,60 | ×1,98 |
+| Kiếm Thánh, Kiếm Thuật Thành Thạo | ×3,02 | ×3,13 |
+| Kiếm Thánh, **Cấm Kiếm** | ×4,19 | ×4,34 |
+| Thống Soái, Kiếm Thuật Thành Thạo | ×2,90 | ×3,04 |
+| Thống Soái, **Cấm Kiếm** | ×3,47 | ×3,62 |
+| Phục Thù Giả | ×1,98 | ×2,70 |
+| Tinh Xạ Thủ | ×2,04 | ×2,20 |
+| Ma Lực Tông Sư | ×2,87 | ×3,17 |
+| Nguyên Tố Sư | ×1,84 | ×2,01 |
+| Thẩm Phán | ×1,75 | ×2,27 |
+| Thánh Tế Sư | ×1,51 | ×1,92 |
 | Chúa Tể | ×2,12 | ×3,30 |
-| Tử Thần Sứ | ×2,03 | ×2,16 |
+| Tử Thần Sứ | ×1,95 | ×2,16 |
 
 Mục tiêu: thợ săn đã có nghề 2 và nghề 3 học tiếp cây kỹ năng nghề 4, có 10 hướng. Xong thì đo và chốt sức các boss như đã dặn.
 
@@ -46,7 +46,7 @@ Ký hiệu: **[đã chốt]** số và luật người dùng đã điền trong 
 |---|---|---|
 | A | Nâng nghề 4 bằng gì (trong file còn ghi "chưa chốt") | **Ấn Ký**, vì nghề 2 đủ cấp 30 rồi thì Ấn Ký không còn chỗ dùng. Lên cấp n của một nút tốn **10.000 × n**. |
 | B | Mở nghề 4 bằng gì | **500.000 Ấn Ký và 10 Ngọc Truyền Kỳ**. Ngọc là vật phẩm mới, rơi từ Chúa Ngục và hai boss bí cảnh (mục 2). |
-| C | ATK +50%, HP +50% của dòng 3 tính thế nào | **Cộng chung** với % dòng phụ, Bí Pháp, thưởng Ngục như luật vừa chốt. Hiệu ứng chỉ có vài giây thì nhân riêng như chiêu nghề 3. |
+| C | ATK +50%, HP +50% của dòng 3 tính thế nào | **Cộng chung** với % dòng phụ, Bí Pháp, thưởng Ngục. **Người dùng chốt 23/12/2026: mọi % ATK, HP, DEF đều vậy**, kể cả hiệu ứng vài giây và của nghề 2, 3. |
 | D | Khi nào mở dòng kế | Nút của dòng trên đạt **cấp 5**. |
 | E | Tĩnh Tâm Tiễn: "khi thi triển Liên thanh, tạo Tiễn Phục Thù" | **1 mũi mỗi lần dùng** Bắn liên thanh. Nếu mỗi phát 1 mũi thì mạnh gấp 13 lần con số này. |
 | F | Cấm Kiếm: "ATK mỗi giây tăng 5 → 50%" | **Đã chốt 23/12/2026: cộng dồn mỗi giây.** Cấp 10, giây cuối của Cuồng nộ (15 giây) được +750%; hết Cuồng nộ thì về 0. |
@@ -133,7 +133,7 @@ Số ghi ở đây là của cấp 10. Trong game chỉ hiện số của cấp 
 - Thoát Khỏi Nguy Cơ: Thánh Ân đang chạy thì đã miễn nhiễm, nên phần nhận ít hơn sát thương tính **sau khi hết miễn nhiễm**, lâu bằng lúc miễn nhiễm.
 - Ánh Sáng Chói Lóa chỉ làm trượt đòn thường, không làm trượt đòn lớn của boss và vòng đỏ ở Ngục.
 - Toàn Phong Tốc Xoáy: quay nhanh hơn trong cùng thời gian xoay, nên thêm nhịp chứ không xoay ngắn lại.
-- Thiết Kỵ Xung Phong có tác dụng thường trực nên cộng chung với % của trang bị; Cấm Kiếm, Bậc Thầy Khủng Bố chỉ có vài giây nên nhân riêng.
+- Mọi nút tăng ATK (Cấm Kiếm, Bậc Thầy Khủng Bố, Thiết Kỵ Xung Phong…) cộng chung với % của trang bị [đã chốt]. Hư Không Tiễn cũng vậy, chỉ tính cho phát bắn bỏ qua DEF.
 - Tư Thế Sắt Đá khiêu khích mọi quái trừ boss.
 
 ## 4. Sức mạnh ước tính (trước khi làm; số đo thật ở đầu trang)
@@ -167,7 +167,7 @@ Những chỗ lệch nhiều:
 | Kiếm thuật thành thạo | 7,4 | như cũ |
 | Cấm Kiếm | 11,4 | trung bình gấp 3,2 lần |
 
-Đây là khi nhân riêng như mục C. Nếu cộng chung với % của đồ thì mức trung bình là gấp 3,3 lần thay vì 4,75.
+Bảng này tính lúc còn nhân riêng. Giờ cộng chung với % của đồ, xem số đo thật ở đầu trang.
 
 **Dòng 3, ATK +50%:** cộng chung với đồ dòng ngẫu nhiên (đang có khoảng +61%) thì ATK thật tăng khoảng 31%; nhân riêng thì đúng 50%.
 

@@ -39,19 +39,21 @@ function chiaDiem(R) {
 }
 // db: tổng các dòng phụ, nhom: sát thương thêm lên từng nhóm quái (xem tongTB)
 // kn: số của 3 kỹ năng, n2, n3: của kỹ năng nghề 2, nghề 3; xuyen3: tỉ lệ một đòn bỏ qua DEF và né tránh nhờ nghề 3; skd: sát thương kỹ năng cộng thêm; stThuong: sát thương đòn thường cộng thêm; choang, giap: tỉ lệ choáng, mức giảm tốc đánh khi Thét xông trận, Giáp băng còn hiệu lực
-// Chiêu và kỹ năng bị động nhân sau đồ; né và CRIT từ chiêu cộng sau giới hạn.
+// Mọi % ATK, HP, DEF (đồ, Bí Pháp, Ngục, kỹ năng, chiêu, nghề 2, 3, 4) cộng hết với nhau rồi nhân một lần lên chỉ số gốc, không % nào nhân lên % nào (người dùng chốt 23/12/2026). atkGoc: ATK gốc chưa có %.
+// Né và CRIT từ chiêu cộng sau giới hạn.
 // aspdGoc: tốc đánh khi không có Cuồng nộ, để tính chiêu theo % DPS.
 // diem: hp, no đủ, tâm trạng, thể lực, atk, def, crit, st chí mạng, tốc đánh, né
 // bp: phần cộng của Bí Pháp; HP, no đủ, tâm trạng, thể lực, ATK, DEF cộng chung với % dòng phụ trang bị, thưởng Ngục Sâu, CRIT và né cộng trước giới hạn
-// n4: số của cây nghề 4 (kn4); ATK, HP của dòng 3 cộng chung với % dòng phụ, hiệu ứng vài giây (Ấn, Lửa Thánh, Hấp Chú) nhân riêng
+// n4: số của cây nghề 4 (kn4); atk, hp của dòng 3 và Thiết Kỵ Xung Phong
 // CONG_TRAN.v: phần ATK, DEF cộng cho cả thị trấn từ Ngục Sâu (congTran của logic/nguc.js), đặt lại mỗi bước vì chiSo không nhận S.
 export const CONG_TRAN = { v: 0 };
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
-  const A = h.sao || 0, E = tongTB(h), B = congBP(h), u = kn4(h), f = (k, i) => Math.round((GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0)) * (1 + (E.p[k] || 0) + (B[k] || 0) + (u[k] || 0) + (k === 'atk' || k === 'def' ? CONG_TRAN.v : 0)));
-  const r = h.r, an = u.k?.atkMoiAn && r?.an4?.n || 0, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], w = kn2(h), v = kn3(h), atk3 = v.tiLeBoQuaNeVaDEF || v.tiLeMoiGiay && r?.n3 > 0 ? v.atk : 0, nhip = nhanh => Math.max(.25, 2.5 / nhanh / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (B.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), hp = Math.round(f('hp', 0) * (1 + (z.hp || 0)));
+  const A = h.sao || 0, E = tongTB(h), B = congBP(h), u = kn4(h), goc = (k, i) => GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0), f = (k, i, them = 0) => Math.round(goc(k, i) * (1 + (E.p[k] || 0) + (B[k] || 0) + (u[k] || 0) + (k === 'atk' || k === 'def' ? CONG_TRAN.v : 0) + them));
+  const r = h.r, an = u.k?.atkMoiAn && r?.an4?.n || 0, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], w = kn2(h), v = kn3(h), atk3 = v.tiLeBoQuaNeVaDEF || v.tiLeMoiGiay && r?.n3 > 0 ? v.atk : 0, nhip = nhanh => Math.max(.25, 2.5 / nhanh / (1 + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (B.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), hp = f('hp', 0, z.hp);
   const qua = u.p.camKiem && x.tg ? Math.min(Math.ceil(x.tg), Math.floor(x.tg - hl[0] + 1e-6) + 1) : 0;   // Cấm Kiếm: số giây đã qua của Cuồng nộ
-  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4) * (1 + qua * (u.p.camKiem || 0)) * (1 + (r?.mong?.he || 0)) * (z.nguongHP && h.hp < hp * z.nguongHP ? 1 + z.atkKhiThapMau : 1) * (1 + (w.atk || 0)) * (1 + atk3) * (1 + (r?.lenh?.he || 0)) * (1 + (an && an * (u.k.atkMoiAn + (u.b?.atkThem || 0)))) * (1 + (r?.thanh?.he || 0)) * (1 + (r?.hap?.he || 0)), def: f('def', 5) * (r?.aura ? 1 + HIEU_LUC.auraDoc.def : 1) * (1 + (y.def || 0)),
+  const atkThem = qua * (u.p.camKiem || 0) + (r?.mong?.he || 0) + (z.nguongHP && h.hp < hp * z.nguongHP ? z.atkKhiThapMau : 0) + (w.atk || 0) + atk3 + (r?.lenh?.he || 0) + (an && an * (u.k.atkMoiAn + (u.b?.atkThem || 0))) + (r?.thanh?.he || 0) + (r?.hap?.he || 0);
+  return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4, atkThem), atkGoc: goc('atk', 4), def: f('def', 5, (r?.aura ? HIEU_LUC.auraDoc.def : 0) + (y.def || 0)),
     crit: E.p.luonCrit ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100 + (B.crit || 0), 0, 100) + ((y.crit || 0) + (r?.set?.he || 0)) * 100, cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100 + (z.stChiMang || 0) * 100 + ((u.cdmg || 0) + (r?.trieu?.he || 0) + (an >= u.k?.toiDa && u.b?.cdmg || 0)) * 100),
     aspd: nhip(x.tocDanhX || 1), aspdGoc: nhip(1), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100 + (B.eva || 0), 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0) + (B.spd || 0)), bp: B, db: E.p, nhom: E.n,
     kn: K, n2: w, n3: v, n4: u, xuyen3: v.dpsX ? 0 : v.tiLeBoQuaDEFvaNe || v.tiLeBoQuaNeVaDEF || 0, skd: z.stKyNang || 0, stThuong: x.stDonThuong && !u.p.camKiem ? x.stDonThuong + (u.p.stThuong || 0) : 0, choang: y.tiLeChoang || 0, giap: y.giamTocDanhKeDanh || 0 };

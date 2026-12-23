@@ -19,7 +19,7 @@ const DANH = {
   arc(S, h, m, c, x, mau, R) {
     const P = c.n4.p; if (P.gomPhat) x = { ...x, soPhat: P.gomPhat, atkMoiPhat: x.atkMoiPhat * x.soPhat / P.gomPhat };   // Ba Mũi Tên: tổng giữ nguyên, dồn vào 3 phát
     const g = new Map(), gan = quanh(S, m.khu, m); let q = m;
-    for (let i = 0; i < x.soPhat && q; i++) { const xuyen = c.xuyen3 > 0 && R() < c.xuyen3; g.set(q, (g.get(q) || 0) + motDon(h, q, c, x.atkMoiPhat * (xuyen ? 1 + (P.atkXuyen || 0) : 1), R, xuyen)); if (g.get(q) >= q.hp) q = gan.find(o => (g.get(o) || 0) < o.hp); }
+    for (let i = 0; i < x.soPhat && q; i++) { const xuyen = c.xuyen3 > 0 && R() < c.xuyen3; g.set(q, (g.get(q) || 0) + motDon(h, q, c, x.atkMoiPhat * (xuyen ? 1 + (P.atkXuyen || 0) * c.atkGoc / c.atk : 1), R, xuyen)); if (g.get(q) >= q.hp) q = gan.find(o => (g.get(o) || 0) < o.hp); }
     for (const [o, d] of g) matMau(S, h, o, c, d, '', mau, true); return [...g.keys()];
   },
   mag(S, h, m, c, x, mau, R) { const he = Array(x.soLan + (c.db.loiLuot || 0)).fill(x.atkMoiLan * (1 + (c.db.loiST || 0))), ds = c.n4.p.motMuc ? [m] : quanh(S, m.khu, m); for (const q of ds) gay(S, h, q, c, he, mau, R); return ds; },
