@@ -80,6 +80,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   | Sát thủ | Phá Trận Thương – **Xuyên Tâm Thương** | hồi 15 → 10,9 giây | 940% → 2100% DPS diện rộng; mỗi quái trúng làm giảm 4,2% → 10% sát thương phải nhận (tối đa 3 lần, kéo dài 10 giây). |
   | Sát thủ | Vong Linh Thương – **Ám Hồn Thương** | hồi 15 → 10,9 giây | 970% → 3000% DPS, bỏ qua né tránh, quái hoảng loạn 1,1 → 4 giây. |
   | Sát thủ | Long Kỵ – **Long Viêm** | hồi 20 → 15 giây | Trong 2 giây, cứ 0,4 giây gây 207% → 700% DPS diện rộng; lúc phun lửa không bị ngắt. |
+- **Cấp tối đa:** kỹ năng 1–3 là 2 + 2 × cấp Học viện (không quá 10, 5, 10); **nghề 2 và nghề 3 đều 30 cấp** (người dùng chốt 23/12/2026). Thời gian hồi tính từ lúc hiệu ứng hết. Boss không bị choáng, hóa đá, nhưng vẫn bị giảm tốc đánh. **Ấn Ký:** người cấp 100, thức tỉnh 5 lần thì cứ 100 EXP đổi 1 Ấn Ký của riêng người đó.
 - **Kỹ năng:** học ở Học viện, có tự học. Mỗi nghề có 3 kỹ năng:
   - **Kỹ năng 1:** chủ động, 10 cấp.
   - **Kỹ năng 2:** chủ động, 5 cấp.
@@ -469,6 +470,6 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 4. ✅ **Thanh lệnh của Linh (xong 22/12/2026, chi tiết ở `mota/dot-4.md`):** chạm thợ săn để ra lệnh qua thư ký Linh; nút chưa có thì gạch chéo.
 5. ✅ **Trang bị (xong 22/12/2026, chi tiết ở `mota/dot-5.md`):** Shop, Lò rèn (chế tạo, cường hóa tới +20), Kho, phân rã. Người chơi ra lệnh mua, không mua chịu; thợ săn thiếu tiền thì thị trấn góp.
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
-7. **Học viện:** kỹ năng, nghề 2. Mô tả ở `mota/dot-7.md`, chờ duyệt.
+7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** nghề 2 và Ấn Ký.
 8. **Ngục Sâu.** Nghề 3, Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

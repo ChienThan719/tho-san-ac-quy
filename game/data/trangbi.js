@@ -32,7 +32,7 @@ export const LOAI = {
     suc: { tuy: { ten: 'Ngẫu nhiên', cs: 'hp', mot: 768711, kho: true, phu: [], can: [['doctinh.0', 5], ['cuongthu.0', 150], ['thietbi.0', 150], ['oanhon.0', 150], ['tukhi.0', 150], ['mahoa.0', 150], ['magiap.0', 150]], pt: 'magiap' } } },
 };
 // Kho dòng của giáp và trang sức bậc 6 (người dùng chốt 22/12/2026): mỗi món SO_DONG6 dòng khác nhau, nhiều món cùng dòng thì cộng dồn. nhom0 → nhom2: thứ tự NHOM_QUAI.
-export const SO_DONG6 = 5, KHO_DONG = { atk: [17, 30], def: [17, 30], hp: [17, 30], aspd: [10, 20], crit: [10, 15], cdmg: [30, 35], hutMau: [10, 20], eva: [10, 15], giamST: [15, 20], spd: [10, 20], moodD: [10, 20], satD: [10, 20], staD: [10, 20], stBoss: [30, 45], nhom0: [30, 45], nhom1: [30, 45], nhom2: [30, 45], gold: [10, 20] };
+export const SO_DONG6 = 5, KHO_DONG = { atk: [17, 30], def: [17, 30], hp: [17, 30], aspd: [10, 20], crit: [10, 15], cdmg: [30, 35], hutMau: [10, 20], eva: [10, 15], giamST: [15, 20], spd: [10, 20], moodD: [10, 20], satD: [10, 20], staD: [10, 20], stBoss: [30, 45], nhom0: [30, 45], nhom1: [30, 45], nhom2: [30, 45], gold: [10, 20], skd: [20, 35] };
 // Dòng thứ 3 của vũ khí Núi Lửa theo nghề. Dòng không có số (0, 0) chỉ là có hay không.
 export const DONG3 = {
   war: { cong: [['x3', 3, 8]], thu: [['luonCrit', 0, 0]] }, kni: { cong: [['laChan', 10, 20]], thu: [['anhSang', 0, 0]] }, arc: { cong: [['atk', 15, 30]], thu: [['kep', 0, 0]] },
@@ -41,7 +41,7 @@ export const DONG3 = {
 // Dòng riêng theo nghề của vũ khí bậc 6
 export const DONG6 = { war: [['x3', 15, 30]], kni: [['auraDoc', 15, 25]], arc: [['muaDoc', 25, 35]], mag: [['lanNguyen', 5, 15]], ass: [['nanhDoc', 15, 25]] };
 export const NHOM_QUAI = ['Thú nhân', 'Xác sống', 'Ác quỷ'];          // dòng stNhom, quay lúc rèn; cùng thứ tự với KHU trong data/quai.js
-export const HIEU_LUC = { giamST: .25, tranSTCrit: 180, laChan: { hp: .05, tg: 7 }, nguyen: { them: .05, tg: 5 }, cuongNo: { aspd: .1, tg: 10 },
+export const HIEU_LUC = { anhSang: .5, giamST: .25, tranSTCrit: 180, laChan: { hp: .05, tg: 7 }, nguyen: { them: .05, tg: 5 }, cuongNo: { aspd: .1, tg: 10 },
   auraDoc: { def: 1, tg: 7, nhip: 2, he: 4 }, muaDoc: { he: 4 }, lanNguyen: { he: 8 }, nanhDoc: { he: 10 }, tam: 130 };   // he: số lần DPS đòn thường; tam: bán kính đánh lan;   // tg: giây; kích hoạt lại thì tính lại từ đầu
 const DUY = '(Duy nhất) ';
 // Chữ của từng dòng; v là số đã viết sẵn ("5" hoặc "3–8"), nh: tên nhóm quái
@@ -51,13 +51,12 @@ export const DONG = {
   x3: v => `${DUY}${v}% tỉ lệ gây sát thương ×3`, luonCrit: () => DUY + 'Mọi sát thương đều chí mạng, sát thương chí mạng tối đa 180%', laChan: v => `${DUY}Khi tấn công có ${v}% tạo lá chắn bằng 5% HP trong 7 giây`,
   anhSang: () => DUY + 'Ánh sáng thần đánh thêm 1 đòn gây 50% sát thương', kep: () => DUY + 'Mọi đòn đánh thường đều là đòn kép', nguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: quái nhận thêm 5% sát thương trong 5 giây`,
   loiLuot: v => `${DUY}Lôi tiễn thêm ${v} lượt phóng`, loiST: v => `${DUY}Sát thương Lôi tiễn +${v}%`, cuongNo: v => `${DUY}Khi tấn công có ${v}% vào cuồng nộ: tốc đánh +10% trong 10 giây`,
-  eva: v => `+${v}% né tránh`, spd: v => `+${v}% tốc chạy`, moodD: v => `Giảm ${v}% hao tâm trạng`, satD: v => `Giảm ${v}% hao no đủ`, staD: v => `Giảm ${v}% hao thể lực`, gold: v => `+${v}% vàng nhận được`, stBoss: v => `+${v}% sát thương lên boss`,
+  skd: v => `+${v}% sát thương kỹ năng`, eva: v => `+${v}% né tránh`, spd: v => `+${v}% tốc chạy`, moodD: v => `Giảm ${v}% hao tâm trạng`, satD: v => `Giảm ${v}% hao no đủ`, staD: v => `Giảm ${v}% hao thể lực`, gold: v => `+${v}% vàng nhận được`, stBoss: v => `+${v}% sát thương lên boss`,
   ...Object.fromEntries(NHOM_QUAI.map((t, i) => ['nhom' + i, v => `+${v}% sát thương lên ${t}`])),
   cdmg: v => `+${v}% sát thương chí mạng`, xuyen: v => `${DUY}Khi tấn công bỏ qua ${v}% DEF của quái`, stQuai: v => `${DUY}+${v}% sát thương lên quái, trừ boss`,
   auraDoc: v => `${DUY}Khi tấn công có ${v}% tỏa Aura độc 7 giây: DEF +100%, mỗi 2 giây gây 400% DPS xung quanh`, muaDoc: v => `${DUY}Khi tấn công có ${v}% gọi Mưa độc: đánh lan 400% DPS`,
   lanNguyen: v => `${DUY}Khi tấn công có ${v}% nguyền rủa: đánh lan 800% DPS`, nanhDoc: v => `${DUY}Khi tấn công có ${v}% thi triển Nanh độc: 1.000% DPS lên một mục tiêu`,
 };
-export const DONG_CHO = ['anhSang', 'loiLuot', 'loiST'];   // chờ Học viện mới có tác dụng
 export const KHONG_TANG = Object.keys(DONG).filter(k => DONG[k]('').startsWith(DUY));   // dòng (Duy nhất) không tăng theo cường hóa, không cộng dồn
 export const HE_SO_O = { pant: .75, glv: .75 }, HE_SO_NGHE = { war: 1, kni: 1.1, mag: 1, arc: 1.1, ass: .8 }, MOI_BAC = 3;
 export const GIA_TB = { wpn: 900, arm: 750, pant: 750, glv: 750, nek: 600, ring: 600 };   // vàng, bậc 0 món Thường

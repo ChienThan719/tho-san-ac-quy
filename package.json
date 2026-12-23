@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/logic.test.js test/thosan.test.js test/san.test.js test/trangbi.test.js test/boss.test.js test/thegioi.test.js",
+    "test": "node --test test/logic.test.js test/thosan.test.js test/san.test.js test/trangbi.test.js test/boss.test.js test/thegioi.test.js test/hocvien.test.js",
     "test:man-hinh": "node test/man-hinh.mjs",
     "start": "node tools/may-chu.mjs"
   }

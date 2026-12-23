@@ -169,3 +169,5 @@ input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; 
 .nl:is(.huyettinh, .thachtinh, .doctinh, .nguyettinh) { background: url(../art/icon-cuthu.webp) 0 0 / 200% 200% no-repeat } .nl.thachtinh { background-position: 100% 0 } .nl.doctinh { background-position: 0 100% } .nl.nguyettinh { background-position: 100% 100% } .nl.nhua { background: url(../art/icon-nhua.webp) 0 0 / 100% 100% no-repeat }
 /* tinh chất quái: art/icon-tcquai.webp, 3 × 2 */
 .nl:is(.cuongthu, .thietbi, .oanhon, .tukhi, .mahoa, .magiap) { background: url(../art/icon-tcquai.webp) 0 0 / 300% 200% no-repeat } .nl.thietbi { background-position: 50% 0 } .nl.oanhon { background-position: 100% 0 } .nl.tukhi { background-position: 0 100% } .nl.mahoa { background-position: 50% 100% } .nl.magiap { background-position: 100% 100% }
+/* Học viện */
+.kn > div { flex: 1; min-width: 0 } .hocvien .gia { margin: 6px 0 } .hocvien .kn .nut { width: auto; min-width: 150px; margin: 0 0 4px }

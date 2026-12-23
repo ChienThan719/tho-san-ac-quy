@@ -1,10 +1,12 @@
-# Đợt 7: Học viện, kỹ năng và nghề 2 (chờ người dùng duyệt)
+# Đợt 7: Học viện, kỹ năng và nghề 2 (7a xong 23/12/2026; 7b chưa làm)
 
 Mục tiêu: thợ săn tới Học viện học 3 kỹ năng của nghề, tự tung chiêu khi đánh. Ai đủ mạnh thì chọn 1 trong 3 hướng nghề 2.
 
 Ký hiệu: **[cũ]** số của game cũ, **[mới]** số người dùng đã chốt khi làm lại (`SK`, `SK2` trong `solieu-moi.js`), **[đề xuất]** Claude đề xuất, chờ duyệt.
 
-## 0. Cần người dùng quyết
+## 0. Các mục đã hỏi
+
+Người dùng trả lời 23/12/2026: **A, B, E theo đề xuất**. **C: nghề 2 và nghề 3 có 30 cấp**; kỹ năng 1–3 làm theo đề xuất ở bảng. **D chưa trả lời**. **F còn chờ**: người dùng hỏi có dòng này thật không. Có: game cũ có dòng giảm hồi chiêu 5–10%, nhưng chỉ ở nhẫn và dây chuyền. Chưa đưa vào game.
 
 | | Chuyện | Đề xuất |
 |---|---|---|
@@ -46,7 +48,7 @@ Số liệu như bảng đang hiện ở thẻ thợ săn, tab Kỹ năng [mới
 **Mở khóa theo Học viện:**
 
 - 3 dòng vũ khí Núi Lửa đang chờ: Ánh sáng thần đánh thêm 1 đòn, Lôi tiễn thêm lượt phóng, sát thương Lôi tiễn.
-- 2 dòng của kho đồ bậc 6: **giảm hồi chiêu** 5–10%, **sát thương kỹ năng** 20–35% [mới]. Kho từ 18 thành 20 dòng; món đã rèn giữ nguyên.
+- Dòng **sát thương kỹ năng** 20–35% [cũ] vào kho đồ bậc 6, kho từ 18 thành 19 dòng; món đã rèn giữ nguyên. Dòng giảm hồi chiêu chờ người dùng quyết (mục F).
 
 ## 3. Nghề 2 (7b)
 
@@ -96,6 +98,16 @@ Tính trên giấy, chưa mô phỏng: đánh một mục tiêu, kỹ năng cấ
 - Các hướng thấp số hơn là hướng đánh cả vùng, phòng thủ hoặc tăng sức cho cả đội.
 - Thợ săn sẽ mạnh lên nhiều, nên **boss Núi Lửa, boss Hư Không và boss tuần sẽ dễ hơn hẳn**. Đợt này không đổi số của boss. Làm xong sẽ đo lại và đưa số để người dùng quyết; boss thế giới vẫn chờ đủ nghề 2, 3, 4 như đã dặn.
 
+**Đo sau khi làm 7a** (chưa có nghề 2, chưa đổi số boss nào). Boss Hư Không ở thế giới 5, đội 10 người đồ Đầm Lầy +20 đủ dòng tối đa, đúng đội đã chốt mốc 8 phút:
+
+| Kỹ năng | Thời gian hạ |
+|---|---|
+| Không dùng chiêu | 7,3–8,2 phút |
+| Cấp 1 | 2,6–3,5 phút |
+| Cấp tối đa | khoảng 25 giây |
+
+Boss tuần ở thế giới 6, đội 4 người đồ Núi Lửa +20: mỗi lượt gây 0,3% máu khi chưa có chiêu, 0,7% ở cấp 1, 2% ở cấp tối đa.
+
 ## 6. Chưa làm ở đợt này
 
 - Nghề 3, nghề 4, Bí Pháp.
@@ -117,7 +129,7 @@ Tính trên giấy, chưa mô phỏng: đánh một mục tiêu, kỹ năng cấ
 
 ## 8. Phần kỹ thuật và kiểm tra
 
-- Số ở `data/kynang.js`, luật ở `logic/hocvien.js` (học, Ấn Ký, nghề 2) và `logic/chieu.js` (tung chiêu, hồi chiêu). Bản lưu tăng một phiên bản: `h.kn` cấp 3 kỹ năng, `h.n2` hướng và cấp nghề 2, `h.ak` Ấn Ký.
+- Số ở `data/kynang.js`, luật ở `logic/kynang.js` (số của từng cấp), `logic/hocvien.js` (học) và `logic/chieu.js` (tung chiêu, hồi chiêu). Bản lưu tăng một phiên bản: `h.kn` cấp 3 kỹ năng, `h.n2` hướng và cấp nghề 2, `h.ak` Ấn Ký.
 - DPS trên thẻ thợ săn tính cả kỹ năng, để người chơi thấy sức mạnh thật.
 - Test logic: số khớp `solieu-moi.js`, giá và giới hạn cấp, tự học, hồi chiêu, từng chiêu của 5 nghề, 15 hướng nghề 2, đổi nghề trả đủ Ấn Ký, chuyển bản lưu cũ. Test màn hình: Học viện, thẻ kỹ năng, chọn nghề 2 trên điện thoại, iPad ngang, iPad dọc.
 - Cuối đợt mô phỏng: sức từng nghề so với bảng mục 5, thời gian hạ boss Núi Lửa, Hư Không và boss tuần.

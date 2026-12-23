@@ -1,11 +1,11 @@
 // Bảng về thợ săn: danh sách, trang một người, khối triệu hồi. Thanh và chữ thay đổi liên tục do capNhatSong ghi, không vẽ lại bảng.
-import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, KY_NANG, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI, PHONG_CHO } from '../data/thosan.js';
-import { chiSo, dps, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
+import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI, PHONG_CHO } from '../data/thosan.js';
+import { chiSo, dpsKN, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, soLe, phutGiay, phanTram } from '../logic/dinhdang.js';
-import { icon, hinhNL, hinhMon, hinhKN } from './icon.js';
+import { icon, hinhNL, hinhMon } from './icon.js';
+import { oKyNang } from './banghocvien.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
 import { VAT_PHAM, O_TB, nhomCua, CHAT, KHU_TB, DONG, NHOM_QUAI } from '../data/trangbi.js';
-import { moTaKN } from '../logic/kynang.js';
 import { tenMon } from '../logic/trangbi.js';
 import { hinhO } from './odo.js';
 import { viecTG } from '../logic/thegioi.js';
@@ -60,8 +60,8 @@ function khoiDiem(S, h) {
 }
 
 // Hiệu ứng từ dòng phụ trang bị, ngoài các chỉ số đã có ở trên; không có thì không hiện.
-const HIEN = ['stThem', 'hutMau', 'giamST', 'x3', 'luonCrit', 'laChan', 'kep', 'nguyen', 'cuongNo', 'xuyen', 'stQuai', 'stBoss', 'gold', 'spd', 'satD', 'moodD', 'staD', 'auraDoc', 'muaDoc', 'lanNguyen', 'nanhDoc'];
-const hieuUng = c => { const ds = [...HIEN.filter(d => c.db[d]).map(d => DONG[d](soLe(c.db[d] * 100))), ...c.nhom.flatMap((v, i) => v ? [DONG.stNhom(soLe(v * 100), NHOM_QUAI[i])] : [])]; return ds.length ? `<div class="dongphu">${ds.map(t => `<p>◆ ${t}</p>`).join('')}</div>` : ''; };
+const HIEN = ['skd', 'anhSang', 'loiLuot', 'loiST', 'stThem', 'hutMau', 'giamST', 'x3', 'luonCrit', 'laChan', 'kep', 'nguyen', 'cuongNo', 'xuyen', 'stQuai', 'stBoss', 'gold', 'spd', 'satD', 'moodD', 'staD', 'auraDoc', 'muaDoc', 'lanNguyen', 'nanhDoc'];
+const hieuUng = c => { const ds = [...HIEN.filter(d => c.db[d]).map(d => DONG[d](soLe(c.db[d] * (d === 'loiLuot' ? 1 : 100)))), ...c.nhom.flatMap((v, i) => v ? [DONG.stNhom(soLe(v * 100), NHOM_QUAI[i])] : [])]; return ds.length ? `<div class="dongphu">${ds.map(t => `<p>◆ ${t}</p>`).join('')}</div>` : ''; };
 // Thẻ một người. Mỗi mục: [tên, icon trong odo.js]
 const THE = { chiso: ['Chỉ số', 'giay'], tinhcach: ['Tính cách', 'cuon'], kynang: ['Kỹ năng', 'sach'], thucung: ['Thú cưng', 'pet'], quanly: ['Quản lý', 'tui'] };
 const HINH_PHU = { pet1: 'pet', pet2: 'pet', vkdep: 'wpn', trangphuc: 'ao', phukien: 'sao', khiendep: 'khien' };
@@ -70,12 +70,12 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
   const giay = v => (Math.round(v * 100) / 100).toString().replace('.', ',') + 's';
   const o = (k, ten, hinh, loai) => h.tb[k] ? `<button class="odo coco o-${k}" data-act="mon:${h.tb[k].id}" style="--q:${CHAT[h.tb[k].q][2]};--khu:${KHU_TB[h.tb[k].k].mau}" aria-label="${ten}: ${tenMon(h.tb[k])}">${hinhMon(h.tb[k])}${h.tb[k].b ? `<u>B${h.tb[k].b}</u>` : ''}${h.tb[k].en ? `<em>+${h.tb[k].en}</em>` : ''}</button>` : O_TB[k] ? `<button class="odo o-${k}" data-act="sam:${h.id}/${nhomCua(k)}" aria-label="${ten}: trống, chọn đồ">${hinhO(hinh)}</button>` : `<button class="odo ${loai} o-${k}" data-act="odo:${k}" aria-label="${ten}: trống">${hinhO(hinh)}</button>`;
   const ND = {
-    chiso: () => `<div class="tsten"><p><b class="bacto">${bac}</b>${sao(h)}<br>Cấp ${h.cap} <span class="nghe">${NGHE[h.nghe].ten}</span></p><p class="dps">DPS<b>${so(dps(c))}</b></p></div>
+    chiso: () => `<div class="tsten"><p><b class="bacto">${bac}</b>${sao(h)}<br>Cấp ${h.cap} <span class="nghe">${NGHE[h.nghe].ten}</span></p><p class="dps">DPS<b>${so(dpsKN(h))}</b></p></div>
       <div class="haicot ${S.tinhThe > 0 ? 'chat' : ''}"><div>${NC.map((k, i) => `<div class="nc">${cong(S, h, i)}<button class="thanh" data-act="goi:${h.id}/${k}" title="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></button></div>`).join('')}</div>
       <div>${[so(c.atk), so(c.def), phanTram(c.crit / 100), phanTram(c.cdmg / 100), giay(c.aspd), phanTram(c.eva / 100)].map((v, j) => `<div class="nc">${cong(S, h, j + 4)}${dong(O_DIEM[j + 4][0], v)}</div>`).join('')}</div></div>
       ${h.sao > S.tg ? '<p class="phu">Đã thức tỉnh vượt thế giới đang ở nên chỉ nhận 1% EXP. Mở thế giới mới ở Tòa thị chính để lên cấp tiếp.</p>' : ''}${dongViec(S, h)}${hieuUng(c)}<p class="phu">Chạm vào thanh HP, No đủ, Tâm trạng hoặc Thể lực để gọi ${h.ten} đi hồi.</p>${khoiDiem(S, h)}`,
     tinhcach: () => `${dong(t[0], t[3])}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${(NGUYEN_LIEU[id.split('.')[0]] || VAT_PHAM[id.split('.')[0]]).ten}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
-    kynang: () => KY_NANG[h.nghe].map((k, i) => `<div class="kn">${hinhKN(h.nghe, i)}<div><p><b>${k[0]}</b> <small>${k[1]} · chưa&nbsp;học</small></p><p class="phu">${moTaKN(k)}</p></div></div>`).join('') + '<p class="phu">Số đang hiện là của cấp 1. Học viện sẽ dạy kỹ năng ở đợt sau.</p>',
+    kynang: () => [0, 1, 2].map(i => oKyNang(h, i)).join('') + (tran ? `<button class="nut chinh" data-act="hocvien:${h.id}">Nâng ở Học viện</button>` : '<p class="phu">Đưa vào thị trấn để học tiếp ở Học viện.</p>'),
     thucung: () => '<p class="phu">Thú cưng sẽ thêm ở đợt sau.</p>',
     quanly: () => `${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` + (h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>`)
       : `<button class="nut chinh" data-act="vaotran:${h.id}" ${day ? 'disabled' : ''}>Đưa vào thị trấn</button>${day ? '<p class="phu">Thị trấn đã đủ người. Nâng Tòa thị chính để có thêm chỗ.</p>' : ''}`}

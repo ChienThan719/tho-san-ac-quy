@@ -14,6 +14,7 @@ import { xetTG } from '../logic/thegioi.js';
 import { HU } from '../data/boss.js';
 import { heHP, heCong, heVang, heRoi, bacTG, BAC_MAX, TG_KHO } from '../data/thegioi.js';
 import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
+import { bangHocVien } from './banghocvien.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
 const vang = n => `${icon('vang')} ${typeof n === 'number' ? so(n) : n}`;
@@ -72,7 +73,7 @@ export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG } = {}) {
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
     : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';
-  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'tree' || id === 'train' ? khoiViec(S, id) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
+  return { ten: c.ten, html: `${cap}<p>${c.ta}</p>${id === 'hall' ? khoiTrieuHoi(S, moi) + bangTTC(S, hoiTG) : id === 'market' ? bangCho(S) : id === 'smith' ? bangLoRen(S, U) : id === 'eq' ? bangShop(S, ngay) : id === 'aca' ? bangHocVien(S, U) + khoiPhucVu(id) : id === 'tree' || id === 'train' ? khoiViec(S, id) : hang(S, id) + bangChiSo(S, id)}${mo ? khoiNang(S, id) : ''}` };
 }
 
 export const bangXayDung = S => ({

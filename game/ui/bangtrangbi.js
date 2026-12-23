@@ -1,7 +1,7 @@
 // Lò rèn, Shop trang bị, phần trang bị trong Kho và các thẻ: chế tạo, một món, chọn đồ cho một người.
 // U là trạng thái giao diện (không lưu): { lr, viec: cách nâng đang xem, them: có dùng vật phẩm tăng tỉ lệ, khoaD: các dòng đang khóa khi quay lại %, khu: khu đồ ở Lò rèn, nhom, hid, o, sang, sl, kho, loc, locKhu, xep, chon, hoi, bac: bậc đang xem ở Lò rèn và Kho, ra: id các món vừa rèn }.
 import { bacTG } from '../data/thegioi.js';
-import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, TEN_MON, CHAT, VAT_PHAM, tenVP, SHOP_SANG, CH, DONG_CHO, DONG, KHO_DONG, NHOM_QUAI, KHONG_TANG, nhanPhu } from '../data/trangbi.js';
+import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, TEN_MON, CHAT, VAT_PHAM, tenVP, SHOP_SANG, CH, DONG, KHO_DONG, NHOM_QUAI, KHONG_TANG, nhanPhu } from '../data/trangbi.js';
 import { NGUYEN_LIEU, QUAI, KHU, DS_KHU, khuCuaQuai, nhomQuai, TG_QUAI_MOI, QUAI_MOI } from '../data/quai.js';
 import { NGHE } from '../data/thosan.js';
 import * as T from '../logic/trangbi.js';
@@ -19,8 +19,7 @@ const nhom = (ten, act, ds, dang) => `<div class="chon rong" role="group" aria-l
 const DS_NHOM = Object.entries(NHOM_TB).map(([k, v]) => [k, v[0]]);
 const cs = it => TEN_CS[T.loaiCua(it).cs] + ' +' + so(T.chinh(it)), chuPhu = it => T.chuDong(it).join('<br>');
 const khuTB = S => Object.entries(KHU_TB).filter(([, v]) => !v.bac || S.tg >= TG_QUAI_MOI).map(([k, v]) => [k, v.ten]), khuVT = it => `--khu:${KHU_TB[it.k].mau}`;
-// Dòng chờ kỹ năng của Học viện thì báo là chưa có tác dụng
-const dsDong = (it, chu) => chu(it).map(t => `<p>◆ ${t}</p>`).join('') + (T.dongCua(it).some(([d]) => DONG_CHO.includes(d)) ? '<p class="phu">Dòng về kỹ năng có tác dụng khi Học viện mở.</p>' : '');
+const dsDong = (it, chu) => chu(it).map(t => `<p>◆ ${t}</p>`).join('');
 const chat = it => `<span class="chat${it.q}" style="color:${CHAT[it.q][2]}">${CHAT[it.q][0]}</span>`;
 export const chonBac = (S, U) => S.tg ? nhom('Bậc', 'bac', Array.from({ length: bacTG(S) + 1 }, (_, b) => [b, 'Bậc ' + b]), bacU(S, U)) : '';
 const bacU = (S, U) => Math.min(U.bac, bacTG(S)), nhanBac = it => it.b ? `<u>B${it.b}</u>` : '';

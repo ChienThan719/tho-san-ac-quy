@@ -5,8 +5,8 @@
 import { BI_CANH, DIET_THE, TRANG_THAI, TT_DT, TG_BC, TG_DT, TUAN_DAU, CANH_BC } from '../data/bicanh.js';
 import { heHP, heCong } from '../data/thegioi.js';
 import { NC } from '../data/thosan.js';
-import { chiSo, trongTran, quyetDinh, dps, noi } from './thosan.js';
-import { luc, trungDon, danhMotCon } from './san.js';
+import { chiSo, trongTran, quyetDinh, dpsKN, noi, coDat } from './thosan.js';
+import { luc, trungDon, danhMotCon, nhipDanh } from './san.js';
 import { duCap } from './boss.js';
 import { tenVP } from '../data/trangbi.js';
 
@@ -24,7 +24,7 @@ export function tuanMoi(S, tuan) {
   return S.bc = { tuan, hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: S.bc?.nghi || {}, tat: !!S.bc?.tat };
 }
 export function songLai(S) { const mhp = Math.round(DIET_THE.hp * heHP(S)), W = S.dt; return S.dt = { hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: W?.nghi || {}, tat: !!W?.tat, cho: 0, ha: W?.ha || 0 }; }
-export const vaoDuoc = (S, h, k = 'bi') => duCap(S, h) && !h.chet && !h.goi && h.mua == null && !h.diBan && !h.r?.ve && !h.r?.nghi && !h.r?.bc && !boBC(S, k).nghi[h.id];
+export const vaoDuoc = (S, h, k = 'bi') => duCap(S, h) && !h.chet && !h.goi && !coDat(h) && !h.diBan && !h.r?.ve && !h.r?.nghi && !h.r?.bc && !boBC(S, k).nghi[h.id];
 export const thanhVien = (S, k = 'bi') => { const L = S.r?.[k]?.luot; return L ? S.thoSan.filter(h => L.ids.includes(h.id) && h.r?.bc === k) : []; };
 export const dangTrongBC = (S, k = 'bi') => thanhVien(S, k).filter(h => h.r.st === 'bc');
 function choVao(S, k, h, R) { h.r.bc = k; boBC(S, k).ten[h.id] = h.ten; if (h.r.st === 'san' || h.r.st === 'ranh' || h.r.st === 'di') quyetDinh(S, h, R); }
@@ -34,7 +34,7 @@ export function lapDoi(S, R, k = 'bi') {
   const B = BANG_BC[k], W = boBC(S, k), L = luc(S)[k], du = trongTran(S).filter(h => duCap(S, h)), can = Math.min(B.doi, du.length); if (CANH_BC.some(c => S.r[c].luot) || W.tat || W.hp <= 0 || S.r.boss || !can) return false;
   const du6 = n => Math.ceil(Math.min(DIET_THE.doi, n) * .6), D = S.dt; if (k === 'bi' && D?.hp > 0 && !D.tat && du.filter(h => !D.nghi[h.id]).length >= du6(du.length)) return false;   // còn đủ người cho boss thế giới thì nhường
   const ds = du.filter(h => h.r && vaoDuoc(S, h, k)); if (ds.length < (k === 'dt' ? du6(du.length) : can)) return false;
-  const doi = ds.map(h => [dps(chiSo(h)), h]).sort((a, b) => b[0] - a[0]).slice(0, can).map(x => x[1]); L.luot = { ids: doi.map(h => h.id), w: B.gom, t: B.danh, m: null, vong: null, vung: [] };
+  const doi = ds.map(h => [dpsKN(h), h]).sort((a, b) => b[0] - a[0]).slice(0, can).map(x => x[1]); L.luot = { ids: doi.map(h => h.id), w: B.gom, t: B.danh, m: null, vong: null, vung: [] };
   for (const h of doi) choVao(S, k, h, R); return true;
 }
 export const choBC = (h, k = 'bi') => { const a = h.id * 2.4, { bai } = BANG_BC[k]; return { x: bai.x + Math.cos(a) * bai.rx * .6, y: bai.y + 40 + Math.sin(a) * bai.ry * .7 }; };
@@ -78,10 +78,10 @@ function buocMot(S, k, dt, R) {
   if (m.hp <= 0) { ketLuot(S, k, null, R); for (const h of trong) noi(h, loi(k) + 'Ha', R); return; } const pt = Math.round(W.hp / W.mhp * 1000) / 10 + '%';
   if (!trong.length) return ketLuot(S, k, `Cả đội gục trước ${B.ten}, boss còn ${pt.replace('.', ',')} máu`, R); if ((L.t -= dt) <= 0) { ketLuot(S, k, `Hết ${B.danh / 60} phút, đội rời bí cảnh. Boss còn ${pt.replace('.', ',')} máu`, R); for (const h of trong) if (R() < .5) noi(h, loi(k) + (trong.length === L.ids.length && R() < .2 ? 'Nguyen' : 'Het'), R); return; }
   // ds: các vòng cùng nổ một lúc, mỗi người chỉ trúng một lần
-  const trungVung = (ds, he) => { for (const h of trong) if (!h.chet && ds.some(v => Math.hypot(h.r.x - v.x, (h.r.y - v.y) / .6) <= B.tam)) trungDon(S, { ...m, atk: m.atk * he }, h, R); };
+  const trungVung = (ds, he) => { for (const h of trong) if (!h.chet && ds.some(v => Math.hypot(h.r.x - v.x, (h.r.y - v.y) / .6) <= B.tam)) trungDon(S, { ...m, ai: m, atk: m.atk * he }, h, R); }, nhip = nhipDanh(m, dt);
   for (const v of L.vung) { v.t -= dt; if ((v.nhip -= dt) <= 0) { v.nhip += 1; trungVung([v], T.doc.he); } } L.vung = L.vung.filter(v => v.t > 0);
   if (L.vong) { if ((L.vong.t -= dt) <= 0) { const v = L.vong; L.vong = null; m.danh = .6; m.no = .45; m.noTai = v.ds; trungVung(v.ds, 1); if (T.doc) for (const { x, y } of v.ds) L.vung.push({ x, y, t: T.doc.tg, nhip: 1 }); } }
-  else if ((m.t -= dt) <= 0) {
+  else if ((m.t -= nhip) <= 0) {
     m.t = (T.nhip || B.nhip) - B.bao; const con = [...trong], nham = Array.from({ length: Math.min(B.vong || 1, con.length) }, () => con.splice(Math.floor(R() * con.length), 1)[0]); m.mat = nham[0].r.x > m.x ? 1 : -1;
     L.vong = { t: B.bao, ds: nham.map(h => ({ x: h.r.x, y: h.r.y })) }; if (R() < .4) noi(nham[0], loi(k) + 'Ne', R);
   }

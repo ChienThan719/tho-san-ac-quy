@@ -14,6 +14,7 @@ import { trangThaiTuan, trangThaiBC, BANG_BC } from '../logic/bicanh.js';
 import { soGon } from '../logic/dinhdang.js';
 import { taiKhu, tenQuai } from '../logic/san.js';
 import { HIEU_LUC } from '../data/trangbi.js';
+import { MAU_CHIEU } from '../data/kynang.js';
 import { trongNha } from '../logic/duong.js';
 import { hinhNguoi, khung } from './nguoi.js';
 
@@ -82,6 +83,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     if (h.id === theo) { g.strokeStyle = '#e9b44c'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(r.x, r.y, 16, 7, 0, 0, 7); g.stroke(); }
     if (r.khien) { g.strokeStyle = '#8fd0ff'; g.lineWidth = 2; g.globalAlpha = .8; g.beginPath(); g.ellipse(r.x, r.y - 22, 19, 28, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
     if (r.aura && !h.chet) { g.fillStyle = '#5fc23a'; g.globalAlpha = tinh ? .24 : .2 + .06 * Math.sin(T * 5); g.beginPath(); g.ellipse(r.x, r.y, HIEU_LUC.tam, HIEU_LUC.tam * .6, 0, 0, 7); g.fill(); g.globalAlpha = 1; }
+    if (r.hl && !h.chet && (r.hl[0] > 0 || r.hl[1] > 0)) { g.strokeStyle = MAU_CHIEU[h.nghe]; g.lineWidth = 3; g.globalAlpha = tinh ? .7 : .55 + .3 * Math.sin(T * 8); g.beginPath(); g.ellipse(r.x, r.y, 20, 9, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // chiêu còn hiệu lực
     if (!o) return;
     g.save(); if (h.chet) g.globalAlpha = tinh ? .5 : .45 + .12 * Math.sin(T * 3); g.translate(r.x, r.y - (h.chet ? 8 : 0)); g.scale(r.mat * KN, KN); g.imageSmoothingEnabled = false; g.drawImage(o, i * 64, j * 64, 64, 64, -32, -61, 64, 64); g.restore();
   }
@@ -97,6 +99,20 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     const moi = m.loai > 5, w = moi ? 312 : 192, [ax, ay] = moi ? [130, 186] : CHAN[m.loai][cot], ve = () => g.drawImage(m.de ? hinhDe : moi ? hinhMoi : hinhQuai, cot * w, (m.de ? m.loai - 4 : moi ? m.loai - 6 : m.loai) * 192, w, 192, -ax * CQ, -ay * CQ, w * CQ, 192 * CQ);
     g.save(); g.translate(m.x + m.mat * lao, m.y - nhun); g.scale(m.mat * k, k); g.imageSmoothingEnabled = true; ve();
     if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .6; ve(); } g.restore();
+  }
+  // choáng: sao quay trên đầu; bị giảm tốc đánh: vòng băng dưới chân
+  function trangThaiQuai(m, T, tinh) {
+    const to = HANG[m.hang].to; if (m.cham) { g.strokeStyle = '#9fd4ff'; g.lineWidth = 2.5; g.globalAlpha = .85; g.beginPath(); g.ellipse(m.x, m.y, 21 * to, 9 * to, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
+    if (m.choang > 0) for (let i = 0; i < 3; i++) { const a = (tinh ? 0 : T * 5) + i * 2.09; g.fillStyle = '#ffe07a'; g.fillRect(m.x + Math.cos(a) * 14 * to - 2, m.y - 66 * to + Math.sin(a) * 4 - 2, 4.5, 4.5); }
+  }
+  // Hiệu ứng chiêu đánh của từng nghề; b.t chạy từ 0 tới 0,5 giây
+  function veChieu(b) {
+    const p = b.t * 2, ngau = i => ((Math.sin(i * 91.7 + b.x) * 43758.5) % 1 + 1) % 1; g.save(); g.globalAlpha = 1 - p * p; g.strokeStyle = g.fillStyle = b.mau; g.lineCap = 'round';
+    if (b.kieu === 'mag') for (let i = 0; i < 6; i++) { const a = i * 1.05 + ngau(i), q = i ? b.vong * (.35 + .5 * ngau(i + 9)) : 0, x = b.x + Math.cos(a) * q, y = b.y + Math.sin(a) * q * .6; g.lineWidth = i ? 2.5 : 5; g.beginPath(); g.moveTo(x + 18, y - 190); for (let j = 1; j < 6; j++) g.lineTo(x + (ngau(i * 7 + j + Math.floor(b.t * 14)) - .5) * 32, y - 190 + j * 32); g.lineTo(x, y); g.stroke(); }
+    else if (b.kieu === 'kni') { const w = 46 * (1 - p * .5), n = g.createLinearGradient(0, b.y - 230, 0, b.y); n.addColorStop(0, '#ffe9a800'); n.addColorStop(1, '#fff3c8dd'); g.fillStyle = n; g.fillRect(b.x - w / 2, b.y - 230, w, 230); g.lineWidth = 6; g.beginPath(); g.ellipse(b.x, b.y, b.vong * p, b.vong * .6 * p, 0, 0, 7); g.stroke(); }
+    else if (b.kieu === 'ass') { g.lineWidth = 9 * (1 - p) + 2; for (const k of [0, Math.PI]) { g.beginPath(); g.ellipse(b.x, b.y - 14, b.vong * .75, b.vong * .42, 0, k + p * 5, k + p * 5 + 1.9); g.stroke(); } }
+    else { g.lineWidth = 2.5; for (let i = 0; i < 9; i++) { const k = Math.min(1, p * 1.8 - i * .09); if (k <= 0) continue; const dx = b.x - b.tu.x, dy = b.y - b.tu.y, x = b.tu.x + dx * k, y = b.tu.y - 22 + dy * k + (i % 3 - 1) * 9; g.beginPath(); g.moveTo(x - dx * .1, y - dy * .1); g.lineTo(x, y); g.stroke(); } }
+    g.restore();
   }
   function mauQuai(S, m) {
     const H = HANG[m.hang], [px, py] = raMan(m.x, m.y - 70 * H.to, m.khu); if (px < -60 || px > W + 60 || py < -20 || py > cao() + 20) return; const w = 34 * H.to;
@@ -232,8 +248,10 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     const boss = S.r?.boss?.m, luot = bi && S.r?.[bi]?.luot; if (luot?.m) { datGoc(bi); veVung(luot, T, tinh); }
     for (const c of thay) {
       datGoc(c); if (c === 'tran') { veTran(); continue; }
-      for (const b of taiKhu(S, c).bay) if (b.vong && b.t < .5) { const k = tinh ? 1 : .4 + 1.2 * b.t; g.globalAlpha = 1 - b.t * 2; g.strokeStyle = b.mau; g.lineWidth = 5; g.beginPath(); g.ellipse(b.x, b.y, b.vong * k, b.vong * .6 * k, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // vòng đánh lan của vũ khí bậc 6
+      for (const b of taiKhu(S, c).bay) if (b.vong && !b.kieu && b.t < .5) { const k = tinh ? 1 : .4 + 1.2 * b.t; g.globalAlpha = 1 - b.t * 2; g.strokeStyle = b.mau; g.lineWidth = 5; g.beginPath(); g.ellipse(b.x, b.y, b.vong * k, b.vong * .6 * k, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // vòng đánh lan của vũ khí bậc 6
       for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => sau(a) - sau(b))) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.k === 'dt') veCay(o, T, tinh); else if (o.bc) veCuThu(S, o, T, tinh); else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
+      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? S.r.boss.de : [])]) if (o.choang > 0 || o.cham) trangThaiQuai(o, T, tinh);
+      if (!tinh) for (const b of taiKhu(S, c).bay) if (b.kieu && b.t < .5) veChieu(b);
     }
     datGoc('tran'); dem(S, T, tinh); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }

@@ -45,7 +45,7 @@ Hiệu ứng của trạng thái gắn với nghề 2 và nghề 3 nên chờ Đ
 
 Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là món Thường ở +0: áo giáp 75.925 DEF, găng và quần 75% (56.944), nhẫn và dây chuyền 768.711 HP mỗi món.
 
-- **Dòng phụ:** 5 dòng khác nhau, quay ngẫu nhiên từ kho 18 dòng dưới đây. Lúc rèn hiện "????????????". Nhiều món cùng dòng thì cộng dồn, và tăng theo cường hóa như dòng thường (tối đa ×1,5 ở +20).
+- **Dòng phụ:** 5 dòng khác nhau, quay ngẫu nhiên từ kho 19 dòng: 18 dòng dưới đây và **sát thương kỹ năng 20–35%** (thêm cùng Học viện). Lúc rèn hiện "????????????". Nhiều món cùng dòng thì cộng dồn, và tăng theo cường hóa như dòng thường (tối đa ×1,5 ở +20).
 
 | Dòng | % ở +0 |
 |---|---|
@@ -56,7 +56,7 @@ Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là
 | Tỉ lệ giảm 25% sát thương phải chịu | 15–20 |
 | Sát thương lên boss; lên Thú nhân; lên Xác sống; lên Ác quỷ (bốn dòng riêng) | 30–45 |
 
-- **Đã bỏ** (người dùng chốt): hồi HP, phản sát thương, giảm sát thương từ boss, kinh nghiệm. Giảm hồi chiêu và sát thương kỹ năng chờ Học viện.
+- **Đã bỏ** (người dùng chốt): hồi HP, phản sát thương, giảm sát thương từ boss, kinh nghiệm. Giảm hồi chiêu 5–10% chờ người dùng quyết (`mota/dot-7.md`, mục F).
 - **Nguyên liệu:** giáp 5 Thạch Tinh Cự Thú, 300 Thiết Bì, 300 Tử Khí, 300 Ma Giáp; trang sức 5 Độc Tinh Cự Thú và 150 mỗi loại trong 6 tinh chất quái. Giá món Thường: giáp 1.640.250, trang sức 1.312.200 vàng. Phát triển dùng tinh chất Ma Giáp.
 - **Giới hạn chung:** né tối đa 50%, chí mạng tối đa 100%, mức hao không xuống dưới 0.
 

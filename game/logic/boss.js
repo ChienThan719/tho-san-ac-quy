@@ -5,7 +5,7 @@ import { heHP, heCong, heVang } from '../data/thegioi.js';
 import { sanDuoc } from './thegioi.js';
 import { laKhu, HANG, CHAM, CHAY_QUAI } from '../data/quai.js';
 import { trongTran, quyetDinh, noi } from './thosan.js';
-import { luc, trungDon, danhMotCon, nhanEXP, heSoEXP, heVangRieng } from './san.js';
+import { luc, nhipDanh, trungDon, danhMotCon, nhanEXP, heSoEXP, heVangRieng } from './san.js';
 import { nhanVang } from './kinhte.js';
 import { ROI_BOSS } from '../data/nangdo.js';
 import { tenVP } from '../data/trangbi.js';
@@ -53,18 +53,18 @@ function buocDe(S, b, dt, R) {
   }
   b.de = b.de.filter(q => q.hp > 0);
   for (const q of b.de) {
-    q.t -= dt; for (const k of ['trung', 'danh', 'nguyen']) q[k] = Math.max(0, q[k] - dt);
+    const nhip = nhipDanh(q, dt); q.t -= nhip; for (const k of ['trung', 'danh', 'nguyen']) q[k] = Math.max(0, q[k] - dt); if (!nhip) continue;   // đang choáng
     let h = ds.find(h => h.id === q.bam); if (!h) { h = ds.length ? ds[Math.floor(R() * ds.length)] : null; q.bam = h?.id ?? null; } if (!h) continue; q.mat = h.r.x > q.x ? 1 : -1;
     const a = q.id * 2.4, xaRa = CHAM * (1 + q.id % 3 * .3), p = { x: h.r.x + Math.cos(a) * xaRa, y: h.r.y + Math.sin(a) * xaRa * .6 }, d = xa(q, p);   // mỗi con một chỗ quanh thợ săn, khỏi chồng lên nhau
     if (xa(q, h.r) > xaRa + 10) { const s = Math.min(CHAY_QUAI * dt, d); q.x += (p.x - q.x) / d * s; q.y += (p.y - q.y) / d * s; q.buoc += dt * 8; } else if (q.t <= 0) { q.t = D.nhip; q.danh = .45; trungDon(S, q, h, R); }
   }
 }
 function buocCon(S, b, dt, R) {
-  const BOSS = BO[b.k], m = b.m, G = BOSS.giam, ds = dangDanh(S).filter(h => !h.chet), gian = m.hp < m.mhp * BOSS.gian.duoi; m.t -= dt; for (const k of ['trung', 'danh', 'nguyen']) m[k] = Math.max(0, m[k] - dt);
+  const BOSS = BO[b.k], m = b.m, G = BOSS.giam, ds = dangDanh(S).filter(h => !h.chet), gian = m.hp < m.mhp * BOSS.gian.duoi; m.t -= nhipDanh(m, dt); for (const k of ['trung', 'danh', 'nguyen']) m[k] = Math.max(0, m[k] - dt);
   if (gian && !m.gian) S.r.tin.push(`${BOSS.ten} nổi giận!`); m.gian = gian; m.atk = m.goc * (gian ? 1 + BOSS.gian.them : 1);
   if (m.bao > 0) {   // đang giơ búa, vòng đỏ đã hiện
     if ((m.bao -= dt) > 0) return; m.bao = 0; m.danh = .6; m.no = .45; m.t = BOSS.nhip;
-    for (const h of ds) if (Math.hypot(h.r.x - m.x, (h.r.y - m.y) * 2) <= G.tam) trungDon(S, { ...m, atk: m.atk * G.he }, h, R); return;
+    for (const h of ds) if (Math.hypot(h.r.x - m.x, (h.r.y - m.y) * 2) <= G.tam) trungDon(S, { ...m, ai: m, atk: m.atk * G.he }, h, R); return;
   }
   if (m.no > 0) m.no -= dt;
   if ((b.giam -= dt) <= 0) { b.giam += G.moi; m.bao = G.bao; return; }

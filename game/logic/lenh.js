@@ -14,7 +14,7 @@ import { so } from './dinhdang.js';
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
 export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
 // Nút chưa có trong game mới: lý do hiện khi bấm.
-const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc', nguc: 'Ngục Sâu chưa mở', kn: 'có ở đợt Học viện', bp: 'Bí Pháp chưa mở' };
+const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc', nguc: 'Ngục Sâu chưa mở', bp: 'Bí Pháp chưa mở' };
 const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
 
 // Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
@@ -36,11 +36,12 @@ export function nutCua(S, h, nhom, hoi) {
   }
 }
 
-// Làm một lệnh. Trả về { ok, linh: câu Linh nói, mo?: 'the' | 'dong' | 'sam' (chọn đồ) | 'ren' (Lò rèn), muc?: mục của thẻ, hoi?: true }.
+// Làm một lệnh. Trả về { ok, linh: câu Linh nói, mo?: 'the' | 'dong' | 'sam' (chọn đồ) | 'ren' (Lò rèn) | 'hoc' (Học viện), muc?: mục của thẻ, hoi?: true }.
 export function lamLenh(S, h, lenh, R = Math.random) {
   const [ten, p] = lenh.split('/'), n = h.ten;
   if (CHUA[ten]) return { ok: false, tiec: true, linh: 'Ơ... mục này chưa mở ạ: ' + CHUA[ten] + '.' };
   if (ten === 'tc') return { ok: true, mo: 'the', muc: 'tinhcach', linh: 'Dạ, em mở thẻ của ' + n + ' nhé.' };
+  if (ten === 'kn') return { ok: true, mo: 'hoc', linh: 'Dạ, em mời hội trưởng xem kỹ năng của ' + n + '.' };
   if (ten === 'gop') {
     const v = +p; if (!QUYEN_GOP.includes(v)) return { ok: false, linh: 'Mức góp không đúng ạ.' };
     if (S.vang < v) return { ok: false, linh: 'Kho vàng thị trấn không đủ rồi ạ.' };
