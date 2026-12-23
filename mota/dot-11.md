@@ -15,8 +15,8 @@ Chia làm 3 lần, mỗi lần chơi được ngay:
 | | Chuyện | Đề xuất |
 |---|---|---|
 | A | Bia đá, Suối nước, thuốc làm đội mạnh hơn mốc đã dùng để chốt sức boss | **Giữ nguyên sức boss.** Muốn nâng tối đa phải chơi rất lâu, nên coi như phần thưởng (mục 2). |
-| B | Thuốc hồi máu bậc 5 chỉ hồi 294.000 HP, còn thợ săn từ thế giới 6 có 13–45 triệu HP | Hồi số đã chốt **hoặc 10% HP tối đa**, lấy số lớn hơn. |
-| C | Làm thuốc có cần nguyên liệu không | **Không**, chỉ trả vàng như bảng giá đã chốt. |
+| B | Thuốc hồi máu bậc 5 chỉ hồi 294.000 HP, còn thợ săn từ thế giới 6 có 13–45 triệu HP | **[chốt]** Tiệm thuốc có thêm mục **Nâng cấp thuốc** để tăng lượng hồi HP. Mức tăng và giá là đề xuất, xem mục 3. |
+| C | Làm thuốc có cần nguyên liệu không | **[chốt] Có.** Số lượng là đề xuất, xem mục 3. |
 | D | Danh vọng lấy từ đâu | Chỉ từ **Bảng tin làng**, mỗi yêu cầu 5 điểm. |
 | E | Trứng thú cưng rơi thế nào | Trong Ngục Sâu, **2% mỗi tầng vượt qua**, khoảng 1 trứng mỗi lượt đủ 50 tầng. |
 
@@ -40,7 +40,7 @@ Chia làm 3 lần, mỗi lần chơi được ngay:
 | | ATK | 5,15% | 0,15% | 300 | 50% |
 | | Sát thương chí mạng (cộng thẳng điểm %) | 5,15% | 0,15% | 300 | 50% |
 
-- ATK, HP, DEF ở đây là **% cộng thêm**: cộng chung với % của trang bị, Bí Pháp, Ngục, kỹ năng rồi mới nhân một lần.
+- ATK (Bia đá), HP, DEF ở đây là **% cộng thêm** [chốt]: cộng chung với % của trang bị, Bí Pháp, Ngục, kỹ năng rồi mới nhân một lần.
 - **Giá nâng** cấp n: 1.000 × 1,03^(n − 1) vàng, số Claude đề xuất trước đây, chưa chốt. Đo thử đội thường 10 người:
 
 | Thế giới | Thị trấn thu mỗi phút | Nâng 1 chỉ số lên 200 (12,3 triệu) | Nâng 1 chỉ số lên 300 (237 triệu) |
@@ -77,6 +77,17 @@ Năm loại, mỗi người mang tối đa 5 chai mỗi loại [chốt]. Bậc t
 | Phòng ngự: DEF, 15 giây, chờ 60 giây | +10% | +15% | +20% | +25% | +30% | +35% |
 | May mắn: +100% nguyên liệu nhặt, chờ 300 giây | 60 giây | 90 giây | 120 giây | 150 giây | 180 giây | 210 giây |
 
+- **Nguyên liệu** [đề xuất], cùng luật với nấu món: 20 nguyên liệu thường cùng bậc ra 10 chai của một loại, xong ngay, không giới hạn. Bậc 0 không cần nguyên liệu. Có công tắc **Tự pha**, luôn chừa lại 50 nguyên liệu mỗi bậc.
+- **Nâng cấp thuốc** [đề xuất số]: chỉ tăng lượng hồi của Thuốc hồi máu, áp dụng cho mọi bậc. Tối đa cấp 100, mỗi cấp thêm 20% **của số gốc** (cộng dồn, không nhân chồng). Giá lên cấp n là 10.000 × 1,08^(n − 1) vàng.
+
+| Cấp nâng | Lượng hồi | Một chai bậc 5 hồi | Tổng vàng đã tốn |
+|---|---|---|---|
+| 0 | ×1 | 294.000 | 0 |
+| 25 | ×6 | 1.764.000 | 731.000 |
+| 50 | ×11 | 3.234.000 | 5,7 triệu (khoảng 2 giờ thu nhập ở thế giới 6) |
+| 100 | ×21 | 6.174.000 | 275 triệu (khoảng 52 giờ thu nhập ở thế giới 10) |
+
+  Cấp 50 hồi khoảng 24% HP cho người 13 triệu HP ở thế giới 6. Cấp 100 hồi khoảng 14–24% HP cho đội ở thế giới 10. Trong game chỉ hiện số của cấp hiện tại.
 - **Ai trả tiền:** thợ săn tự mua bằng vàng riêng, tiền về thị trấn [chốt].
 - **Lúc mua** [đề xuất]: đang ở thị trấn, bán hàng xong, và mua rồi vẫn còn đủ tiền cho 5 lượt dịch vụ. Không mua chịu.
 - **Lúc uống** [đề xuất], tự động:
