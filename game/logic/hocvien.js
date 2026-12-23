@@ -51,9 +51,9 @@ export function chanN4(S, h, ma) {
     if (!NGHE4[h.nghe][ma - 11]) return 'Không có hướng này'; if (h.n4) return 'Đã có nghề 4'; if (!h.n2 || !h.n3) return `Cần có nghề ${h.n2 ? 3 : 2} trước`;
     return ban(h, ma) || ((h.ak || 0) < N4.mo ? 'Chưa đủ Ấn Ký' : ngocCo(S) < N4.ngoc ? 'Chưa đủ Ngọc Truyền Kỳ' : '');
   }
-  if (!h.n4) return 'Chưa có nghề 4'; const [r, c] = nutCuaMa(ma), { cap, chon } = h.n4; if (!N4.dong.includes(r) || !nutDong4(h, r)[c]) return 'Chưa mở';
+  if (!h.n4) return 'Chưa có nghề 4'; const [r, c] = nutCuaMa(ma), { cap, chon } = h.n4; if (!nutDong4(h, r)[c]) return c ? 'Không có nút này' : `Cần có nghề ${r === 3 ? 2 : 3} trước`;
   if (cap[r]) { if (chon[r] !== c) return 'Dòng này đã chọn nút khác'; if (cap[r] >= N4.cap) return 'Đã đạt cấp tối đa'; }
-  else { const truoc = N4.dong[N4.dong.indexOf(r) - 1]; if (truoc != null && cap[truoc] < N4.moDong) return `Cần dòng ${truoc + 1} cấp ${N4.moDong}`; }
+  else if (r && cap[r - 1] < N4.moDong) return `Cần dòng ${r} cấp ${N4.moDong}`;
   return ban(h, ma) || ((h.ak || 0) < giaN4(h, ma) ? 'Chưa đủ Ấn Ký' : '');
 }
 export const akDaDung4 = h => h.n4 ? N4.mo - N4.gia + h.n4.cap.reduce((a, n) => a + N4.gia * n * (n + 1) / 2, 0) : 0;
@@ -90,5 +90,5 @@ export function nenHoc(S, h) {
   if (!S.tuHoc || h.no > 0 || h.mua != null || viecTG(S, h)) return -1;
   const k = HOC.thuTu.filter(i => !chanHoc(S, h, i)).reduce((a, i) => h.vang >= giaHoc(h, i) && (a < 0 || h.kn[i] < h.kn[a]) ? i : a, -1);
   if (k >= 0) return k; if (!chanN2(h, 3)) return 3; if (h.n3 && !chanN3(S, h, 7) && sachCo(S, h) >= giaN3(h)) return 7;   // nghề 2, 3 thì chỉ tự lên cấp, không tự chọn hướng, không tự dùng Cổ Thư Toàn Năng
-  const r = h.n4 ? N4.dong.find(r => h.n4.cap[r] > 0 && h.n4.cap[r] < N4.cap) : null, ma = r == null ? -1 : maNut4(r, h.n4.chon[r]); return ma > 0 && !chanN4(S, h, ma) ? ma : -1;   // nghề 4: nút đã chọn, dòng trên trước
+  const r = h.n4 ? [0, 1, 2, 3, 4, 5, 6].find(r => h.n4.cap[r] > 0 && h.n4.cap[r] < N4.cap && nutDong4(h, r).length) : null, ma = r == null ? -1 : maNut4(r, h.n4.chon[r]); return ma > 0 && !chanN4(S, h, ma) ? ma : -1;   // nghề 4: nút đã chọn, dòng trên trước
 }

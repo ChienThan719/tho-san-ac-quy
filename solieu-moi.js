@@ -569,12 +569,9 @@ const SK4={
      {
       "ten": "Lôi Cầu Hấp Thu",
       "lv": 10,
-      "tacDung": "Hiệu ứng tiêu thụ Quả cầu Mana biến mất, nhưng tăng 1 → 10% ATK kỹ năng Lôi tiễn với mỗi 1 Quả cầu Mana đang có.",
+      "tacDung": "Hiệu ứng tiêu thụ Quả cầu Mana biến mất, nhưng tăng 3 → 30% ATK kỹ năng Lôi tiễn với mỗi 1 Quả cầu Mana đang có.",
       "so": [
-       [
-        1,
-        10
-       ]
+       [3, 30]
       ]
      }
     ]
@@ -968,7 +965,7 @@ const SK4={
      {
       "ten": "Hắc Kích",
       "lv": 10,
-      "tacDung": "Có thể thi triển Hắc Kích. Bỏ qua DEF của kẻ địch, tấn công diện rộng 5 lần với sát thương bằng 240 → 600% DPS. [không thể thi triển trong 10 giây sau khi thi triển",
+      "tacDung": "Ảnh Tốc Liên Trảm từ nội tại thành kỹ năng Hắc Kích. Bỏ qua DEF của kẻ địch, tấn công diện rộng 5 lần với sát thương bằng 240 → 600% DPS. [không thể thi triển trong 10 giây sau khi thi triển",
       "so": [
        [
         240,

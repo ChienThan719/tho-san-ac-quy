@@ -1,6 +1,6 @@
 # Đợt 9: Nghề 4 và chốt sức boss
 
-**Trạng thái:** phần **9a đã làm** (23/12/2026): nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7. Dòng 2, 4, 6 hiện "Chờ phần sau", tạm bỏ qua khi xét mở dòng (dòng 3 cần dòng 1 cấp 5, dòng 5 cần dòng 3, dòng 7 cần dòng 5). Còn **9b** (dòng 2, 4, 6) và **9c** (đo, chốt sức boss).
+**Trạng thái:** **9a và 9b đã làm** (23/12/2026): nhận nghề, đủ 7 dòng của cây kỹ năng. Dòng nào cũng cần dòng ngay trên cấp 5; nút đã học thì không xét lại. Còn **9c** (đo, chốt sức boss).
 
 **Đo thật ở 9a** (`node tools/do-nguc.mjs nghe4`): dòng 1 và 7 cấp 10, đồ bậc 6 +20 dòng ở giữa, nghề 2 và 3 cấp 30, trung bình 3 cặp nhánh. Số là sát thương so với cùng người chưa có nghề 4, đánh 1 con / 4 con.
 
@@ -10,14 +10,31 @@
 | Thống Soái (chỉ tính bản thân) | ×1,05 / 1,05 | ×1,10 / 1,10 | ×1,05 / 1,05 |
 | Phục Thù Giả | ×1,11 / 1,08 | ×1,16 / 1,11 | ×1,47 / 1,31 |
 | Tinh Xạ Thủ | ×1,15 / 1,40 | ×1,25 / 1,66 | ×1,19 / 1,50 |
-| Ma Lực Tông Sư | ×1,36 / 1,39 | ×1,76 / 1,78 | ×1,25 / 1,30 |
+| Ma Lực Tông Sư | ×1,36 / 1,39 | ×1,76 / 1,78 | ×1,75 / 1,89 |
 | Nguyên Tố Sư | ×1,08 / 1,03 | ×1,13 / 1,07 | ×1,16 / 1,15 |
 | Thẩm Phán | ×1,09 / 1,09 | ×1,09 / 1,11 | ×1,24 / 1,25 |
 | Thánh Tế Sư | ×1,00 | ×1,04 / 0,99 | ×1,00 |
-| Chúa Tể | ×1,22 / 1,33 | ×1,37 / 1,58 | ×2,32 / 3,07 |
+| Chúa Tể | ×1,22 / 1,33 | ×1,37 / 1,58 | ×2,08 / 2,73 |
 | Tử Thần Sứ | ×1,13 / 1,23 | ×1,21 / 1,31 | ×1,29 / 1,48 |
 
-Hai nút dòng 7 làm người học **yếu đi** so với chưa học: Kiếm Ảnh Tùy Thân và Lôi Cầu Hấp Thu.
+Kiếm Ảnh Tùy Thân yếu hơn lúc chưa học khi đánh chậm, nhưng mạnh hơn khi có nhiều tốc đánh. Người dùng chốt 23/12/2026: giữ Kiếm Ảnh giảm 90%, Lôi Cầu Hấp Thu 30% mỗi quả, Hắc Kích thay hẳn nội tại Ảnh Tốc Liên Trảm.
+
+**Đo đủ cây ở 9b** (`node tools/do-nguc.mjs cay`): cả 7 dòng cấp 10, dòng 3 chọn ATK, dòng 5 chọn sát thương chí mạng, đánh 1 con, so với cùng người chưa có nghề 4.
+
+| Hướng | Thấp nhất | Cao nhất |
+|---|---|---|
+| Kiếm Thánh, Kiếm Thuật Thành Thạo | ×3,07 | ×3,18 |
+| Kiếm Thánh, **Cấm Kiếm** | ×7,19 | **×7,36** |
+| Thống Soái, Kiếm Thuật Thành Thạo | ×2,96 | ×3,10 |
+| Thống Soái, **Cấm Kiếm** | ×5,99 | **×6,25** |
+| Phục Thù Giả | ×2,13 | ×2,90 |
+| Tinh Xạ Thủ | ×2,20 | ×2,37 |
+| Ma Lực Tông Sư | ×2,99 | ×3,29 |
+| Nguyên Tố Sư | ×1,91 | ×2,08 |
+| Thẩm Phán | ×1,87 | ×2,60 |
+| Thánh Tế Sư | ×1,60 | ×1,98 |
+| Chúa Tể | ×2,12 | ×3,30 |
+| Tử Thần Sứ | ×2,03 | ×2,16 |
 
 Mục tiêu: thợ săn đã có nghề 2 và nghề 3 học tiếp cây kỹ năng nghề 4, có 10 hướng. Xong thì đo và chốt sức các boss như đã dặn.
 
@@ -95,11 +112,11 @@ Số ghi ở đây là của cấp 10. Trong game chỉ hiện số của cấp 
 | | **Thống Soái** – Hiệu Triệu Ba Quân | hồi 22,5 giây, đồng đội gần +40% sát thương chí mạng trong 30 giây | Tư Lệnh Dũng Cảm: thêm 40% nữa | Tư Lệnh Kiên Cường: nhận ít hơn 20% sát thương, miễn hiệu ứng xấu |
 | Cung thủ | **Phục Thù Giả** – Tiễn Phục Thù | hồi 22,5 giây, trong 10 giây mỗi đòn thường thêm 650% DPS | Báo Thù Kiên Trì: kéo dài thêm 10 giây | Tĩnh Tâm Tiễn: bỏ chiêu, mỗi lần Bắn liên thanh ra 1 mũi mạnh hơn 300% |
 | | **Tinh Xạ Thủ** – Mưa Sao Băng | hồi 15 giây, 7 giây, mỗi giây 600% DPS cả vùng | Sao Băng Tấn Công: +15% sát thương, 0,7 giây một nhịp | Sao Suy Nhược: +25% sát thương, quái −15% ATK |
-| Pháp sư | **Ma Lực Tông Sư** – Tụ Linh Cầu | mỗi chiêu được tung cho 1 cầu, giữ 5; chiêu của mình tiêu 1 cầu để mạnh hơn 50% | Quá Tải Ma Lực: Lôi tiễn cho thêm 4 cầu, mỗi chiêu tiêu 2 cầu | Lôi Cầu Hấp Thu: không tiêu cầu, mỗi cầu +10% Lôi tiễn |
+| Pháp sư | **Ma Lực Tông Sư** – Tụ Linh Cầu | mỗi chiêu được tung cho 1 cầu, giữ 5; chiêu của mình tiêu 1 cầu để mạnh hơn 50% | Quá Tải Ma Lực: Lôi tiễn cho thêm 4 cầu, mỗi chiêu tiêu 2 cầu | Lôi Cầu Hấp Thu: không tiêu cầu, mỗi cầu +30% Lôi tiễn |
 | | **Nguyên Tố Sư** – Băng Hỏa Song Hành | đòn thường 25% ra lửa 450% DPS một mục tiêu hoặc băng 200% DPS cả vùng | Ma Phép Lực: sát thương +100% | Hợp Nhất Lực: 7 giây, cứ 2 giây 250% DPS quanh mình |
 | Hiệp sĩ | **Thẩm Phán** – Ấn Trừng Phạt | đòn thường 25% nhận Ấn, giữ 5 trong 30 giây, mỗi Ấn +2% ATK | Thánh Quang Bộc Phá: đủ 5 Ấn thì nổ 2.000% DPS cả vùng | Trừng Phạt Dâng Trào: mỗi Ấn +4% ATK, đủ 5 Ấn +40% sát thương chí mạng |
 | | **Thánh Tế Sư** – Thánh Quang Hộ Thể | hồi 22,5 giây, đồng đội gần có khiên 15% HP trong 7,5 giây | Ánh Sáng Lửa Thánh: đồng đội +10% ATK trong 10 giây | Ánh Sáng của Sự Sống: mỗi giây hồi 2% HP trong 10 giây |
-| Sát thủ | **Chúa Tể** – Ảnh Tốc Liên Trảm | đòn thường 25% chém 5 lần, mỗi lần 80% DPS cả vùng, bỏ qua DEF | Cuồng Kích: sát thương +70% | Hắc Kích: thêm chiêu 5 lần 600% DPS cả vùng, bỏ qua DEF, hồi 10 giây |
+| Sát thủ | **Chúa Tể** – Ảnh Tốc Liên Trảm | đòn thường 25% chém 5 lần, mỗi lần 80% DPS cả vùng, bỏ qua DEF | Cuồng Kích: sát thương +70% | Hắc Kích: nội tại thành chiêu 5 lần 600% DPS cả vùng, bỏ qua DEF, hồi 10 giây |
 | | **Tử Thần Sứ** – Huyết Chú Thương | hồi 15 giây, 2.500% DPS cả vùng, 7 giây quái nhận thêm 15% sát thương chí mạng | Hấp Chú: 7 giây ATK +20%, nhận ít hơn 10% | Tử Địa: 7 giây, mỗi giây 350% DPS cả vùng |
 
 **Cách hiểu những chỗ chữ chưa rõ** [đề xuất]:
@@ -113,8 +130,13 @@ Số ghi ở đây là của cấp 10. Trong game chỉ hiện số của cấp 
 - "Miễn hiệu ứng xấu" của Tư Lệnh Kiên Cường: quái hiện chưa làm choáng thợ săn, nên tạm có nghĩa là không trúng độc ở Ngục và bí cảnh.
 - Diệt Ma: +20% lên Thú nhân, +50% lên Ác quỷ và Xác sống (không cộng hai số), không áp dụng lên boss.
 - Khiên của các nút không cộng dồn, giữ khiên lớn hơn.
+- Thoát Khỏi Nguy Cơ: Thánh Ân đang chạy thì đã miễn nhiễm, nên phần nhận ít hơn sát thương tính **sau khi hết miễn nhiễm**, lâu bằng lúc miễn nhiễm.
+- Ánh Sáng Chói Lóa chỉ làm trượt đòn thường, không làm trượt đòn lớn của boss và vòng đỏ ở Ngục.
+- Toàn Phong Tốc Xoáy: quay nhanh hơn trong cùng thời gian xoay, nên thêm nhịp chứ không xoay ngắn lại.
+- Thiết Kỵ Xung Phong có tác dụng thường trực nên cộng chung với % của trang bị; Cấm Kiếm, Bậc Thầy Khủng Bố chỉ có vài giây nên nhân riêng.
+- Tư Thế Sắt Đá khiêu khích mọi quái trừ boss.
 
-## 4. Sức mạnh ước tính
+## 4. Sức mạnh ước tính (trước khi làm; số đo thật ở đầu trang)
 
 Tính trên giấy, cấp 10, đánh một mục tiêu, đồ bậc 6 +20 dòng ngẫu nhiên (1,5 đến 1,7 giây một đòn thường). Đơn vị là **số lần DPS đòn thường cộng thêm**. Để so sánh: nghề 2 cấp 30 đang ở mức 4 đến 10 lần, nghề 3 thêm khoảng 1 đến 3 lần.
 

@@ -157,7 +157,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
  |---|---|---|
  | Dòng 1 – kỹ năng nghề 4 | **Tụ Linh Cầu** (10 cấp): Khi một thợ săn thi triển skill, nhận được 1 quả cầu mana. Quả cầu mana duy trì trong 30 giây, và có thể sở hữu tối đa 5 Quả cầu. Khi thi triển kỹ năng, sử dụng 1 quả cầu mana để tăng ATK kỹ năng lên 14 → 50% | **Băng Hỏa Song Hành** (10 cấp): Khi tấn công thường, có 25% cơ hội để thi triển Băng Hỏa Song Hành để hoặc gây một cú đánh lửa đơn với sát thương bằng 180 → 450% DPS, hoặc đòn tấn công diện rộng băng với sát thương bằng 83 → 200% của DPS |
  | Dòng 7 – lựa chọn A | **Quá Tải Ma Lực**: Khi thi triển Lôi Tiễn, có 55 → 100% tỉ lệ nhận thêm 1 → 4 Quả cầu Mana. Khi thi triển Kỹ năng tiêu thụ Quả cầu mana, tiêu thụ tối đa 2 Quả cầu mana, và có thể tăng sát thương kỹ năng | **Ma Phép Lực**: ATK kỹ năng của Băng Hỏa Song Hành +46 → 100% |
- | Dòng 7 – lựa chọn B | **Lôi Cầu Hấp Thu**: Hiệu ứng tiêu thụ Quả cầu Mana biến mất, nhưng tăng 1 → 10% ATK kỹ năng Lôi tiễn với mỗi 1 Quả cầu Mana đang có. | **Hợp Nhất Lực**: Khi thi triển Băng Hỏa Song Hành, áp dụng buff Ngọn lửa băng cho bản thân trong vòng 7 giây. Ngọn lửa băng sẽ gây sát thương diện rộng cho kẻ thù xung quanh với sát thương bằng 115 → 250% DPS mỗi 2 giây. |
+ | Dòng 7 – lựa chọn B | **Lôi Cầu Hấp Thu**: Hiệu ứng tiêu thụ Quả cầu Mana biến mất, nhưng tăng 3 → 30% ATK kỹ năng Lôi tiễn với mỗi 1 Quả cầu Mana đang có. | **Hợp Nhất Lực**: Khi thi triển Băng Hỏa Song Hành, áp dụng buff Ngọn lửa băng cho bản thân trong vòng 7 giây. Ngọn lửa băng sẽ gây sát thương diện rộng cho kẻ thù xung quanh với sát thương bằng 115 → 250% DPS mỗi 2 giây. |
 
  Dòng 2, 4, 6 (chung cho cả 2 hướng):
 
@@ -201,7 +201,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
  |---|---|---|
  | Dòng 1 – kỹ năng nghề 4 | **Ảnh Tốc Liên Trảm** (10 cấp): Khi tấn công thường, có 25% tỉ lệ thi triển 5 đòn tấn công diện rộng với sát thương bằng 35 → 80% DPS. Ảnh Tốc Liên Trảm bỏ qua DEF của kẻ địch | **Huyết Chú Thương** (hồi 20 → 15 giây, 10 cấp): Thi triển đòn tấn công diện rộng với sát thương bằng 700 → 2500% DPS. Tạo ra một vùng đất nguyền rủa trong 7 giây, gây hiệu ứng trạng thái làm tăng 6 → 15% sát thương CRIT phải nhận cho kẻ địch trong phạm vi |
  | Dòng 7 – lựa chọn A | **Cuồng Kích**: sát thương kỹ năng Ảnh Tốc Liên Trảm +16 → 70% | **Hấp Chú**: Khi thi triển Huyết Chú Thương, ATK của người thi triển tăng 6,5 → 20% trong vòng 7 giây, sát thương phải nhận giảm 5,5 → 10% |
- | Dòng 7 – lựa chọn B | **Hắc Kích**: Có thể thi triển Hắc Kích. Bỏ qua DEF của kẻ địch, tấn công diện rộng 5 lần với sát thương bằng 240 → 600% DPS. [không thể thi triển trong 10 giây sau khi thi triển | **Tử Địa**: Trong thời gian duy trì của Huyết Chú Thương, cứ mỗi 1 giây sẽ tấn công diện rộng với sát thương bằng 125 → 350% DPS |
+ | Dòng 7 – lựa chọn B | **Hắc Kích**: Ảnh Tốc Liên Trảm từ nội tại thành kỹ năng Hắc Kích. Bỏ qua DEF của kẻ địch, tấn công diện rộng 5 lần với sát thương bằng 240 → 600% DPS. [không thể thi triển trong 10 giây sau khi thi triển | **Tử Địa**: Trong thời gian duy trì của Huyết Chú Thương, cứ mỗi 1 giây sẽ tấn công diện rộng với sát thương bằng 125 → 350% DPS |
 
  Dòng 2, 4, 6 (chung cho cả 2 hướng):
 
@@ -475,5 +475,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 6. ✅ **Đầm Lầy, Núi Lửa, bậc thế giới (xong 22/12/2026, chi tiết ở `mota/dot-6.md`):** hai khu, Thủ lĩnh, đồ mới, thức tỉnh, thế giới 0 đến 50, đồ theo bậc, boss Hư Không và Lõi thế giới.
 7. **Học viện:** mô tả ở `mota/dot-7.md`. **7a** (xong 23/12/2026) học 3 kỹ năng, tự tung chiêu; **7b** (xong 23/12/2026) nghề 2 và Ấn Ký.
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
-9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7); còn 9b (dòng 2, 4, 6) và 9c (đo, chốt boss).
+9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); còn 9c (đo, chốt boss).
 10. **Các hệ thống ◻:** làm dần, cái nào người chơi thật sự thích thì làm trước.

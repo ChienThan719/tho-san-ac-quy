@@ -93,6 +93,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
       if (r.trieu) { g.strokeStyle = '#ffb04a'; g.lineWidth = 2; nhip(.65, .2); cung(r.x, r.y, 28, 13, quay * 2, 2.4); cung(r.x, r.y, 28, 13, quay * 2 + 3.14, 2.4); }
       if (r.thanh || r.song) { g.fillStyle = r.thanh ? '#ffe27a' : '#b8f0a8'; nhip(.2, .06); g.beginPath(); g.ellipse(r.x, r.y - 24, 22, 32, 0, 0, 7); g.fill(); }
       if (r.phuc > 0) { g.strokeStyle = '#ff5a4a'; g.lineWidth = 2.5; nhip(.75, .2); cung(r.x, r.y - 22, 20, 28, quay * 3, 1.6); cung(r.x, r.y - 22, 20, 28, quay * 3 + 3.14, 1.6); }
+      if (r.satDa || r.bong || r.luc || r.thoat) { g.strokeStyle = r.satDa ? '#c8b48a' : r.thoat ? '#fff3c8' : '#9a7ad0'; g.lineWidth = 2; nhip(.6, .15); for (let i = 0; i < 4; i++) cung(r.x, r.y - 22, 23, 32, i * 1.571 + .3, 1); }   // đang nhận ít sát thương hơn
+      if (r.mong || r.set) { g.fillStyle = r.mong ? '#c79bff' : '#9fd4ff'; for (let i = 0; i < 3; i++) { const q = tinh ? .5 : (T * .9 + i / 3) % 1; g.globalAlpha = .8 * (1 - q); g.fillRect(r.x - 14 + i * 13, r.y - 10 - q * 40, 3, 8); } }
       if (r.hap) { g.strokeStyle = '#ff4a5a'; g.lineWidth = 2; nhip(.7, .2); cung(r.x, r.y, 18, 8, 0, 7); }
       if (r.ngon) for (let i = 0; i < 6; i++) { const a = quay * 3 + i * 1.047; g.globalAlpha = .85; g.fillStyle = i % 2 ? '#9fdcff' : '#ff8a3c'; g.beginPath(); g.arc(r.x + Math.cos(a) * 26, r.y - 20 + Math.sin(a) * 12, 4.5, 0, 7); g.fill(); }
       if (r.an4) for (let i = 0; i < r.an4.n; i++) { const x = r.x + (i - (r.an4.n - 1) / 2) * 9, y = r.y + 9; g.globalAlpha = 1; g.fillStyle = '#ffd45a'; g.strokeStyle = '#3a2408'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y - 4); g.lineTo(x + 3.5, y); g.lineTo(x, y + 4); g.lineTo(x - 3.5, y); g.closePath(); g.fill(); g.stroke(); }
@@ -129,6 +131,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     const to = HANG[m.hang].to; if (m.cham) { g.strokeStyle = '#9fd4ff'; g.lineWidth = 2.5; g.globalAlpha = .85; g.beginPath(); g.ellipse(m.x, m.y, 21 * to, 9 * to, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
     if (m.them) { g.strokeStyle = '#ff6a4a'; g.lineWidth = 2; g.setLineDash([5, 4]); g.beginPath(); g.ellipse(m.x, m.y, 25 * to, 11 * to, 0, 0, 7); g.stroke(); g.setLineDash([]); }
     if (m.yeu) { g.strokeStyle = '#b06ae0'; g.lineWidth = 2; g.globalAlpha = .7; g.beginPath(); g.ellipse(m.x, m.y, 17 * to, 7 * to, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
+    if (m.loa) { g.fillStyle = '#fff3c8'; g.strokeStyle = '#e9b44c'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(m.x, m.y - 72 * to, 8, 4, 0, 0, 7); g.fill(); g.stroke(); }   // lóa mắt
     if (m.hoang > 0) { g.fillStyle = '#c79bff'; const y = m.y - 74 * to + (tinh ? 0 : Math.sin(T * 14) * 2); g.fillRect(m.x - 2.5, y - 14, 5, 11); g.fillRect(m.x - 2.5, y, 5, 4.5); }
     if (m.hoaDa > 0) { g.fillStyle = '#8f86a8'; g.globalAlpha = .55; g.beginPath(); g.ellipse(m.x, m.y - 26 * to, 17 * to, 32 * to, 0, 0, 7); g.fill(); g.globalAlpha = 1; }
     if (m.choang > 0) for (let i = 0; i < 3; i++) { const a = (tinh ? 0 : T * 5) + i * 2.09; g.fillStyle = m.hoaDa > 0 ? '#b9a8d8' : '#ffe07a'; g.fillRect(m.x + Math.cos(a) * 14 * to - 2, m.y - 66 * to + Math.sin(a) * 4 - 2, 4.5, 4.5); }
@@ -343,7 +346,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
       datGoc(c); if (c === 'tran') { veTran(); continue; }
       for (const b of taiKhu(S, c).bay) if (b.vong && !b.kieu && b.t < .5) { const k = tinh ? 1 : .4 + 1.2 * b.t; g.globalAlpha = 1 - b.t * 2; g.strokeStyle = b.mau; g.lineWidth = 5; g.beginPath(); g.ellipse(b.x, b.y, b.vong * k, b.vong * .6 * k, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // vòng đánh lan của vũ khí bậc 6
       for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => sau(a) - sau(b))) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.k === 'dt') veCay(o, T, tinh); else if (o.ng && o.boss) veTrumNg(o, T, tinh); else if (o.bc) veCuThu(S, o, T, tinh); else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
-      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? S.r.boss.de : [])]) if (o.choang > 0 || o.cham || o.them || o.yeu || o.hoang > 0) trangThaiQuai(o, T, tinh);
+      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? S.r.boss.de : [])]) if (o.choang > 0 || o.cham || o.them || o.yeu || o.loa || o.hoang > 0) trangThaiQuai(o, T, tinh);
       if (!tinh) for (const b of taiKhu(S, c).bay) if (b.kieu && b.t < .5) veChieu(b);
     }
     datGoc('tran'); dem(S, T, tinh); g.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -43,7 +43,7 @@ export const SK4 = {
     { k: { cd: [30, 22.5], tg: 30, tang: true, cdmgDongDoi: [.13, .4] }, b: [{ cdmgThem: [.13, .4] }, { giamSTNhan: [.11, .2] }] }],
   arc: [{ k: { cd: [30, 22.5], tg: 10, tang: true, dps: [2.9, 6.5] }, b: [{ tgThem: [1, 10] }, { tat: true, stThem: [1.2, 3] }] },
     { k: { cd: [20, 15], tg: 7, nhip: 1, dps: [2.4, 6] }, b: [{ stThem: [.06, .15], nhip: .7 }, { stThem: [.07, .25], giamAtkQuai: [.06, .15] }] }],
-  mag: [{ k: { tg: 30, toiDa: 5, stThem: [.14, .5] }, b: [{ tiLe: [.55, 1], cauThem: [1, 4], tieu: 2 }, { khongTieu: true, stMoiCau: [.01, .1] }] },
+  mag: [{ k: { tg: 30, toiDa: 5, stThem: [.14, .5] }, b: [{ tiLe: [.55, 1], cauThem: [1, 4], tieu: 2 }, { khongTieu: true, stMoiCau: [.03, .3] }] },
     { k: { tiLe: .25, dpsLua: [1.8, 4.5], dpsBang: [.83, 2] }, b: [{ stThem: [.46, 1] }, { tg: 7, nhip: 2, dps: [1.15, 2.5] }] }],
   kni: [{ k: { tiLe: [.16, .25], tg: 30, toiDa: 5, atkMoiAn: .02 }, b: [{ dps: [9.2, 20] }, { atkThem: .02, cdmg: [.13, .4] }] },
     { k: { cd: [30, 22.5], tg: [5, 7.5], tang: true, khien: [.06, .15] }, b: [{ atk: [.055, .1], tg: 10 }, { hoi: .02, tg: 10 }] }],
@@ -52,6 +52,25 @@ export const SK4 = {
 };
 // Dòng 3 và 5 giống nhau ở mọi nghề. Trong code dòng đánh số từ 0: 2 là dòng 3, 4 là dòng 5.
 export const CHUNG4 = { 2: [{ atk: [.23, .5] }, { hp: [.23, .5] }], 4: [{ cdmg: [.13, .4] }, { giamSTNhan: [.06, .15] }] };
+// Dòng 2, 4, 6 theo nghề gốc, chung cho cả 2 hướng; chữ ở DONG4N trong data/thosan.js. Khóa là dòng đánh số từ 0: 1 chọn 1 trong 3, 3 theo hướng nghề 2, 5 theo nhánh nghề 3.
+// st1, st2, st3: thêm sát thương của kỹ năng 1, kỹ năng nghề 2, kỹ năng nghề 3. giamKN2: nhận ít hơn sát thương khi kỹ năng 2 đang chạy. Các số còn lại ghi chú ở logic/chieu.js, nơi dùng.
+export const NUT4 = {
+  war: { 1: [{ stThuong: [.1, 1] }, { camKiem: [.05, .5] }, { giamKN2: [.11, .2] }],
+    3: [{ vuDieu: [.06, .15], soDon: 5 }, { khienTu: [.115, .25], tgKhien: 5 }, { hepVung: .5, st2: [.05, .5] }],
+    5: [{ tgLenh: [6, 15] }, { vetThuong: [.05, .15], tgVet: 1 }, { st3: [.14, .5] }] },
+  arc: { 1: [{ st1: [.07, .25], gomPhat: 3 }, { taiPhat: [.15, .33] }, { giamKN2: [.01, .1] }],
+    3: [{ cdmgVanTien: [.26, .8] }, { st2: [.13, .4] }, { st2: [.55, 1] }],
+    5: [{ hoiCa: [.005, .05] }, { st3: [.075, .3], giamNeThem: .05 }, { atkXuyen: [.14, .5] }] },
+  mag: { 1: [{ critLoi: [.055, .1], tgCrit: 12 }, { st1: [.037, .1], motMuc: true }, { khienBang: [.115, .25] }],
+    3: [{ baoTuyet: [.24, .6], dotThem: 3 }, { st2: [.12, .3], hoaDaThem: 2 }, { cumSao: [1.1, 2], dotThem: 3 }],
+    5: [{ stLinh: [.055, .1] }, { giamQuy: [.07, .25] }, { atkMong: [.07, .25], tgMong: 15 }] },
+  kni: { 1: [{ st1: [.12, .3], anThem: 2 }, { loa: [.23, .5], tgLoa: 3 }, { rao: [.66, 1.2], nhipRao: 1 }],
+    3: [{ giamAn: [.16, .25] }, { dietMa: [.11, .2], dietMa2: [.14, .5] }, { stAnhSang: [.14, .5], tgThem: 4 }],
+    5: [{ giamSatDa: [.12, .3], khieu: 3 }, { stTayXuyen: [.55, 1] }, { stDoatHon: [.23, .5] }] },
+  ass: { 1: [{ st1: [.065, .2] }, { giamXoay: [.01, .1], tgXoay: 3 }, { tgTapTrung: [1, 10] }],
+    3: [{ atkMa: [.065, .2] }, { st2: [.065, .2], giamBong: [.11, .2], tgBong: 8 }, { nhipGiam: [.02, .2], choXoay: 3 }],
+    5: [{ khienTam: [.037, .1], tgKhien: 5 }, { ketLieu: [.14, .5] }, { st3: [.14, .5] }] },
+};
 // cap: cấp tối đa mỗi nút; mo Ấn Ký và ngoc Ngọc Truyền Kỳ để nhận nghề; lên cấp n của một nút tốn gia × n Ấn Ký; doi: đá quý cho Lệnh Hoàn Nghề 4; doiNut: đá quý đổi nút trong dòng
-// moDong: dòng trên phải đạt cấp này mới mở dòng kế; dong: các dòng đã làm; roi: số Ngọc từ Chúa Ngục (từ bậc tuBac), boss tuần, boss thế giới
-export const N4 = { cap: 10, mo: 500000, ngoc: 10, gia: 10000, doi: 300, doiNut: 100, moDong: 5, dong: [0, 2, 4, 6], roi: { chua: 1, tuBac: 6, bi: 3, dt: 5 } };
+// moDong: dòng trên phải đạt cấp này mới mở dòng kế; roi: số Ngọc từ Chúa Ngục (từ bậc tuBac), boss tuần, boss thế giới
+export const N4 = { cap: 10, mo: 500000, ngoc: 10, gia: 10000, doi: 300, doiNut: 100, moDong: 5, roi: { chua: 1, tuBac: 6, bi: 3, dt: 5 } };

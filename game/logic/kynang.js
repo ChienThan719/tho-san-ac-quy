@@ -1,6 +1,6 @@
 // Số và mô tả của kỹ năng ở đúng một cấp. Trong KY_NANG, {a|b} là số ở cấp 1 và cấp tối đa, các cấp giữa tăng đều.
-import { SK, SK2, N2, SK3, N3, SK4, CHUNG4, N4 } from '../data/kynang.js';
-import { KY_NANG, NGHE, NGHE2, NGHE3, NGHE4, DONG4 } from '../data/thosan.js';
+import { SK, SK2, N2, SK3, N3, SK4, CHUNG4, NUT4, N4 } from '../data/kynang.js';
+import { KY_NANG, NGHE, NGHE2, NGHE3, NGHE4, DONG4, DONG4N } from '../data/thosan.js';
 import { soLe } from './dinhdang.js';
 const doc = t => +t.replace('.', '').replace(',', '.'), giua = (a, b, cap, max) => a + (b - a) * (cap - 1) / (max - 1);
 // Số lượng (phát, lần, quả) là số nguyên, còn lại viết tới 1 chữ số lẻ; hệ số nhân tới 2.
@@ -14,15 +14,18 @@ const BANG = bang(SK), BANG2 = bang(SK2, N2.cap), BANG3 = bang(SK3, N3.cap), KHO
 export const kn = (h, i) => BANG[h.nghe][i][(h.kn?.[i] || 1) - 1];   // số của kỹ năng thứ i ở cấp người này đang có
 export const kn2 = h => h.n2 ? BANG2[h.nghe][h.n2.i][h.n2.cap - 1] : KHONG;   // số của kỹ năng nghề 2; chưa có thì rỗng. h.n2: { i: hướng 0–2, cap }
 export const kn3 = h => h.n3 ? BANG3[h.nghe][h.n3.i][h.n3.cap - 1] : KHONG;   // như kn2, cho nghề 3. h.n3: { i: nhánh 0–2, cap }
-const BANG4 = Object.fromEntries(Object.entries(SK4).map(([n, ds]) => [n, ds.map(x => bang({ k: [x.k], b: x.b }, N4.cap))])), BANGC4 = bang(CHUNG4, N4.cap);
+const BANG4 = Object.fromEntries(Object.entries(SK4).map(([n, ds]) => [n, ds.map(x => bang({ k: [x.k], b: x.b }, N4.cap))])), BANGC4 = bang(CHUNG4, N4.cap), KHONG4 = Object.freeze({ p: KHONG }), BANGN4 = Object.fromEntries(Object.entries(NUT4).map(([n, x]) => [n, bang(x, N4.cap)]));
+// Nút đang dùng ở dòng r: dòng 4 theo hướng nghề 2, dòng 6 theo nhánh nghề 3, chưa có nghề đó thì undefined
+const nutDung = (h, r) => r === 3 ? h.n2?.i : r === 5 ? h.n3?.i : h.n4.chon[r];
 // Số của cây nghề 4 người này đang có; chưa có thì rỗng. h.n4: { i: hướng 0–1, cap: cấp 7 dòng (0 là chưa học), chon: nút đã chọn của 7 dòng }
-// Trả về { i, k: số dòng 1, b: số nút dòng 7 hoặc null, chieu: chiêu chủ động hoặc null }, kèm atk, hp, cdmg, giamSTNhan của dòng 3 và 5.
+// Trả về { i, k: số dòng 1, b: số nút dòng 7 hoặc null, chieu: chiêu chủ động hoặc null }, p: số của dòng 2, 4, 6 (NUT4, luôn có, chưa học thì rỗng), kèm atk, hp, cdmg, giamSTNhan của dòng 3 và 5.
 export const kn4 = h => {
-  if (!h.n4) return KHONG; const { i, cap, chon } = h.n4, B = BANG4[h.nghe][i], k = B.k[0][cap[0] - 1], b = cap[6] ? B.b[chon[6]][cap[6] - 1] : null, o = { i, k, b, chieu: b?.cd ? b : k.cd && !b?.tat ? k : null };
-  for (const r in BANGC4) if (cap[r]) Object.assign(o, BANGC4[r][chon[r]][cap[r] - 1]); return o;
+  if (!h.n4) return KHONG4; const { i, cap, chon } = h.n4, B = BANG4[h.nghe][i], k = B.k[0][cap[0] - 1], b = cap[6] ? B.b[chon[6]][cap[6] - 1] : null, o = { i, k, b, chieu: b?.cd ? b : k.cd && !b?.tat ? k : null, p: {} };
+  for (const r in BANGC4) if (cap[r]) Object.assign(o, BANGC4[r][chon[r]][cap[r] - 1]);
+  for (const r of [1, 3, 5]) if (cap[r] && nutDung(h, r) != null) Object.assign(o.p, BANGN4[h.nghe][r][nutDung(h, r)][cap[r] - 1]); if (o.p.atkMa) o.atk = (o.atk || 0) + o.p.atkMa; return o;
 };
-// Các nút của dòng r (đánh số từ 0): [tên, loại, cấp tối đa, mô tả]; dòng chưa làm thì rỗng
-export const nutDong4 = (h, r, i = h.n4?.i) => r === 0 ? [NGHE4[h.nghe][i].k] : r === 6 ? NGHE4[h.nghe][i].b : DONG4[r] || [];
+// Các nút của dòng r (đánh số từ 0): [tên, loại, cấp tối đa, mô tả]; dòng 4, 6 chỉ có nút của nghề 2, nghề 3 đang có, chưa có thì rỗng
+export const nutDong4 = (h, r, i = h.n4?.i) => r === 0 ? [NGHE4[h.nghe][i].k] : r === 6 ? NGHE4[h.nghe][i].b : r === 1 ? DONG4N[h.nghe][1] : r === 3 || r === 5 ? (x => x ? [DONG4N[h.nghe][r][x.i]] : [])(r === 3 ? h.n2 : h.n3) : DONG4[r] || [];
 // Mã h.hoc của nghề 4: 11, 12 nhận hướng 0, 1; từ 13 là học nút: 13 + dòng × 3 + nút
 export const maNut4 = (r, c) => 13 + r * 3 + c, nutCuaMa = ma => [Math.floor((ma - 13) / 3), (ma - 13) % 3];
 export const nhanhCua = (nghe, i) => Object.keys(NGHE3).indexOf(nghe) * 3 + i;   // số thứ tự trong 15 nhánh, như 'cothu.7'
