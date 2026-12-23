@@ -36,7 +36,7 @@ test('Thủ lĩnh rơi chìa 30%; vào lượt tốn 1 chìa, người bận ho�
 });
 
 test('qua tầng: hồi 30% HP, không hao no đủ, tự xuống tiếp hoặc đứng chờ; mốc và mở bậc', () => {
-  const [S, R] = doi(['kni', 'arc', 'mag', 'ass']), h = S.thoSan[1]; S.tg = 1; G.vaoNguc(S, R); toiCua(S, R); const no = h.sat; h.hp = T.chiSo(h).hp * .5; for (const m of S.r.ng.quai) m.atk = 0; T.buocTran(S, 1, R); assert.equal(h.sat, no); h.hp = T.chiSo(h).hp * .5; giet(S, R); assert.ok(Math.abs(h.hp / T.chiSo(h).hp - .8) < .02);
+  const [S, R] = doi(['kni', 'arc', 'mag', 'ass']), h = S.thoSan[1]; S.tg = 1; delete S.kho['biphap.0']; G.vaoNguc(S, R); toiCua(S, R); const no = h.sat; h.hp = T.chiSo(h).hp * .5; for (const m of S.r.ng.quai) m.atk = 0; T.buocTran(S, 1, R); assert.equal(h.sat, no); h.hp = T.chiSo(h).hp * .5; giet(S, R); assert.ok(Math.abs(h.hp / T.chiSo(h).hp - .8) < .02);
   assert.deepEqual([G.daQua(S, 0), S.r.ng.luot.st], [1, 'nghi']); for (let i = 0; i < 20; i++) T.buocTran(S, .1, R); assert.equal(S.r.ng.luot.tang, 2); S.ng.auto = false; giet(S, R); for (let i = 0; i < 50; i++) T.buocTran(S, .1, R); assert.equal(S.r.ng.luot.st, 'doi'); assert.ok(G.danhTiep(S)); T.buocTran(S, .2, R); assert.equal(S.r.ng.luot.tang, 3);
   // Cai Ngục: đá quý lần đầu, đồ vào Kho
   S.ng.auto = true; const da = S.da; while (S.r.ng.luot.tang < 6) { for (const h of S.thoSan) h.hp = 1e9; if (S.r.ng.quai.length) giet(S, R); else T.buocTran(S, .1, R); } assert.equal(S.da - da, 10); assert.deepEqual([S.kho['nangcap.0'] >= 1, S.kho['bong.0'], S.kho['biphap.0'], S.kho['cothu.0']], [true, 1, 3, undefined]);
@@ -69,5 +69,5 @@ test('Mũ như Áo giáp, Đai như Dây chuyền, không rèn được; bản l
   for (const [a, b] of [['helm', 'arm'], ['belt', 'nek']]) { assert.equal(B.chinh(mon(a)), B.chinh(mon(b))); assert.equal(B.giaTB(mon(a)), B.giaTB(mon(b))); assert.deepEqual(B.dongCua(mon(a)), B.dongCua(mon(b))); assert.ok(KHONG_REN[a]); assert.equal(B.ren(S, 'rung', a, 'thu', '', 1, R).length, 0); }
   const dai = G.taoDai(S, 7, R); assert.deepEqual([dai.k, dai.b, dai.p.length], ['nui', 5, B.dongCua(dai).length]); assert.ok(LOAI.nui.suc[dai.l]); B.mac(S, h, dai, T.chiSo); assert.equal(h.tb.belt.id, dai.id); assert.equal(docLuu(chuoiLuu(S)).thoSan[0].tb.belt.id, dai.id);
   const cu = JSON.parse(chuoiLuu(S)); cu.v = 16; delete cu.ng; assert.deepEqual(docLuu(JSON.stringify(cu)).ng, G.ngucMoi()); cu.v = 17; cu.kho = { 'cothu.14': 5, 'cothu.15': 5, 'chia.0': 2, 'long.7': 1 }; cu.ng = { cao: [99, 7, 'x'], doi: [[1, 1, 'a', 2, 3, 4, 5]], chon: 9, tu: 12, nhanh: 20, auto: false, huy: -1, dang: 2, ngay: '2026-12-23' };
-  const m = docLuu(JSON.stringify(cu)); assert.deepEqual(m.kho, { 'cothu.14': 5, 'chia.0': 2 }); assert.deepEqual(m.ng, { ...G.ngucMoi(), cao: [0, 7, 0], doi: [[1, 2, 3, 4], [], []], auto: false });
+  const m = docLuu(JSON.stringify(cu)); delete m.kho['biphap.0']; assert.deepEqual(m.kho, { 'cothu.14': 5, 'chia.0': 2 }); assert.deepEqual(m.ng, { ...G.ngucMoi(), cao: [0, 7, 0], doi: [[1, 2, 3, 4], [], []], auto: false });
 });

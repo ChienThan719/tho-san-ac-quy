@@ -16,6 +16,7 @@ import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
 import { nau } from '../logic/bep.js';
+import { datBP, datLaiBP } from '../logic/biphap.js';
 import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3 } from '../logic/hocvien.js';
 import { tenHoc } from '../logic/kynang.js';
 import { nangDo, chonTA, xetNang } from '../logic/nangdo.js';
@@ -212,7 +213,7 @@ const LENH = {
   // thợ săn
   muc: k => { muc = k; veBang(); },
   ts: id => moBang('ts:' + id, tim(S, id)?.o === 'tran'),
-  trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); if (+n === 1) bao(k.moi[0].ten + (k.moi[0].o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ')); },
+  trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); bao((+n === 1 ? k.moi[0].ten + (k.moi[0].o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ') + '. ' : '') + `Nhận ${k.bp} điểm Bí Pháp`); },
   thets: k => { tam = { the: k }; veBang(true); },
   odo: k => bao(O_DO[k] ? O_DO[k] + ' chưa có.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
   khoa: () => { if (mo.startsWith('mon:')) { const { it } = timMon(S, mo.split(':')[1]); if (TB.nguoiMua(S, it)) return bao('Món này đã có người mua'); if (it.khoa) delete it.khoa; else it.khoa = true; luu(); veBang(true); return bao(it.khoa ? 'Đã khóa: không bán, không phân rã' : 'Đã mở khóa'); }
@@ -238,6 +239,8 @@ const LENH = {
   lenhthe: () => L && moBang('ts:' + L.id, true),
   lenhdong: () => dongLenh(),
   goi: v => { const [id, k] = v.split('/'), t = goi(tim(S, id), k); if (t) bao(t); },
+  bp: v => { const [id, k, n] = v.split('/'), h = tim(S, id), m = h && datBP(S, h, k, +n); tam = { the: 'biphap' }; if (m) { luu(); bao(`${h.ten} sẽ tới Học viện học ${m} cấp Bí Pháp`); } veBang(true); },
+  datlaibp: v => { const [id, t] = v.split('/'), h = tim(S, id); tam = { the: 'biphap', ...(t === 'hoi' ? { hoi: 'bp' } : {}) }; const n = t === 'co' && h && datLaiBP(S, h); if (n) { luu(); bao(`Đã lấy lại ${n} điểm Bí Pháp`); } veBang(true); },
   diem: v => { const [id, i] = v.split('/'), h = tim(S, id); if (congDiem(S, h, +i)) { luu(); veBang(true); bao(`${h.ten} +1 điểm ${O_DIEM[i][0]}`); } },
   vephong: id => { const h = tim(S, id); if (vePhong(S, h)) { luu(); veBang(true); } else bao('Phòng chờ đã đầy'); },
   vaotran: id => { const h = tim(S, id); if (vaoTran(S, h)) { luu(); veBang(true); bao(h.ten + ' đã vào thị trấn'); } },
@@ -268,7 +271,7 @@ async function chay() {
   veBang(); document.body.classList.add('xong'); xetVangMat();
   let truoc = performance.now(), dem = 0, song = 0, dau = '';
   // danh sách chỉ vẽ lại khi có người đến, đi hoặc đổi chỗ
-  const dauVan = () => S.thoSan.map(h => h.id + h.o + h.cap + '*' + h.sao + '/' + h.kn + (h.n2 ? 'n' + h.n2.i + h.n2.cap : '') + (h.n3 ? 'b' + h.n3.i + h.n3.cap : '') + (h.viec ? 'w' : duViec(S, h) ? 'd' : '') + (h.veCho ? 'v' : '') + Object.values(h.tb).map(i => i.id + '+' + i.en)).join();
+  const dauVan = () => S.thoSan.map(h => h.id + h.o + h.cap + '*' + h.sao + '/' + h.kn + (h.n2 ? 'n' + h.n2.i + h.n2.cap : '') + (h.n3 ? 'b' + h.n3.i + h.n3.cap : '') + (h.bp || h.bpCho ? JSON.stringify([h.bp, h.bpCho]) : '') + (h.viec ? 'w' : duViec(S, h) ? 'd' : '') + (h.veCho ? 'v' : '') + Object.values(h.tb).map(i => i.id + '+' + i.en)).join() + S.kho['biphap.0'];
   const vong = nay => {
     const dt = Math.min(1, (nay - truoc) / 1000); truoc = nay;
     S.gio = (S.gio + dt) % NGAY; dem += dt;

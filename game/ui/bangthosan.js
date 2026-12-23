@@ -5,6 +5,8 @@ import { so, soLe, phutGiay, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon } from './icon.js';
 import { oKyNang, oNghe2, oNghe3, anKy } from './banghocvien.js';
 import { tenNghe } from '../logic/kynang.js';
+import { mucBiPhap } from './bangbiphap.js';
+import { daDungBP } from '../logic/biphap.js';
 import { duAnKy } from '../logic/hocvien.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
 import { tenVP, O_TB, nhomCua, CHAT, KHU_TB, DONG, NHOM_QUAI } from '../data/trangbi.js';
@@ -65,7 +67,7 @@ function khoiDiem(S, h) {
 const HIEN = ['anhSang', 'loiLuot', 'loiST', 'stThem', 'hutMau', 'giamST', 'x3', 'luonCrit', 'laChan', 'kep', 'nguyen', 'cuongNo', 'xuyen', 'stQuai', 'stBoss', 'gold', 'spd', 'satD', 'moodD', 'staD', 'auraDoc', 'muaDoc', 'lanNguyen', 'nanhDoc'];
 const hieuUng = c => { const ds = [...HIEN.filter(d => c.db[d]).map(d => DONG[d](soLe(c.db[d] * (d === 'loiLuot' ? 1 : 100)))), ...c.nhom.flatMap((v, i) => v ? [DONG.stNhom(soLe(v * 100), NHOM_QUAI[i])] : [])]; return ds.length ? `<div class="dongphu">${ds.map(t => `<p>◆ ${t}</p>`).join('')}</div>` : ''; };
 // Thẻ một người. Mỗi mục: [tên, icon trong odo.js]
-const THE = { chiso: ['Chỉ số', 'giay'], tinhcach: ['Tính cách', 'cuon'], kynang: ['Kỹ năng', 'sach'], thucung: ['Thú cưng', 'pet'], quanly: ['Quản lý', 'tui'] };
+const THE = { chiso: ['Chỉ số', 'giay'], tinhcach: ['Tính cách', 'cuon'], kynang: ['Kỹ năng', 'sach'], biphap: ['Bí Pháp', 'biphap'], thucung: ['Thú cưng', 'pet'], quanly: ['Quản lý', 'tui'] };
 const HINH_PHU = { pet1: 'pet', pet2: 'pet', vkdep: 'wpn', trangphuc: 'ao', phukien: 'sao', khiendep: 'khien' };
 export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
   const c = chiSo(h), [, bac, mau] = BAC[bacCua(h)], t = TINH_CACH[h.tc], tran = h.o === 'tran', day = trongTran(S).length >= sucChua(S);
@@ -78,10 +80,11 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
       ${h.sao > S.tg ? '<p class="phu">Đã thức tỉnh vượt thế giới đang ở nên chỉ nhận 1% EXP. Mở thế giới mới ở Tòa thị chính để lên cấp tiếp.</p>' : ''}${dongViec(S, h)}${hieuUng(c)}<p class="phu">Chạm vào thanh HP, No đủ, Tâm trạng hoặc Thể lực để gọi ${h.ten} đi hồi.</p>${khoiDiem(S, h)}`,
     tinhcach: () => `${dong(t[0], t[3])}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}`,
     kynang: () => [0, 1, 2].map(i => oKyNang(h, i)).join('') + (h.n2 ? oNghe2(h) : '') + (h.n3 ? oNghe3(h) : '') + (duAnKy(h) ? anKy(h) : '') + (tran ? `<button class="nut chinh" data-act="hocvien:${h.id}">Nâng ở Học viện</button>` : '<p class="phu">Đưa vào thị trấn để học tiếp ở Học viện.</p>'),
+    biphap: () => mucBiPhap(S, h, hoi),
     thucung: () => '<p class="phu">Thú cưng sẽ thêm ở đợt sau.</p>',
     quanly: () => `${tran ? `<button class="nut chinh" data-act="xem:${h.id}">Xem trên bản đồ</button>` + (h.veCho ? '<p class="phu">Đang trên đường về Phòng chờ.</p>' : `<button class="nut" data-act="vephong:${h.id}">Cho về Phòng chờ</button>`)
       : `<button class="nut chinh" data-act="vaotran:${h.id}" ${day ? 'disabled' : ''}>Đưa vào thị trấn</button>${day ? '<p class="phu">Thị trấn đã đủ người. Nâng Tòa thị chính để có thêm chỗ.</p>' : ''}`}
-      ${h.khoa ? '<p class="phu">Đang khóa. Bấm ổ khóa ở góc trên để mở khóa trước khi cho rời thị trấn.</p>' : hoi ? `<p>${h.ten} sẽ rời đi và không quay lại.${nhanTinhThe(h) ? ' Bạn sẽ nhận 1 Tinh thể cộng điểm.' : ''} Bạn chắc chứ?</p><div class="doi"><button class="nut" data-act="chodi:${h.id}/khong">Giữ lại</button><button class="nut nguy" data-act="chodi:${h.id}/co">Cho đi</button></div>` : `<button class="nut nguy" data-act="chodi:${h.id}/hoi">Cho rời thị trấn</button>`}`,
+      ${h.khoa ? '<p class="phu">Đang khóa. Bấm ổ khóa ở góc trên để mở khóa trước khi cho rời thị trấn.</p>' : hoi ? `<p>${h.ten} sẽ rời đi và không quay lại.${nhanTinhThe(h) ? ' Bạn sẽ nhận 1 Tinh thể cộng điểm.' : ''}${daDungBP(h) ? ` Thị trấn lấy lại ${so(daDungBP(h))} điểm Bí Pháp.` : ''} Bạn chắc chứ?</p><div class="doi"><button class="nut" data-act="chodi:${h.id}/khong">Giữ lại</button><button class="nut nguy" data-act="chodi:${h.id}/co">Cho đi</button></div>` : `<button class="nut nguy" data-act="chodi:${h.id}/hoi">Cho rời thị trấn</button>`}`,
   };
   return { ten: bac + ' ' + h.ten, html: `<div class="tsk" data-h="${h.id}" style="--bac:${mau}">
     <div class="tshang"><span class="phu" data-tt></span><span class="vi">${icon('vang')} <b data-ts="vang"></b></span></div>

@@ -13,7 +13,6 @@ import { bacTG } from '../data/thegioi.js';
 import { ROI_NANG, HIEU_TA } from '../data/nangdo.js';
 import { tungChieu, noiTai, phanQuyet } from './chieu.js';
 import { AN_KY, N3 } from '../data/kynang.js';
-import { nhanhCua } from './kynang.js';
 import { duAnKy } from './hocvien.js';
 import { NGUC, DS_NHANH3 } from '../data/nguc.js';
 
@@ -164,8 +163,8 @@ export function roiDo(S, m, h, R) {
     if (n) { const id = k + '.' + bacTG(S); h.tui[id] = (h.tui[id] || 0) + n; }
   }
   if (moi) for (const t of TINH_CHAT[nhomQuai(m.loai)]) { const n = soLg(...ROI_TC[m.hang]); if (n) h.tui[t + '.0'] = (h.tui[t + '.0'] || 0) + n; }
-  if (moi) {   // Cổ Thư vào túi để bán ở Chợ: đúng nhánh của người hạ, chưa có nghề 3 thì ngẫu nhiên trong 15 nhánh
-    const id = 'cothu.' + (h.n3 ? nhanhCua(h.nghe, h.n3.i) : Math.floor(R() * DS_NHANH3.length)), n = soLg(1, N3.roi[m.hang]); if (n) { h.tui[id] = (h.tui[id] || 0) + n; if (RIENG.includes(m.hang)) bay(S, m.khu || khuCuaQuai(m.loai), m, 76, `+${n} ${tenVP(id)}`, '#e8c58a'); }
+  if (moi) {   // Cổ Thư vào túi để bán ở Chợ, ngẫu nhiên trong 15 nhánh
+    const id = 'cothu.' + Math.floor(R() * DS_NHANH3.length), n = soLg(1, N3.roi[m.hang]); if (n) { h.tui[id] = (h.tui[id] || 0) + n; if (RIENG.includes(m.hang)) bay(S, m.khu || khuCuaQuai(m.loai), m, 76, `+${n} ${tenVP(id)}`, '#e8c58a'); }
   }
   // đá cường hóa vào túi để bán ở Chợ; Đá Ánh Sáng vào thẳng Kho
   const [pc, ps, tu, den] = ROI_DA[m.hang], khu = m.khu || khuCuaQuai(m.loai);

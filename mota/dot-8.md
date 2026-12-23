@@ -1,4 +1,4 @@
-# Đợt 8: Ngục Sâu, nghề 3 và Bí Pháp (duyệt 23/12/2026; 8a, 8b đã làm)
+# Đợt 8: Ngục Sâu, nghề 3 và Bí Pháp (duyệt 23/12/2026; 8a, 8b, 8c đã làm)
 
 Mục tiêu: người chơi chọn đội 4 người xuống Ngục Sâu, đánh từng tầng tới tầng 50, lấy Đá Thức Tỉnh và Cổ Thư để mở nghề 3, lấy Bí Pháp để cộng chỉ số lâu dài.
 
@@ -143,7 +143,7 @@ Hai ô còn trống trên thẻ. Số chính người dùng đã chốt từ Đ�
 - **30 cấp** [mới]. Lên cấp n tốn **175 × (n − 1)²** Cổ Thư [cũ]: cấp 2 tốn 175, cấp 30 tốn 147.175, đủ 30 cấp tốn 1.497.125. Thiếu thì bù bằng Cổ Thư Toàn Năng.
 - Đi đủ 50 tầng bậc 5 được 114.000 Cổ Thư và trung bình 1,9 Đá Thức Tỉnh; từ bậc 10 được 228.000. Vậy khoảng 3 lượt là mở được một nhánh, 7–13 lượt nữa là đủ 30 cấp cho một người.
 - **Nguồn khác:**
-  - Từ thế giới 6, quái rơi Cổ Thư: thường 3, Tinh anh 30, Thủ lĩnh 300 [cũ], đúng nhánh của người hạ; chưa có nghề 3 thì ngẫu nhiên 1 trong 15 nhánh. Cổ Thư vào túi thợ săn, thợ săn bán cho thị trấn ở Chợ như nguyên liệu [người dùng chốt 23/12/2026], giá 5 vàng một quyển [Claude tạm đặt]. Cả thị trấn khoảng 18.000 mỗi giờ.
+  - Từ thế giới 6, quái rơi Cổ Thư: thường 3, Tinh anh 30, Thủ lĩnh 300 [cũ], ngẫu nhiên 1 trong 15 nhánh, kể cả khi người hạ đã có nghề 3. Cổ Thư vào túi thợ săn, thợ săn bán cho thị trấn ở Chợ như nguyên liệu [người dùng chốt 23/12/2026], giá 50 vàng một quyển [Claude tạm đặt]. Cả thị trấn khoảng 18.000 mỗi giờ.
   - Từ thế giới 6, boss Hư Không rơi 1 Đá Thức Tỉnh ngẫu nhiên [cũ, số lượng đề xuất].
 
 Số của 15 nhánh do người dùng chốt [mới]. Cột cuối tính trên giấy ở cấp 30, đánh một mục tiêu, đơn vị là số lần DPS đòn thường. Để so sánh: người có nghề 2 cấp 30 đang ở mức 4 đến 10 lần.
@@ -195,6 +195,7 @@ Cây 15 dòng, mỗi dòng 100 cấp [cũ]. Điểm Bí Pháp dùng chung của 
 - **Triệu hồi** được Bí Pháp theo bậc người ra [cũ]: Bình thường 2, Hiếm 4, Siêu việt 8, Anh hùng 16, Huyền thoại 36, Tối thượng 80. Thợ săn đang có cũng được tính bù một lần [cũ].
 - **Ngục Sâu** [đề xuất]: đủ 50 tầng bậc 5 được 285 điểm, từ bậc 10 được 570.
 - **Đặt lại** lúc nào cũng được, miễn phí, trả đủ 100% [cũ].
+- Chi tiết chọn khi làm 8c: HP, No đủ, Tâm trạng, Thể lực, ATK, DEF nhân sau trang bị; CRIT, né tránh cộng trước giới hạn (né vẫn tối đa 50%). +10 và Tối đa mua được bao nhiêu cấp thì mua bấy nhiêu. Người tự tìm đến không cho điểm. Cho thợ săn rời thị trấn thì điểm đã dùng trả lại đủ.
 - ATK, DEF, HP, CRIT và tốc đánh của Bí Pháp có tính vào DPS trên thẻ, vì là chỉ số chứ không phải kỹ năng.
 
 ## 7. Màn hình

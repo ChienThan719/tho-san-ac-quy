@@ -14,7 +14,7 @@ import { so } from './dinhdang.js';
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
 export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
 // Nút chưa có trong game mới: lý do hiện khi bấm.
-const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc', bp: 'Bí Pháp chưa mở' };
+const CHUA = { thuoc: 'Tiệm thuốc chưa bán thuốc' };
 const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
 
 // Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
@@ -41,6 +41,7 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   const [ten, p] = lenh.split('/'), n = h.ten;
   if (CHUA[ten]) return { ok: false, tiec: true, linh: 'Ơ... mục này chưa mở ạ: ' + CHUA[ten] + '.' };
   if (ten === 'tc') return { ok: true, mo: 'the', muc: 'tinhcach', linh: 'Dạ, em mở thẻ của ' + n + ' nhé.' };
+  if (ten === 'bp') return { ok: true, mo: 'the', muc: 'biphap', linh: 'Dạ, em mở Bí Pháp của ' + n + ' nhé.' };
   if (ten === 'nguc') return { ok: true, mo: 'nguc', linh: 'Dạ, em mở bảng Ngục Sâu.' };
   if (ten === 'kn') return { ok: true, mo: 'hoc', linh: 'Dạ, em mời hội trưởng xem kỹ năng của ' + n + '.' };
   if (ten === 'gop') {
