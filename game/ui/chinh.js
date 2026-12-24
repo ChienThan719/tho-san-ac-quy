@@ -126,8 +126,8 @@ function veBang(giuCuon) {
   document.body.classList.toggle('thets', laThe(loai)); document.body.classList.toggle('thenguoi', loai === 'ts'); b.dataset.co = CO_THE[mo] || '';
   if (loai === 'ts' && !tim(S, id)) return moBang('thosan');
   if (!conDo(loai, id)) return LENH.ve();
-  const { ten, html } = dungBang(loai, id), mon = loai === 'mon' && timMon(S, id); dauHtml = html;
-  $('tenbang').textContent = ten; n.innerHTML = html; $('khoats').hidden = loai !== 'ts' && !(mon && !mon.h);
+  const { ten, html, duoi } = dungBang(loai, id), mon = loai === 'mon' && timMon(S, id); dauHtml = html;
+  $('tenbang').textContent = ten; $('duoiten').innerHTML = duoi || ''; n.innerHTML = html; $('khoats').hidden = loai !== 'ts' && !(mon && !mon.h);
   if (!$('khoats').hidden) { const k = !!(mon ? mon.it : tim(S, id)).khoa; $('khoats').innerHTML = hinhO(k ? 'khoa' : 'mo'); $('khoats').setAttribute('aria-pressed', String(k)); $('khoats').setAttribute('aria-label', k ? 'Mở khóa' : 'Khóa lại'); }
   n.scrollTop = giuCuon ? y : 0; $('ve').hidden = loai !== 'ct' && !laThe(loai); veO();
 }
