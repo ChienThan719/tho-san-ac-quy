@@ -22,17 +22,15 @@ Shop trang bị có 2 quầy: **Trang bị** (bày bán cho thợ săn như trư
 - **Đọc sách:** ở Tòa thị chính, chỗ Triệu hồi. Người mới vào thị trấn, hết chỗ thì ra Phòng chờ. Tính là một lần triệu hồi: có điểm Bí Pháp, tính nhiệm vụ. [tự quyết]
 - **Mã quà:** thêm 4 loại quà là 2 thuốc và 2 sách.
 - Shop trang bị, Lò rèn, Chợ không có gì để nâng nên bỏ chữ "Cấp 0" trên bản đồ.
-- Bốn icon đang dùng tạm hình chai thuốc và cuốn sách có sẵn đổi màu.
+- Bốn icon riêng do người dùng tạo bằng Gemini (`thietke/icon-cuahang.jpeg`).
 
-### Câu lệnh cho Gemini (icon riêng)
+### Câu lệnh đã dùng cho Gemini
 
 > Vẽ một tấm 4 icon cho game idle pixel đề tài săn quỷ, bối cảnh trung cổ tối, tự sáng tác, không giống game nào. Lưới 2 cột × 2 hàng, các ô bằng nhau, không kẻ đường chia ô, không chữ, không số. Phong cách pixel art chi tiết, viền tối, ánh sáng từ góc trên bên trái, mỗi icon nằm giữa ô và chiếm khoảng 80% ô. Nền một màu hồng #FF00FF phẳng, không đổ bóng ra nền. Ảnh vuông 1024 × 1024.
 > 1. Bình thuốc tròn màu tím hồng, trong bình có hai chiếc mặt nạ nhỏ, một vui một buồn.
 > 2. Bình thuốc cao cổ màu vàng kim, nắp vương miện, trong bình có một chiếc mặt nạ đang cười và ánh sao.
 > 3. Cuốn sách phép bìa da tím, khóa bạc, giữa bìa là hình chiếc khiên phát sáng tím.
 > 4. Cuốn sách phép bìa da đỏ cam, góc bọc vàng, giữa bìa là hình vương miện lửa, có tia sáng tỏa ra.
-
-Lưu vào `thietke/icon-cuahang.png` hoặc `.jpeg`.
 
 ## 2. Vỏ giao diện
 

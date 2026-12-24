@@ -66,7 +66,7 @@ textarea, .gat i, .hthu, .htb { border-radius: 0 } textarea { background: #120c0
 
 /* Cửa hàng */
 .quay { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; margin-top: 12px } .hang { display: grid; grid-template-columns: 64px 1fr; gap: 4px 12px; align-items: center; padding: 14px } .ohang { display: grid; place-items: center; width: 64px; height: 64px } .ohang .nl { width: 58px; height: 58px } .hang > div > small { display: block; line-height: 1.35 } .hangnut { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin-top: auto } .hangnut small { flex: 1 } .hangnut .nut { width: auto; margin: 0; min-width: 84px }
-.nl.thuoctc { background: url(../art/icon-thuoc.webp) 50% 50% / 300% 300% no-repeat; filter: hue-rotate(150deg) } .nl.thuoctot { background: url(../art/icon-thuoc.webp) 50% 50% / 300% 300% no-repeat; filter: hue-rotate(-75deg) saturate(1.5) brightness(1.25) } .nl:is(.sachah, .sachht) { background: url(../art/icon-nguc.webp) 100% 0 / 300% 200% no-repeat; filter: hue-rotate(245deg) saturate(1.7) } .nl.sachht { filter: saturate(2.4) brightness(1.35) } .xau { color: #ffb3a4 } .dong small.inl { display: inline }
+.nl:is(.thuoctc, .thuoctot, .sachah, .sachht) { background: url(../art/icon-cuahang.webp) 0 0 / 200% 200% no-repeat } .nl.thuoctot { background-position: 100% 0 } .nl.sachah { background-position: 0 100% } .nl.sachht { background-position: 100% 100% } .xau { color: #ffb3a4 } .dong small.inl { display: inline }
 
 @media (min-width: 760px) {
   .luoi { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px } .o canvas { width: 90px; height: 75px } .o .nl { width: 60px; height: 60px }
