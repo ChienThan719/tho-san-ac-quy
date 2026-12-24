@@ -1,8 +1,8 @@
-# Đợt 12: Nhiệm vụ ngày (chờ duyệt)
+# Đợt 12: Nhiệm vụ ngày (duyệt 24/12/2026)
 
 Mục tiêu: mỗi ngày vào game đều có vài việc nhỏ để làm, làm đủ thì được một phần quà đáng kể.
 
-Ký hiệu: **[cũ]** số của game cũ, **[đề xuất]** Claude đề xuất, chờ người dùng duyệt.
+Ký hiệu: **[cũ]** số của game cũ, **[đề xuất]** Claude đề xuất, người dùng duyệt 24/12/2026.
 
 Game cũ có 9 nhiệm vụ (bảng `DQP` trong `solieu-cu.js`) và rương thưởng 2 Tinh thể cộng điểm. Số nhiệm vụ mỗi ngày và các phần thưởng khác không còn ghi lại, nên bên dưới là đề xuất mới.
 
