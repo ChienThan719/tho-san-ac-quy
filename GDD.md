@@ -490,5 +490,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 13. ✅ **Điểm danh:** mô tả ở `mota/dot-13.md`, duyệt và xong 24/12/2026.
 14. ✅ **Thành tựu:** mô tả ở `mota/dot-14.md`, duyệt và xong 24/12/2026.
 15. ✅ **Cửa hàng đá quý và vỏ giao diện mới:** mô tả ở `mota/dot-15.md`, xong 24/12/2026.
-16. **Thám hiểm:** 3 con thú đi thay thợ săn (người dùng đổi hướng 24/12/2026), mô tả ở `mota/dot-16.md`, chờ duyệt.
+16. **Thám hiểm:** 3 con thú đi chung một chuyến, thay cho thợ săn (người dùng đổi hướng 24/12/2026), mô tả ở `mota/dot-16.md`, chờ duyệt.
 17. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
