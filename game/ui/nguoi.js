@@ -68,9 +68,9 @@ export function khung(h) {
   if (p >= 0) return [Math.min(n - 1, Math.floor(p * n + 1e-6)), 1];
   return r.st === 'di' || r.chay > 0 ? [1 + Math.floor(r.buoc) % 8, 0] : [0, 0];
 }
-// Vẽ người vào canvas của thẻ: 'mat' = nửa người trên, 'than' = cả người.
+// Vẽ người vào canvas của thẻ: 'mat' = nửa người trên, 'than' = cả người, 1 điểm vẽ = 1,5 px nên nghề nào người cũng to bằng nhau và không chạm ô đồ hai bên.
 export async function veNguoi(c, h, kieu) {
   const o = await sanSang(h).catch(() => null); if (!o || !c.isConnected) return;
-  const g = c.getContext('2d'), [x, y, w] = kieu !== 'than' ? [15, 11, 32] : h.n4 ? [-1, 0, 67] : h.n2 ? [4, 3, 59] : [8, 10, 52]; g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
+  const g = c.getContext('2d'), [x, y, w] = kieu !== 'than' ? [15, 11, 32] : h.n4 ? [-1, 0, 67] : h.n2 ? [4, 3, 59] : [8, 10, 52]; if (kieu === 'than') { const cao = Math.round(w * 27 / 26); c.width = w * 6; c.height = cao * 6; c.style.width = w * 1.5 + 'px'; c.style.height = cao * 1.5 + 'px'; } g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
   const { w: kw, h: kh, x: kx, y: ky } = o.k, z = c.width / w; g.drawImage(o, 0, 0, kw, kh, -(x + kx) * z, -(y + ky) * z, kw * z, kh * z);
 }

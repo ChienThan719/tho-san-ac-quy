@@ -89,7 +89,7 @@ textarea::placeholder { color: #948571 }
 .thenguoi #noidung { flex: 1; display: flex; flex-direction: column } .tsk { flex: 1 0 auto; min-width: 0; display: flex; flex-direction: column } .tsk .tsnd { flex: 1 0 auto }
 .tshang { display: flex; align-items: center; justify-content: space-between; gap: 8px } .tshang .vi { display: flex; align-items: center; justify-content: space-between; min-width: 36%; height: 28px; padding: 0 10px; border-radius: 4px; background: #211d1a; border: 2px solid #5b5145; font-variant-numeric: tabular-nums } .tshang .ic { vertical-align: 0 }
 .dai { position: relative; aspect-ratio: 709 / 415; margin: 4px 0 6px; background: radial-gradient(closest-side, color-mix(in srgb, var(--bac) 38%, transparent), transparent 80%) }
-.dai canvas { position: absolute; left: 50%; top: 49%; width: 104px; height: 108px; transform: translate(-50%, -50%); image-rendering: pixelated }
+.dai canvas { position: absolute; left: 50%; top: 49%; width: 78px; height: 81px; transform: translate(-50%, -50%); image-rendering: pixelated }
 .odo { position: absolute; width: 13.5%; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 2.4%; background: #1a1714; border: 1px solid #a99a7d; border-radius: 4px } .odo svg { display: block; width: 100%; fill: #4e4539 }
 .ophu { background: #1b1522; border-color: #a77cc4 } .ophu svg { fill: #56456a }
 .o-helm { left: 50%; top: 11.7% } .o-nek { left: 31.9%; top: 19.4% } .o-arm { left: 68.1%; top: 19.4% } .o-wpn { left: 28.4%; top: 49.3% } .o-glv { left: 71.6%; top: 49.3% } .o-ring { left: 31.9%; top: 78.7% } .o-pant { left: 68.1%; top: 78.7% } .o-belt { left: 50%; top: 88.2% }
