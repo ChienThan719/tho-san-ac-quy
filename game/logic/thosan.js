@@ -30,6 +30,7 @@ import { congCT } from './nangct.js';
 import { congDV } from './danhvong.js';
 import { buocBT } from './bangtin.js';
 import { congThu, catThu, buocThu, docThuCua } from './thucung.js';
+import { buocTH } from './thamhiem.js';
 import { buocThuoc, nenMua, muaThuoc, giuLai, heThuoc, troiThuoc, uongThuoc, canThuoc, docChai } from './thuoc.js';
 import { congBP, nhanBP, datLaiBP, quaTrieuHoi, docBP } from './biphap.js';
 import { demTT } from './thanhtuu.js';
@@ -254,7 +255,7 @@ function toiNoi(S, h, R) {
 }
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocBep(S); buocThuoc(S); buocBT(S, dt, R); buocThu(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocBep(S); buocThuoc(S); buocBT(S, dt, R); buocThu(S, dt, R); buocTH(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; if (!choTrong(S)) return null; const h = nhan(S, R); quaTrieuHoi(S, [h], bacCua); return h;
 }
 

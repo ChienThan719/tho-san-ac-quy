@@ -9,6 +9,8 @@
 // thietke/icon-thanhtuu.jpeg (4 × 2: huy chương đồng, bạc, vàng, kim cương; bốn nhóm thành tựu) → game/art/icon-thanhtuu.webp
 // thietke/icon-cuahang.jpeg (2 × 2: Thuốc tính cách, bản cao cấp, Sách triệu hồi Anh hùng, Huyền thoại) → game/art/icon-cuahang.webp
 // thietke/thu-cung.jpeg (3 × 5: sói, rùa, cú, mèo, thỏ; đứng, chạy, chạy) → game/art/thucung.webp, cùng hàng cùng tỉ lệ, chân ở đáy ô
+// thietke/thu-thamhiem.jpeg (3 × 3: cáo, gấu, quạ; đứng, chạy, chạy) → game/art/thu-thamhiem.webp, cắt như thú cưng
+// thietke/icon-thamhiem.jpeg (4 × 3: năm nơi thám hiểm, sách EXP, túi vàng, kiện hàng, mắt tinh, rương đóng, rương mở, bản đồ) → game/art/icon-thamhiem.webp
 // thietke/icon-da.png (2 × 1: đá cường hóa, Đá Ánh Sáng) → game/art/icon-da.webp
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '../playwright.mjs';
@@ -39,13 +41,19 @@ const kq = await p.evaluate(`(async () => {${ma.slice(i, j)}
       o = thuNho(o, Math.round(o.w * t), Math.round(o.h * t)); g.putImageData(new ImageData(o.d, o.w, o.h), i % cot * N + (N - o.w >> 1), Math.floor(i / cot) * N + (N - o.h >> 1));
     } return c.toDataURL('image/webp', .95);
   };
-  const thu = async src => {
-    const N = 96, a = tachNen(await nap(src)), c = vai(3 * N, 5 * N), g = c.getContext('2d'), w = Math.floor(a.w / 3), h = Math.floor(a.h / 5);
-    for (let j = 0; j < 5; j++) {
+  // quầng sáng vàng vẽ trên nền hồng thì ám hồng: trong khung [x, y, rộng, cao] (tính theo phần của ảnh) đổi lại thành vàng, mờ dần ra ngoài
+  const quangVang = (a, k) => {
+    for (let y = Math.floor(k[1] * a.h); y < (k[1] + k[3]) * a.h; y++) for (let x = Math.floor(k[0] * a.w); x < (k[0] + k[2]) * a.w; x++) {
+      const i = (y * a.w + x) * 4, d = a.d, r = d[i]; if (r > 165 && r - d[i + 1] > 30 && d[i + 2] > d[i + 1] * .6 && d[i + 2] < r + 20) { d[i + 1] = Math.max(d[i + 1], r * .78); d[i + 2] = d[i + 1] * .55; } if (r > 120 && d[i + 3] < 235) d[i + 3] = Math.max(0, d[i + 3] - 75) * 1.46;
+    } return a;
+  };
+  const thu = async (src, hang = 5, quang) => {
+    const N = 96, a = tachNen(await nap(src)); if (quang) quangVang(a, quang); const c = vai(3 * N, hang * N), g = c.getContext('2d'), w = Math.floor(a.w / 3), h = Math.floor(a.h / hang);
+    for (let j = 0; j < hang; j++) {
       const ds = [0, 1, 2].map(i => { const o = cat(a, i * w, j * h, w, h), v = vien(o, 60); return { o: cat(o, ...v), day: v[1] + v[3] }; }), t = (N - 6) / Math.max(...ds.flatMap(({ o }) => [o.w, o.h])), day = Math.max(...ds.map(d => d.day));
       ds.forEach((d, i) => { const o = thuNho(d.o, Math.round(d.o.w * t), Math.round(d.o.h * t)); g.putImageData(new ImageData(o.d, o.w, o.h), i * N + (N - o.w >> 1), Math.round((j + 1) * N - 3 - o.h - (day - d.day) * t)); });
     } return c.toDataURL('image/webp', .95);
   };
-  return { 'icon-trangbi.webp': await luoi(${JSON.stringify(doc('icon-trangbi'))}, 4, 3), 'icon-vukhi6.webp': await luoi(${JSON.stringify(doc('icon-vukhi6', 'jpeg'))}, 5, 1), 'icon-giap6.webp': await luoi(${JSON.stringify(doc('icon-giap6', 'jpeg'))}, 5, 1, tachXanh), 'icon-trangbi78.webp': await luoi(${JSON.stringify(doc('icon-trangbi78', 'jpeg'))}, 5, 3, tachXanh), 'icon-thuoc.webp': await luoi(${JSON.stringify(doc('icon-thuoc', 'jpeg'))}, 3, 3), 'thucung.webp': await thu(${JSON.stringify(doc('thu-cung', 'jpeg'))}), 'icon-nhiemvu.webp': await luoi(${JSON.stringify(doc('icon-nhiemvu', 'jpeg'))}, 3, 1), 'icon-diemdanh.webp': await luoi(${JSON.stringify(doc('icon-diemdanh', 'jpeg'))}, 3, 1), 'icon-thanhtuu.webp': await luoi(${JSON.stringify(doc('icon-thanhtuu', 'jpeg'))}, 4, 2), 'icon-cuahang.webp': await luoi(${JSON.stringify(doc('icon-cuahang', 'jpeg'))}, 2, 2, tachVien), 'icon-da.webp': await luoi(await boQuang(${JSON.stringify(doc('icon-da'))}), 2, 1) };
+  return { 'icon-trangbi.webp': await luoi(${JSON.stringify(doc('icon-trangbi'))}, 4, 3), 'icon-vukhi6.webp': await luoi(${JSON.stringify(doc('icon-vukhi6', 'jpeg'))}, 5, 1), 'icon-giap6.webp': await luoi(${JSON.stringify(doc('icon-giap6', 'jpeg'))}, 5, 1, tachXanh), 'icon-trangbi78.webp': await luoi(${JSON.stringify(doc('icon-trangbi78', 'jpeg'))}, 5, 3, tachXanh), 'icon-thuoc.webp': await luoi(${JSON.stringify(doc('icon-thuoc', 'jpeg'))}, 3, 3), 'thucung.webp': await thu(${JSON.stringify(doc('thu-cung', 'jpeg'))}), 'icon-nhiemvu.webp': await luoi(${JSON.stringify(doc('icon-nhiemvu', 'jpeg'))}, 3, 1), 'icon-diemdanh.webp': await luoi(${JSON.stringify(doc('icon-diemdanh', 'jpeg'))}, 3, 1), 'icon-thanhtuu.webp': await luoi(${JSON.stringify(doc('icon-thanhtuu', 'jpeg'))}, 4, 2), 'icon-cuahang.webp': await luoi(${JSON.stringify(doc('icon-cuahang', 'jpeg'))}, 2, 2, tachVien), 'thu-thamhiem.webp': await thu(${JSON.stringify(doc('thu-thamhiem', 'jpeg'))}, 3, [0, 2 / 3, 1, 1 / 3]), 'icon-thamhiem.webp': await luoi(${JSON.stringify(doc('icon-thamhiem', 'jpeg'))}, 4, 3, a => quangVang(tachNen(a), [.25, 1 / 3, .25, 1 / 3])), 'icon-da.webp': await luoi(await boQuang(${JSON.stringify(doc('icon-da'))}), 2, 1) };
 })()`);
 for (const t in kq) if (!process.argv[2] || t === process.argv[2] + '.webp') { const d = Buffer.from(kq[t].split(',')[1], 'base64'); writeFileSync(new URL('game/art/' + t, goc), d); console.log(t, d.length >> 10, 'KB'); } await b.close();

@@ -1,4 +1,4 @@
-# Đợt 16: Thám hiểm (bản 3, chờ duyệt)
+# Đợt 16: Thám hiểm (bản 3, duyệt 24/12/2026; đã làm xong)
 
 Người dùng đổi hướng ngày 24/12/2026: "thay vì cử thợ săn, hãy tạo 3 con vật (có thể lên cấp, exp dựa vào thám hiểm, 3 lần dùng ngọc nâng exp mỗi ngày) (lên cấp có 1 điểm để phân vào 4 mục: thám hiểm thêm % exp, % nhận thêm vàng, % nhận thêm rương nguyên liệu, % tìm thêm đồ quý). Thám hiểm cũng chia map theo cấp độ, có ô tích vô tăng thời gian nhưng lợi ích cũng nhiều hơn. Thám hiểm xong có ngọc theo mức thám hiểm 15', 30', 1h, 2h, 4h (mức gốc)".
 
@@ -6,7 +6,7 @@ Nói thêm cùng ngày: "mỗi chuyến 3 con đi chung và nâng lv riêng, t�
 
 Mục tiêu: có 3 con thú để nuôi lên cấp, mỗi lần mở game có rương chờ mở. Thợ săn vẫn đi săn như thường, không đụng tới luật gọi boss và thanh lệnh.
 
-Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claude đề xuất, chờ duyệt. "Ngọc" trong mô tả này là **đá quý**.
+Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claude đề xuất, đã duyệt cùng cả bản này. "Ngọc" trong mô tả này là **đá quý**.
 
 ## 0. Các mục cần chọn
 
@@ -131,7 +131,7 @@ So sánh: làm đủ nhiệm vụ ngày được 100 đá quý; dùng hết 3 l�
   - Đã về: nút **Mở rương**.
   - Trên 3 ô thú: "Nâng EXP hôm nay: còn 2 / 3 lần".
 - **Thẻ một con thú:** chia điểm ở 4 mục, nút **Nâng EXP** ghi giá, nút **Đặt lại điểm**.
-- **Chọn nơi đi:** 5 nơi, nơi chưa đủ cấp thì mờ và ghi cấp cần có; ô tích **Đi xa hơn**; phần thưởng hiện đúng số đã cộng điểm của cả đoàn; nút **Lên đường**. Lần sau nhớ lựa chọn cũ.
+- **Chọn nơi đi:** 5 hình tròn xếp một hàng, nơi chưa đủ cấp thì mờ và ghi cấp cần có, vẫn bấm vào xem phần thưởng được; ô tích **Đi xa hơn**; phần thưởng hiện đúng số đã cộng điểm của cả đoàn; nút **Lên đường**. Lần sau nhớ lựa chọn cũ.
 - **Mở rương:** thẻ ghi mọi thứ nhận được, con nào lên cấp, một câu kể chuyện dọc đường, và nút **Đi tiếp như cũ**.
 - **Trên bản đồ:** lúc nghỉ thì 3 con quanh quẩn trước Tòa thị chính, lúc đi thì nối đuôi nhau chạy ra cổng. Biển tên Tòa thị chính có chấm vàng khi có rương chờ mở. Chạm vào con thú là mở thẻ của nó.
 - Linh báo một câu khi đoàn về.
@@ -148,13 +148,13 @@ Nhiệm vụ người mới, Đấu Trường, sự kiện tuần, sự kiện t
 ## 6. Kỹ thuật
 
 - Một đợt là xong, không chia nhỏ. Số ở `data/thamhiem.js`, luật ở `logic/thamhiem.js`, giao diện ở `ui/bangthamhiem.js`.
-- Bản lưu thêm `S.th`: cấp, EXP, điểm từng con, một chuyến đang đi (nơi, đi xa, giây còn lại), số lần nâng EXP trong ngày, số chuyến đã xong. Tăng `PHIEN_BAN` lên 29, có hàm chuyển đổi.
+- Bản lưu thêm `S.th`: cấp, EXP, điểm từng con, một chuyến đang đi (nơi, đi xa, giây còn lại), số lần nâng EXP trong ngày. Số chuyến đã xong đếm chung với thành tựu (`S.tt.so.th`). Tăng `PHIEN_BAN` lên 29, có hàm chuyển đổi.
 - Phần thưởng tính lúc mở rương, không ghi vào thu nhập gần đây, để không tự nhân lên.
 - Test gộp vào file có sẵn: gửi đi, tắt game giữa chừng, mở rương, lên cấp và chia điểm, nâng EXP 3 lần mỗi ngày, gọi về, bản lưu cũ. Màn hình kiểm tra trên điện thoại và iPad.
 
 ## 7. Việc nhờ ChatGPT và Gemini
 
-Chưa có thì mình dùng hình tạm và lời tạm, vẫn làm được.
+Đã có đủ, người dùng gửi 24/12/2026. Lời thoại viết theo câu lệnh của bản 2 (36 câu, mỗi câu một con), dùng luôn: rương hiện hình con thú bên cạnh câu chuyện của nó.
 
 **Gemini, ảnh 1**, lưu `thietke/thu-thamhiem.png`:
 

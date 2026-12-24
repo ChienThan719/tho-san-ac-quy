@@ -1346,7 +1346,7 @@ const DANH_VONG={gia:5,nut:{gold:[0.02,10],giaCT:[-0.04,10],thue:[0.03,10],atk:[
 const THU_CUNG={trung:{roi:0.02,ap:1800,tiLe:[0.7,0.25,0.05],ghep:3},thu:{wolf:['atk',0.05,0.1,0.15],tur:['def',0.05,0.1,0.15],owl:['crit',0.03,0.06,0.09],cat:['aspd',0.05,0.1,0.15],rab:['spd',0.1,0.2,0.3]}};
 
 // Nhiệm vụ ngày (đợt 12, duyệt 24/12/2026). so: số việc săn, việc thị trấn mỗi ngày, đá quý mỗi việc, lượt đổi, Rương ngày (vàng bằng phut phút thu nhập, ít nhất vangIt); viec: số cần làm
-const NHIEM_VU={so:{san:2,tran:3,da:10,doi:1,ruong:{da:50,tinhThe:2,phut:10,vangIt:2000}},viec:{kill:500,el:10,ld:1,dg:1,boss:1,sum:1,sk:3,en:2,cr:1,bt:2,ct:1}};
+const NHIEM_VU={so:{san:2,tran:3,da:10,doi:1,ruong:{da:50,tinhThe:2,phut:10,vangIt:2000}},viec:{kill:500,el:10,ld:1,dg:1,boss:1,sum:1,sk:3,en:2,cr:1,bt:2,ct:1,th:2}};
 
 // Điểm danh (đợt 13, duyệt 24/12/2026). qua: quà 7 ngày (da: đá quý, tinhThe: Tinh thể cộng điểm, còn lại là mã vật phẩm); moc: [tổng số ngày, đá quý] (số game cũ); vang: vắng từ mấy ngày thì Linh mừng trở lại
 const DIEM_DANH={qua:[{da:20},{'cuong.0':100},{'chia.0':3},{da:40},{'sang.0':10},{tinhThe:3},{da:100,'trung.0':1}],moc:[[7,30],[30,100],[100,300]],vang:3};
@@ -1360,4 +1360,11 @@ const THANH_TUU={
  dg:[[5,15,30,60,150,300,600],[30,60,120,250,300,400,500]],wd:[[5,10,20,30,40,50],[30,80,200,300,400,500]],hn:[[5,10,15,18],[20,40,80,150]],lv:[[20,40,60,80,100],[20,40,80,150,300]],
  aw:[[1,5,15,30],[30,60,120,250]],tr:[[3,4,5],[30,100,300]],j3:[[1,5,10],[50,120,300]],j4:[[1,5,10],[100,250,500]],die:[[1,10,50],[10,20,40]],
  gold:[[1e4,1e5,1e6,1e7,1e8,1e9],[10,40,120,400,500,600]],bl:[[10,25,40],[20,60,150]],st:[[3,4,5,6,7,8],[20,60,150,200,300,400]],set:[[1,2,3,4],[50,150,400,500]],en:[[5,8,10,15,20],[30,80,200,300,500]],
- dd:[[7,30,100],[30,100,300]],rd:[[7,30,100],[30,100,300]],bt:[[10,50,200],[20,60,150]],pet:[[1,3,5],[20,60,150]]};
+ dd:[[7,30,100],[30,100,300]],rd:[[7,30,100],[30,100,300]],bt:[[10,50,200],[20,60,150]],pet:[[1,3,5],[20,60,150]],th:[[10,50,200],[20,60,150]]};
+
+// Thám hiểm (đợt 16, duyệt 24/12/2026): ba con thú đi chung một chuyến, lên cấp riêng, cả nhóm hưởng trung bình cộng điểm kỹ năng.
+// chung: mo cấp Tòa thị chính, EXP lên cấp kế = goc + cấp³ / chia, nang giá đá quý 3 lần nâng EXP mỗi ngày, datLai đá quý đặt lại điểm, xa ô tích Đi xa hơn; kn: [mỗi điểm, tối đa];
+// noi: [cấp trung bình, giây, EXP mỗi con, đá quý, [giây thu nhập, vàng ít nhất], [thường, hiếm], khu (null: 1 trong 3), tỉ lệ đồ quý]; quy: [mã, số lượng, tỉ lệ]
+const THAM_HIEM={chung:{mo:1,capMax:50,lenCap:{goc:20,chia:25},nang:[10,20,30],datLai:50,xa:{gio:2,thuong:2.2}},kn:{xp:[0.03,20],vang:[0.05,20],nl:[0.05,20],quy:[0.05,20]},
+ noi:[[1,900,10,3,[45,300],[24,3],'rung',0.09],[10,1800,23,6,[105,700],[54,6],'rung',0.21],[20,3600,52,9,[240,1600],[120,15],'dam',0.45],[30,7200,118,15,[540,3600],[270,33],'nui',1],[40,14400,265,24,[1200,8000],[600,72],null,2.25]],
+ quy:[['cuong.0',10,0.35],['sang.0',2,0.2],['chia.0',1,0.18],['tinhThe',1,0.14],['thuoctc.0',1,0.08],['trung.0',1,0.05]]};

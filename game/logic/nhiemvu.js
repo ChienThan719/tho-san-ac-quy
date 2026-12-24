@@ -2,6 +2,7 @@
 //   doi: số lượt đã đổi hôm nay, ruong: đã mở Rương ngày, cu: các việc hôm qua, bu: quà hôm qua tự cộng hoặc null, boss: đã từng hạ boss }
 // Câu báo chờ hiện để ở S.r.nv (không lưu), giao diện hiện lần lượt để không đè lên thông báo khác.
 import { NV, VIEC, LOI_NV } from '../data/nhiemvu.js';
+import { TH } from '../data/thamhiem.js';
 import { CH } from '../data/trangbi.js';
 import { N2, N3, N4 } from '../data/kynang.js';
 import { NANG_DUOC, xetNang } from './thitran.js';
@@ -26,7 +27,7 @@ const conNang = S => NANG_DUOC.some(id => { const x = xetNang(S, id); return x &
 // Việc này hôm nay làm được không; việc không có ở đây thì lúc nào cũng làm được. Ngục: có chìa, hoặc còn lượt thử thách tuần (sang ngày mới là có lại).
 const DUOC = {
   dg: (S, ngay) => S.kho['chia.0'] > 0 || S.ng.ngay !== new Date(ngay * 864e5).toISOString().slice(0, 10), boss: S => S.nv.boss || S.huHa > 0, sk: S => conHoc(S) >= VIEC.sk.can,
-  en: S => [...S.tb, ...S.thoSan.flatMap(h => Object.values(h.tb))].some(it => it.en < CH.max), ct: conNang,
+  en: S => [...S.tb, ...S.thoSan.flatMap(h => Object.values(h.tb))].some(it => it.en < CH.max), ct: conNang, th: S => S.ct.hall >= TH.mo,
 };
 const lamDuoc = (S, nhom, tru, ngay) => Object.keys(VIEC).filter(k => VIEC[k].nhom === nhom && !tru.includes(k) && (!DUOC[k] || DUOC[k](S, ngay)));
 // Mỗi nhóm luôn có ít nhất một việc hôm qua chưa ra, còn lại ngẫu nhiên

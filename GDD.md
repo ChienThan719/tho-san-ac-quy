@@ -433,11 +433,11 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 ## 7. Hệ thống phụ ◻
 
 - ✅ **Thú cưng** (`PETS`, `PRR`…): trứng rơi trong Ngục 2% mỗi tầng, ấp 30 phút. 5 loài, mỗi loài 3 bậc. Ghép 3 con lên 1 bậc. Đã làm ở đợt 11c; thú theo mùa để đợt sự kiện.
-- **Thám hiểm** (`EXD`, `EXN`, `EXM`…): nhóm 2–4 người đi 30 phút, 2 giờ hoặc 8 giờ. Nhận rương và nhật ký chuyến đi.
+- ✅ **Thám hiểm** (thay cho `EXD`, `EXN`, `EXM`…; đợt 16, mô tả `mota/dot-16.md`): 3 con thú của thị trấn (Cáo La Bàn, Gấu Ba Lô, Quạ Đèn Bão) đi chung một chuyến, lên cấp riêng tới 50, EXP lên cấp 20 + cấp³ / 25. Mỗi cấp 1 điểm cho 4 mục, tối đa 20 điểm một mục: EXP +3%, vàng +5%, thêm rương nguyên liệu +5%, đồ quý +5%; cả nhóm hưởng trung bình cộng của 3 con. 5 nơi mở khi cấp trung bình đạt 1, 10, 20, 30, 40, thời gian gốc 15 phút, 30 phút, 1, 2, 4 giờ, đá quý 3, 6, 9, 15, 24. Đi xa hơn: thời gian ×2, phần thưởng ×2,2, trừ đá quý. Nâng EXP bằng 10, 20, 30 đá quý, 3 lần mỗi ngày; đặt lại điểm 50 đá quý.
 - ✅ **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc, mỗi yêu cầu 5 Danh vọng, 5 đá quý và vàng bằng 3 phút thu nhập. Đã làm ở đợt 11b.
 - ✅ **Nhiệm vụ ngày** (`DQP`; đợt 12, mô tả `mota/dot-12.md`): mỗi ngày 5 việc (2 săn, 3 thị trấn), mỗi việc 10 đá quý; đủ 5 việc mở Rương ngày: 50 đá quý, 2 Tinh thể cộng điểm, vàng bằng 10 phút thu nhập.
 - ✅ **Điểm danh** (đợt 13, mô tả `mota/dot-13.md`): vòng 7 ngày, không cần liền ngày: 20 đá quý; 100 Đá cường hóa; 3 Chìa khóa Ngục; 40 đá quý; 10 Đá Ánh Sáng; 3 Tinh thể cộng điểm; 100 đá quý và 1 Trứng thú cưng. Tổng 7, 30, 100 ngày được 30, 100, 300 đá quý.
-- ✅ **Thành tựu** (`ACH`; đợt 14, mô tả `mota/dot-14.md`): 22 thành tựu, 91 mốc, tổng 15.540 đá quý. Mốc cũ giữ nguyên, thêm mốc cao và 4 thành tựu mới (nghề 4, Rương ngày, Bảng tin làng, thú cưng). Giữ thành chờ có quái công thành.
+- ✅ **Thành tựu** (`ACH`; đợt 14, mô tả `mota/dot-14.md`): 23 thành tựu, 94 mốc, tổng 15.770 đá quý (Nhà thám hiểm thêm ở đợt 16). Mốc cũ giữ nguyên, thêm mốc cao và 4 thành tựu mới (nghề 4, Rương ngày, Bảng tin làng, thú cưng). Giữ thành chờ có quái công thành.
 - ✅ **Cửa hàng đá quý** (`SHOP`, `ITM`; đợt 15, mô tả `mota/dot-15.md`): quầy thứ hai trong Shop trang bị. Giá cũ, tính bằng đá quý: Đá Nâng Cấp 10, Thuốc tính cách 30, Thuốc tính cách cao cấp 100, Sách triệu hồi Anh hùng 150 (15–19 điểm), Sách triệu hồi Huyền thoại 400 (20–24 điểm).
 - **Nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
@@ -490,5 +490,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 13. ✅ **Điểm danh:** mô tả ở `mota/dot-13.md`, duyệt và xong 24/12/2026.
 14. ✅ **Thành tựu:** mô tả ở `mota/dot-14.md`, duyệt và xong 24/12/2026.
 15. ✅ **Cửa hàng đá quý và vỏ giao diện mới:** mô tả ở `mota/dot-15.md`, xong 24/12/2026.
-16. **Thám hiểm:** 3 con thú đi chung một chuyến, thay cho thợ săn (người dùng đổi hướng 24/12/2026), mô tả ở `mota/dot-16.md`, chờ duyệt.
+16. ✅ **Thám hiểm:** 3 con thú đi chung một chuyến, thay cho thợ săn (người dùng đổi hướng 24/12/2026), mô tả ở `mota/dot-16.md`, duyệt và xong 24/12/2026.
 17. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

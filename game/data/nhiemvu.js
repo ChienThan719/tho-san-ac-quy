@@ -7,6 +7,7 @@ export const VIEC = {
   sum: { nhom: 'tran', can: 1, ten: 'Triệu hồi {n} thợ săn' }, sk: { nhom: 'tran', can: 3, ten: 'Thợ săn học kỹ năng {n} lần', phu: 'Tính lúc học xong, kể cả nghề 2, 3, 4' },
   en: { nhom: 'tran', can: 2, ten: 'Cường hóa thành công {n} lần' }, cr: { nhom: 'tran', can: 1, ten: 'Rèn {n} món trang bị' }, bt: { nhom: 'tran', can: 2, ten: 'Xong {n} yêu cầu ở Bảng tin làng' },
   ct: { nhom: 'tran', can: 1, ten: 'Nâng công trình {n} lần', phu: 'Kể cả chỉ số của Ngân hàng, Thư viện, Suối nước, Bia đá' },
+  th: { nhom: 'tran', can: 2, ten: 'Mở {n} rương thám hiểm', phu: 'Ở Tòa thị chính, ngăn Thám hiểm' },
 };
 // Lời của Linh, người chơi soạn bằng ChatGPT: thietke/loi-nhiemvu.txt
 export const LOI_NV = {

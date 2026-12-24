@@ -25,6 +25,7 @@ export const THANH_TUU = {
   rd: { nhom: 3, ten: 'Làm đủ mỗi ngày', viec: 'Mở Rương ngày {n} lần', moc: [[7, 30], [30, 100], [100, 300]] },
   bt: { nhom: 3, ten: 'Bạn của dân làng', viec: 'Xong {n} yêu cầu ở Bảng tin làng', moc: [[10, 20], [50, 60], [200, 150]] },
   pet: { nhom: 3, ten: 'Bạn của muôn thú', viec: 'Từng có {n} loài thú cưng', moc: [[1, 20], [3, 60], [5, 150]] },
+  th: { nhom: 3, ten: 'Nhà thám hiểm', viec: 'Mở {n} rương thám hiểm', moc: [[10, 20], [50, 60], [200, 150]] },
 };
 // Lời của Linh, người chơi soạn bằng ChatGPT: thietke/loi-thanhtuu.txt. dat: vừa đạt mốc; nhan: nhận thưởng; het: một thành tựu xong hết mốc
 export const LOI_TT = {
