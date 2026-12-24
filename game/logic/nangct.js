@@ -1,4 +1,5 @@
 // Nâng 12 chỉ số của Ngân hàng, Thư viện, Suối nước, Bia đá; cộng cho mọi thợ săn. S.cs[công trình] = [cấp của 3 chỉ số]
+import { demNV } from './nhiemvu.js';
 import { CHI_SO_4CT, KHOA_CS, GIA_CS } from '../data/congtrinh.js';
 import { chiSo4CT, giaTriChiSo } from './thitran.js';
 import { CONG_TRAN } from './thosan.js';
@@ -12,7 +13,7 @@ export function xetCS(S, id, i, n = 1) {
   const c = chiSo4CT(S, id)[i]; if (!c) return null; const cap = S.cs[id][i]; n = Math.min(n, c.maxLv - cap); const gia = giaChuoi(GIA_CS, cap, n);
   return { ...c, cap, n, gia, dang: giaTriChiSo(c, cap), duoc: c.mo && n > 0 && S.vang >= gia };
 }
-export function nangCS(S, id, i, n = 1) { const x = xetCS(S, id, i, n); if (!x?.duoc) return 0; S.vang -= x.gia; S.cs[id][i] += x.n; return x.n; }
+export function nangCS(S, id, i, n = 1) { const x = xetCS(S, id, i, n); if (!x?.duoc) return 0; S.vang -= x.gia; S.cs[id][i] += x.n; demNV(S, 'ct'); return x.n; }
 // Phần cộng cho cả thị trấn, vào CONG_TRAN.p
 export function congCT(S) {
   const o = {}; for (const id of DS_4CT) KHOA_CS[id].forEach((k, i) => { const v = S.cs?.[id]?.[i] ? giaTriChiSo(CHI_SO_4CT[id][i], S.cs[id][i]) : 0; if (v) for (const x of k === 'nc' ? ['sat', 'mood', 'sta'] : [k]) o[x] = v; }); return o;

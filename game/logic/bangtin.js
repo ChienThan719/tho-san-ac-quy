@@ -1,5 +1,6 @@
 // Bảng tin làng. S.bt = { o: 3 ô, chuyen: số bước đã xong của 7 người, ai: người đang kể chuyện hoặc -1 }
 // Ô trống: { cho: giây tới yêu cầu mới }. Ô có việc: { ai, loai, khu, nl?, can, co, treo: giây đã dán, vang, ch: có phải chuyện không }
+import { demNV } from './nhiemvu.js';
 import { BANG_TIN as B, LOAI_YC, DAN_LANG, CHUYEN } from '../data/bangtin.js';
 import { NGUYEN_LIEU, DS_KHU, khuCuaQuai } from '../data/quai.js';
 import { bacTG } from '../data/thegioi.js';
@@ -36,7 +37,7 @@ export function nhanYC(S, i) {
   const q = S.bt.o[i]; if (!q || !xongYC(S, q)) return null; const t = { ten: DAN_LANG[q.ai].ten, ...thuongYC(q) };
   if (q.loai === 'mat' && !(S.kho[q.nl] -= q.can)) delete S.kho[q.nl];
   if (q.ch && ++S.bt.chuyen[q.ai] >= c3) { t.camOn = CHUYEN[q.ai].camOn; t.da += B.daChuyen; S.bt.ai = -1; }
-  S.dv += t.dv; S.da += t.da; S.vang += t.vang; S.bt.o[i] = { cho: B.cho }; return t;
+  S.dv += t.dv; S.da += t.da; S.vang += t.vang; S.bt.o[i] = { cho: B.cho }; demNV(S, 'bt'); return t;
 }
 export const doiDuoc = (S, q) => !!q.loai && q.treo >= B.doi && !xongYC(S, q);
 export function doiYC(S, i, R = Math.random) { const q = S.bt.o[i]; if (!q || !doiDuoc(S, q)) return false; S.bt.o[i] = taoYC(S, R, true); return true; }

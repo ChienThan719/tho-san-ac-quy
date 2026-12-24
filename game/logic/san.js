@@ -1,4 +1,5 @@
 // Ba khu săn: quái, đánh nhau, phần thưởng. Quái nằm trong S.r nên không vào bản lưu.
+import { demNV } from './nhiemvu.js';
 import { KHU, DS_KHU, QUAI, khuCuaQuai, khuTheoCap, HANG, TI_LE_BIEN_DI, TINH_ANH, THU_LINH, SO_QUAI, NHIP_QUAI, TAM_QUAI, CHAY_QUAI, DAO_QUAI, CHAM, DEM, EXP_DUNG_KHU, EXP_QUA_CAP, DA_ROI, NGUYEN_LIEU, ROI, TG_QUAI_MOI, QUAI_MOI, nhomQuai, TINH_CHAT, ROI_TC } from '../data/quai.js';
 import { NGHE, TINH_CACH, CAP_MAX, HAO_THE_LUC, HET_THE_LUC } from '../data/thosan.js';
 import { ROI_DA, HIEU_LUC, tenVP } from '../data/trangbi.js';
@@ -200,7 +201,7 @@ export function roiDo(S, m, h, R) {
 export const heVangRieng = h => 1 + (TINH_CACH[h.tc][2].gold || 0) + (chiSo(h).db.gold || 0) + (CONG_TRAN.p.gold || 0);   // tính cách, dòng vàng, Ngân hàng
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {
-  const H = HANG[m.hang], K = KHU[m.khu], g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g * (1 + (CONG_TRAN.p.thue || 0)); demYC(S, m);
+  const H = HANG[m.hang], K = KHU[m.khu], g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); S.dem[m.loai]++; S.demTL[m.loai]++; S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g * (1 + (CONG_TRAN.p.thue || 0)); demYC(S, m); demNV(S, 'kill'); if (m.hang === 'tinhanh') demNV(S, 'el'); else if (m.hang === 'thulinh') demNV(S, 'ld');
   for (const h of S.thoSan) {
     const q = (m.st[h.id] || 0) / tong; if (!q) continue;
     const v = nhanVang(S, h, K.vang * H.vang * g * q * heVangRieng(h)); if (h.r?.c === m.khu && !h.chet) bay(S, m.khu, h.r, 34, '+' + v, '#e9b44c');

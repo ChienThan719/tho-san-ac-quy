@@ -1,5 +1,6 @@
 // Hai boss đánh ở miệng núi lửa: Núi Lửa (nui) và Hư Không (hu). Trận đang đánh nằm ở S.r.boss (không lưu), k là loại boss.
 // Có lưu: S.bossCho, S.huCho là số giây còn chờ để gọi lại từng boss; S.huHa là số lần đã hạ boss Hư Không.
+import { demNV } from './nhiemvu.js';
 import { BOSS, HU, BO, TG_HU } from '../data/boss.js';
 import { heHP, heCong, heVang, theoTG } from '../data/thegioi.js';
 import { sanDuoc } from './thegioi.js';
@@ -89,7 +90,7 @@ function ket(S, thang, R, loi, coLoi) {
   S.r.boss = null; if (k === 'hu') { S.huCho = HU.nghi; if (thang) S.huHa++; } else S.bossCho = BOSS.nghi;
 }
 export function thangBoss(S, m, ke, R = Math.random) {
-  if (S.r.boss?.m !== m) return; const BOSS = BO[S.r.boss.k], T = BOSS.thuong, g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0), them = (k, n) => { S.kho[k] = (S.kho[k] || 0) + n; }; ke.ha++;
+  if (S.r.boss?.m !== m) return; const BOSS = BO[S.r.boss.k], T = BOSS.thuong, g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0), them = (k, n) => { S.kho[k] = (S.kho[k] || 0) + n; }; ke.ha++; demNV(S, 'boss');
   for (const h of S.thoSan) { const q = (m.st[h.id] || 0) / tong; if (!q) continue; nhanVang(S, h, T.vang * g * q * heVangRieng(h)); nhanEXP(S, h, T.xp * g * q * heSoEXP(h.cap, BOSS.khu)); }
   const sang = R() < T.sang, coLoi = !T.loi || S.loi === S.tg, loi = !coLoi && R() < T.loi; if (loi) S.loi = S.tg;   // mỗi thế giới chỉ có 1 Lõi
   them('tinh.0', T.tinh); const cuong = T.cuong + themVien('cuong.0', R); them('cuong.0', cuong); if (sang) them('sang.0', 1); S.da += T.da; const roi = ROI_BOSS[S.r.boss.k].filter(x => x[2] >= 1 || R() < x[2]); if (S.r.boss.k === 'hu' && S.tg >= N3.tu) roi.push(['thuctinh.' + Math.floor(R() * DS_NHANH3.length), N3.daHu]); for (const [id, n] of roi) them(id, n); const mu = S.r.boss.k === 'hu' && R() < MU_HU.tiLe ? taoMon(S, { k: MU_HU.k, o: 'helm', l: R() < .5 ? 'cong' : 'thu', b: MU_HU.b }, R) : null; ket(S, true, R, loi, coLoi);

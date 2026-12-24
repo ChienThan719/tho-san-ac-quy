@@ -1,5 +1,6 @@
 // Luật của thợ săn: tạo người, chỉ số, nhu cầu, đi lại. Không đụng giao diện.
 // h.r là trạng thái lúc chạy (vị trí, đường đi, đang làm gì), không ghi vào bản lưu.
+import { demNV } from './nhiemvu.js';
 import { CONG_TRINH, DICH_VU, DICH_VU_TG, GIA_DICH_VU, THANH_DAN } from '../data/congtrinh.js';
 import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TINH_THE, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI, KY_NANG } from '../data/thosan.js';
 import { capCT, capTTC } from './thitran.js';
@@ -94,7 +95,7 @@ function vaoCong(h, R) { h.r = { ...moiR({ x: CONG.x + (R() - .5) * 50, y: CONG.
 export function trieuHoi(S, n, R = Math.random) {
   if (S.da < TRIEU_HOI[n]) return { loi: 'Không đủ đá quý' };
   if (choTrong(S) < n) return { loi: 'Hết chỗ. Hãy cho bớt người ở Phòng chờ đi' };
-  S.da -= TRIEU_HOI[n]; const moi = Array.from({ length: n }, () => nhan(S, R)); return { moi, bp: quaTrieuHoi(S, moi, bacCua) };
+  S.da -= TRIEU_HOI[n]; demNV(S, 'sum', n); const moi = Array.from({ length: n }, () => nhan(S, R)); return { moi, bp: quaTrieuHoi(S, moi, bacCua) };
 }
 export function vaoTran(S, h, R = Math.random) { if (h.o === 'tran' || trongTran(S).length >= sucChua(S)) return false; h.o = 'tran'; h.r = moiR(cua('hall')); noi(h, 'den', R); return true; }
 export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= phongMax(S)) return false; h.veCho = true; delete h.goi; if (h.r && h.r.st !== 'trong' && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }

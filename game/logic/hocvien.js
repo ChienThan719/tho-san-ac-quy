@@ -1,5 +1,6 @@
 // Học kỹ năng, nghề 2, nghề 3 và nghề 4 ở Học viện. Không đụng giao diện.
 // h.kn: cấp 3 kỹ năng. h.n2: nghề 2 { i, cap }. h.ak: Ấn Ký đang có. h.hoc: mã thứ đã trả tiền, đang tới học (0–2 kỹ năng, 3 lên cấp nghề 2, 4–6 nhận hướng 0–2, 7 lên cấp nghề 3, 8–10 nhận nhánh 0–2, từ 11 là nghề 4, xem maNut4; có lưu). h.n3: nghề 3 { i, cap }, trả bằng Đá Thức Tỉnh và Cổ Thư trong S.kho. S.tuHoc: thợ săn tự đi học khi đủ vàng.
+import { demNV } from './nhiemvu.js';
 import { SK, HOC, N2, N3, N4, AN_KY, giaKN } from '../data/kynang.js';
 import { KY_NANG, NGHE2, NGHE3, NGHE4 } from '../data/thosan.js';
 import { capCT } from './thitran.js';
@@ -76,7 +77,7 @@ export function datHoc(S, h, i) {
   if (i >= 3) { if (i > 6 || chanN2(h, i)) return false; h.ak -= giaN2(h, i); h.hoc = i; return true; }
   const g = giaHoc(h, i); if (!SK[h.nghe][i] || chanHoc(S, h, i) || h.vang < g) return false; tra(S, h, g); h.hoc = i; return true; }
 export function xongHoc(S, h, R = Math.random) {
-  const i = h.hoc; if (i == null) return; delete h.hoc;
+  const i = h.hoc; if (i == null) return; delete h.hoc; demNV(S, 'sk');
   if (i > 10) {
     const [r, c] = nutCuaMa(i), moi = i < 13; giuHP(h, () => { if (moi) h.n4 = { i: i - 11, cap: [1, 0, 0, 0, 0, 0, 0], chon: [0, 0, 0, 0, 0, 0, 0] }; else { h.n4.chon[r] = c; h.n4.cap[r]++; } }); if (h.r) noi(h, moi ? 'nghe4Moi' : 'hocXong', R); if (r === 6 && h.n4.cap[6] === 1) xoa4(h);
     luc(S).tin.push(moi ? `${h.ten} đã trở thành ${NGHE4[h.nghe][h.n4.i].ten}!` : `${h.ten} đã học ${nutDong4(h, r)[c][0]} cấp ${h.n4.cap[r]}`); return;

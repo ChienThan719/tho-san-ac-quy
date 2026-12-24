@@ -1,4 +1,4 @@
-# Đợt 12: Nhiệm vụ ngày (duyệt 24/12/2026)
+# Đợt 12: Nhiệm vụ ngày (duyệt 24/12/2026; đã làm xong)
 
 Mục tiêu: mỗi ngày vào game đều có vài việc nhỏ để làm, làm đủ thì được một phần quà đáng kể.
 

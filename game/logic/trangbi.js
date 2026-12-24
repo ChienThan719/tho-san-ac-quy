@@ -1,6 +1,7 @@
 // Trang bị: rèn, cộng chỉ số, mua, góp, cường hóa, phân rã. Không đụng giao diện.
 // Một món: { id, k: khu, o: ô, l: loại, n?: nghề (vũ khí), b: bậc, q: chất lượng, p: [số của từng dòng phụ], nh?: nhóm quái của dòng stNhom, en: cường hóa, khoa?, moi?, d?: tên từng dòng nếu dòng ngẫu nhiên, dq và dd của logic/doidong.js, và th, pt, ta, tm của logic/nangdo.js }. Trong kho ở S.tb, đang mặc ở h.tb[ô].
 // h.mua: id món đã trả tiền, đang tới Shop lấy; món đó vẫn nằm trong S.tb.
+import { demNV } from './nhiemvu.js';
 import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG6, DONG, KHONG_TANG, NHOM_QUAI, VK_HOP, HE_SO_O, HE_SO_NGHE, MOI_BAC, GIA_TB, CONG_THUC, NHAN_CT, NL_LOAI, CHAT, TEN_MON, THU_TRUOC, CH, DA_CH, tiLeCH, vangCH, nhanChinh, nhanPhu, GIA_CH, SHOP_SANG, VAT_PHAM, SO_DONG6, KHONG_REN } from '../data/trangbi.js';
 import { tra, nhanVang } from './kinhte.js';
 import { soLe } from './dinhdang.js';
@@ -45,7 +46,7 @@ export function taoMon(S, mau, R, tu = 0) {
 export function ren(S, k, o, l, n, sl = 1, R = Math.random, b = 0) {
   const rieng = KHU_TB[k]?.bac; b = rieng ?? b;
   if (KHONG_REN[o] || !TEN_MON[k]?.[o]?.[l] || o === 'wpn' && !VU_KHI[n] || !Number.isInteger(sl) || sl < 1 || rieng == null && !(b in NHAN_CT) || renDuoc(S, k, o, l, b) < sl) return [];
-  for (const [x, c] of canRen(k, o, l, b)) bot(S, x, c * sl);
+  for (const [x, c] of canRen(k, o, l, b)) bot(S, x, c * sl); demNV(S, 'cr', sl);
   return Array.from({ length: sl }, () => taoMon(S, { k, o, l, ...(o === 'wpn' ? { n } : {}), b }, R));
 }
 
@@ -83,7 +84,7 @@ export function chanCH(S, h, it, sang) {   // không xét tiền
 export function cuongHoa(S, h, it, sang, chiSo, R = Math.random) {
   if (chanCH(S, h, it, sang)) return null; const c = canCH(it, sang), truoc = it.en, k = h.hp / chiSo(h).hp; if (h.vang < c.vang) return null;
   tra(S, h, c.vang); bot(S, 'cuong.0', c.da); if (sang) bot(S, 'sang.0', 1);
-  const duoc = R() < c.tiLe; if (duoc) it.en++; else if (it.en >= CH.tut) it.en--; h.hp = chiSo(h).hp * k; return { duoc, truoc, sau: it.en };
+  const duoc = R() < c.tiLe; if (duoc) { it.en++; demNV(S, 'en'); } else if (it.en >= CH.tut) it.en--; h.hp = chiSo(h).hp * k; return { duoc, truoc, sau: it.en };
 }
 export function muaSang(S, ngay) {
   const d = S.sang.ngay === ngay ? S.sang.n : 0; if (d >= SHOP_SANG.moiNgay || S.vang < SHOP_SANG.gia) return false;

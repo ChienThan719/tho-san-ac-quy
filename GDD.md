@@ -38,7 +38,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Điểm chỉ số (xong 22/12/2026, số như game cũ):** lúc mới đến, thợ săn được chia ngẫu nhiên 0–24 điểm vào 10 chỉ số, tối đa 3 điểm mỗi chỉ số.
   - Mỗi điểm: HP, No đủ, Tâm trạng, Thể lực, ATK, DEF, Tốc đánh +10%; CRIT, Né tránh +1%; Sát thương chí mạng +5%.
   - Tổng điểm quyết định bậc: 0 Bình thường, 5 Hiếm, 10 Siêu việt, 15 Anh hùng, 20 Huyền thoại, 25 Tối thượng.
-  - **Tinh thể cộng điểm:** cho người từ 20 điểm trở lên rời đi thì nhận 1 viên. Có tinh thể thì mới hiện dấu + trước mỗi chỉ số, bấm + để nâng. Mỗi viên cộng 1 điểm vào chỉ số tự chọn, tối đa 4 điểm mỗi chỉ số (40 điểm mỗi người). Nguồn khác của game cũ, làm khi tới hệ thống đó: rương nhiệm vụ ngày (2 viên), khách ghé (1–2 viên), mã quà.
+  - **Tinh thể cộng điểm:** cho người từ 20 điểm trở lên rời đi thì nhận 1 viên. Có tinh thể thì mới hiện dấu + trước mỗi chỉ số, bấm + để nâng. Mỗi viên cộng 1 điểm vào chỉ số tự chọn, tối đa 4 điểm mỗi chỉ số (40 điểm mỗi người). Rương ngày cho 2 viên (đợt 12). Nguồn khác của game cũ, làm khi tới hệ thống đó: khách ghé (1–2 viên), mã quà.
 - **Sức chứa thị trấn (mới):** 4 + 2 × cấp Tòa thị chính, tức 4 người lúc đầu và 18 người ở cấp 7.
 - **Nghề 2** (`J2`): 15 hướng, mỗi nghề gốc có 3 hướng. Mở bằng 100.000 Ấn Ký ở Học viện (cấp 100, thức tỉnh 5 lần). Lệnh Hoàn Nghề 300 đá quý: bỏ nghề, trả lại đủ Ấn Ký.
   Mỗi hướng có 1 kỹ năng riêng. Các số ghi dạng cấp thấp nhất → cấp cao nhất. Số liệu dạng bảng ở `solieu-moi.js`. Bảng dưới là **bản mới**; tên hướng giữ như game cũ, tác dụng đổi theo bộ kỹ năng mới (có nhắc tới Ánh sáng thần, Chém vòng cung).
@@ -435,7 +435,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Thú cưng** (`PETS`, `PRR`…): trứng rơi trong Ngục 2% mỗi tầng, ấp 30 phút. 5 loài, mỗi loài 3 bậc. Ghép 3 con lên 1 bậc. Đã làm ở đợt 11c; thú theo mùa để đợt sự kiện.
 - **Thám hiểm** (`EXD`, `EXN`, `EXM`…): nhóm 2–4 người đi 30 phút, 2 giờ hoặc 8 giờ. Nhận rương và nhật ký chuyến đi.
 - ✅ **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc, mỗi yêu cầu 5 Danh vọng, 5 đá quý và vàng bằng 3 phút thu nhập. Đã làm ở đợt 11b.
-- **Nhiệm vụ ngày** (`DQP`; mô tả `mota/dot-12.md`, chờ duyệt), **thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
+- ✅ **Nhiệm vụ ngày** (`DQP`; đợt 12, mô tả `mota/dot-12.md`): mỗi ngày 5 việc (2 săn, 3 thị trấn), mỗi việc 10 đá quý; đủ 5 việc mở Rương ngày: 50 đá quý, 2 Tinh thể cộng điểm, vàng bằng 10 phút thu nhập.
+- **Thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
 - **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
 - **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**, **Sổ tay quái vật**.
@@ -479,4 +480,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); 9c (đo, chốt boss tuần, boss thế giới, boss Hư Không) xong 24/12/2026, làm sau Đợt 10.
 10. ✅ **Trang bị bậc 7, vũ khí bậc 8:** `mota/dot-10.md`. Sức boss tuần và boss thế giới đã đo, chốt 24/12/2026.
 11. ✅ **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, duyệt 24/12/2026. **11a** (xong 24/12/2026) bốn công trình mới và Tiệm thuốc; **11b** (xong 24/12/2026) Bảng tin làng, Danh vọng; **11c** (xong 24/12/2026) thú cưng.
-12. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
+12. ✅ **Nhiệm vụ ngày:** mô tả ở `mota/dot-12.md`, duyệt và xong 24/12/2026.
+13. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

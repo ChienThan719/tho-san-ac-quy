@@ -2,6 +2,7 @@
 // S.ng (có lưu): { cao: [tầng cao nhất đã qua của từng bậc], doi: 3 đội hình [id…], chon: đội hình đang dùng, bac, tu: tầng bắt đầu (0: tầng kế chưa qua), nhanh: nhánh Cổ Thư 0 → 14, auto: tự xuống tầng tiếp, tuVao: có chìa là tự vào, huy: Huy hiệu, ngay: ngày đánh thử thách gần nhất, dang: 1 đang đánh tốn chìa, 2 đang đánh thử thách (tắt game giữa chừng thì trả lại) }
 // S.r.ng (không lưu): { quai, bay, luot, kq: tổng kết lượt trước }. luot: { ids, b: bậc, tang, qua: tầng cao nhất đã qua, st: 'cho' | 'danh' | 'nghi' | 'doi', vao: đã bắt đầu, w: giây chờ gom, t: giây còn lại, luat: luật tuần hoặc null, giu: no đủ, tâm trạng, thể lực lúc vào, guc: id người đã gục, nhat, dai, da, vang, xp, moi }
 // Trên thợ săn lúc chạy: h.r.bc = 'ng', h.r.ng { gay, nhan } hệ số sát thương gây ra và phải chịu, h.r.doc trúng độc, h.r.ne đang chạy khỏi vòng đỏ.
+import { demNV } from './nhiemvu.js';
 import { TRUNG } from '../data/thucung.js';
 import { N4 } from '../data/kynang.js';
 import { LOI, TINH_CACH } from '../data/thosan.js';
@@ -132,7 +133,7 @@ function thuong(S, L, m, R) {
   if (R() < T.dai) { taoDai(S, L.b, R); L.dai++; } bay(S, 'ng', m, 150, `Hạ ${m.ten}!`, '#ffd45a', true);
 }
 function quaTang(S, L, R) {
-  const t = L.tang, N = S.ng, trong = trongNg(S); L.qua = t; if (R() < TRUNG.roi) { tay(S, L, 'trung.0', 1); luc(S).tin.push('Nhặt được Trứng thú cưng trong Ngục Sâu!'); }
+  const t = L.tang, N = S.ng, trong = trongNg(S); if (!L.qua) demNV(S, 'dg'); L.qua = t; if (R() < TRUNG.roi) { tay(S, L, 'trung.0', 1); luc(S).tin.push('Nhặt được Trứng thú cưng trong Ngục Sâu!'); }
   if (L.luat == null && daQua(S, L.b) < t) { for (let i = N.cao.length; i <= L.b; i++) N.cao[i] = 0; N.cao[L.b] = t; if (L.b >= NGUC.tuCong) L.moi++; const T = t === NGUC.tang ? THUONG_NG.chua : t % 5 === 0 && THUONG_NG.cai; if (T) { S.da += T.da; L.da += T.da; } CONG_TRAN.v = congTran(S); }
   if (L.luat != null && t >= THU_THACH.tang) { N.huy++; return ketNguc(S, 'Xong thử thách tuần, nhận 1 Huy hiệu', R); } if (t >= NGUC.tang) return ketNguc(S, 'Đã hạ Chúa Ngục', R);
   if (L.luat !== 1) for (const h of trong) { const c = chiSo(h); h.hp = Math.min(c.hp, h.hp + c.hp * NGUC.hoi); bay(S, 'ng', h.r, 66, '+30% HP', '#8df0b0'); }

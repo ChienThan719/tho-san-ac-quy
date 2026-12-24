@@ -1,4 +1,5 @@
 // Luật của thị trấn. Không đụng giao diện.
+import { demNV } from './nhiemvu.js';
 import { CONG_TRINH, CHI_SO_4CT, MO_CHI_SO, GIA_TTC, GIA_CT, GIA_DICH_VU, DICH_VU, THANH_DAN } from '../data/congtrinh.js';
 import { NGUYEN_LIEU } from '../data/quai.js';
 import { mucDV } from './danhvong.js';
@@ -43,7 +44,7 @@ export function truNL(S, nl) {
 }
 export function nang(S, id) {
   const x = xetNang(S, id); if (!x?.duoc) return false; S.vang -= x.vang; truNL(S, x.nguyenLieu);
-  S.ct[id]++; return true;
+  S.ct[id]++; demNV(S, 'ct'); return true;
 }
 
 // Món đang bán ở cấp hiện tại (bậc hàng = cấp công trình, tối đa bậc 5).
