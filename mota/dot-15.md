@@ -41,5 +41,15 @@ Bố cục và chỗ bấm giữ nguyên, chỉ thay lớp vỏ. Hình khung do 
 - **Ô** công trình, món đồ, quà điểm danh… là ô chìm viền đồng; ô đang chọn viền sáng, đồ hiếm viền tím.
 - **Giấy da** cho câu báo, lời Linh, tờ yêu cầu ở Bảng tin.
 - **Biển tên công trình** trên bản đồ là tấm gỗ viền đồng.
-- **Câu báo** khi đang mở bảng thì nằm phía trên bảng, không che chữ trong bảng nữa.
-- **iPad:** các bảng dạng lưới rộng hơn, ô công trình và ô nguyên liệu to hơn.
+- **iPad:** ô công trình và ô nguyên liệu to hơn.
+
+## 3. Mọi bảng thành thẻ giữa màn
+
+Người dùng yêu cầu: "trước giờ các mục ấn vô toàn hiện từ dưới lên, giờ t muốn biến thành thẻ ở giữa màn".
+
+- **Ba cỡ thẻ:** nhỏ (thợ săn, món đồ, chế tạo), vừa (công trình, Hằng ngày, Ngục, Cài đặt), lớn (Xây dựng, Thợ săn, Kho, Shop, Lò rèn). Trên điện thoại cả ba đều rộng hết màn.
+- **Bảng nhiều ngăn có chiều cao cố định** để đổi ngăn thì nút không nhảy chỗ. Bảng khác cao theo nội dung.
+- **Vàng, đá quý, giờ, nhiệm vụ vẫn sáng** phía trên thẻ. Dãy nút chuyển khu và ô boss tạm ẩn khi có thẻ. Thẻ thợ săn cao hết màn nên che cả thanh trên.
+- **Đóng thẻ:** nút ✕, nút Đóng, hoặc chạm ra ngoài thẻ.
+- **Câu báo** hiện ở trên cùng; trên iPad nằm bên phải ô vàng, đá quý.
+- Khi thẻ mở, bản đồ phía sau vẽ cách một khung hình cho nhẹ máy.

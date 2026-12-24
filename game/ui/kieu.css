@@ -2,7 +2,7 @@
   color-scheme: dark;
   --than: #17110d; --go: #231a13; --go2: #30241a; --vien: #4d3a28;
   --chu: #f6ead3; --mo: #bfae97; --vang: #e9b44c; --do: #d9604a;
-  --duoi: calc(62px + env(safe-area-inset-bottom)); --co: 16px; --cao: min(56dvh, 520px);
+  --duoi: calc(62px + env(safe-area-inset-bottom)); --co: 16px; --tren: calc(54px + env(safe-area-inset-top));
 }
 [data-chu="0"] { --co: 14.5px } [data-chu="1"] { --co: 16px } [data-chu="2"] { --co: 18.5px }
 * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent }
@@ -37,12 +37,15 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 #duoi .ic { font-size: 23px }
 #duoi button[aria-current=true] { color: var(--chu); border-color: var(--vang); background: var(--go2) }
 
-#bang { --go: #16120f; --go2: #211b16; --vien: #4b4034; position: fixed; z-index: 2; left: 0; right: 0; bottom: var(--duoi); height: var(--cao); display: flex; flex-direction: column; background: var(--go); border: 2px solid #b39a6c; border-width: 2px 0 0; box-shadow: 0 -2px 0 #0c0806, 0 -10px 30px #0009; transform: translateY(105%); visibility: hidden; transition: transform .22s ease-out, visibility 0s .22s }
-.cobang #bang { transform: none; visibility: visible; transition-delay: 0s }
+/* mọi bảng là thẻ giữa màn, nằm giữa thanh trên và thanh tab; data-co xem CO_THE trong chinh.js */
+#bang { --go: #16120f; --go2: #211b16; --vien: #4b4034; position: fixed; z-index: 2; inset: var(--tren) 0 var(--duoi); margin: auto; width: min(720px, 100% - 24px); height: fit-content; max-height: var(--het); --het: calc(100dvh - var(--duoi) - var(--tren) - 8px); display: flex; flex-direction: column; background: var(--go); transform: scale(.96); opacity: 0; visibility: hidden; transition: transform .14s ease-out, opacity .14s, visibility 0s .14s }
+#bang[data-co~=lon] { width: min(900px, 100% - 24px) } #bang[data-co~=cao] { height: min(780px, var(--het)) }
+.cobang #bang { transform: none; opacity: 1; visibility: visible; transition-delay: 0s }
+.cobang :is(#canh, #boss) { visibility: hidden } .cobang:not(.thenguoi) #tren { z-index: 2 }
 .daubang { display: flex; align-items: center; gap: 8px; padding: 10px 16px 8px; border-bottom: 1px solid #6d5d43 }
 .daubang h2 { flex: 1; text-align: center; font-size: 1.35em } #ve[hidden] { display: block !important; visibility: hidden }
 .vuong { width: 44px; height: 44px; border-radius: 4px; border: 1px solid #4b4034; background: #211b16; font-size: 20px; line-height: 1 }
-#noidung { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 12px max(16px, 50% - 360px) 24px; -webkit-overflow-scrolling: touch } #noidung:has(> .luoi, > .tsluoi) { padding-inline: max(16px, 50% - 540px) }
+#noidung { flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch } [data-co~=cao] #noidung { flex: 1 }   /* Safari coi flex: 1 trong khung cao tự động là 0 */
 #noidung p { margin: 0 0 10px } #noidung h3 { font-size: 1.1em; margin: 20px 0 6px; color: var(--vang) } #noidung > h3:first-child { margin-top: 2px }
 .phu, small { color: var(--mo); font-size: .88em } .dong small { display: block; line-height: 1.35 }
 #noidung .nhan { display: inline-block; padding: 3px 12px; border-radius: 6px; background: var(--vang); color: #24160a; font-weight: 800 }
@@ -79,12 +82,10 @@ textarea::placeholder { color: #948571 }
 .tsthe .tt { width: 100%; min-height: 2.5em; display: grid; place-content: center; text-align: center; text-wrap: balance }
 .bon { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 5px; width: 100%; margin: 6px 0 5px }
 [data-k] { display: block; height: 6px; border-radius: 3px; background: linear-gradient(var(--mau), var(--mau)) 0 / var(--w, 0%) 100% no-repeat var(--than) }
-/* thẻ một thợ săn: cửa sổ giữa màn hình */
-#man { display: none; position: fixed; z-index: 1; inset: 0; background: #0c0806c4 } .thets #man { display: block }
-.thets #bang { inset: 0 0 var(--duoi); margin: auto; width: min(440px, 100% - 16px); height: fit-content; max-height: calc(100dvh - var(--duoi) - 16px - env(safe-area-inset-top)); border-width: 2px; border-radius: 3px; box-shadow: 0 0 0 2px #0c0806, 0 12px 40px #000; transform: none; transition: none }
-.thets #noidung { flex: 0 1 auto }   /* Safari coi flex: 1 trong khung cao tự động là 0 */
-.thets .daubang [data-act=dong] { display: none }
-.thets #noidung { padding: 10px 16px 0 }
+/* lớp nền tối sau thẻ; thẻ nhỏ (thợ săn, món đồ); riêng thẻ thợ săn cao hết màn, che cả thanh trên */
+#man { position: fixed; z-index: 1; inset: 0; background: #0c0806ad; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .14s, visibility 0s .14s } .cobang #man { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s }
+.thets #bang { width: min(464px, 100% - 24px) } .thets .daubang [data-act=dong] { display: none }
+.thenguoi #bang { inset: 0 0 var(--duoi); --het: calc(100dvh - var(--duoi) - 6px - env(safe-area-inset-top)) }
 .tshang { display: flex; align-items: center; justify-content: space-between; gap: 8px } .tshang .vi { display: flex; align-items: center; justify-content: space-between; min-width: 36%; height: 32px; padding: 0 10px; border-radius: 4px; background: #211d1a; border: 2px solid #5b5145; font-variant-numeric: tabular-nums } .tshang .ic { vertical-align: 0 }
 .dai { position: relative; aspect-ratio: 709 / 415; margin: 8px 0 10px; background: radial-gradient(closest-side, color-mix(in srgb, var(--bac) 38%, transparent), transparent 80%) }
 .dai canvas { position: absolute; left: 50%; top: 49%; width: 104px; height: 108px; transform: translate(-50%, -50%); image-rendering: pixelated }
@@ -112,7 +113,6 @@ textarea::placeholder { color: #948571 }
 #tai h1 { font-size: clamp(34px, 9vw, 56px); color: var(--vang) } #tai p { color: var(--mo) } .xong #tai { opacity: 0; visibility: hidden }
 
 @media (min-width: 760px) {
-  :root { --cao: min(52dvh, 480px) }
   #duoi button { font-size: 13.5px }
 }
 .tinh * { transition: none !important }

@@ -19,12 +19,12 @@
 #duoi button[aria-current=true] { color: #ffe7b0; background: radial-gradient(75% 90% at 50% 100%, #f0a83c70, transparent), linear-gradient(#0000 30%, #0006) } #duoi button[aria-current=true]::before { content: ''; position: absolute; left: 50%; top: -13px; width: 18px; height: 18px; margin-left: -9px; background: url(../art/khung/thoi.png) 0 0 / 100% }
 
 /* bảng */
-/* khung vẽ ở ::after để góc bọc đồng nằm trên ván tên bảng; hai bên khung thụt ra ngoài màn trên điện thoại */
-#bang { border: 0; padding-top: 14px; box-shadow: 0 -8px 30px #000b } #bang::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; border: 2px solid transparent; border-bottom: 0; border-image: var(--k-bang); border-image-width: 32px 32px 0 }
-.daubang { margin: 0 12px; padding: 6px 14px; background: linear-gradient(#0000 60%, #0007), url(../art/khung/go.png) 50% 0 / 192px 64px; border-bottom: 2px solid var(--den); box-shadow: 0 2px #8d6d3e, 0 4px var(--den); z-index: 1 }
-.daubang h2 { display: flex; justify-content: center; align-items: center; gap: 12px; color: #ffe7b0; text-shadow: 0 2px #000, 0 0 6px #000 } .daubang h2::before, .daubang h2::after { content: ''; flex: 0 99 96px; height: 22px; background: url(../art/khung/hoatiet.png) 100% 50% / 96px 22px no-repeat } .daubang h2::after { transform: scaleX(-1) }
+/* khung vẽ ở ::after để góc bọc đồng nằm trên ván tên bảng */
+#bang { padding: 14px; box-shadow: 0 12px 40px #000 } #bang::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; border: 2px solid transparent; border-image: var(--k-bang) }
+.daubang { margin: 0 -2px; padding: 2px 16px; background: linear-gradient(#0000 60%, #0007), url(../art/khung/go.png) 50% 0 / 192px 64px; border-bottom: 2px solid var(--den); box-shadow: 0 2px #8d6d3e, 0 4px var(--den); z-index: 1 }
+.daubang h2 { display: flex; justify-content: center; align-items: center; gap: 12px; color: #ffe7b0; text-shadow: 0 2px #000, 0 0 6px #000 } .daubang h2::before, .daubang h2::after { content: ''; flex: 1 1 0; max-width: 96px; height: 22px; background: url(../art/khung/hoatiet.png) 100% 50% / 96px 22px no-repeat } .daubang h2::after { transform: scaleX(-1) }
 .vuong { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-go); color: #f0d9ad }
-#noidung { padding-block: 16px 28px; padding-inline: max(24px, 50% - 360px) } #noidung:has(> .luoi, > .tsluoi, > .quay) { padding-inline: max(24px, 50% - 540px) }
+#noidung { padding: 14px 18px 24px }
 #noidung h3 { display: flex; align-items: center; gap: 8px; color: #f3c869; text-shadow: 0 1px 2px #000 } #noidung h3::before { content: ''; flex: none; width: 18px; height: 18px; background: url(../art/khung/thoi.png) 0 0 / 100% } #noidung h3::after { content: ''; flex: 1; height: 4px; background: linear-gradient(90deg, #8d6d3e, #0000) 0 0 / 100% 2px no-repeat, linear-gradient(90deg, var(--den), #0000) 0 2px / 100% 2px no-repeat }
 #noidung :is(.sapco, .thetb, .tsnd, .togiay) h3 { display: block } #noidung .tsnd .dtde { display: flex } #noidung :is(.sapco, .thetb, .tsnd, .togiay) h3::before, #noidung :is(.sapco, .thetb, .tsnd, .togiay) h3::after { display: none }
 #noidung .nhan, #noidung .nhan.khoa { padding: 7px 16px; background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-the); color: #ffd98a }
@@ -50,14 +50,14 @@
 [data-k], .tiennv, .ap, .maubc, #boss .mau, .exp, .togiay .tien { border-radius: 0; box-shadow: inset 0 2px #ffffff38, inset 0 -2px #0006, 0 0 0 1px var(--den) } .tiennv i, .ap i, .maubc i, #boss .mau i, .exp i, .togiay .tien i { box-shadow: inset 0 2px #ffffff45, inset 0 -3px #0004 } .maubc, .tiennv, .ap { border-color: #6b5435 }
 
 /* thẻ giữa màn hình, thanh lệnh */
-.thets #bang { padding: 14px; border-radius: 0; width: min(464px, 100% - 6px); box-shadow: 0 12px 40px #000 } .thets #bang::after { border-bottom: 2px solid transparent; border-image: var(--k-bang) } .thets #bang { max-height: calc(100dvh - var(--duoi) - 6px - env(safe-area-inset-top)) } .thets .daubang { margin: 0 -2px; padding: 2px 16px } .thets #noidung { padding: 12px 8px 0 } .chan { bottom: -28px; padding: 18px 0 14px; background: linear-gradient(#0000, #1b140e 16px) } .thets .chan { bottom: 0; padding: 8px 0 6px }
+.thets #noidung { padding: 12px 8px 0 } .chan { bottom: -24px; padding: 18px 0 10px; background: linear-gradient(#0000, #1b140e 16px) } .thets .chan { bottom: 0; padding: 8px 0 6px }
 .tsnd { background: #120c08a0; border: 2px solid #3b2a1a } .nam { border-bottom: 2px solid var(--dong) } .nam button { border-radius: 0; border: 2px solid #4b3724; border-bottom: 0; background: #261b12 } .nam [aria-pressed=true] { background: linear-gradient(#8d6d3e, #5a432b); border-color: var(--dong) } .tshang .vi { border-radius: 0; background: #120c08; border-color: #6b5435 }
 #lenh { padding: 16px; border: 2px solid transparent; border-radius: 0; border-image: var(--k-bang); box-shadow: 0 10px 30px #000a; background-clip: padding-box }
 .anhlinh { border-radius: 0; border: 2px solid var(--dong); box-shadow: 0 0 0 2px var(--den) }
 
 /* giấy da: câu báo, lời Linh */
 #bao, #lenh .linh p, #noidung .linhnv p { background: var(--nen-giay); border: 2px solid transparent; border-radius: 0; border-image: var(--k-giay); color: #2c1a0b } #bao { padding: 12px 20px; filter: drop-shadow(0 4px 8px #000a) }
-.cobang #bao { bottom: calc(var(--duoi) + var(--cao) + 10px) } .cobang.thets #bao { top: calc(10px + env(safe-area-inset-top)); bottom: auto }
+.cobang #bao { top: calc(8px + env(safe-area-inset-top)); bottom: auto }
 #noidung .linhnv p, #lenh .linh p { padding: 10px 16px }
 textarea, .gat i, .hthu, .htb { border-radius: 0 } textarea { background: #120c08; border: 2px solid #6b5435 } .gat i { border: 2px solid #6b5435 } .gat i::after { border-radius: 0; top: 2px }
 
@@ -69,8 +69,9 @@ textarea, .gat i, .hthu, .htb { border-radius: 0 } textarea { background: #120c0
 .nl:is(.thuoctc, .thuoctot, .sachah, .sachht) { background: url(../art/icon-cuahang.webp) 0 0 / 200% 200% no-repeat } .nl.thuoctot { background-position: 100% 0 } .nl.sachah { background-position: 0 100% } .nl.sachht { background-position: 100% 100% } .xau { color: #ffb3a4 } .dong small.inl { display: inline }
 
 @media (min-width: 760px) {
+  .cobang:not(.thenguoi) #bao { left: calc(50% + 205px); max-width: calc(100% - 430px) }   /* bên phải ô vàng, đá quý, giờ */
   .luoi { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px } .o canvas { width: 90px; height: 75px } .o .nl { width: 60px; height: 60px }
   #noidung > .nut { max-width: 440px; margin-inline: auto }
 }
-@media (max-width: 759px) { #bang::after { inset: 0 -8px } .daubang { margin: 0 4px } #noidung { padding-inline: 16px } #noidung:has(> .luoi, > .tsluoi, > .quay) { padding-inline: 14px } .thets #bang::after { inset: 0 } .thets #noidung { padding-inline: 6px } }
-@media (max-width: 480px) { .chon.rong button { padding-inline: 3px } .the { padding: 0 9px 0 7px } #canh { padding: 3px 1px } #canh button { padding: 0 5px; font-size: 12.5px } .daubang h2::before, .daubang h2::after { flex-basis: 40px } .luoi { gap: 6px } .o { padding: 10px 5px 11px } }
+@media (max-width: 759px) { #bang, #bang[data-co~=lon], .thets #bang { width: calc(100% - 6px) } #noidung, .thets #noidung { padding-inline: 6px } }
+@media (max-width: 480px) { .chon.rong button { padding-inline: 3px } .the { padding: 0 9px 0 7px } #canh { padding: 3px 1px } #canh button { padding: 0 5px; font-size: 12.5px } .daubang h2::before, .daubang h2::after { max-width: 40px } .luoi { gap: 6px } .o { padding: 10px 5px 11px } }

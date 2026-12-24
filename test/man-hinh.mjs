@@ -28,8 +28,9 @@ async function may(ten, viewport) {
   const t0 = await p.evaluate(() => TSAQ.raMan(1400, 840)); await p.mouse.move(200, 400); await p.mouse.down(); await p.mouse.move(120, 330, { steps: 6 }); await p.waitForTimeout(120); await p.mouse.up();
   const t1 = await p.evaluate(() => TSAQ.raMan(1400, 840)); assert.ok(Math.abs(t1[0] - t0[0] + 80) < 25, `kéo lệch: ${t0} → ${t1}`); assert.equal(await p.evaluate(() => document.body.classList.contains('cobang')), false);
   await bam('tab:xaydung'); assert.equal(await p.locator('[data-act^="ct:"]').count(), 18); await chup('3-xay-dung');
-  // bảng trượt lên từ dưới, rộng hết màn, nằm ngay trên thanh tab
-  assert.ok(await p.evaluate(() => { const r = document.getElementById('bang').getBoundingClientRect(), d = document.getElementById('duoi').getBoundingClientRect(); return r.left === 0 && Math.round(r.right) === innerWidth && Math.abs(r.bottom - d.top) < 2 && r.top > innerHeight * .3; }));
+  // bảng là thẻ giữa màn: cách đều hai bên, nằm giữa thanh trên và thanh tab; bấm ra ngoài thì đóng
+  assert.ok(await p.evaluate(() => { const r = document.getElementById('bang').getBoundingClientRect(), d = document.getElementById('duoi').getBoundingClientRect(), t = document.querySelector('.the').getBoundingClientRect(); return r.left > 0 && Math.abs(r.left - (innerWidth - r.right)) < 2 && r.top >= t.bottom && r.bottom <= d.top && Math.abs(r.top - t.bottom - (d.top - r.bottom)) < 24; }), 'thẻ giữa màn');
+  if (viewport.width > 480) { await p.mouse.click(4, viewport.height / 2); assert.equal(await p.evaluate(() => document.body.classList.contains('cobang')), false); await bam('tab:xaydung'); }
   await tran('Xây dựng');
   await bam('ct:bank'); assert.match(await p.textContent('#noidung'), /Cần Tòa thị chính cấp 1/); await chup('4-ngan-hang'); await tran('Ngân hàng');
   await bam('ve'); await bam('ct:food'); await tran('Quán ăn');
