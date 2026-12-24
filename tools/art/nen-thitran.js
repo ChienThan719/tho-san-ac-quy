@@ -9,6 +9,18 @@ function spr(g,n,x,y,k,ax,ay,flip){const r=BGA.r[n];if(!r)return;k=k||ES;ax=ax==
  else g.drawImage(BAI,r[0],r[1],r[2],r[3],x-r[2]*k*ax,y-r[3]*k*ay,r[2]*k,r[3]*k)}
 function sprH(n){const r=BGA.r[n];return r?r[3]*ES:0}
 const TGL=[[0,'#fff'],[.35,'#dccfbd'],[.5,'#c9b9a2'],[.65,'#ad9c84']];let TGRD=2;
+// Đất: mỗi bản đồ MỘT loại trải đều, không trộn mảng (người dùng chốt 24/12/2026). Màu ghi ở đây là màu ra ảnh; nguoc() bù trước phần nhuộm của tgr().
+// nen: màu nền; sang, toi: màu nhánh cỏ hoặc đốm; bui: số bụi cỏ, dom: số đốm trong một ô 128 điểm; da: số phiến đá (vân đá nứt)
+const DAT={co:{nen:'#577a3a',sang:['#648944','#6d934a'],toi:['#4c6d33','#466530'],bui:150,dom:120},corung:{nen:'#36552f',sang:['#406339','#4b6f42'],toi:['#2e4a29','#284224'],bui:190,dom:110},reu:{nen:'#5a5f38',sang:['#676d40','#737a49'],toi:['#4d5130','#45492c'],bui:70,dom:260},dung:{nen:'#483d36',sang:['#4d423a','#54473f'],toi:['#443932','#352b26'],da:64},nuoc:{nen:'#2f4f45',sang:['#3b6054','#4a7263'],toi:['#284539','#233d34'],song:46}};
+const nguoc=m=>{const[a,n]=TGL[TGRD],v=[1,3,5].map(i=>parseInt(m.substr(i,2),16)),k=n[4]?[1,3,5].map(i=>parseInt(n.substr(i,2),16)/255):[1,1,1],c=v.map((x,i)=>x/k[i]),L=.3*c[0]+.59*c[1]+.11*c[2];return'rgb('+c.map(x=>Math.round(Math.max(0,Math.min(255,L+(x-L)/(1-a))))).join()+')'};
+function vanDat(n){const D=DAT[n],c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d'),r=rnd(4211),R=a=>Math.floor(r()*a),chon=a=>a[R(a.length)],o=(x,y,w,h,m)=>{q.fillStyle=nguoc(m);for(const X of[x&127,(x&127)-128])for(const Y of[y&127,(y&127)-128])q.fillRect(X,Y,w,h)};
+ o(0,0,128,128,D.nen);
+ if(D.da){const P=[];for(let i=0;i<900&&P.length<D.da;i++){const x=R(128),y=R(128);if(P.every(p=>{const dx=Math.abs(p[0]-x),dy=Math.abs(p[1]-y);return Math.hypot(Math.min(dx,128-dx),Math.min(dy,128-dy)*1.4)>13}))P.push([x,y,r()<.62?D.nen:chon([D.sang[0],D.toi[0]])])}
+  for(let y=0;y<128;y++)for(let x=0;x<128;x++){let a=1e9,b=1e9,k=0;for(const p of P){let dx=Math.abs(p[0]-x),dy=Math.abs(p[1]-y);dx=Math.min(dx,128-dx);dy=Math.min(dy,128-dy)*1.4;const d=Math.hypot(dx,dy);if(d<a){b=a;a=d;k=p}else if(d<b)b=d}o(x,y,1,1,b-a<1.3?D.toi[1]:b-a<2.6&&y>0&&k[1]>y?D.sang[1]:k[2])}for(let i=0;i<90;i++)o(R(128),R(128),2,1,chon([...D.sang,D.toi[0]]))}
+ for(let i=0;i<(D.dom||0);i++)o(R(128),R(128),2+R(2),1,r()<.5?D.sang[0]:D.toi[0]);
+ for(let i=0;i<(D.song||0);i++){const x=R(128),y=R(128);o(x,y,8+R(14),1,chon(D.sang));o(x+3,y+1,5+R(8),1,chon(D.toi))}
+ for(let i=0;i<(D.bui||0);i++){const x=R(128),y=R(128),m=r()<.6?chon(D.sang):chon(D.toi);o(x,y,1,4,m);o(x-2,y+1,1,3,m);o(x+2,y+R(2),1,3,m);if(r()<.5)o(x+4,y+2,1,2,m);o(x-1,y+4,3,1,D.toi[0])}
+ return q.getImageData(0,0,128,128)}
 function buildPix(g,sc,w,h,r,W){
  const RR=(a,b)=>a+r()*(b-a),pick=a=>a[Math.floor(r()*a.length)];g.imageSmoothingEnabled=false;
  const fill=(n,x0,y0,x1,y1)=>{const t=32*ES;for(let y=y0;y<y1;y+=t)for(let x=x0;x<x1;x+=t)spr(g,'f_'+n,x,y,ES,0,0)};
@@ -21,7 +33,7 @@ function buildPix(g,sc,w,h,r,W){
  const road2=(n,a,b,inv)=>{const L=Math.hypot(b.x-a.x,b.y-a.y);for(let s=0;s<=L;s+=16){const t=s/L;if(r()>(inv?1-t:t))continue;blob(n,a.x+(b.x-a.x)*t+RR(-5,5),a.y+(b.y-a.y)*t+RR(-5,5),1)}};
  // Đợt CA: nền vẽ một lượt bằng JS ở độ phân giải điểm ảnh gốc (1 điểm = ES). Mỗi lớp {t:vân f_, f(x,y):giá trị, th:ngưỡng, sf:độ rộng mép rải chấm};
  // f tính trên lưới thưa (8 điểm) rồi nội suy; điểm lấy vân của lớp trên cùng có giá trị > ngưỡng. sets = nhiều bộ lớp, pick(x,y) chọn bộ theo vị trí.
- const tpx=n=>TPX[n]||(TPX[n]=(()=>{const b=BGA.r['f_'+n],t=document.createElement('canvas');t.width=t.height=32;const q=t.getContext('2d');q.drawImage(BAI,b[0],b[1],32,32,0,0,32,32);const d=new Uint32Array(q.getImageData(0,0,32,32).data.buffer.slice(0));t.width=0;return d})());
+ const tpx=n=>TPX[n]||(TPX[n]=(()=>{if(DAT[n])return new Uint32Array(vanDat(n).data.buffer);const b=BGA.r['f_'+n],t=document.createElement('canvas');t.width=t.height=128;const q=t.getContext('2d');for(let i=0;i<16;i++)q.drawImage(BAI,b[0],b[1],32,32,(i&3)*32,(i>>2)*32,32,32);const d=new Uint32Array(q.getImageData(0,0,128,128).data.buffer.slice(0));t.width=0;return d})());// mỗi vân là một ô 128 điểm
  const NZ=fr=>{const G=new Float32Array(4096);for(let i=0;i<4096;i++)G[i]=r();const oz=r()*99+640,vn=(x,y)=>{x+=640;y+=640;const X=x|0,Y=y|0,u=x-X,v=y-Y,i0=X&63,i1=(X+1)&63,j0=(Y&63)<<6,j1=((Y+1)&63)<<6,a=G[j0|i0],b=G[j0|i1],c=G[j1|i0],d=G[j1|i1],U=u*u*(3-2*u),V=v*v*(3-2*v);return a+(b-a)*U+(c-a)*V+(a-b-c+d)*U*V};
   const f=(x,y)=>{x*=fr;y*=fr*1.35;return .55*vn(x+oz,y)+.3*vn(x*2.1+oz,y*2.1+7)+.15*vn(x*4.3,y*4.3+oz)};f.cz=1;return f};
  // đường (L=[{P,wd}], nửa rộng hw) + khoảng hình bầu dục E: RD(...)(ex) = hàm giá trị (>0 bên trong, ex = nới rộng cho viền)
@@ -36,15 +48,18 @@ function buildPix(g,sc,w,h,r,W){
   const setup=(si,c)=>{const st=SS[si],L=st.L;let tf=-1;np=0;for(let li=L.length-1;li>=0;li--){const l=L[li],V=l.V,a0=V[c],b0=V[c+1],a1=V[c+gw],b1=V[c+gw+1];if(Math.max(a0,b0,a1,b1)<l.lo)continue;if(Math.min(a0,b0,a1,b1)>l.hi){tf=li;break}A0[np]=a0;B0[np]=b0;A1[np]=a1;B1[np]=b1;TH[np]=l.th;SF[np]=l.sf;SD[np]=l.s;TS[np]=l.T;np++}return tf<0?st.b:L[tf].T};
   for(let J=0;J<gh-1;J++)for(let I=0;I<gw-1;I++){const i0=I*SG,j0=J*SG;if(i0>=AW||j0>=AH)continue;const i1=Math.min(AW,i0+SG),j1=Math.min(AH,j0+SG),c=J*gw+I;
    const X0=x0+i0*k,Y0=y0+j0*k,X1=x0+i1*k,Y1=y0+j1*k,p0=pick?pick(X0,Y0):0,pm=pick&&(p0!=pick(X1,Y0)||p0!=pick(X0,Y1)||p0!=pick(X1,Y1));let cur=p0,Tb=setup(p0,c);
-   if(!pm&&!np){for(let j=j0;j<j1;j++){const row=(j&31)*32,o=j*AW;for(let i=i0;i<i1;i++)O[o+i]=Tb[row+(i&31)]}continue}
-   for(let j=j0;j<j1;j++){const fv=(j-j0)/SG,gv=1-fv,row=(j&31)*32,o=j*AW,hj=(j>>1)*19349663;for(let i=i0;i<i1;i++){if(pm){const si=pick(x0+i*k,y0+j*k);if(si!=cur){cur=si;Tb=setup(si,c)}}let T=Tb;
+   if(!pm&&!np){for(let j=j0;j<j1;j++){const row=(j&127)*128,o=j*AW;for(let i=i0;i<i1;i++)O[o+i]=Tb[row+(i&127)]}continue}
+   for(let j=j0;j<j1;j++){const fv=(j-j0)/SG,gv=1-fv,row=(j&127)*128,o=j*AW,hj=(j>>1)*19349663;for(let i=i0;i<i1;i++){if(pm){const si=pick(x0+i*k,y0+j*k);if(si!=cur){cur=si;Tb=setup(si,c)}}let T=Tb;
     if(np){const fu=(i-i0)/SG,hi=(i>>1)*73856093;for(let q=0;q<np;q++){const v=(A0[q]+(B0[q]-A0[q])*fu)*gv+(A1[q]+(B1[q]-A1[q])*fu)*fv,hh=(((hi^hj^SD[q])>>>0)&1023)/1024;if(v>TH[q]+(hh-.5)*SF[q]){T=TS[q];break}}}
-    O[o+i]=T[row+(i&31)]}}}
+    O[o+i]=T[row+(i&127)]}}}
   const c=document.createElement('canvas');c.width=AW;c.height=AH;c.getContext('2d').putImageData(im,0,0);g.save();g.imageSmoothingEnabled=false;g.drawImage(c,x0,y0,AW*k,AH*k);g.restore();c.width=c.height=0};
  // sỏi lác đác dọc mép đường
  const pebs=(L,hw,pb)=>{for(const{P,wd}of L)for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/l,ny=(b.x-a.x)/l;for(let s=0;s<=l;s+=5){if(r()>pb)continue;const t=s/l,sd=r()<.5?1:-1,d=hw*(wd||1)+RR(-3,7),X=Math.round(a.x+(b.x-a.x)*t+nx*d*sd),Y=Math.round(a.y+(b.y-a.y)*t+ny*d*sd),z=r()<.3?3:2;g.fillStyle=pick(['#2f2721','#4a3f35','#6e6152','#857664']);g.fillRect(X,Y,z,z);if(z==3){g.fillStyle='rgba(255,240,220,.18)';g.fillRect(X,Y,1,1)}}}};
  const HAO=.944,HR=.036,rieng=(s,f)=>{const r0=r;r=rnd(s);const k=f();r=r0;return k};// rieng: số ngẫu nhiên riêng, không làm xê dịch đồ khác
- const NLs=A=>A.map(([t,th,q])=>({t,th,f:NZ(1/q)}));
+ const boSo=n=>{for(let i=0;i<n;i++)r()};// rút bỏ số ngẫu nhiên của phần vẽ đã gỡ, để cây và đồ vẫn đứng nguyên chỗ cũ
+ // bụi cỏ, hoa, sỏi nhỏ rải thưa và đều trên đất: mỗi ô vuông cỡ o một món, f(x,y) vẽ
+ const raiDeu=(o,f)=>{for(let y=-40;y<h+40;y+=o*.6)for(let x=-40;x<w+40;x+=o)f(Math.round(x+RR(0,o)),Math.round(y+RR(0,o*.6)))},cham=(x,y,w,h,m)=>{g.fillStyle=nguoc(m);g.fillRect(x,y,w,h)},
+  buiCo=(x,y,D)=>{for(let i=-3;i<=3;i++){const c=RR(5,10)-Math.abs(i);cham(x+i*2.4,y-c,1.7,c,i%2?D.sang[1]:D.sang[0])}cham(x-7,y,15,1.7,D.toi[1])};
  if(sc<4){const DA=w/2,DB=h/2,cx=DA,cy=DB,dq=(x,y)=>Math.abs(x-cx)/DA+Math.abs(y-cy)/DB,inD=(x,y,m)=>(dq(x,y)-1)*DNK<-m,scat=(n,m,f)=>{n=Math.round(n*2);for(let i=0;i<n;i++){const x=RR(-40,w+40),y=RR(-30,h+40);if(inD(x,y,m))f(x,y)}},bl2=(n,c,s0,s1,ok)=>scat(c,-90,(x,y)=>{const k=2+Math.floor(r()*5);for(let i=0;i<k;i++){const X=x+RR(-62,62)*(i?1:0),Y=y+RR(-34,34)*(i?1:0);if(!ok||ok(X,Y))blob(n,X,Y,RR(s0||1,s1||1))}}),path=(n,P,wd)=>{for(let i=1;i<P.length;i++)road(n,P[i-1],P[i],wd)},near=(L,x,y,d)=>L.some(P=>P.some((p,i)=>i&&segD(x,y,P[i-1],p)<d)),P2=(x,y)=>({x:cx+x,y:cy+y});
   // mép ô: đường chéo lởm chởm, hơi mờ để hòa vào ô bên cạnh
   const cut=()=>{const mw=Math.ceil((w+2*DMX)/4),mh=Math.ceil((h+DMT+DMB)/4),c=document.createElement('canvas');c.width=mw;c.height=mh;const q=c.getContext('2d'),im=q.createImageData(mw,mh),a=im.data,p=sc*2.1;for(let yy=0;yy<mh;yy++)for(let xx=0;xx<mw;xx++){const x=xx*4-DMX,y=yy*4-DMT,d=(dq(x,y)-1)*DNK,n=15*Math.sin(x*.023+y*.017+p)+10*Math.sin(x*.051-y*.043+p)+7*Math.sin(x*.11+y*.13)+5*Math.sin(x*.21-y*.19+p);a[(yy*mw+xx)*4+3]=255*Math.max(0,Math.min(1,(22+n-d)/16))}q.putImageData(im,0,0);g.save();g.globalCompositeOperation='destination-in';g.imageSmoothingEnabled=true;g.drawImage(c,-DMX,-DMT,w+2*DMX,h+DMT+DMB);g.restore();g.imageSmoothingEnabled=false};
@@ -56,16 +71,16 @@ function buildPix(g,sc,w,h,r,W){
    
    // nền trong tường
    // nền + đường đá cuội vẽ một lượt; trong tường và ngoài tường dùng bộ lớp khác nhau (Đợt CA)
-   {const Lr=ST2.map(P=>({P,wd:.95})).concat(AX.map(P=>({P,wd:1.2}))),rr=RD(Lr,17,[{x:F.x,y:F.y,rx:160,ry:94},{x:cx,y:h+4,rx:105,ry:52}]),r0=rr(0),z1=NZ(1/55),z2=NZ(1/70),
-     hn=rieng(77,()=>NZ(1/60)),hao=ex=>(x,y)=>1-Math.abs(dq(x,y)-HAO+.008*(hn(x,y)-.5))/(HR+ex),HL=[{t:'Rock_Dark',f:hao(.013),th:0,sf:.12},{t:'Hole_Black',f:hao(.004),th:0,sf:.08},{t:'Water_Green',f:hao(0),th:.02,sf:.1}],
-     RL=[{t:'Dirt_Dark',f:rr(8),th:0,sf:.3},{t:'Cob',f:r0,th:0,sf:.25},{t:'Earth_Cracked',f:z1,m:r0,mt:.15,th:.6,sf:.1},{t:'Mud_Brown',f:z2,m:r0,mt:.15,th:.66,sf:.1}];
-    ground([{b:'Dirt_Dark',L:NLs([['Grass_Dead',.5,220],['Mud_Brown',.64,160],['Grass_Dark',.7,150],['Earth_Cracked',.78,110]]).concat(RL)},{b:'Dirt_Brown',L:NLs([['Dirt_Dark',.52,200],['Earth_Cracked',.62,150],['Grass_Dead',.7,170],['Mud_Brown',.76,120],['Grass',.85,100]]).concat(RL,HL)}],(x,y)=>iq(x,y)<1.015?1:0);pebs(Lr,17,.4)}
+   {const Lr=ST2.map(P=>({P,wd:.95})).concat(AX.map(P=>({P,wd:1.2}))),rr=RD(Lr,17,[{x:F.x,y:F.y,rx:160,ry:94},{x:cx,y:h+4,rx:105,ry:52}]),r0=rr(0),     hn=rieng(77,()=>NZ(1/60)),hao=ex=>(x,y)=>1-Math.abs(dq(x,y)-HAO+.008*(hn(x,y)-.5))/(HR+ex),HL=[{t:'Rock_Dark',f:hao(.013),th:0,sf:.12},{t:'Hole_Black',f:hao(.004),th:0,sf:.08},{t:'Water_Green',f:hao(0),th:.02,sf:.1}],
+     RL=[{t:'Dirt_Brown',f:rr(6),th:0,sf:.1},{t:'Cob',f:r0,th:0,sf:.08}];boSo(11*4097);
+    ground([{b:'co',L:RL.concat(HL)}]);pebs(Lr,17,.4);
+    rieng(808,()=>raiDeu(92,(x,y)=>{if(r0(x,y)>-.5||iq(x,y)>1.03)return;const t=r();if(t<.62)buiCo(x,y,DAT.co);else if(t<.8){const m=pick(['#e8dcae','#d9b85a','#c9d3dc']);for(const[a,b]of[[0,0],[7,3],[-5,4]]){cham(x+a,y+b,2.5,2.5,m);cham(x+a,y+b+2.5,1.7,3,DAT.co.toi[1])}}else if(t<.88){cham(x,y,6,3.5,'#7b7768');cham(x,y+3.5,6,1.7,DAT.co.toi[1])}}))}
    const inn=(x,y)=>iq(x,y)<.97;
    // nước hào: xanh hơn, sẫm ở bờ phía trên, có vệt sáng
    rieng(911,()=>{const vong=k=>{g.moveTo(cx-DA*k,cy);g.lineTo(cx,cy-DB*k);g.lineTo(cx+DA*k,cy);g.lineTo(cx,cy+DB*k);g.closePath()};g.save();g.beginPath();vong(HAO+HR);vong(HAO-HR);g.fillStyle='rgba(16,104,168,.72)';g.fill('evenodd');g.clip('evenodd');
     g.strokeStyle='rgba(6,14,20,.55)';g.lineWidth=12;for(const s of[-1,1]){g.beginPath();g.moveTo(cx+s*DA*(HAO+HR),cy);g.lineTo(cx,cy-DB*(HAO+HR));g.stroke();g.beginPath();g.moveTo(cx+s*DA*(HAO-HR),cy);g.lineTo(cx,cy+DB*(HAO-HR));g.stroke()}
     for(let i=0;i<520;i++){const a=r()*4,q=a%1,k=HAO+RR(-.026,.026),V=[[-1,0],[0,-1],[1,0],[0,1]],p=V[a|0],n=V[((a|0)+1)%4],x=cx+DA*k*(p[0]+(n[0]-p[0])*q),y=cy+DB*k*(p[1]+(n[1]-p[1])*q);g.fillStyle=r()<.4?'rgba(190,226,236,.38)':'rgba(120,180,200,.28)';g.fillRect(Math.round(x),Math.round(y),RR(6,16)|0,2)}g.restore()});
-   {for(let i=0;i<26;i++){const x=RR(40,w-40),y=RR(40,h-40);if(iq(x,y)>.9||Math.hypot((x-F.x)/120,(y-F.y)/70)<1)continue;const rx=RR(26,60),gr=g.createRadialGradient(x,y,2,x,y,rx);gr.addColorStop(0,'rgba(18,12,8,.55)');gr.addColorStop(1,'rgba(18,12,8,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rx,rx*.5,0,0,7);g.fill()}}
+   {for(let i=0;i<26;i++){const x=RR(40,w-40),y=RR(40,h-40);if(iq(x,y)>.9||Math.hypot((x-F.x)/120,(y-F.y)/70)<1)continue;r()}}// chỗ này từng vẽ vệt tối trên đất; giữ lượt rút số
    cut();
    const cau=(a,b,vx,vy)=>{const L=Math.hypot(b.x-a.x,b.y-a.y),n=Math.round(L/7),P=(u,s,h=0)=>[a.x+(b.x-a.x)*u+vx*s,a.y+(b.y-a.y)*u+vy*s-h],da=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.fill()};
     da('rgba(0,0,0,.45)',P(0,-1.05,-12),P(1,-1.05,-12),P(1,1.05,-12),P(0,1.05,-12));da('#2e2118',P(0,-1,-6),P(1,-1,-6),P(1,1,-6),P(0,1,-6));
@@ -101,24 +116,27 @@ function buildPix(g,sc,w,h,r,W){
    const RDS=[[[OUTP,P2(390,-215),P2(250,-60),P2(30,-30),P2(-190,60),P2(-420,10),P2(-700,40)],[P2(30,-30),P2(110,160),P2(0,330),P2(40,480)]],
     [[OUTP,P2(0,-470),P2(-70,-300),P2(20,-110),P2(-60,80),P2(60,260),P2(0,470)],[P2(20,-110),P2(260,-60),P2(590,-45)],[P2(-60,80),P2(-330,40),P2(-640,20)]],
     [[OUTP,P2(-390,-215),P2(-230,-70),P2(0,-20),P2(220,70),P2(450,0),P2(700,30)],[P2(0,-20),P2(60,-190),P2(-30,-340),P2(0,-480)],[P2(0,-20),P2(-110,170),P2(0,340),P2(-30,470)]]][zi];
-   const onP=(x,y,d)=>near(RDS,x,y,d),cl=(x,y)=>Math.hypot((x-cx)/560,(y-cy)/300)<1,ZB=[['Grass_Dark',['Grass',95],['Dirt_Roots',34],['Mud_Brown',12],'Dirt_Brown'],['Mud_Brown',['Dirt_Dark',60],['Grass_Dead',26],['Mudstone_Brown',14],'Dirt_Tan'],['Rock_Black',['Rock_Dark',70],['Dirt_Dark',22],['Hole_Black',5],'Mudstone_Gray']][zi];
+   const onP=(x,y,d)=>near(RDS,x,y,d),cl=(x,y)=>Math.hypot((x-cx)/560,(y-cy)/300)<1,ND=['corung','reu','dung'][zi],D=DAT[ND];
    // Bốn mảnh ghép thành một hình thoi lớn, nên 'ngoai' chỉ lấy hai cạnh quay ra ngoài; BO: miệng núi lửa, bãi đánh boss.
    // Khu săn: cây, đá, hồ chỉ nằm quanh viền, giữa bản đồ để trống cho thợ săn và quái (người dùng chốt). cao: hình cao bao nhiêu, để đồ ở viền dưới không che vào trong
    const cong=(x,y)=>segD(x,y,GA,OUTP)<150||zi==1&&Math.hypot(x-cx,y)<190,ngoai=(x,y)=>zi==0?x<cx-30:zi==1?y>cy+20:x>cx+30,BO={x:cx,y:300},vien=(x,y,cao)=>ngoai(x,y)&&!(zi==2&&Math.hypot((x-BO.x)/400,(y-BO.y)/215)<1)&&dq(x,y)>.8&&dq(x,y-cao)>.7&&!cong(x,y);
    const PL=[],pool=(n,c,rx0,rx1,f)=>scat(c,70,(x,y)=>{if(!vien(x,y,60)||PL.some(p=>Math.hypot(p[0]-x,(p[1]-y)*1.6)<p[2]+70))return;const rx=RR(rx0,rx1),ry=rx*RR(.42,.55);PL.push([x,y,rx,ry])});
    if(zi==1)pool('Water_Green',58,40,105,'Dirt_Dark');if(zi==2)pool('Lava',150,34,78,'Rock_Dark');
    // khu săn: không vẽ đường (Đợt CA, theo ý người chơi); RDS vẫn dùng để chừa lối trống khi rải cây, đá
-   {const NL=NLs([[['Grass',.5,230],['Grass_Dead',.66,170],['Dirt_Brown',.72,150],['Mud_Brown',.76,110]],[['Dirt_Dark',.5,230],['Grass_Dead',.64,170],['Grass_Dark',.72,140],['Mudstone_Brown',.78,110]],[['Rock_Dark',.48,220],['Dirt_Dark',.66,160],['Mudstone_Gray',.76,120]]][zi]),BL=[];
-    if(zi){const pp=RD([],1,PL.map(p=>({x:p[0],y:p[1],rx:p[2],ry:p[3]})));BL.push({t:zi==1?'Dirt_Dark':'Rock_Dark',f:pp(16),th:0,sf:.2},{t:zi==1?'Water_Green':'Lava',f:pp(0),th:0,sf:.15})}
+   {const BL=[];boSo([4,4,3][zi]*4097);
+    if(zi){const pp=RD([],1,PL.map(p=>({x:p[0],y:p[1],rx:p[2],ry:p[3]})));BL.push({t:zi==1?'Dirt_Dark':'Rock_Dark',f:pp(16),th:0,sf:.2},{t:zi==1?'nuoc':'Lava',f:pp(0),th:0,sf:.15})}
     if(zi==1){const q=RD([],1,[{x:cx,y:8,rx:120,ry:60}]);BL.push({t:'Dirt_Dark',f:q(9),th:0,sf:.2},{t:'Gravel_1',f:q(0),th:0,sf:.2})}
     if(zi==2){const q=RD([],1,[{x:BO.x,y:BO.y,rx:300,ry:125}]);BL.push({t:'Rock_Dark',f:q(46),th:0,sf:.25},{t:'Lava',f:q(24),th:0,sf:.12},{t:'Hole_Black',f:q(7),th:0,sf:.15},{t:'Cob',f:q(0),th:0,sf:.2})}
-    ground([{b:ZB[0],L:NL.concat(BL)}])}
+    ground([{b:ND,L:BL}]);const trong=(x,y)=>!PL.some(p=>Math.hypot((p[0]-x)/(p[2]+24),(p[1]-y)/(p[3]+18))<1)&&!(zi==2&&Math.hypot((x-BO.x)/350,(y-BO.y)/175)<1);
+    rieng(808,()=>raiDeu([84,96,104][zi],(x,y)=>{if(!trong(x,y))return;const t=r();if(zi==0){if(t<.72)buiCo(x,y,D);else if(t<.8){cham(x,y,2.5,2.5,'#b9c9d6');cham(x+6,y+3,2.5,2.5,'#b9c9d6')}}
+     else if(zi==1){if(t<.4)buiCo(x,y,D);else if(t<.62){const a=RR(9,17);cham(x-a,y,a*2,3.4,'#3c4a3a');cham(x-a*.7,y-1.7,a*1.4,6.8,'#3c4a3a');cham(x-a*.5,y,a*.7,1.7,'#5f7565')}}
+     else if(t<.4){cham(x,y,7,4,'#5f5350');cham(x,y+4,7,1.7,D.toi[1])}else if(t<.5)cham(x,y,2.5,2.5,'#c8683a')}))}
    const RU=[];if(zi==0){for(let i=0;i<4000&&RU.length<7;i++){const x=RR(150,w-150),y=RR(120,h-60);if(!inD(x,y,60)||!vien(x,y,110)||RU.some(q=>Math.hypot(q.x-x,(q.y-y)*1.6)<360))continue;RU.push({x,y})}for(const q of RU)for(let j=0;j<5;j++){const x=q.x+RR(-90,90),y=q.y+RR(-40,50);if(vien(x,y,20))spr(g,pick(['jfl1','jfl2','jfl3','jfl4']),x,y,ES*RR(.85,1),.5,.5)}}
    // thảm lá rụng, súng nước trên hồ (vẽ phẳng trước khi cắt mép)
    if(zi==0)for(let i=0;i<40;i++){const x=RR(60,w-60),y=RR(60,h-60);if(inD(x,y,50))spr(g,r()<.5?'p_lv1':'p_lv2',x,y,ES*RR(.8,1),.5,.5)}
    if(zi==1)for(const p of PL){const n=Math.round(p[2]/30);for(let j=0;j<n;j++){const a=r()*6.28,q=Math.sqrt(r())*.7;spr(g,pick(['p_lily1','p_lily2','p_lily3','p_lily4','p_lily2','p_lot1','p_lot2']),p[0]+Math.cos(a)*p[2]*q,p[1]+Math.sin(a)*p[3]*q,ES*RR(.85,1),.5,.5)}}
    cut();
-   const CK=[];if(zi==2){for(let i=0;i<26;i++){let x=RR(60,w-100),y=RR(60,h-60);if(!inD(x,y,70)||!vien(x,y,0)||!vien(x+60,y,0))continue;const q=[[x,y]];for(let s=0;s<5;s++){x+=8+r()*14;y+=r()*16-8;q.push([x,y])}CK.push(q)}for(let i=0;i<30;i++){const x=RR(60,w-60),y=RR(60,h-60);if(!inD(x,y,40))continue;const rx=RR(30,80),gr=g.createRadialGradient(x,y,2,x,y,rx);gr.addColorStop(0,'rgba(8,6,6,.6)');gr.addColorStop(1,'rgba(8,6,6,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rx,rx*.5,0,0,7);g.fill()}}const crk=()=>{g.save();g.strokeStyle='#ff8a3d';g.lineWidth=2;g.shadowColor='#ff6a00';g.shadowBlur=8;for(const q of CK){g.beginPath();g.moveTo(q[0][0],q[0][1]);for(const p of q.slice(1))g.lineTo(p[0],p[1]);g.stroke()}g.restore()};
+   const CK=[];if(zi==2){for(let i=0;i<26;i++){let x=RR(60,w-100),y=RR(60,h-60);if(!inD(x,y,70)||!vien(x,y,0)||!vien(x+60,y,0))continue;const q=[[x,y]];for(let s=0;s<5;s++){x+=8+r()*14;y+=r()*16-8;q.push([x,y])}CK.push(q)}for(let i=0;i<30;i++){const x=RR(60,w-60),y=RR(60,h-60);if(!inD(x,y,40))continue;r()}}const crk=()=>{g.save();g.strokeStyle='#ff8a3d';g.lineWidth=2;g.shadowColor='#ff6a00';g.shadowBlur=8;for(const q of CK){g.beginPath();g.moveTo(q[0][0],q[0][1]);for(const p of q.slice(1))g.lineTo(p[0],p[1]);g.stroke()}g.restore()};
    const RV=[];if(zi>0)for(let i=0;i<400&&RV.length<(zi==1?5:5);i++){const x=RR(150,w-150),y=RR(140,h-100);if(!inD(x,y,60)||!vien(x,y,110)||RV.some(q=>Math.hypot(q.x-x,(q.y-y)*1.6)<320)||PL.some(p=>Math.hypot((p[0]-x)/(p[2]+40),(p[1]-y)/(p[3]+30))<1))continue;RV.push({x,y})}
    if(zi==1){for(const q of RV){for(let j=0;j<5;j++)put(r()<.5?'pal':'pal2',q.x-70+j*20*ES+RR(-3,3),q.y+RR(-4,6)+(j%2)*3,ES*RR(.7,.85));put('sbar',q.x+RR(40,80),q.y+RR(10,30),ES*.9,r()<.5);put(pick(['grave1','grave3','cross','g_wcr','g_rcr','g_rnd','g_rip','g_tall']),q.x+RR(-90,-50),q.y+RR(30,55),ES*.85);if(r()<.6)put(pick(['g_scr','g_rock','g_dcr']),q.x+RR(-130,-100),q.y+RR(10,40),ES*.8);put('skel',q.x+RR(-20,40),q.y+RR(30,50),ES*.75,r()<.5)}for(const p of PL)for(let j=0;j<Math.round(p[2]/22);j++){const a=r()*6.28;put(pick(['p_cat1','p_cat2','p_reed','p_reed','p_tgr']),p[0]+Math.cos(a)*p[2]*RR(.9,1.15),p[1]+Math.sin(a)*p[3]*RR(.9,1.15)+8,ES*RR(.75,.95),r()<.5)}for(const p of PL.slice(0,22))if(r()<.55)put(pick(['pal','pal2','jcolb','sbar']),p[0]+RR(-p[2]*.5,p[2]*.5),p[1]+RR(-p[3]*.3,p[3]*.4),ES*RR(.55,.7),r()<.5)}
    if(zi==2){g.save();g.globalCompositeOperation='source-atop';g.fillStyle='rgba(28,14,12,.5)';g.beginPath();g.ellipse(BO.x,BO.y,306,130,0,0,7);g.fill();g.restore()}
@@ -133,8 +151,10 @@ function buildPix(g,sc,w,h,r,W){
    scat([1500,900,900][zi],4,(x,y)=>{const t=r(),n=t<.62?pick(T0):t<.84?pick(B0):pick(D0);if(vien(x,y,t<.62?130:30)&&!PL.some(p=>Math.hypot((p[0]-x)/(p[2]+14),(p[1]-y)/(p[3]+10))<1))put(n,x,y,ES*RR(.78,1.02),r()<.5)});
    if(zi==1)for(const s of[-1,1])put('lamp',cx+s*64,62,ES);
    flush();
-   if(zi==0){g.save();g.globalCompositeOperation='source-atop';for(let i=0;i<34;i++){const x=RR(0,w),y=RR(0,h);if(!inD(x,y,-20))continue;const rx=RR(90,210),gr=g.createRadialGradient(x,y,4,x,y,rx);gr.addColorStop(0,'rgba(214,224,230,.2)');gr.addColorStop(1,'rgba(214,224,230,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rx,rx*.42,0,0,7);g.fill()}g.restore();tgr()}
-   if(zi==1){g.save();g.globalCompositeOperation='source-atop';for(let i=0;i<30;i++){const x=RR(0,w),y=RR(0,h);if(!inD(x,y,-20))continue;const rx=RR(80,190),gr=g.createRadialGradient(x,y,4,x,y,rx);gr.addColorStop(0,'rgba(160,184,140,.17)');gr.addColorStop(1,'rgba(160,184,140,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rx,rx*.4,0,0,7);g.fill()}g.restore();tgr()}
+   // sương: một dải mờ liền mạch dọc hai cạnh ngoài, tan dần vào trong; giữa bản đồ không có vệt nào
+   const suong=(mau,mo)=>{g.save();g.globalCompositeOperation='source-atop';for(const s of zi==0?[[-1,-1],[-1,1]]:[[-1,1],[1,1]]){const nx=s[0]/DA,ny=s[1]/DB,l=nx*nx+ny*ny,gr=g.createLinearGradient(cx+nx/l,cy+ny/l,cx+nx/l*.66,cy+ny/l*.66);gr.addColorStop(0,'rgba('+mau+','+mo+')');gr.addColorStop(.4,'rgba('+mau+','+mo*.6+')');gr.addColorStop(1,'rgba('+mau+',0)');g.fillStyle=gr;g.fillRect(M,N,X9-M,Y9-N)}g.restore()};
+   if(zi==0){suong('206,220,226',.22);tgr()}
+   if(zi==1){suong('168,190,150',.15);tgr()}
    if(zi==2){tgr();g.save();g.globalCompositeOperation='lighter';for(const p of PL){const gr=g.createRadialGradient(p[0],p[1],2,p[0],p[1],p[2]*1.1);gr.addColorStop(0,'rgba(255,90,10,.16)');gr.addColorStop(1,'rgba(255,80,0,0)');g.fillStyle=gr;g.beginPath();g.ellipse(p[0],p[1],p[2]*1.1,p[3]*1.1,0,0,7);g.fill()}g.restore();crk()}
   }
  }
