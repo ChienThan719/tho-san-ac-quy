@@ -124,3 +124,20 @@ test('Danh vọng: giá, 9 nút có tác dụng, cộng chung với % khác', as
   const ngu = p => { S.cay.hoiSta = p; h.r = null; h.chet = false; Object.assign(h, { hp: d.hp, sat: d.sat, mood: d.mood, sta: 1 }); S.bep.inn.co = [0, 0, 0, 0, 0, 0]; let x = 0; for (let i = 0; i < 1200; i++) { const s = h.sta; T.buocTran(S, .1, R); if (h.r.dich === 'inn' && h.r.st === 'trong' && h.sta < T.chiSo(h).sta) x = Math.max(x, h.sta - s); } return x; }; const a = ngu(0), b = ngu(10); assert.ok(a > 0 && Math.abs(b / a - 1.5) < .01, a + ' ' + b);
   assert.deepEqual(docLuu(chuoiLuu(S)).cay, S.cay); S.cay = { atk: 99, x: 1 }; assert.deepEqual(docLuu(chuoiLuu(S)).cay, { ...V.cayMoi(), atk: 10 }); T.datCong(banMoi()); assert.deepEqual(T.CONG_TRAN.p, {});
 });
+
+// --- Đợt 11c: thú cưng ---
+test('thú cưng: số liệu, ấp trứng cả lúc vắng mặt, ghép, giao cho thợ săn', async () => {
+  const D = await import('../game/data/thucung.js'), Q = await import('../game/logic/thucung.js'), [S, h, R] = await motNguoi(), M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return THU_CUNG')(); assert.deepEqual(D.TRUNG, M.trung); assert.deepEqual(Object.fromEntries(Object.entries(D.THU).map(([k, t]) => [k, [t.cs, ...t.so]])), M.thu);
+  const cu = new Function(readFileSync(new URL('../solieu-cu.js', import.meta.url), 'utf8').match(/\nconst PETS=.*?;\r?\n/)[0] + ';return PETS')(); for (const k of D.DS_THU) assert.deepEqual([D.THU[k].ten, D.THU[k].so.map(x => Math.round(x * 100))], [cu[k][0], cu[k][3]]);
+  const tong = () => Q.soThu(S); Q.apTrung(S, 1e4, R); assert.equal(tong(), 0); S.kho['trung.0'] = 3; Q.buocThu(S, .1, R); assert.deepEqual([S.kho['trung.0'], Math.round(S.thu.ap)], [2, 1800]); Q.buocThu(S, 1799, R); assert.equal(tong(), 0); nhanVangMat(S, 1801); assert.deepEqual([tong(), S.kho['trung.0']], [2, undefined]); assert.ok(S.thu.ap > 1799 && S.thu.ap <= 1800); nhanVangMat(S, 9e4); assert.deepEqual([tong(), S.thu.ap], [3, 0]);
+  // tỉ lệ nở
+  const X = { thu: Q.thuMoi() }, dem = [0, 0, 0]; for (let i = 0; i < 20000; i++) dem[Q.noTrung(X, R).b]++; [.7, .25, .05].forEach((p, b) => assert.ok(Math.abs(dem[b] / 20000 - p) < .015, b + ' ' + dem[b])); assert.ok(D.DS_THU.every(k => Math.abs(X.thu.co[k].reduce((a, b) => a + b) / 20000 - .2) < .015));
+  // ghép
+  S.thu = Q.thuMoi(); S.thu.co.wolf = [4, 2, 0]; assert.deepEqual(Q.ghepThu(S, 'wolf', 0), { l: 'wolf', b: 1 }); assert.deepEqual(Q.ghepThu(S, 'wolf', 1), { l: 'wolf', b: 2 }); assert.deepEqual(S.thu.co.wolf, [1, 0, 1]); assert.equal(Q.ghepThu(S, 'wolf', 0), null); S.thu.co.wolf[2] = 3; assert.equal(Q.ghepThu(S, 'wolf', 2), null); S.thu.co.wolf = [1, 0, 1];
+  // giao, đổi, cất; % cộng chung với Danh vọng
+  T.datCong(S); const c = T.chiSo(h); S.cay.atk = 10; T.datCong(S); assert.ok(Q.giaoThu(S, h, 'wolf', 2, R)); assert.equal(Q.giaoThu(S, h, 'wolf', 2, R), false); assert.ok(Math.abs(T.chiSo(h).atk / c.atk - 1.25) < .01, 'Sói 15% và Danh vọng 10% cộng lại'); assert.ok(Q.giaoThu(S, h, 'wolf', 0, R)); assert.deepEqual([S.thu.co.wolf, h.thu], [[0, 0, 1], { l: 'wolf', b: 0 }]);
+  const voi = (l, b) => { h.thu = { l, b }; return T.chiSo(h); }; delete h.thu; const k = T.chiSo(h); assert.ok(Math.abs(voi('tur', 1).def / k.def - 1.1) < .02); assert.ok(Math.abs(voi('owl', 2).crit - k.crit - 9) < 1e-9); assert.ok(voi('cat', 2).aspd < k.aspd); assert.ok(voi('rab', 0).spd > k.spd);
+  // bản lưu, rời thị trấn thì thú về Kho
+  h.thu = { l: 'rab', b: 1 }; S.kho['trung.0'] = 2; S.thu.ap = 77; const L = docLuu(chuoiLuu(S)); assert.deepEqual([L.thu, L.thoSan[0].thu, L.kho['trung.0']], [S.thu, h.thu, 2]); assert.ok(T.choDi(S, h)); assert.equal(S.thu.co.rab[1], 1);
+  const hong = JSON.parse(chuoiLuu(L)); hong.thu = { ap: 'x', co: { wolf: [-1, 2.5, 3] } }; hong.thoSan[0].thu = { l: 'rong', b: 9 }; const Y = docLuu(JSON.stringify(hong)); assert.deepEqual([Y.thu.ap, Y.thu.co.wolf, Y.thoSan[0].thu], [0, [0, 0, 3], undefined]); T.datCong(banMoi());
+});

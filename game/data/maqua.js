@@ -9,5 +9,6 @@ export const QUA = [
   ['huyettinh.0', 'Huyết Tinh Cự Thú'], ['thachtinh.0', 'Thạch Tinh Cự Thú'], ['doctinh.0', 'Độc Tinh Cự Thú'], ['nguyettinh.0', 'Nguyệt Tinh Cự Thú'], ['nhua.0', 'Nhựa Diệt Thế'],
   ['chia.0', 'Chìa khóa Ngục'], ['ngoctk.0', 'Ngọc Truyền Kỳ'], ['toanthu.0', 'Cổ Thư Toàn Năng'], ['biphap.0', 'Bí Pháp'],
   ...NHANH.map((t, i) => ['thuctinh.' + i, 'Đá Thức Tỉnh ' + t]), ...NHANH.map((t, i) => ['cothu.' + i, 'Cổ Thư ' + t]),
+  ['trung.0', 'Trứng thú cưng'],
 ];
 export const MA_QUA = { dau: 'QUA', chu: '0123456789ABCDEFGHJKMNPQRSTVWXYZ', ky: 'TSAQ·qua·v1·k7Wm3', goc: Date.UTC(2026, 0, 1), toiDa: 1e12, soMon: 12 };   // ky: để ký mã; goc: mốc tính hạn dùng

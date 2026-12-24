@@ -1,4 +1,4 @@
-# Đợt 11: bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng (duyệt 24/12/2026; 11a, 11b đã làm)
+# Đợt 11: bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng (duyệt 24/12/2026; đã làm xong)
 
 Mục tiêu: mọi công trình trên bản đồ đều có tác dụng thật, và có việc để làm giữa các lần đánh boss.
 

@@ -136,6 +136,7 @@ export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùn
   huyettinh: { ten: 'Huyết Tinh Cự Thú', gia: 0, ta: 'Phát triển vũ khí, rèn vũ khí bậc 6. Rơi ở Bí cảnh tuần Trăng Máu.' }, thachtinh: { ten: 'Thạch Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn áo, quần, găng bậc 6. Rơi ở Bí cảnh tuần Trăng Đá.' },
   doctinh: { ten: 'Độc Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn nhẫn, dây chuyền bậc 6. Rơi ở Bí cảnh tuần Trăng Độc.' }, nguyettinh: { ten: 'Nguyệt Tinh Cự Thú', gia: 0, ta: 'Rèn trang bị bậc 7. Rơi ở Bí cảnh tuần Nguyệt Thực, cũng đổi được từ ba loại Cự Thú kia.' },
   nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Rèn vũ khí bậc 8. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' },
+  trung: { ten: 'Trứng thú cưng', gia: 0, thu: true, ta: 'Tự ấp ở Kho, ngăn Thú cưng. Rơi ở Ngục Sâu.' },
   chia: { ten: 'Chìa khóa Ngục', gia: 0, ta: 'Mỗi lượt xuống Ngục Sâu tốn 1 chìa. Rơi từ Thủ lĩnh.' },
   // truyền thừa (tt): nhanh là mỗi nhánh nghề 3 một loại, 'cothu.7' là của nhánh số 7
   thuctinh: { ten: 'Đá Thức Tỉnh', gia: 0, tt: true, nhanh: true, ta: 'Để nhận nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ boss Hư Không từ thế giới 6.' }, cothu: { ten: 'Cổ Thư', gia: 100, tt: true, nhanh: true, ta: 'Để nâng nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ quái từ thế giới 6.' },

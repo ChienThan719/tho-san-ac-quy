@@ -13,6 +13,7 @@ import { giaNL } from '../logic/kinhte.js';
 import { so, soLe, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon } from './icon.js';
 import { hinhO } from './odo.js';
+import { khoThu } from './bangthu.js';
 import { DOI_CT } from '../data/nguyetthuc.js';
 import { khoiTT, khoiBo, chuTon } from './bangnguyet.js';
 
@@ -130,8 +131,8 @@ export function theSam(S, id) {
 
 // --- Kho ---
 export function bangKho(S, U, nl) {
-  const t = { tb: khoTB, nl: khoNL, vp: khoVP, tt: khoTT }[U.kho](S, U, nl);
-  return { ten: 'Kho', html: nhom('Ngăn', 'kho', [['tb', `Trang bị ${S.tb.length || ''}`], ['nl', 'Nguyên liệu'], ['vp', 'Vật phẩm'], ['tt', 'Truyền thừa']], U.kho) + t };
+  const t = { tb: khoTB, nl: khoNL, vp: khoVP, tt: khoTT, thu: khoThu }[U.kho](S, U, nl);
+  return { ten: 'Kho', html: nhom('Ngăn', 'kho', [['tb', `Trang bị ${S.tb.length || ''}`], ['nl', 'Nguyên liệu'], ['vp', 'Vật phẩm'], ['tt', 'Truyền thừa'], ['thu', 'Thú cưng']], U.kho) + t };
 }
 function khoTB(S, U) {
   if (!S.tb.length) return `<div class="sapco">${icon('kho')}<h3>Chưa có trang bị</h3><p>Đồ rèn xong sẽ nằm ở đây.</p></div><button class="nut chinh" data-act="ct:smith">Tới Lò rèn</button>`;
@@ -146,7 +147,7 @@ function khoNL(S, U, nl) {
   return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (S.tg >= TG_QUAI_MOI ? '<h3>Tinh chất quái</h3>' + Object.entries(VAT_PHAM).filter(([, x]) => x.tc).map(([k, x], i) => `<div class="dong"><span>${hinhNL(k + '.0')} ${x.ten}<small>Rơi từ ${QUAI[QUAI_MOI + (i >> 1)]}. Phát triển đồ ${KHU[DS_KHU[i >> 1]].ten}, rèn đồ từ bậc 6.</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('') : '') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
 }
 const laVien = k => DOI_CT.loai.includes(k) || k === 'nguyettinh', coVien = S => DOI_CT.loai.some(k => S.kho[k + '.0'] > 0);   // viên Cự Thú đổi qua lại được
-const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc && !x.tt).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span>${laVien(k) && coVien(S) ? `<span class="nutdong"><b>${so(S.kho[id] || 0)}</b><button class="nut ngan" data-act="doict:${k}" aria-label="Đổi ${v.ten}">Đổi</button></span>` : `<b>${so(S.kho[id] || 0)}</b>`}</div>`)).join('');
+const khoVP = S => dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc && !x.tt && !x.thu).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span>${laVien(k) && coVien(S) ? `<span class="nutdong"><b>${so(S.kho[id] || 0)}</b><button class="nut ngan" data-act="doict:${k}" aria-label="Đổi ${v.ten}">Đổi</button></span>` : `<b>${so(S.kho[id] || 0)}</b>`}</div>`)).join('');
 
 // Đồ cho nghề 3 và Bí Pháp: chỉ hiện loại đang có
 const khoTT = S => Object.entries(VAT_PHAM).filter(([, x]) => x.tt).flatMap(([k, v]) => Array.from({ length: soLoai(k) }, (_, b) => k + '.' + b).filter(id => S.kho[id] > 0).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id])}</b></div>`)).join('') || '<div class="sapco"><h3>Chưa có gì</h3><p>Cổ Thư, Đá Thức Tỉnh rơi ở Ngục Sâu. Bí Pháp có khi thợ săn mới đến.</p></div><button class="nut chinh" data-act="nguc">Mở Ngục Sâu</button>';

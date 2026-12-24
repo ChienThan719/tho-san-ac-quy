@@ -24,6 +24,8 @@ import { pha, nangThuoc } from '../logic/thuoc.js';
 import { nhanQua } from '../logic/maqua.js';
 import { nhanYC, doiYC } from '../logic/bangtin.js';
 import { nangDV } from '../logic/danhvong.js';
+import { giaoThu, catThu, ghepThu } from '../logic/thucung.js';
+import { tenThu } from '../data/thucung.js';
 import { BP } from '../data/biphap.js';
 import { datBP, datLaiBP } from '../logic/biphap.js';
 import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3, hoanNghe4, doiNut } from '../logic/hocvien.js';
@@ -231,7 +233,7 @@ const LENH = {
   ts: id => moBang('ts:' + id, tim(S, id)?.o === 'tran'),
   trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); bao((+n === 1 ? k.moi[0].ten + (k.moi[0].o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ') + '. ' : '') + `Nhận ${k.bp} điểm Bí Pháp`); },
   thets: k => { tam = { the: k }; veBang(true); },
-  odo: k => bao(O_DO[k] ? O_DO[k] + ' chưa có.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
+  odo: k => bao(k === 'pet2' ? 'Mỗi thợ săn dắt theo 1 thú cưng.' : O_DO[k] ? O_DO[k] + ' chưa có.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
   khoa: () => { if (mo.startsWith('mon:')) { const { it } = timMon(S, mo.split(':')[1]); if (TB.nguoiMua(S, it)) return bao('Món này đã có người mua'); if (it.khoa) delete it.khoa; else it.khoa = true; luu(); veBang(true); return bao(it.khoa ? 'Đã khóa: không bán, không phân rã' : 'Đã mở khóa'); }
     const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
   nl: id => { tam = { nl: id }; veBang(true); },
@@ -240,6 +242,9 @@ const LENH = {
   // Bảng tin làng, Danh vọng
   nhanyc: i => { const t = nhanYC(S, +i); if (t) { tam.camOn = t.camOn ? t : null; luu(); thanhTren(); bao(`${t.ten} cảm ơn bạn: +${t.dv} Danh vọng, +${soGon(t.da)} đá quý, +${soGon(t.vang)} vàng`); } veBang(!t?.camOn); },
   doiyc: i => { if (doiYC(S, +i)) luu(); veBang(true); }, nangcay: k => { if (nangDV(S, k)) luu(); veBang(true); },
+  // thú cưng
+  thugiao: v => { const [id, l, b] = v.split('/'), h = tim(S, id); if (giaoThu(S, h, l, +b)) { luu(); bao(`${tenThu(h.thu)} từ nay đi cùng ${h.ten}`); } veBang(true); }, thucat: id => { if (catThu(S, tim(S, id))) luu(); veBang(true); },
+  thughep: v => { const [l, b] = v.split('/'), t = ghepThu(S, l, +b); if (t) { luu(); bao(`Ghép được ${tenThu(t)}`); } veBang(true); }, khothu: () => { U.kho = 'thu'; moBang('kho'); }, xemthu: id => { moThe('ts:' + id); tam = { the: 'thucung' }; veBang(); },
   // bốn công trình mới, Tiệm thuốc
   nangcs: v => { const [id, i, n] = v.split('/'); if (nangCS(S, id, +i, +n)) { luu(); thanhTren(); } veBang(true); }, nangth: n => { if (nangThuoc(S, +n)) { luu(); thanhTren(); } veBang(true); },
   bacth: b => { U.bacT = +b; veBang(true); }, pha: v => { const [k, b, me] = v.split('/'); if (pha(S, k, +b, +me)) luu(); veBang(true); }, tupha: () => { S.thuoc.tu = !S.thuoc.tu; luu(); veBang(true); }, muath: k => { S.thuoc.bat[k] = !S.thuoc.bat[k]; luu(); veBang(true); },

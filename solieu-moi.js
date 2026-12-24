@@ -1341,3 +1341,6 @@ const NGUC = {
 const BANG_TIN={so:3,cho:600,doi:3600,mat:30,hunt:100,str:3,dv:5,da:5,phut:3,vangIt:500,heChuyen:1.5,daChuyen:150};
 // Danh vọng ở Cây Thế Giới (đợt 11b): giá cấp n là gia × n; nut: [mỗi cấp, cấp tối đa]. giaCT chỉ giảm vàng nâng cấp công trình.
 const DANH_VONG={gia:5,nut:{gold:[0.02,10],giaCT:[-0.04,10],thue:[0.03,10],atk:[0.01,10],def:[0.01,10],exp:[0.03,10],hoiSta:[0.05,10],haoNC:[-0.03,10],phong:[1,3]}};
+
+// Thú cưng (đợt 11c, duyệt 24/12/2026). thu: [chỉ số, Thường, Hiếm, Huyền thoại]; trung: roi mỗi tầng Ngục vượt qua, ap giây ấp, tiLe nở ra từng bậc, ghep số con để lên bậc
+const THU_CUNG={trung:{roi:0.02,ap:1800,tiLe:[0.7,0.25,0.05],ghep:3},thu:{wolf:['atk',0.05,0.1,0.15],tur:['def',0.05,0.1,0.15],owl:['crit',0.03,0.06,0.09],cat:['aspd',0.05,0.1,0.15],rab:['spd',0.1,0.2,0.3]}};

@@ -432,7 +432,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 ## 7. Hệ thống phụ ◻
 
-- **Thú cưng** (`PETS`, `PRR`…): trứng rơi trong Ngục, ấp 30 phút. 5 loài, mỗi loài 3 bậc. Ghép 3 con lên 1 bậc. Có thú theo mùa.
+- ✅ **Thú cưng** (`PETS`, `PRR`…): trứng rơi trong Ngục 2% mỗi tầng, ấp 30 phút. 5 loài, mỗi loài 3 bậc. Ghép 3 con lên 1 bậc. Đã làm ở đợt 11c; thú theo mùa để đợt sự kiện.
 - **Thám hiểm** (`EXD`, `EXN`, `EXM`…): nhóm 2–4 người đi 30 phút, 2 giờ hoặc 8 giờ. Nhận rương và nhật ký chuyến đi.
 - ✅ **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc, mỗi yêu cầu 5 Danh vọng, 5 đá quý và vàng bằng 3 phút thu nhập. Đã làm ở đợt 11b.
 - **Nhiệm vụ ngày** (`DQP`), **thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
@@ -478,5 +478,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 8. **Ngục Sâu** (`mota/dot-8.md`): **8a** (xong 23/12/2026) Ngục Sâu, Mũ và Đai, thử thách tuần; **8b** (xong 23/12/2026) nghề 3; **8c** (xong 23/12/2026) Bí Pháp. Xong thì đo lại boss Hư Không ở các thế giới cao.
 9. **Nghề 4 và chốt sức boss:** mô tả ở `mota/dot-9.md`. Đã xong 9a (nhận nghề, cây kỹ năng, dòng 1, 3, 5, 7) và 9b (dòng 2, 4, 6); 9c (đo, chốt boss tuần, boss thế giới, boss Hư Không) xong 24/12/2026, làm sau Đợt 10.
 10. ✅ **Trang bị bậc 7, vũ khí bậc 8:** `mota/dot-10.md`. Sức boss tuần và boss thế giới đã đo, chốt 24/12/2026.
-11. **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, duyệt 24/12/2026. **11a** (xong 24/12/2026) bốn công trình mới và Tiệm thuốc; **11b** (xong 24/12/2026) Bảng tin làng, Danh vọng; còn 11c.
+11. ✅ **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, duyệt 24/12/2026. **11a** (xong 24/12/2026) bốn công trình mới và Tiệm thuốc; **11b** (xong 24/12/2026) Bảng tin làng, Danh vọng; **11c** (xong 24/12/2026) thú cưng.
 12. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
