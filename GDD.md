@@ -435,7 +435,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Thú cưng** (`PETS`, `PRR`…): trứng rơi trong Ngục 2% mỗi tầng, ấp 30 phút. 5 loài, mỗi loài 3 bậc. Ghép 3 con lên 1 bậc. Đã làm ở đợt 11c; thú theo mùa để đợt sự kiện.
 - **Thám hiểm** (`EXD`, `EXN`, `EXM`…): nhóm 2–4 người đi 30 phút, 2 giờ hoặc 8 giờ. Nhận rương và nhật ký chuyến đi.
 - ✅ **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc, mỗi yêu cầu 5 Danh vọng, 5 đá quý và vàng bằng 3 phút thu nhập. Đã làm ở đợt 11b.
-- **Nhiệm vụ ngày** (`DQP`), **thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
+- **Nhiệm vụ ngày** (`DQP`; mô tả `mota/dot-12.md`, chờ duyệt), **thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
 - **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
 - **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**, **Sổ tay quái vật**.
