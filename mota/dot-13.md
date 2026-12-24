@@ -1,8 +1,8 @@
-# Đợt 13: Điểm danh (chờ duyệt)
+# Đợt 13: Điểm danh (duyệt 24/12/2026; đã làm xong)
 
 Mục tiêu: mở game mỗi ngày là có một phần quà, bận vài hôm cũng không mất gì.
 
-Ký hiệu: **[cũ]** số của game cũ, **[đề xuất]** Claude đề xuất, chờ người dùng chốt.
+Ký hiệu: **[cũ]** số của game cũ, **[đề xuất]** Claude đề xuất, người dùng duyệt 24/12/2026.
 
 Số liệu game cũ còn giữ chỉ có thành tựu "Chăm chỉ": điểm danh 7, 30, 100 ngày được 30, 100, 300 đá quý. Bảng quà từng ngày không còn ghi lại, nên bên dưới là đề xuất mới.
 

@@ -1347,3 +1347,6 @@ const THU_CUNG={trung:{roi:0.02,ap:1800,tiLe:[0.7,0.25,0.05],ghep:3},thu:{wolf:[
 
 // Nhiệm vụ ngày (đợt 12, duyệt 24/12/2026). so: số việc săn, việc thị trấn mỗi ngày, đá quý mỗi việc, lượt đổi, Rương ngày (vàng bằng phut phút thu nhập, ít nhất vangIt); viec: số cần làm
 const NHIEM_VU={so:{san:2,tran:3,da:10,doi:1,ruong:{da:50,tinhThe:2,phut:10,vangIt:2000}},viec:{kill:500,el:10,ld:1,dg:1,boss:1,sum:1,sk:3,en:2,cr:1,bt:2,ct:1}};
+
+// Điểm danh (đợt 13, duyệt 24/12/2026). qua: quà 7 ngày (da: đá quý, tinhThe: Tinh thể cộng điểm, còn lại là mã vật phẩm); moc: [tổng số ngày, đá quý] (số game cũ); vang: vắng từ mấy ngày thì Linh mừng trở lại
+const DIEM_DANH={qua:[{da:20},{'cuong.0':100},{'chia.0':3},{da:40},{'sang.0':10},{tinhThe:3},{da:100,'trung.0':1}],moc:[[7,30],[30,100],[100,300]],vang:3};

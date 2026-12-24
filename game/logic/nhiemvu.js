@@ -9,6 +9,7 @@ import { DS_4CT, xetCS } from './nangct.js';
 import { capToiDa, duAnKy } from './hocvien.js';
 import { luc } from './san.js';
 import { so, soGon } from './dinhdang.js';
+import { motNgay } from './diemdanh.js';
 
 export const nvMoi = () => ({ ngay: 0, ds: [], doi: 0, ruong: false, cu: [], bu: null, boss: false });
 const lech = ms => new Date(ms).getTimezoneOffset() * 6e4, chon = (ds, R = Math.random) => ds[Math.floor(R() * ds.length)];
@@ -35,12 +36,12 @@ function raViec(S, nhom, ngay, R) {
 const cong = (S, q) => { S.da += q.da; S.tinhThe += q.tinhThe || 0; S.vang += q.vang || 0; return q; };
 export const chuQuaNV = q => `${so(q.da)} đá quý${q.tinhThe ? `, ${q.tinhThe} Tinh thể cộng điểm` : ''}${q.vang ? `, ${soGon(q.vang)} vàng` : ''}`;
 const baoNV = (S, t) => { (luc(S).nv ||= []).push(t); };
-// Sang ngày mới thì cộng quà quên nhận rồi ra 5 việc mới. Đồng hồ lùi lại thì không ra; lỡ chỉnh tới xa quá 1 ngày rồi chỉnh về thì tính lại từ hôm nay.
+// Sang ngày mới thì cộng quà quên nhận, ra 5 việc mới và tính một ngày điểm danh. Đồng hồ lùi lại thì không ra; lỡ chỉnh tới xa quá 1 ngày rồi chỉnh về thì tính lại từ hôm nay.
 export function sangNgay(S, nay = Date.now(), R = Math.random) {
-  const N = S.nv, ngay = ngaySo(nay); if (N.ngay - ngay > 1) N.ngay = ngay; if (ngay <= N.ngay) return false;
+  const N = S.nv, ngay = ngaySo(nay); if (N.ngay - ngay > 1) N.ngay = ngay; if (ngay <= N.ngay) { if (S.dd.tong) return false; motNgay(S, 0); return true; }
   const da = N.ds.filter(q => xongNV(q) && !q.nhan).length * NV.da, r = N.ds.length && N.ds.every(xongNV) && !N.ruong ? quaRuong(S) : null; N.bu = da || r ? cong(S, { da: da + (r?.da || 0), tinhThe: r?.tinhThe || 0, vang: r?.vang || 0 }) : null;
-  Object.assign(N, { ngay, cu: N.ds.map(q => q.k), doi: 0, ruong: false }); N.ds = [...raViec(S, 'san', ngay, R), ...raViec(S, 'tran', ngay, R)];
-  if (N.bu) baoNV(S, `Quà nhiệm vụ hôm qua đã tự cộng: ${chuQuaNV(N.bu)}`); baoNV(S, `Linh: “${chon(LOI_NV.moi)}”`); return true;
+  const vang = N.ngay ? ngay - N.ngay - 1 : 0; Object.assign(N, { ngay, cu: N.ds.map(q => q.k), doi: 0, ruong: false }); N.ds = [...raViec(S, 'san', ngay, R), ...raViec(S, 'tran', ngay, R)];
+  if (N.bu) baoNV(S, `Quà nhiệm vụ hôm qua đã tự cộng: ${chuQuaNV(N.bu)}`); motNgay(S, vang); return true;
 }
 
 // --- đếm và nhận ---

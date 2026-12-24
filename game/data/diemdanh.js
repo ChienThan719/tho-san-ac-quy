@@ -1,0 +1,9 @@
+// Điểm danh (mota/dot-13.md, duyệt 24/12/2026).
+// qua: quà từng ngày trong vòng (da: đá quý, tinhThe: Tinh thể cộng điểm, còn lại là mã vật phẩm trong kho); moc: [tổng số ngày, đá quý]; vang: vắng mấy ngày thì Linh mừng trở lại
+export const DDANH = { qua: [{ da: 20 }, { 'cuong.0': 100 }, { 'chia.0': 3 }, { da: 40 }, { 'sang.0': 10 }, { tinhThe: 3 }, { da: 100, 'trung.0': 1 }], moc: [[7, 30], [30, 100], [100, 300]], vang: 3 };
+// Lời của Linh, người chơi soạn bằng ChatGPT: thietke/loi-diemdanh.txt. chao: đầu ngày; lau: vắng lâu trở lại; lon: quà ngày cuối vòng hoặc một mốc
+export const LOI_DD = {
+  chao: ['Hội trưởng buổi sáng tốt lành! Quà điểm danh đây ạ!', 'Hội trưởng đến rồi! Em có quà dành riêng cho anh đây!', 'Một ngày mới lại bắt đầu, nhận quà thôi ạ!', 'Hội trưởng nhớ điểm danh nhé, quà đang đợi kìa!', 'Em đã chuẩn bị quà hôm nay cho hội trưởng rồi!', 'Chào buổi sáng hội trưởng! Hôm nay cũng cố gắng nhé!', 'Quà điểm danh hôm nay có vẻ khá hấp dẫn đấy ạ!', 'Hội trưởng nhận quà đi ạ, để em còn ghi sổ!'],
+  lau: ['Hội trưởng! Cuối cùng anh cũng trở lại rồi!', 'Lâu rồi mới gặp, hội quán nhớ anh lắm đấy ạ!', 'Hội trưởng khỏe không ạ? Mọi chuyện vẫn ổn chứ?', 'Em cứ tưởng hội trưởng đi thám hiểm xa rồi chứ!', 'Anh về đúng lúc lắm, hội quán đang rất vui đây!', 'Không sao đâu ạ, em vẫn giữ sổ điểm danh cho anh!', 'Hội trưởng trở lại là mọi người vui hẳn lên!', 'Nào, bắt đầu ngày mới cùng hội quán thôi ạ!'],
+  lon: ['Hội trưởng! Quà mốc lớn đã đến tay rồi ạ!', 'Bảy ngày chăm chỉ, phần thưởng thật xứng đáng!', 'Chúc mừng hội trưởng đã đi được một chặng dài!', 'Món quà này em đã mong anh nhận từ lâu rồi!', 'Kiên trì thế này, em phải ghi vào sổ vàng mới được!', 'Hội trưởng giỏi quá! Mốc điểm danh tiếp theo nhé!', 'Quà lớn hôm nay chắc chắn không làm anh thất vọng!', 'Đây là phần thưởng cho những ngày anh đồng hành!'],
+};

@@ -28,7 +28,9 @@ import { giaoThu, catThu, ghepThu } from '../logic/thucung.js';
 import { tenThu } from '../data/thucung.js';
 import { sangNgay, xongNV, coQuaNV, nhanNV, moRuong, doiNV, chuQuaNV } from '../logic/nhiemvu.js';
 import { LOI_NV } from '../data/nhiemvu.js';
-import { bangNhiemVu, capNhatNV, dauNV } from './bangnhiemvu.js';
+import { coQuaDD, nhanDD, nhanMoc, chuQuaDD, loiLon } from '../logic/diemdanh.js';
+import { DDANH } from '../data/diemdanh.js';
+import { bangHangNgay, capNhatNV, dauNV } from './bangnhiemvu.js';
 import { BP } from '../data/biphap.js';
 import { datBP, datLaiBP } from '../logic/biphap.js';
 import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3, hoanNghe4, doiNut } from '../logic/hocvien.js';
@@ -80,7 +82,7 @@ let hen, lucBao = 0; function bao(t) { lucBao = performance.now(); const b = $('
 const cu = {}; const ghi = (id, t) => { if (cu[id] !== t) { cu[id] = t; $(id).textContent = t; } };
 function thanhTren() {
   ghi('vang', soGon(S.vang)); const n = S.nhip, mp = n.t < 60 ? 0 : Math.round(n.vang / n.t * 60); ghi('moiphut', mp ? `${mp > 0 ? '+' : '−'}${soGon(Math.abs(mp))}/phút` : ''); ghi('da', soGon(S.da));
-  const x = S.nv.ds.filter(xongNV).length, n5 = S.nv.ds.length, qua = coQuaNV(S), nh = `Nhiệm vụ ngày: xong ${x} trên ${n5}${qua ? ', có quà chưa nhận' : ''}`; ghi('sonv', `${x}/${n5}`); if (cu.nv !== nh) { cu.nv = nh; $('nutnv').hidden = !n5; $('nutnv').classList.toggle('co', qua); $('nutnv').setAttribute('aria-label', nh); }
+  const x = S.nv.ds.filter(xongNV).length, n5 = S.nv.ds.length, qua = coQuaNV(S) || coQuaDD(S), nh = `Hằng ngày: xong ${x} trên ${n5} nhiệm vụ${qua ? ', có quà chưa nhận' : ''}`; ghi('sonv', `${x}/${n5}`); if (cu.nv !== nh) { cu.nv = nh; $('nutnv').hidden = !n5; $('nutnv').classList.toggle('co', qua); $('nutnv').setAttribute('aria-label', nh); }
   const d = laDem(S.gio); ghi('buoi', d ? 'Đêm' : 'Ngày'); ghi('dongho', dongHo(S.gio));
   if (cu.dem !== d) { cu.dem = d; $('icbuoi').innerHTML = icon(d ? 'dem' : 'ngay'); }
 }
@@ -91,7 +93,7 @@ const NOI_DUNG = {
   thosan: () => bangThoSan(S, { muc }),
   kho: () => bangKho(S, U, tam.nl), vangmat: () => bangVangMat(S, vm), bicanh: () => bangBiCanh(S, 'bi'), dietthe: () => bangBiCanh(S, 'dt'),
   nguc: () => bangNguc(S, { lui: luiNg }), ngket: () => bangKetNguc(S),
-  nhiemvu: () => { dauN = dauNV(S); return bangNhiemVu(S, tam); },
+  nhiemvu: () => { dauN = dauNV(S); return bangHangNgay(S, tam); },
 };
 let dauN = '', luiNg = false, ketXem = 0;   // đang hỏi rút lui khỏi Ngục; mã tổng kết đã xem
 // trạng thái giao diện trang bị, xem đầu bangtrangbi.js; lui: các bảng để nút Đóng của thẻ con quay về
@@ -251,6 +253,9 @@ const LENH = {
   nhiemvu: () => moBang(mo === 'nhiemvu' ? null : 'nhiemvu'), doinv: i => { if (doiNV(S, +i)) luu(); veBang(true); },
   nhannv: i => { const da = nhanNV(S, i == null ? null : +i); if (da) { tam.linhNV = LOI_NV.xong[Math.floor(Math.random() * LOI_NV.xong.length)]; luu(); thanhTren(); bao(`+${da} đá quý`); } veBang(true); },
   moruong: () => { const q = moRuong(S); if (q) { tam.linhNV = LOI_NV.ruong[Math.floor(Math.random() * LOI_NV.ruong.length)]; luu(); thanhTren(); bao('Mở Rương ngày: ' + chuQuaNV(q)); } veBang(); },
+  ngannv: k => { tam = { ngan: k }; veBang(); },
+  nhandd: () => { const q = nhanDD(S); if (q) { tam.linhNV = q.ngay === DDANH.qua.length ? loiLon(S.dd.tong) : ''; luu(); thanhTren(); bao(`Quà điểm danh ngày ${q.ngay}: ${chuQuaDD(q.qua)}`); } veBang(true); },
+  nhanmoc: () => { const m = nhanMoc(S); if (m) { tam.linhNV = loiLon(S.dd.tong + 1, m[0]); luu(); thanhTren(); bao(`Mốc ${m[0]} ngày điểm danh: +${m[1]} đá quý`); } veBang(true); },
   toinv: k => {
     if (k === 'en' || k === 'cr') { U.lr = k === 'en' ? 'cuong' : 'che'; U.viec = 'cuong'; return moBang('ct:smith'); } if (k === 'dg') return moBang('nguc'); if (k === 'ct') return moBang('xaydung');
     if (k === 'boss') { LENH.canh('nui'); return xemBoss(); } const ct = { sum: 'hall', sk: 'aca', bt: 'board' }[k]; if (ct) return moBang('ct:' + ct, true); LENH.canh(trongTran(S).map(khuCua)[0] || 'rung');
