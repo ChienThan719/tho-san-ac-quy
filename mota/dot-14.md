@@ -1,8 +1,8 @@
-# Đợt 14: Thành tựu (chờ duyệt)
+# Đợt 14: Thành tựu (duyệt 24/12/2026; đã làm xong)
 
 Mục tiêu: có mục tiêu dài hạn để theo đuổi, chơi tới đâu được ghi nhận và thưởng tới đó.
 
-Ký hiệu: **[cũ]** số của game cũ (bảng `ACH` trong `solieu-cu.js`), **[đề xuất]** Claude đề xuất, chờ người dùng chốt.
+Ký hiệu: **[cũ]** số của game cũ (bảng `ACH` trong `solieu-cu.js`), **[đề xuất]** Claude đề xuất, người dùng duyệt 24/12/2026.
 
 Game cũ có 19 thành tựu, mỗi thành tựu 3–5 mốc, thưởng đá quý. Bảng này còn đủ số nên giữ gần như nguyên.
 

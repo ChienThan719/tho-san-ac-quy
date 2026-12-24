@@ -13,6 +13,7 @@ import { btMoi, docBT } from './bangtin.js';
 import { thuMoi, docThu } from './thucung.js';
 import { nvMoi, docNV } from './nhiemvu.js';
 import { ddMoi, docDD } from './diemdanh.js';
+import { ttMoi, docTT, ttCu } from './thanhtuu.js';
 import { BP } from '../data/biphap.js';
 import { docMon } from './trangbi.js';
 import { bepMoi, docBep } from './bep.js';
@@ -30,7 +31,7 @@ function boSkd(it) {
   const i = Array.isArray(it?.d) ? it.d.indexOf('skd') : -1; if (i < 0) return it; const d = Object.keys(KHO_DONG).find(k => !it.d.includes(k)), [a, b] = KHO_DONG[d];
   return { ...it, d: it.d.map((x, j) => j === i ? d : x), p: it.p.map((x, j) => j === i ? Math.round(a + (b - a) * Math.min(1, Math.max(0, (x - 20) / 15))) : x) };
 }
-export const PHIEN_BAN = 27;
+export const PHIEN_BAN = 28;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -60,6 +61,7 @@ export const CHUYEN_DOI = {
   24: S => ({ ...S, thu: thuMoi() }),   // thú cưng (h.thu chưa có thì thôi)
   25: S => ({ ...S, nv: nvMoi() }),   // nhiệm vụ ngày
   26: S => ({ ...S, dd: ddMoi() }),   // điểm danh
+  27: S => ({ ...S, tt: ttCu(S) }),   // thành tựu
 };
 
 export const banMoi = () => ({
@@ -82,6 +84,7 @@ export const banMoi = () => ({
   thu: thuMoi(),   // trứng đang ấp và thú cưng đang rảnh, xem logic/thucung.js
   nv: nvMoi(),     // nhiệm vụ ngày, xem logic/nhiemvu.js
   dd: ddMoi(),     // điểm danh, xem logic/diemdanh.js
+  tt: ttMoi(),     // thành tựu, xem logic/thanhtuu.js
   maQua: [],       // số riêng của các mã quà đã nhận, xem logic/maqua.js
   tuHoc: true,     // đủ vàng thì thợ săn tự đi học kỹ năng
   tb: [], idTb: 1, sang: { ngay: '', n: 0 },   // trang bị trong kho, số thứ tự món, số Đá Ánh Sáng đã mua hôm nay
@@ -118,7 +121,7 @@ export function docLuu(chuoi) {
   delete S.r; const n = S.nhip || {}, so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Number.isFinite(v) && v > 0));
   const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl) };
   const kho = docKho(S.kho); if (chiaBu(S.ng)) kho['chia.0'] = (kho['chia.0'] || 0) + 1;
-  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho, ng, cs, cay, dv: Math.floor(soDuong(S.dv, 0)), bt: docBT(S.bt), thu: docThu(S.thu), nv: docNV(S.nv), dd: docDD(S.dd), maQua: docMaQua(S.maQua), thuoc: docThuoc(S.thuoc), bep: docBep(S.bep), tuHoc: S.tuHoc !== false, bc: docBC(S.bc), dt: docDT(S.dt), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho, ng, cs, cay, dv: Math.floor(soDuong(S.dv, 0)), bt: docBT(S.bt), thu: docThu(S.thu), nv: docNV(S.nv), dd: docDD(S.dd), tt: docTT(S.tt), maQua: docMaQua(S.maQua), thuoc: docThuoc(S.thuoc), bep: docBep(S.bep), tuHoc: S.tuHoc !== false, bc: docBC(S.bc), dt: docDT(S.dt), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng } };
 }
 

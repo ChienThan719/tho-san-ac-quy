@@ -10,6 +10,7 @@ import { capToiDa, duAnKy } from './hocvien.js';
 import { luc } from './san.js';
 import { so, soGon } from './dinhdang.js';
 import { motNgay } from './diemdanh.js';
+import { demTT } from './thanhtuu.js';
 
 export const nvMoi = () => ({ ngay: 0, ds: [], doi: 0, ruong: false, cu: [], bu: null, boss: false });
 const lech = ms => new Date(ms).getTimezoneOffset() * 6e4, chon = (ds, R = Math.random) => ds[Math.floor(R() * ds.length)];
@@ -39,14 +40,14 @@ const baoNV = (S, t) => { (luc(S).nv ||= []).push(t); };
 // Sang ngày mới thì cộng quà quên nhận, ra 5 việc mới và tính một ngày điểm danh. Đồng hồ lùi lại thì không ra; lỡ chỉnh tới xa quá 1 ngày rồi chỉnh về thì tính lại từ hôm nay.
 export function sangNgay(S, nay = Date.now(), R = Math.random) {
   const N = S.nv, ngay = ngaySo(nay); if (N.ngay - ngay > 1) N.ngay = ngay; if (ngay <= N.ngay) { if (S.dd.tong) return false; motNgay(S, 0); return true; }
-  const da = N.ds.filter(q => xongNV(q) && !q.nhan).length * NV.da, r = N.ds.length && N.ds.every(xongNV) && !N.ruong ? quaRuong(S) : null; N.bu = da || r ? cong(S, { da: da + (r?.da || 0), tinhThe: r?.tinhThe || 0, vang: r?.vang || 0 }) : null;
+  const da = N.ds.filter(q => xongNV(q) && !q.nhan).length * NV.da, r = N.ds.length && N.ds.every(xongNV) && !N.ruong ? quaRuong(S) : null; N.bu = da || r ? cong(S, { da: da + (r?.da || 0), tinhThe: r?.tinhThe || 0, vang: r?.vang || 0 }) : null; if (r) demTT(S, 'rd');
   const vang = N.ngay ? ngay - N.ngay - 1 : 0; Object.assign(N, { ngay, cu: N.ds.map(q => q.k), doi: 0, ruong: false }); N.ds = [...raViec(S, 'san', ngay, R), ...raViec(S, 'tran', ngay, R)];
   if (N.bu) baoNV(S, `Quà nhiệm vụ hôm qua đã tự cộng: ${chuQuaNV(N.bu)}`); motNgay(S, vang); return true;
 }
 
 // --- đếm và nhận ---
-export function demNV(S, k, n = 1) {
-  if (k === 'boss' && S.nv) S.nv.boss = true; const q = S.nv?.ds.find(q => q.k === k); if (!q || xongNV(q)) return;
+export function demNV(S, k, n = 1) {   // thành tựu cũng đếm ở đây
+  demTT(S, k, n); if (k === 'boss' && S.nv) S.nv.boss = true; const q = S.nv?.ds.find(q => q.k === k); if (!q || xongNV(q)) return;
   q.co = Math.min(VIEC[k].can, q.co + n); if (xongNV(q)) baoNV(S, `Xong nhiệm vụ: ${tenViec(k)}. Linh: “${chon(LOI_NV.xong)}”`);
 }
 // Trả về số đá quý nhận được; không ghi i là nhận hết
@@ -54,7 +55,7 @@ export function nhanNV(S, i) { const ds = S.nv.ds.filter((q, j) => (i == null ||
 const tron2 = v => { const m = 10 ** Math.max(0, Math.floor(Math.log10(v)) - 1); return Math.round(v / m) * m; };   // giữ 2 chữ số đầu, để số trên bảng không nhảy liên tục
 export const quaRuong = S => { const n = S.nhip, B = NV.ruong, v = n.t < 60 ? 0 : n.vang / n.t * 60 * B.phut; return { da: B.da, tinhThe: B.tinhThe, vang: Math.max(B.vangIt, v > 0 ? tron2(v) : 0) }; };
 export const moDuoc = S => S.nv.ds.length > 0 && !S.nv.ruong && S.nv.ds.every(q => q.nhan);
-export function moRuong(S) { if (!moDuoc(S)) return null; S.nv.ruong = true; return cong(S, quaRuong(S)); }
+export function moRuong(S) { if (!moDuoc(S)) return null; S.nv.ruong = true; demTT(S, 'rd'); return cong(S, quaRuong(S)); }
 const doiRa = (S, q) => lamDuoc(S, VIEC[q.k].nhom, S.nv.ds.map(x => x.k), S.nv.ngay);
 export const doiDuocNV = (S, q) => S.nv.doi < NV.doi && !xongNV(q) && doiRa(S, q).length > 0;
 export function doiNV(S, i, R = Math.random) { const q = S.nv.ds[i]; if (!q || !doiDuocNV(S, q)) return false; S.nv.ds[i] = { k: chon(doiRa(S, q), R), co: 0, nhan: false }; S.nv.doi++; return true; }

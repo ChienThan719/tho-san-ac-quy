@@ -6,6 +6,7 @@ import { NGUYEN_LIEU, DS_KHU, khuCuaQuai } from '../data/quai.js';
 import { bacTG } from '../data/thegioi.js';
 import { trongTran } from './thosan.js';
 import { khuCua, luc } from './san.js';
+import { thuVang } from './kinhte.js';
 
 export const btMoi = () => ({ o: Array.from({ length: B.so }, () => ({ cho: 0 })), chuyen: DAN_LANG.map(() => 0), ai: -1 });
 const c3 = CHUYEN[0].buoc.length, boc = (R, ds) => ds[Math.floor(R() * ds.length)];
@@ -37,7 +38,7 @@ export function nhanYC(S, i) {
   const q = S.bt.o[i]; if (!q || !xongYC(S, q)) return null; const t = { ten: DAN_LANG[q.ai].ten, ...thuongYC(q) };
   if (q.loai === 'mat' && !(S.kho[q.nl] -= q.can)) delete S.kho[q.nl];
   if (q.ch && ++S.bt.chuyen[q.ai] >= c3) { t.camOn = CHUYEN[q.ai].camOn; t.da += B.daChuyen; S.bt.ai = -1; }
-  S.dv += t.dv; S.da += t.da; S.vang += t.vang; S.bt.o[i] = { cho: B.cho }; demNV(S, 'bt'); return t;
+  S.dv += t.dv; S.da += t.da; thuVang(S, t.vang); S.bt.o[i] = { cho: B.cho }; demNV(S, 'bt'); return t;
 }
 export const doiDuoc = (S, q) => !!q.loai && q.treo >= B.doi && !xongYC(S, q);
 export function doiYC(S, i, R = Math.random) { const q = S.bt.o[i]; if (!q || !doiDuoc(S, q)) return false; S.bt.o[i] = taoYC(S, R, true); return true; }

@@ -19,6 +19,8 @@ export const hinhKN2 = (nghe, i) => hinhKN(nghe, i).replace('hkn', 'hkn n2');   
 export const hinhKN3 = (nghe, i) => hinhKN(nghe, i).replace('hkn', 'hkn n3');   // nhánh i của nghề 3, art/icon-nghe3.webp
 export const hinhKN4 = (nghe, i) => { const n = Object.keys(KY_NANG).indexOf(nghe) * 2 + i; return `<span class="hkn n4" aria-hidden="true" style="background-position:${n % 3 * 50}% ${Math.floor(n / 3) / 3 * 100}%"></span>`; };   // hướng i của nghề 4, art/icon-nghe4.webp 3 × 4, ô 11 là Ngọc Truyền Kỳ
 export const hinhNL = id => { const i = NL.indexOf(id.split('.')[0]); if (i < 0) return id.startsWith('loitg.') ? '<span class="nl loitg" aria-hidden="true"></span>' : id.startsWith('tinh.') ? '<span class="nl tinhboss" aria-hidden="true"></span>' : id.startsWith('trung.') ? '<span class="hth" aria-hidden="true" style="background-position:0 100%"></span>' : `<span class="nl vp ${id.split('.')[0]}" aria-hidden="true"></span>`; return `<span class="nl" aria-hidden="true" style="background-position:${i % 6 * 20}% ${Math.floor(i / 6) * 50}%"></span>`; };
+export const hinhDD = i => `<span class="hdd" aria-hidden="true" style="background-position:${i * 50}% 0"></span>`;   // art/icon-diemdanh.webp: 0 Tinh thể cộng điểm, 1 hộp quà, 2 con dấu tích
+export const hinhTT = i => `<span class="htt${i < 0 ? ' xam' : ''}" aria-hidden="true" style="background-position:${Math.max(0, i) % 4 / 3 * 100}% ${i > 3 ? 100 : 0}%"></span>`;   // art/icon-thanhtuu.webp: 0–3 huy chương (−1 là chưa có), 4–7 nhóm thành tựu
 // món bậc b của một nơi phục vụ, thứ tự trong art/icon-monan.webp như BEP
 export const hinhMA = (id, b) => `<span class="hma" aria-hidden="true" style="background-position:${b * 20}% ${DS_BEP.indexOf(id) / 3 * 100}%"></span>`;
 export function icon(ten) {

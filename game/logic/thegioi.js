@@ -6,6 +6,7 @@ import { laKhu, DS_KHU } from '../data/quai.js';
 import { chiSo, quyetDinh, noi } from './thosan.js';
 import { luc } from './san.js';
 import { nhipMoi } from './vangmat.js';
+import { demTT } from './thanhtuu.js';
 
 export const sanDuoc = (S, h) => h.sao >= Math.min(SAO_MAX, S.tg);
 // Việc người này cần làm để mạnh thêm một bậc: thức tỉnh khi đủ cấp, hoặc luyện cấp khi không săn được ở thế giới này. null nếu không cần.
@@ -16,7 +17,7 @@ export function viecTG(S, h) {
 export const duViec = (S, h) => { const v = viecTG(S, h); return !!v && h.vang >= v.gia; };
 export function xongViec(S, h, R = Math.random) {
   const { o } = h.viec, cu = chiSo(h), k = NC.map(x => h[x] / cu[x]); delete h.viec; h.xp = 0;
-  if (o === 'tree') { h.sao++; h.cap = 1; } else h.cap = CAP_MAX;
+  if (o === 'tree') { h.sao++; h.cap = 1; demTT(S, 'aw'); } else h.cap = CAP_MAX;
   const c = chiSo(h); NC.forEach((x, i) => { h[x] = o === 'tree' ? c[x] : c[x] * k[i]; });
   if (o === 'tree') noi(h, 'thucTinh', R); luc(S).tin.push(o === 'tree' ? `${h.ten} đã thức tỉnh lần ${h.sao}!` : `${h.ten} đã luyện tới cấp ${CAP_MAX}`);
 }

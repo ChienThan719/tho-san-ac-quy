@@ -3,7 +3,7 @@ import { oNghe4 } from './bangnghe4.js';
 import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI } from '../data/thosan.js';
 import { chiSo, dpsThe, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, phongMax, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, soLe, phutGiay, phanTram } from '../logic/dinhdang.js';
-import { icon, hinhNL, hinhMon } from './icon.js';
+import { icon, hinhNL, hinhMon, hinhDD } from './icon.js';
 import { oKyNang, oNghe2, oNghe3, anKy } from './banghocvien.js';
 import { tenNghe } from '../logic/kynang.js';
 import { mucBiPhap } from './bangbiphap.js';
@@ -66,7 +66,7 @@ function khoiDiem(S, h) {
   const n = tongDiem(h), sau = BAC[bacCua(h) + 1];
   return `<h3 class="dtde">Điểm chỉ số <span>${n} / ${O_DIEM.length * TINH_THE.max}</span></h3>${sau ? `<p class="phu">Thêm ${sau[0] - n} điểm nữa lên bậc ${sau[1]}.</p>` : ''}
     <div class="diem">${O_DIEM.map(([ten, moi], i) => { const d = h.diem[i]; return `<div><p>${ten} <small>+${d * moi}%</small><span class="cham" role="img" aria-label="${d} trên ${TINH_THE.max} điểm">${Array.from({ length: TINH_THE.max }, (_, j) => `<i${j < d ? ' class="co"' : ''}></i>`).join('')}</span></p></div>`; }).join('')}</div>
-    ${dong('<span class="tinhthe">✦</span> Tinh thể cộng điểm', so(S.tinhThe))}<p class="phu">${S.tinhThe > 0 ? 'Bấm + trước chỉ số ở trên để dùng 1 tinh thể cộng 1 điểm. Đã cộng thì không lấy lại được.' : `Cho một thợ săn có từ ${TINH_THE.tu} điểm rời thị trấn thì nhận 1 tinh thể.`}</p>`;
+    ${dong(hinhDD(0) + ' Tinh thể cộng điểm', so(S.tinhThe))}<p class="phu">${S.tinhThe > 0 ? 'Bấm + trước chỉ số ở trên để dùng 1 tinh thể cộng 1 điểm. Đã cộng thì không lấy lại được.' : `Cho một thợ săn có từ ${TINH_THE.tu} điểm rời thị trấn thì nhận 1 tinh thể.`}</p>`;
 }
 
 // Hiệu ứng từ dòng phụ trang bị, ngoài các chỉ số đã có ở trên; không có thì không hiện.

@@ -32,6 +32,7 @@ import { buocBT } from './bangtin.js';
 import { congThu, catThu, buocThu, docThuCua } from './thucung.js';
 import { buocThuoc, nenMua, muaThuoc, giuLai, heThuoc, troiThuoc, uongThuoc, canThuoc, docChai } from './thuoc.js';
 import { congBP, nhanBP, datLaiBP, quaTrieuHoi, docBP } from './biphap.js';
+import { demTT } from './thanhtuu.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -163,7 +164,7 @@ export function quyetDinh(S, h, R = Math.random) {
   di(h, khuCua(h), choSan(R, khuCua(h)));
 }
 export function veLinhHon(S, h, R, ai) {
-  h.hp = 0; h.chet = true; h.r.noi = null; delete h.goi; S.r?.tin.push(`${h.ten} gục trước ${ai}, linh hồn về Thánh đàn`); di(h, 'altar');
+  h.hp = 0; h.chet = true; h.r.noi = null; demTT(S, 'die'); delete h.goi; S.r?.tin.push(`${h.ten} gục trước ${ai}, linh hồn về Thánh đàn`); di(h, 'altar');
 }
 export const coDat = h => h.mua != null || h.hoc != null || !!h.bpCho;   // đã trả tiền mua đồ hoặc học, phải tới nơi nhận
 const viecTai = o => NC.find(k => NHU_CAU[k].o === o);
