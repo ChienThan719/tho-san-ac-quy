@@ -437,7 +437,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Bảng tin làng và chuyện dân làng** (`VQ*`): 3 yêu cầu cùng lúc, mỗi yêu cầu 5 Danh vọng, 5 đá quý và vàng bằng 3 phút thu nhập. Đã làm ở đợt 11b.
 - ✅ **Nhiệm vụ ngày** (`DQP`; đợt 12, mô tả `mota/dot-12.md`): mỗi ngày 5 việc (2 săn, 3 thị trấn), mỗi việc 10 đá quý; đủ 5 việc mở Rương ngày: 50 đá quý, 2 Tinh thể cộng điểm, vàng bằng 10 phút thu nhập.
 - ✅ **Điểm danh** (đợt 13, mô tả `mota/dot-13.md`): vòng 7 ngày, không cần liền ngày: 20 đá quý; 100 Đá cường hóa; 3 Chìa khóa Ngục; 40 đá quý; 10 Đá Ánh Sáng; 3 Tinh thể cộng điểm; 100 đá quý và 1 Trứng thú cưng. Tổng 7, 30, 100 ngày được 30, 100, 300 đá quý.
-- **Thành tựu** (`ACH`), **nhiệm vụ người mới** (`NQ`, 10 bước).
+- **Thành tựu** (`ACH`; mô tả `mota/dot-14.md`, chờ duyệt).
+- **Nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
 - **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
 - **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**, **Sổ tay quái vật**.
@@ -483,4 +484,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 11. ✅ **Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Danh vọng, thú cưng:** mô tả ở `mota/dot-11.md`, duyệt 24/12/2026. **11a** (xong 24/12/2026) bốn công trình mới và Tiệm thuốc; **11b** (xong 24/12/2026) Bảng tin làng, Danh vọng; **11c** (xong 24/12/2026) thú cưng.
 12. ✅ **Nhiệm vụ ngày:** mô tả ở `mota/dot-12.md`, duyệt và xong 24/12/2026.
 13. ✅ **Điểm danh:** mô tả ở `mota/dot-13.md`, duyệt và xong 24/12/2026.
-14. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
+14. **Thành tựu:** mô tả ở `mota/dot-14.md`, chờ duyệt.
+15. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
