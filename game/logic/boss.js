@@ -4,8 +4,11 @@ import { demNV } from './nhiemvu.js';
 import { BOSS, HU, BO, TG_HU } from '../data/boss.js';
 import { heHP, heCong, heVang, theoTG } from '../data/thegioi.js';
 import { sanDuoc } from './thegioi.js';
-import { laKhu, HANG, CHAM, CHAY_QUAI } from '../data/quai.js';
-import { trongTran, quyetDinh, noi } from './thosan.js';
+import { HANG, CHAM, CHAY_QUAI } from '../data/quai.js';
+import { trongTran, quyetDinh, noi, boViec, dangHoi } from './thosan.js';
+import { ketLuot } from './bicanh.js';
+import { ketNguc } from './nguc.js';
+import { CANH_BC } from '../data/bicanh.js';
 import { luc, nhipDanh, chayTron, trungDon, danhMotCon, nhanEXP, heSoEXP, heVangRieng } from './san.js';
 import { nhanVang } from './kinhte.js';
 import { themVien } from './nangct.js';
@@ -16,9 +19,11 @@ import { N3 } from '../data/kynang.js';
 import { DS_NHANH3 } from '../data/nguc.js';
 
 const B = BOSS.bai, xa = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-export const duCap = (S, h) => h.o === 'tran' && !h.veCho && h.cap >= BOSS.capTu && !h.viec && sanDuoc(S, h);
-export const nguoiBoss = S => trongTran(S).filter(h => duCap(S, h));
-export const thamGia = (S, h) => !!S.r?.boss && !h.r?.bc && duCap(S, h);   // đang trong đội bí cảnh (r.bc là 'bi' hoặc 'dt') thì đánh xong đã
+export const duSuc = (S, h) => h.o === 'tran' && !h.veCho && h.cap >= BOSS.capTu && sanDuoc(S, h);   // đánh được boss
+export const duCap = (S, h) => duSuc(S, h) && !h.viec;                                                // và không bận thức tỉnh: bí cảnh tự lập đội thì không kéo người đang thức tỉnh
+export const nguoiBoss = S => trongTran(S).filter(h => duSuc(S, h));
+// r.bc: người chơi vừa cho xuống Ngục; r.boBoss: vừa có lệnh đi chỗ khác sau khi gọi boss, nên thôi trận này
+export const thamGia = (S, h) => !!S.r?.boss && !h.r?.bc && !h.r?.boBoss && duSuc(S, h);
 export const dangDanh = S => S.thoSan.filter(h => h.r?.st === 'boss');
 // mỗi người một chỗ đứng quanh bãi
 export const choBoss = h => { const a = h.id * 2.4; return { x: B.x + Math.cos(a) * B.rx * .62, y: B.y + Math.sin(a) * B.ry * .62 }; };
@@ -31,9 +36,11 @@ export function chanGoi(S, k = goiDuoc(S)[0]) {
   if (choLai(S, k) > 0) return 'Boss chưa quay lại';
   const n = nguoiBoss(S).length; return n < BOSS.nguoi ? `Cần ${BOSS.nguoi} thợ săn từ cấp ${BOSS.capTu}, đang có ${n}` : null;
 }
+// Gọi boss: mọi người đủ sức bỏ hết việc đang làm để đi chuẩn bị. Đội trong Ngục rút lui, đội trong bí cảnh ra về, người đang thức tỉnh tạm dừng.
 export function goiBoss(S, R = Math.random, k = goiDuoc(S)[0]) {
   if (!goiDuoc(S).includes(k) || chanGoi(S, k)) return false; luc(S).boss = { k, st: 'cho', t: BO[k].cho, m: null, giam: 0, de: [], goi: 0 };
-  for (const h of nguoiBoss(S)) { const r = h.r; if (!r || h.chet || r.ve || r.nghi) continue; if (r.st === 'san' || r.st === 'ranh' || r.st === 'di' && laKhu(r.dich)) quyetDinh(S, h, R); noi(h, k === 'hu' ? 'huDi' : 'bossDi', R); }
+  for (const h of S.thoSan) if (h.r) h.r.boBoss = false; if (S.r.ng.luot) ketNguc(S, 'Đội rút lui để đánh boss', R); for (const c of CANH_BC) ketLuot(S, c, `Đội rời bí cảnh để đánh ${BO[k].ten}`, R, true);
+  for (const h of nguoiBoss(S)) { const hoi = dangHoi(h); boViec(S, h, R); if (!h.r || h.chet) continue; if (!hoi) quyetDinh(S, h, R); noi(h, k === 'hu' ? 'huDi' : 'bossDi', R); }
   return true;
 }
 // Thợ săn đang ở bãi boss: chờ, hoặc đánh như đánh quái thường.

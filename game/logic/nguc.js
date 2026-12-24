@@ -10,7 +10,7 @@ import { NGUC, QUAI_NG, MAU_CHUA, TANG_NG, HANG_NG, SO_NG, DOC_NG, NE_NG, DO_NG,
 import { NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
 import { heCong, heVang, TG_MAX } from '../data/thegioi.js';
 import { luc, trungDon, danhMotCon, danhGan, chayTron, nhipDanh, nhanEXP, heVangRieng, bay, khienTrang } from './san.js';
-import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, CONG_TRAN, nhipChan } from './thosan.js';
+import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, boViec, dangHoi, CONG_TRAN, nhipChan } from './thosan.js';
 import { thanhVien, tuanCua } from './bicanh.js';
 import { sanDuoc } from './thegioi.js';
 import { nhanVang } from './kinhte.js';
@@ -51,10 +51,11 @@ function raTang(S, L, R) {
 // --- đội ---
 export const doiDang = S => S.ng.doi[S.ng.chon].map(id => S.thoSan.find(h => h.id === id)).filter(Boolean);
 export const trongNg = S => thanhVien(S, 'ng').filter(h => h.r.st === 'bc' && !h.chet);
-// Lý do một người chưa đi Ngục được, '' là đi được
-export function chanNguoi(S, h) {
-  if (h.o !== 'tran' || h.veCho) return 'không ở thị trấn'; if (!sanDuoc(S, h)) return 'chưa thức tỉnh đủ'; if (h.viec) return h.viec.o === 'tree' ? 'đang thức tỉnh' : 'đang luyện cấp';
-  if (h.chet) return 'đang chờ hồi sinh'; if (h.r?.bc) return 'đang trong bí cảnh'; if (h.r?.st === 'boss') return 'đang đánh boss'; return coDat(h) || h.goi || h.diBan || h.r?.ve ? 'đang bận việc khác' : '';
+// Lý do một người chưa đi Ngục được, '' là đi được. tu: đội tự vào khi có chìa thì chỉ lấy người rảnh; người chơi bấm thì ai cũng bỏ việc đang làm mà đi.
+export function chanNguoi(S, h, tu = false) {
+  if (h.o !== 'tran') return 'không ở thị trấn'; if (!sanDuoc(S, h)) return 'chưa thức tỉnh đủ'; if (h.chet) return 'đang chờ hồi sinh'; if (!tu) return '';
+  if (h.veCho) return 'đang về Phòng chờ'; if (h.viec) return h.viec.o === 'tree' ? 'đang thức tỉnh' : 'đang luyện cấp';
+  if (h.r?.bc) return 'đang trong bí cảnh'; if (S.r?.boss) return 'đang đánh boss'; return coDat(h) || h.goi || h.diBan || h.r?.ve ? 'đang bận việc khác' : '';
 }
 export const coTheChon = S => trongTran(S).filter(h => !h.veCho && sanDuoc(S, h));
 export function goiY(S, n = NGUC.doi) {
@@ -62,17 +63,17 @@ export function goiY(S, n = NGUC.doi) {
   return [...(do_ ? [do_] : []), ...ds.filter(h => h !== do_).map(h => [dpsThe(h), h]).sort((a, b) => b[0] - a[0]).map(x => x[1])].slice(0, n).map(h => h.id);
 }
 export const luatTuan = nay => ((tuanCua(nay) % 4) + 4) % 4, ngayCua = nay => new Date(nay - new Date(nay).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-export function chanVao(S, thu = false, nay = Date.now()) {
+export function chanVao(S, thu = false, nay = Date.now(), tu = false) {
   if (S.r?.ng?.luot) return 'Đội đang ở trong Ngục'; const ds = doiDang(S); if (!ds.length) return 'Chưa chọn ai vào đội';
-  const ban = ds.find(h => chanNguoi(S, h)); if (ban) return `${ban.ten} ${chanNguoi(S, ban)}`;
+  const ban = ds.find(h => chanNguoi(S, h, tu)); if (ban) return `${ban.ten} ${chanNguoi(S, ban, tu)}`;
   if (thu) return S.ng.ngay === ngayCua(nay) ? 'Hôm nay đã đánh rồi' : luatTuan(nay) === 3 && ds.length > 3 ? 'Tuần này đội tối đa 3 người' : '';
   return S.ng.bac > bacCao(S) ? 'Bậc này chưa mở' : S.kho['chia.0'] > 0 ? '' : 'Hết Chìa khóa Ngục';
 }
-export function vaoNguc(S, R = Math.random, thu = false, nay = Date.now()) {
-  if (chanVao(S, thu, nay)) return false; const N = S.ng, ds = doiDang(S), b = thu ? bacCao(S) : N.bac;
+export function vaoNguc(S, R = Math.random, thu = false, nay = Date.now(), tu = false) {
+  if (chanVao(S, thu, nay, tu)) return false; const N = S.ng, ds = doiDang(S), b = thu ? bacCao(S) : N.bac;
   if (thu) { N.ngay = ngayCua(nay); N.dang = 2; } else { if (!--S.kho['chia.0']) delete S.kho['chia.0']; N.dang = 1; }
   luc(S).ng.luot = { ids: ds.map(h => h.id), b, tang: thu ? 1 : tangDau(S), qua: 0, st: 'cho', vao: false, w: NGUC.gom, t: 0, luat: thu ? luatTuan(nay) : null, giu: {}, guc: [], nhat: {}, dai: 0, da: 0, vang: 0, xp: 0, moi: 0 };
-  for (const h of ds) if (h.r) { h.r.bc = 'ng'; if (['san', 'ranh', 'di'].includes(h.r.st)) quyetDinh(S, h, R); if (!h.r.noi && R() < .4) noiNg(h, 'ngDi', R, ds.length === NGUC.doi ? ['ngDu'] : []); } return true;
+  for (const h of ds) if (h.r) { const hoi = dangHoi(h); boViec(S, h, R); h.r.bc = 'ng'; if (!hoi) quyetDinh(S, h, R); if (!h.r.noi && R() < .4) noiNg(h, 'ngDi', R, ds.length === NGUC.doi ? ['ngDu'] : []); } return true;
 }
 export const choNg = h => ({ x: B.x - 130 + (h.id * 37 % 5 - 2) * 22, y: B.y + (h.id * 53 % 7 - 3) * 26 });
 const traChia = S => { if (S.ng.dang === 1) S.kho['chia.0'] = (S.kho['chia.0'] || 0) + 1; else if (S.ng.dang === 2) S.ng.ngay = ''; };
@@ -141,7 +142,7 @@ function quaTang(S, L, R) {
 }
 export function buocNguc(S, dt, R = Math.random) {
   const V = luc(S).ng, N = S.ng, L = V.luot; for (const b of V.bay) b.t += dt; V.bay = V.bay.filter(b => b.t < .9);
-  if (!L) { if (N.tuVao && (V.xet = (V.xet || 0) - dt) <= 0) { V.xet = 2; if (!chanVao(S)) vaoNguc(S, R); } return; }
+  if (!L) { if (N.tuVao && (V.xet = (V.xet || 0) - dt) <= 0) { V.xet = 2; if (!chanVao(S, false, Date.now(), true)) vaoNguc(S, R, false, Date.now(), true); } return; }
   for (const h of thanhVien(S, 'ng')) if (h.chet) { h.r.bc = false; h.r.doc = h.r.ne = null; h.sta = chiSo(h).sta * NGUC.sta; if (L.vao) L.guc.push(h.id); }
   const ds = thanhVien(S, 'ng'), trong = trongNg(S);
   if (!L.vao) {   // chờ cả đội tới cửa; hết giờ chờ thì ai có mặt đi trước

@@ -55,7 +55,7 @@ import { BOSS, BO } from '../data/boss.js';
 import { bacTG } from '../data/thegioi.js';
 import { chanGoi, goiDuoc, choLai, goiBoss, nguoiBoss, dangDanh } from '../logic/boss.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
-import { buocTran, trieuHoi, docSach, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo, noi, bacCua } from '../logic/thosan.js';
+import { buocTran, trieuHoi, docSach, vaoTran, vePhong, choDi, goi, diViec, congDiem, nhanTinhThe, chiSo, noi, bacCua } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangVangMat } from './bang.js';
 import { lamLenh, cauLinh, cauDap } from '../logic/lenh.js';
 import { trangThai, trongTran } from '../logic/thosan.js';
@@ -186,7 +186,7 @@ const daGoi = k => { tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); con
 const LENH = {
   tab: t => { if (t === 'thitran' && !mo) bando.sangCanh('tran'); moBang(t === 'thitran' || t === mo ? null : t); },
   canh: c => { L = null; if (mo) moBang(null); bando.theo(null); veLenh(); bando.sangCanh(c); veBoss(); },
-  goiboss: k => { if (goiBoss(S, Math.random, k)) { luu(); veBoss(); xemBoss(); bao(`Đã gọi ${BO[k].ten}, mọi người đang kéo tới`); } }, xemboss: () => xemBoss(),
+  goiboss: k => { if (goiBoss(S, Math.random, k)) { luu(); veBoss(); xemBoss(); bao(`Đã gọi ${BO[k].ten}, mọi người bỏ việc đi chuẩn bị`); } }, xemboss: () => xemBoss(),
   bicanh: () => moBang('bicanh'), dietthe: () => moBang('dietthe'), tatbc: k => { const W = boBC(S, k); W.tat = !W.tat; luu(); veBang(true); },
   // Ngục Sâu
   nguc: () => moBang('nguc'), ngket: () => { ketXem = S.r?.ng?.kq?.id; moBang('ngket'); },
@@ -238,7 +238,7 @@ const LENH = {
   // thế giới, thức tỉnh
   hoitg: v => { tam = { hoiTG: v === 'co' }; veBang(true); },
   motg: () => { tam = {}; if (moTG(S)) { U.bac = bacTG(S); luu(); bao('Đã mở thế giới ' + S.tg); } veBang(true); },
-  gopviec: id => { const h = tim(S, id), v = h && viecTG(S, h); if (v && TB.gopDu(S, h, v.gia)) { luu(); thanhTren(); bao(`${h.ten} đã đủ vàng, sẽ tới ${CONG_TRINH[v.o].ten}`); } veBang(true); },
+  gopviec: id => { const h = tim(S, id), v = h && viecTG(S, h); if (v && TB.gopDu(S, h, v.gia)) { diViec(S, h); luu(); thanhTren(); bao(`${h.ten} đã đủ vàng, đang tới ${CONG_TRINH[v.o].ten}`); } veBang(true); },
   ct: id => moBang('ct:' + id, true),
   // thợ săn
   muc: k => { muc = k; veBang(); },
@@ -294,7 +294,7 @@ const LENH = {
   },
   lenhthe: () => L && moBang('ts:' + L.id, true),
   lenhdong: () => dongLenh(),
-  goi: v => { const [id, k] = v.split('/'), t = goi(tim(S, id), k); if (t) bao(t); },
+  goi: v => { const [id, k] = v.split('/'), t = goi(S, tim(S, id), k); if (t) bao(t); },
   bp: v => { const [id, k, n] = v.split('/'), h = tim(S, id), m = h && datBP(S, h, k, +n); tam = { the: 'biphap' }; if (m) { luu(); bao(`${h.ten} sẽ tới Học viện học ${m} cấp Bí Pháp`); } veBang(true); },
   datlaibp: v => { const [id, t] = v.split('/'), h = tim(S, id); tam = { the: 'biphap', ...(t === 'hoi' ? { hoi: 'bp' } : {}) }; const n = t === 'co' && h && datLaiBP(S, h); if (n) { luu(); bao(`Đã lấy lại ${n} điểm Bí Pháp`); } veBang(true); },
   diem: v => { const [id, i] = v.split('/'), h = tim(S, id); if (congDiem(S, h, +i)) { luu(); veBang(true); bao(`${h.ten} +1 điểm ${O_DIEM[i][0]}`); } },

@@ -35,7 +35,7 @@ test('thức tỉnh: cấp 100 đủ vàng thì tự đi, về cấp 1, chỉ s�
   const R = rnd(5), S = doi(1, 100, R), h = S.thoSan[0], c = T.chiSo(h); h.vang = 4900; chay(S, 120, R, () => h.r.st === 'san'); assert.equal(h.r.st, 'san');
   const v0 = S.vang; h.vang = 6000; h.no = 0; chay(S, 200, R, () => !!h.viec); assert.deepEqual([h.viec.o, h.r.dich, h.r.st], ['tree', 'tree', 'trong']); assert.ok(h.vang < 1100 + 90 && S.vang - v0 >= 5000); assert.match(T.trangThai(h), /Đang thức tỉnh, còn 10:00/);
   // lưu giữa chừng, vắng mặt vẫn trôi
-  const L = docLuu(chuoiLuu(S)), l = L.thoSan[0]; assert.equal(l.viec.o, 'tree'); T.buocTran(L, .1, R); assert.equal(l.r.st, 'trong'); nhanVangMat(L, 300); assert.ok(Math.abs(l.viec.t - 300) < 2); nhanVangMat(L, 400); assert.deepEqual([l.viec, l.sao, l.cap], [undefined, 1, 1]);
+  const L = docLuu(chuoiLuu(S)), l = L.thoSan[0]; assert.equal(l.viec.o, 'tree'); T.buocTran(L, .1, R); assert.equal(l.r.st, 'trong'); nhanVangMat(L, 300); assert.ok(Math.abs(l.viec.t - 300) < 2); nhanVangMat(L, 400); assert.deepEqual([l.viec, l.sao, l.cap], [undefined, 1, 1]); { const P = docLuu(chuoiLuu({ ...S, thoSan: [{ ...h, o: 'cho' }] })).thoSan[0]; assert.equal(P.viec.o, 'tree', 'về Phòng chờ vẫn giữ việc đang tạm dừng'); }
   chay(S, 610, R, () => h.sao === 1); assert.deepEqual([h.cap, h.xp, h.viec], [1, 0, undefined]); const d = T.chiSo(h); assert.ok(Math.abs(d.atk - c.atk / 1.99 * 2) <= 1.5); assert.deepEqual([d.crit - c.crit, d.cdmg - c.cdmg, d.eva - c.eva], [1, 5, 1]); assert.equal(h.hp, d.hp);
   h.xp = 0; N.nhanEXP(S, h, 100); assert.equal(h.xp, 1); S.tg = 1; h.xp = 0; h.cap = 50; N.nhanEXP(S, h, 100); assert.equal(h.xp, 100);
 });

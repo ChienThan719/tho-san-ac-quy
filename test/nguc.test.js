@@ -27,9 +27,9 @@ test('số liệu khớp bản đã duyệt: bậc 0–5 cố định, từ bậ
   assert.deepEqual([G.sachNg(4, 'cai').sach, G.sachNg(5, 'cai').sach, G.sachNg(12, 'chua').sach, G.sachNg(12, 'chua').toanNang], [0, 6000, 120000, 12000]);
 });
 
-test('Thủ lĩnh rơi chìa 30%; vào lượt tốn 1 chìa, người bận hoặc hết chìa thì không vào được', () => {
+test('Thủ lĩnh rơi chìa 30%; vào lượt tốn 1 chìa, người bận thì đội không tự vào, người chơi bấm thì đi luôn', () => {
   const [S, R] = doi(['kni', 'arc', 'mag', 'ass']), h = S.thoSan[0]; S.kho = {}; for (let i = 0; i < 2000; i++) { haQuai(S, sinhQuai(S, R, { loai: 0, hang: 'thulinh' }), h, R); S.r.tin = []; h.cap = 60; } assert.ok(Math.abs(S.kho['chia.0'] - 600) < 80, S.kho['chia.0']);
-  S.kho = {}; assert.match(G.chanVao(S), /Hết Chìa/); S.kho['chia.0'] = 1; h.viec = { o: 'tree', t: 9 }; assert.match(G.chanVao(S), /thức tỉnh/); delete h.viec; h.sao = 0; S.tg = 1; assert.match(G.chanVao(S), /chưa thức tỉnh/); S.tg = 0;
+  S.kho = {}; assert.match(G.chanVao(S), /Hết Chìa/); S.kho['chia.0'] = 1; h.viec = { o: 'tree', t: 9 }; assert.match(G.chanVao(S, false, undefined, true), /thức tỉnh/); assert.equal(G.chanVao(S), ''); delete h.viec; h.sao = 0; S.tg = 1; assert.match(G.chanVao(S), /chưa thức tỉnh/); S.tg = 0;
   assert.ok(G.vaoNguc(S, R)); assert.equal(S.kho['chia.0'], undefined); assert.match(G.chanVao(S), /đang ở trong/); toiCua(S, R); assert.ok(S.r.ng.luot.vao); assert.equal(G.trongNg(S).length, 4); assert.equal(S.r.ng.quai.length, 6);
   // tắt game giữa lượt thì trả chìa, không giữ lượt
   const m = docLuu(chuoiLuu(S)); assert.equal(m.kho['chia.0'], 1); assert.equal(m.ng.dang, 0); G.rutLui(S, R); assert.equal(S.r.ng.luot, null); assert.equal(docLuu(chuoiLuu(S)).kho['chia.0'], undefined); assert.ok(S.thoSan.every(h => !h.r.bc && h.r.c === 'tran'));

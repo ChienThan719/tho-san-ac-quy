@@ -60,7 +60,7 @@ test('nhu cầu: tự đi khi dưới 35%, đúng thứ tự, phục vụ 10 gi�
   h.sat = c.sat * .3; h.hp = c.hp * .3; T.quyetDinh(S, h, R); assert.equal(h.r.dich, 'temple');
   h.hp = c.hp; T.quyetDinh(S, h, R); assert.equal(h.r.dich, 'food');
   let vao = 0; chay(S, 60, R, () => { if (h.r.st === 'trong') vao += .1; }); assert.ok(Math.abs(vao - 10) < .5, 'trong quán ' + vao); assert.ok(h.sat > c.sat * .6);
-  h.hp = T.chiSo(h).hp; assert.match(T.goi(h, 'hp', R), /đang khỏe mạnh rồi/); h.mood -= 20; assert.match(T.goi(h, 'mood', R), /Quán rượu/); assert.equal(h.r.dich, 'tavern');
+  h.hp = T.chiSo(h).hp; assert.match(T.goi(S, h, 'hp', R), /đang khỏe mạnh rồi/); h.mood -= 20; assert.match(T.goi(S, h, 'mood', R), /Quán rượu/); assert.equal(h.r.dich, 'tavern');
 });
 
 test('bản lưu: từ phiên bản 1, bỏ trạng thái chạy, bỏ dữ liệu hỏng', () => {

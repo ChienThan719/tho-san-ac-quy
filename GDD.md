@@ -452,6 +452,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Mọi bảng là thẻ giữa màn** (người dùng chốt 24/12/2026, thay kiểu trượt từ dưới lên): vàng, đá quý vẫn sáng ở trên; bấm ra ngoài thẻ là đóng.
 - **Bảng và thẻ:** dạng lưới, ô vừa với 3 cột trên điện thoại. Nút cao ít nhất 34px, chữ ít nhất 10,5px.
 - **Thẻ thợ săn:** 5 tab gồm Thông tin, Kỹ năng, Trang bị, Bí Pháp, Quản lý.
+- **Luật nghe lệnh** (người dùng chốt 24/12/2026, chi tiết ở `mota/dot-4.md`): gọi boss thì mọi thợ săn đủ sức bỏ việc đi chuẩn bị; ra lệnh cho ai đi đâu thì người đó đi ngay, lệnh sau thắng lệnh trước.
 - ⭐ **Thanh lệnh của Linh:** thư ký Linh, giọng vui.
   - Game mới (Đợt 4): chạm thợ săn trên bản đồ để mở. Có 5 nhóm: Đồ đạc, Đi đến, Học, Sinh hoạt, Quản lý. Quản lý có thêm nút **Xóa nợ**.
   - Thợ săn trả lời theo tâm trạng (`LNL`, `RHV`, `RHT`, `RHO`, `RHN`).

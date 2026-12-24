@@ -14,7 +14,7 @@ import { tenVP, O_TB, nhomCua, CHAT, KHU_TB, DONG, NHOM_QUAI } from '../data/tra
 import { CHU_BO } from '../logic/nguyetthuc.js';
 import { tenMon } from '../logic/trangbi.js';
 import { hinhO } from './odo.js';
-import { viecTG } from '../logic/thegioi.js';
+import { viecTG, tamDung } from '../logic/thegioi.js';
 import { nutTra, tuiTien } from './bangtrangbi.js';
 import { hinhThuoc } from './bangthuoc.js';
 import { mucThu, hinhThu, chuThu } from './bangthu.js';
@@ -45,11 +45,12 @@ export function bangThoSan(S, { muc = 'tran' } = {}) {
 
 // Thức tỉnh hoặc luyện cấp của một người: giá, thời gian, nút góp khi thiếu vàng.
 export function dongViec(S, h) {
+  if (tamDung(h)) return `<p class="phu">${h.ten} đang tạm dừng ${h.viec.o === 'tree' ? 'thức tỉnh' : 'luyện cấp'}, còn ${phutGiay(h.viec.t)}. Xong lệnh sẽ quay lại làm tiếp.</p>`;
   const v = viecTG(S, h); if (!v || h.viec || h.o !== 'tran') return ''; const tt = v.o === 'tree';
   return `<div class="nguoimua" data-h="${h.id}"><p><b>${tt ? `${h.ten}: thức tỉnh lần ${h.sao + 1}` : `${h.ten}: luyện lên cấp ${CAP_MAX}`}</b> <small>cấp ${h.cap}</small><br>${icon('vang')} ${so(v.gia)} · ${v.tg / 60} phút<br>${tuiTien(h)}</p>${h.vang >= v.gia ? `<button class="nut" disabled>Đủ vàng, sẽ tự đi</button>` : nutTra(S, h, v.gia, 'viec:' + h.id, 'Đi')}</div>`;
 }
 export function khoiViec(S, o) {   // bảng Cây Thế Giới (tree) và Khu tập luyện (train)
-  const ds = trongTran(S).filter(h => !h.viec && viecTG(S, h)?.o === o), tt = o === 'tree';
+  const ds = trongTran(S).filter(h => tamDung(h) ? h.viec.o === o : !h.viec && viecTG(S, h)?.o === o), tt = o === 'tree';
   return `<h3>${tt ? 'Thức tỉnh' : 'Luyện cấp nhanh'}</h3><p class="phu">${tt ? `Thợ săn cấp ${CAP_MAX} đủ vàng sẽ tự tới đây. Xong thì về cấp 1, nhưng HP, ATK, DEF và các chỉ số gốc tăng hẳn. Đồ đang mặc giữ nguyên.` : `Người chưa thức tỉnh đủ thì chưa săn được ở thế giới đang mở. Họ tới đây để lên thẳng cấp ${CAP_MAX} rồi đi thức tỉnh.`}</p>${ds.map(h => dongViec(S, h)).join('') || `<p class="phu">${tt ? `Chưa có ai cấp ${CAP_MAX} đang chờ.` : 'Chưa có ai cần luyện.'}</p>`}` + khoiPhucVu(o);
 }
 

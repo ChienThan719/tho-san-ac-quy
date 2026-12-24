@@ -27,6 +27,26 @@ test('boss: người đủ cấp bỏ săn, hồi đầy rồi kéo tới; ngư�
   chay(S, 30, R, () => B.dangDanh(S).length === 2 && S.r.boss.m && S.r.boss.m.hp < BOSS.hp); assert.ok(S.r.boss.m.hp < BOSS.hp); assert.ok(S.thoSan[2].r.st !== 'boss'); assert.ok(S.r.tin.some(t => /đã xuất hiện/.test(t)));
 });
 
+test('gọi boss: ai đủ sức cũng bỏ việc đi chuẩn bị; đang thức tỉnh thì tạm dừng rồi làm tiếp, không trả tiền lại', async () => {
+  const Lh = await import('../game/logic/lenh.js'), G = await import('../game/logic/nguc.js'), R = rnd(8), S = doi(6, 100, R), [a, b, c, d, e, f] = S.thoSan; S.vang = 1e6; S.ct.hall = 5; for (const h of S.thoSan) if (h.o === 'cho') T.vaoTran(S, h, R); for (const h of S.thoSan) h.vang = 0; a.vang = 5000; chay(S, 200, R, () => a.viec);
+  assert.equal(a.viec.o, 'tree'); const t0 = a.viec.t, vang = a.vang; b.r.ve = true; Object.assign(c.r, { st: 'ranh', nghi: true, t: 30 }); d.tui = { 'long.0': 5 }; Lh.lamLenh(S, d, 'ban', R); S.kho['chia.0'] = 1; S.ng.doi[0] = [e.id]; assert.ok(G.vaoNguc(S, R)); chay(S, 90, R, () => S.r.ng.luot?.vao); assert.equal(e.r.st, 'bc'); f.chet = true; f.hp = 0;
+  const tCon = a.viec.t; assert.ok(tCon < t0); assert.ok(B.goiBoss(S, R)); assert.equal(S.r.ng.luot, null); assert.ok(!f.r.boBoss);
+  for (const h of [a, b, c, d, e]) assert.ok(h.r.st === 'di' && (h.r.dich === 'boss' || h.r.cb) && !h.r.ve && !h.r.nghi && !h.diBan, h.id + ' ' + T.trangThai(h)); assert.ok(S.thoSan.every(h => B.thamGia(S, h)));
+  chay(S, 30, R); assert.equal(a.viec.t, tCon); assert.doesNotMatch(T.trangThai(a), /thức tỉnh/); S.r.boss.t = .05; chay(S, .3, R); S.r.boss.t = .05; chay(S, .3, R); assert.equal(S.r.boss, null);
+  chay(S, 200, R, () => a.r.st === 'trong' && a.r.dich === 'tree'); assert.ok(a.viec && Math.abs(a.viec.t - tCon) < 1); assert.ok(a.vang <= vang + 1000); chay(S, tCon + 2, R, () => a.sao === 1); assert.equal(a.sao, 1);
+});
+
+test('ra lệnh là đi ngay: bỏ việc đang làm, lệnh sau thắng lệnh trước, lệnh đi săn thắng cả boss', async () => {
+  const Lh = await import('../game/logic/lenh.js'), R = rnd(8), S = doi(1, 70, R), h = S.thoSan[0], lenh = v => { const k = Lh.lamLenh(S, h, v, R); assert.ok(k.ok, v + ': ' + k.linh); assert.doesNotMatch(k.linh, /sau khi xong/); return k; }; S.vang = 1e6; T.buocTran(S, .1, R);
+  h.sat = 20; lenh('song/sat'); chay(S, 60, R, () => h.r.st === 'trong'); assert.equal(h.r.dich, 'food'); h.sat = 30; lenh('khu/dam'); assert.deepEqual([h.r.st, h.r.dich, h.goi], ['di', 'dam', undefined]);   // đang ăn dở cũng đi, đói 30% cũng ở lại săn
+  chay(S, 120, R, () => h.r.st === 'san'); chay(S, 5, R); assert.equal(h.r.st, 'san'); h.sat = T.chiSo(h).sat * .05; chay(S, .3, R); assert.equal(h.r.dich, 'food'); h.sat = 100;
+  lenh('khu/rung'); assert.equal(h.r.dich, 'rung'); lenh('khu/nui'); assert.equal(h.r.dich, 'nui'); h.tui = { 'long.0': 5 }; lenh('ban'); assert.equal(h.r.dich, 'market'); assert.ok(!h.r.ep); assert.ok(T.vePhong(S, h, R)); lenh('khu/rung'); assert.ok(!h.veCho); assert.equal(h.r.dich, 'rung');
+  { const Tb = await import('../game/logic/trangbi.js'), mon = Tb.taoMon(S, { k: 'rung', o: 'arm', l: 'cong', b: 0 }, R); h.vang = 1e6; assert.ok(Tb.datMua(S, h, mon)); chay(S, .1, R); assert.equal(h.r.dich, 'eq'); lenh('khu/rung'); assert.equal(h.tb.arm, mon); assert.equal(h.mua, undefined); }
+  const c = T.chiSo(h); for (const k of NC) h[k] = c[k]; S.thoSan.push({ ...doi(1, 70, R).thoSan[0], id: 99 }); assert.ok(!Lh.nutCua(S, h, 'di').some(x => x.v === 'boss')); assert.ok(B.goiBoss(S, R)); assert.equal(h.r.dich, 'boss');
+  lenh('khu/rung'); assert.equal(h.r.dich, 'rung'); chay(S, 20, R); assert.ok(!B.thamGia(S, h)); assert.ok(Lh.nutCua(S, h, 'di').some(x => x.v === 'boss')); lenh('boss'); assert.ok(h.r.dich === 'boss' || h.r.cb); lenh('khu/nui'); assert.ok(B.thamGia(S, h));
+  h.chet = true; h.hp = 0; T.veLinhHon(S, h, R, 'thử'); assert.match(lenh('khu/dam').linh, /sống lại/); assert.equal(h.r.dich, 'altar'); assert.match(Lh.lamLenh(S, h, 've', R).linh, /ở trong thị trấn/);
+});
+
 test('boss: hạ được thì chia vàng, EXP theo sát thương, Tinh chất vào Kho, 30 phút sau mới gọi lại', () => {
   const R = rnd(8), S = doi(2, 67, R), [a, b] = S.thoSan; B.goiBoss(S, R); chay(S, 61, R); const m = S.r.boss.m; m.st = { [a.id]: 750, [b.id]: 250 }; m.hp = 1; a.vang = b.vang = a.no = b.no = a.xp = b.xp = 0; a.tc = b.tc = 0; const da = S.da, c = T.chiSo(a); a.r.st = 'boss';
   N.danhThuong(S, a, m, { ...c, crit: 0, atk: .001 }, () => .99); assert.ok(S.r.boss); m.hp = 0; B.thangBoss(S, m, a, () => .1);

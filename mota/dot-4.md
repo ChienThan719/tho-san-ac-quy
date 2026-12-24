@@ -38,8 +38,18 @@ Nút chưa có trong game mới bị **gạch chéo đỏ**; bấm vào thì Lin
 | | Về Phòng chờ | Như trong thẻ |
 | | Cho rời thị trấn | Bấm 2 lần; đang khóa thì gạch chéo. Người từ 20 điểm thì Linh báo sẽ nhận 1 Tinh thể cộng điểm |
 
-- Đang về Phòng chờ hoặc đang chết thì chưa nhận lệnh đi lại; Linh báo "… chưa nhận lệnh được ạ" [cũ].
-- Đang ở trong một công trình thì làm xong việc đó mới đi; Linh nói "… sau khi xong việc đang làm" [cũ].
+### Luật nghe lệnh (người dùng chốt 24/12/2026)
+
+Người dùng: "khi gọi đánh boss thì mọi thợ săn sẽ phải bắt buộc đi chuẩn bị để đánh boss, khi t ấn thao tác thợ săn đi đâu thì nó bắt buộc phải đi ngay". Thay hai luật cũ (đang ở trong công trình thì xong việc mới đi; đang về Phòng chờ thì không nhận lệnh).
+
+- **Ra lệnh là đi ngay**, bỏ việc đang làm dở, kể cả đang ăn, đang ở Ngục hay đang đánh boss. Lệnh sau thắng lệnh trước.
+- **Lệnh đi săn:** đói, buồn, mệt dưới 35% vẫn ở lại săn; dưới 10% mới bỏ về. HP dưới 35% thì vẫn về chữa. Đang yếu sẵn thì hồi sức xong là đi.
+- **Gọi boss:** ai đủ sức cũng bỏ việc, hồi 4 thanh tới 90% rồi kéo tới. Đội trong Ngục rút lui (giữ đồ đã nhặt), đội trong bí cảnh ra về và chỉ nghỉ theo phần thời gian đã đánh.
+- **Đang thức tỉnh, luyện cấp:** tạm dừng, xong lệnh hoặc xong boss thì quay lại làm tiếp, không trả tiền lại.
+- **Đồ đã mua, kỹ năng đã trả tiền** mà chưa kịp nhận: nhận luôn rồi đi.
+- **Đang chờ hồi sinh:** nhớ lệnh, sống lại là đi.
+- Sau khi gọi boss mà bảo ai đi khu khác thì người đó thôi trận này; nút **Đánh boss** ở nhóm Đi đến gọi lại được.
+- Đội Ngục bấm vào thì ai cũng bỏ việc mà đi; chỉ "Tự vào khi có chìa" mới đợi người rảnh.
 
 ## 3. Lời thoại [cũ]
 

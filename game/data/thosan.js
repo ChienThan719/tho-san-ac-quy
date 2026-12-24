@@ -94,6 +94,7 @@ export const NHU_CAU = {
 };
 export const NC = Object.keys(NHU_CAU);
 export const NGUONG = .35;                        // dưới mức này thì tự đi
+export const KIET = .1;                           // đang đi săn theo lệnh: No đủ, Tâm trạng, Thể lực xuống dưới mức này mới bỏ về
 export const TOC_DI = 60, DI_THI_TRAN = 1.55;     // đơn vị bản đồ mỗi giây; trong thị trấn đi nhanh hơn
 export const HAO_THE_LUC = .5, HET_THE_LUC = .75; // mỗi giây đi bộ; tốc độ còn lại khi hết thể lực
 export const VANG_DAU = 100, CAP_MAX = 100;

@@ -60,8 +60,9 @@ function ghiMau(S, k, m, R) {
   const moc = Math.min(B.ruong, Math.floor((1 - W.hp / W.mhp) * B.ruong + 1e-9)), n = moc - W.ruong; if (n > 0) { W.ruong = moc; S.r.tin.push(`${B.ten} mất ${moc * 100 / B.ruong}% máu! Nhận ${n} rương: ${moRuong(S, k, n, R)}`); }
   if (W.hp <= 0) { S.da += B.haDa; S.kho['ngoctk.0'] = (S.kho['ngoctk.0'] || 0) + N4.roi[k]; S.r.tin.push(`Đã hạ gục ${B.ten}! +${B.haDa} đá quý, ${N4.roi[k]} Ngọc Truyền Kỳ, ${B.haRuong ? B.haRuong + ' rương: ' : ''}${moRuong(S, k, B.haRuong, R, B.haNL)}`); if (k === 'dt') { W.cho = B.hoi; W.ha++; } }
 }
-export function ketLuot(S, k, chu, R = Math.random) {
-  const L = S.r[k].luot; if (!L) return; const ds = thanhVien(S, k); S.r[k].luot = null; if (L.m) for (const id of L.ids) boBC(S, k).nghi[id] = BANG_BC[k].nghi; if (chu) S.r.tin.push(chu);
+// som: bỏ dở vì có boss được gọi, chỉ nghỉ theo phần thời gian đã đánh
+export function ketLuot(S, k, chu, R = Math.random, som = false) {
+  const L = S.r[k].luot; if (!L) return; const ds = thanhVien(S, k); S.r[k].luot = null; const nghi = BANG_BC[k].nghi * (som ? 1 - Math.max(0, L.t) / BANG_BC[k].danh : 1); if (L.m && nghi > 0) for (const id of L.ids) boBC(S, k).nghi[id] = nghi; if (chu) S.r.tin.push(chu);
   for (const h of ds) { h.r.bc = false; if (h.r.st === 'bc' || h.r.st === 'di' && h.r.dich === 'bicanh') quyetDinh(S, h, R); }
 }
 export function buocBC(S, dt, R = Math.random, tuan = tuanCua(Date.now())) {

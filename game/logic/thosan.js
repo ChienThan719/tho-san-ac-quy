@@ -2,7 +2,7 @@
 // h.r là trạng thái lúc chạy (vị trí, đường đi, đang làm gì), không ghi vào bản lưu.
 import { demNV } from './nhiemvu.js';
 import { CONG_TRINH, DICH_VU, DICH_VU_TG, GIA_DICH_VU, THANH_DAN } from '../data/congtrinh.js';
-import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TINH_THE, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI, KY_NANG } from '../data/thosan.js';
+import { NGHE, BAC, TINH_CACH, TEN, DA, TOC, GOC, NHU_CAU, NC, NGUONG, KIET, TOC_DI, DI_THI_TRAN, HAO_THE_LUC, HET_THE_LUC, VANG_DAU, CAP_MAX, DIEM, TINH_THE, TRIEU_HOI, TU_DEN, PHONG_CHO, SUC_CHUA, LOI, KY_NANG } from '../data/thosan.js';
 import { capCT, capTTC } from './thitran.js';
 import { buocBep, conMon } from './bep.js';
 import { duongDi, cua, CONG, CONG_SAN, MEP } from './duong.js';
@@ -15,7 +15,7 @@ import { dangBay, tongTB, nhanMon, docMon, laVatPham, tenMon } from './trangbi.j
 import { MUA_TG, HIEU_LUC, soLoai } from '../data/trangbi.js';
 import { TT7, BO7, CDR_MAX } from '../data/nguyetthuc.js';
 import { THUC_TINH, SAO_MAX, TAP } from '../data/thegioi.js';
-import { sanDuoc, viecTG, duViec, xongViec } from './thegioi.js';
+import { sanDuoc, viecTG, duViec, xongViec, trongViec } from './thegioi.js';
 import { phutGiay } from './dinhdang.js';
 import { choSan, buocSan, buocKhu, khuCua, bay } from './san.js';
 import { buocBC, buocDanhBC, canHoi, choBC, tenBC } from './bicanh.js';
@@ -108,20 +108,31 @@ export function docSach(S, k, R = Math.random) {
   botVP(S, k); demNV(S, 'sum', 1); const moi = [nhan(S, R, SACH[k])]; return { moi, bp: quaTrieuHoi(S, moi, bacCua) };
 }
 export function vaoTran(S, h, R = Math.random) { if (h.o === 'tran' || trongTran(S).length >= sucChua(S)) return false; h.o = 'tran'; h.r = moiR(cua('hall')); noi(h, 'den', R); return true; }
-export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= phongMax(S)) return false; h.veCho = true; delete h.goi; if (h.r && h.r.st !== 'trong' && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }
+export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= phongMax(S)) return false; boViec(S, h, R); h.veCho = true; if (h.r && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }
 export const nhanTinhThe = h => tongDiem(h) >= TINH_THE.tu;   // người này rời đi thì được 1 Tinh thể cộng điểm
 export function congDiem(S, h, i) { if (!(S.tinhThe > 0) || !(h.diem[i] < TINH_THE.max)) return false; S.tinhThe--; h.diem[i]++; return true; }
 // người đã khóa (h.khoa) thì không cho rời đi được
 export const choDi = (S, h) => { if (h.khoa) return false; datLaiBP(S, h); catThu(S, h); S.tb.push(...Object.values(h.tb)); if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
 
 // Gọi đi làm việc k (hp, sat, mood, sta). Trả về câu trả lời, hoặc null nếu người này không gọi được.
-export function goi(h, k, R = Math.random) {
-  if (h.o !== 'tran' || h.veCho) return null;
-  if (h.chet) return `${h.ten} đang chờ hồi sinh`;
-  if (h[k] >= chiSo(h)[k] * .99) return `${h.ten} ${NHU_CAU[k].du} rồi`;
-  h.goi = k; if (h.r && h.r.st !== 'trong') { noi(h, k, R); di(h, NHU_CAU[k].o); }
-  return `${h.ten} sẽ tới ${CONG_TRINH[NHU_CAU[k].o].ten}`;
+export function goi(S, h, k, R = Math.random) {
+  if (h.o !== 'tran') return null; const o = NHU_CAU[k].o, ten = CONG_TRINH[o].ten;
+  if (!h.chet && h[k] >= chiSo(h)[k] * .99) return `${h.ten} ${NHU_CAU[k].du} rồi`;
+  if (!h.chet && h.r?.st === 'trong' && h.r.dich === o) { h.goi = k; return `${h.ten} đang ở ${ten} rồi`; }
+  boViec(S, h, R); h.goi = k; if (h.chet) return `${h.ten} sống lại sẽ tới ${ten}`;
+  if (h.r) { noi(h, k, R); di(h, o); } return `${h.ten} sẽ tới ${ten}`;
 }
+// Người chơi vừa ra lệnh, hoặc boss được gọi: bỏ ngay việc đang làm và lệnh cũ, rồi bên gọi đặt lệnh mới. Lệnh sau luôn thắng lệnh trước.
+// Đồ đã mua, kỹ năng và Bí Pháp đã trả thì nhận luôn, khỏi mất; đang thức tỉnh hay luyện cấp thì tạm dừng: h.viec giữ số giây còn lại, xong lệnh quay lại làm tiếp.
+export function boViec(S, h, R = Math.random) {
+  for (const k of ['veCho', 'goi', 'diBan', 'diThuoc']) delete h[k]; const r = h.r; if (!r) return; Object.assign(r, { ve: false, nghi: false, ep: false, bc: false, cho: false }); if (h.chet) return;
+  if (r.st === 'trong' && r.dich === 'market') r.ban1 = false;   // chưa bán xong
+  const it = h.mua != null && nhanMon(S, h, chiSo); if (it) S.r?.tin.push(`${h.ten} đã mặc ${tenMon(it)}`); if (h.hoc != null) xongHoc(S, h, R); if (h.bpCho) nhanBP(S, h, R);
+}
+// Đang ngồi hồi đúng thứ còn thiếu: cứ hồi nốt (tối đa 10 giây), vì đó cũng là chuẩn bị
+export const dangHoi = h => { const k = h.r?.st === 'trong' && viecTai(h.r.dich); return !!k && h[k] < chiSo(h)[k] * .9; };
+// Góp vàng cho người này đi thức tỉnh hoặc luyện cấp: đi ngay
+export function diViec(S, h, R = Math.random) { const v = viecTG(S, h); if (!v || h.viec || h.o !== 'tran' || h.vang < v.gia) return false; boViec(S, h, R); if (h.r && !h.chet) { h.r.boBoss = true; di(h, v.o); } return true; }
 
 // --- từng bước ---
 // Hai hàm động tác, chỉ để vẽ. Nhịp chân theo quãng đường s vừa đi để chân khỏi trượt; tối đa 20 khung hình mỗi giây.
@@ -143,26 +154,27 @@ export function di(h, dich, toi) {
   else r.d = [...ra, ...lech(duongDi(tu, toi))];
 }
 export function quyetDinh(S, h, R = Math.random) {
-  h.r.nghi = h.r.doi = false;
+  h.r.nghi = h.r.doi = h.r.cb = false;
   if (h.chet) return di(h, 'altar');
   if (h.veCho) return di(h, 'hall');
   if (h.mua != null) return di(h, 'eq');   // lệnh Mua đồ
   if (h.hoc != null || h.bpCho) return di(h, 'aca');   // đã trả tiền học, điểm Bí Pháp
   if (h.r.ve) return di(h, 'hall');   // lệnh Về thị trấn
   if (h.r.bc) { const L = S.r[h.r.bc].luot; if (L && !L.m && !L.vao) { const k = canHoi(h); return di(h, k ? NHU_CAU[k].o : 'bicanh', k ? null : cua('tree')); } h.r.bc = false; }   // trong đội bí cảnh: hồi đầy rồi vào; boss đã ra thì thôi
-  if (thamGia(S, h) && !h.goi) {   // boss được gọi: hồi đầy 4 thanh rồi tới; boss đã ra thì chỉ về chữa khi dưới ngưỡng
-    const c = chiSo(h), k = NC.filter(k => h[k] < c[k] * (S.r.boss.m ? k === 'hp' && BO[S.r.boss.k].hoi || NGUONG : .9)).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0]; delete h.diBan;
-    if (k) return di(h, NHU_CAU[k].o); return di(h, 'boss', choBoss(h));
+  if (thamGia(S, h) && !h.goi && !h.diBan && !h.diThuoc) {   // boss được gọi: hồi đầy 4 thanh rồi tới; boss đã ra thì chỉ về chữa khi dưới ngưỡng
+    const c = chiSo(h), k = NC.filter(k => h[k] < c[k] * (S.r.boss.m ? k === 'hp' && BO[S.r.boss.k].hoi || NGUONG : .9)).sort((a, b) => h[a] / c[a] - h[b] / c[b])[0];
+    if (k) { h.r.cb = !S.r.boss.m; return di(h, NHU_CAU[k].o); } return di(h, 'boss', choBoss(h));
   }
   if (h.diBan && coHang(h)) return di(h, 'market');   // lệnh Bán nguyên liệu
   delete h.diBan;
-  const c = chiSo(h), k = h.goi || NC.find(k => h[k] < c[k] * NGUONG);
+  const c = chiSo(h), k = h.goi || NC.find(k => h[k] < c[k] * nguong(h.r, k)), r = h.r;
   if (k && !h.goi && coHang(h) && !h.r.ban1) return di(h, 'market');   // về thị trấn thì ghé Chợ bán nguyên liệu trước
-  if (k) { noi(h, k, R); return di(h, NHU_CAU[k].o); }
+  if (k) { r.ep = false; noi(h, k, R); return di(h, NHU_CAU[k].o); }
   if (h.diThuoc) return di(h, coHang(h) && !h.r.ban1 ? 'market' : 'shop');   // lệnh Mua thuốc, bán túi trước cho có tiền
-  const v = viecTG(S, h); if (v && h.vang >= v.gia) return di(h, v.o);   // đủ vàng thì đi thức tỉnh hoặc luyện cấp
-  if (h.r.c === 'tran') { const i = nenHoc(S, h); if (i >= 0 && datHoc(S, h, i)) { noi(h, 'hocDi', R); return di(h, 'aca'); } }   // đang ở thị trấn, xong việc khác thì ghé học
-  if (h.r.c === 'tran') { if (nenMua(S, h)) return di(h, 'shop'); if (!h.no && h.vang < giuLai(S) && canThuoc(S, h).some(k => !h.chai?.[k]?.length) && R() < .1) noi(h, 'thieuThuoc', R); }
+  if (h.viec && !r.ep) return di(h, h.viec.o);   // quay lại làm tiếp việc đang tạm dừng
+  const v = viecTG(S, h); if (v && !r.ep && h.vang >= v.gia) return di(h, v.o);   // đủ vàng thì đi thức tỉnh hoặc luyện cấp
+  if (h.r.c === 'tran' && !r.ep) { const i = nenHoc(S, h); if (i >= 0 && datHoc(S, h, i)) { noi(h, 'hocDi', R); return di(h, 'aca'); } }   // đang ở thị trấn, xong việc khác thì ghé học
+  if (h.r.c === 'tran' && !r.ep) { if (nenMua(S, h)) return di(h, 'shop'); if (!h.no && h.vang < giuLai(S) && canThuoc(S, h).some(k => !h.chai?.[k]?.length) && R() < .1) noi(h, 'thieuThuoc', R); }
   if (!sanDuoc(S, h)) {   // chưa săn được ở thế giới này và thiếu vàng: bán túi rồi chờ ở thị trấn
     if (coHang(h) && !h.r.ban1) return di(h, 'market');
     if (h.r.c !== 'tran') return di(h, 'hall', { x: CONG_TRINH.hall.x + (h.id * 37 % 11 - 5) * 24, y: 925 + h.id * 23 % 70 });
@@ -173,9 +185,10 @@ export function quyetDinh(S, h, R = Math.random) {
   di(h, khuCua(h), choSan(R, khuCua(h)));
 }
 export function veLinhHon(S, h, R, ai) {
-  h.hp = 0; h.chet = true; h.r.noi = null; demTT(S, 'die'); delete h.goi; S.r?.tin.push(`${h.ten} gục trước ${ai}, linh hồn về Thánh đàn`); di(h, 'altar');
+  h.hp = 0; h.chet = true; h.r.noi = null; h.r.ep = false; demTT(S, 'die'); delete h.goi; S.r?.tin.push(`${h.ten} gục trước ${ai}, linh hồn về Thánh đàn`); di(h, 'altar');
 }
 export const coDat = h => h.mua != null || h.hoc != null || !!h.bpCho;   // đã trả tiền mua đồ hoặc học, phải tới nơi nhận
+const nguong = (r, k) => r.ep && k !== 'hp' ? KIET : NGUONG;   // r.ep: đang đi săn theo lệnh, chưa đói mệt lắm thì chưa về
 const viecTai = o => NC.find(k => NHU_CAU[k].o === o);
 
 const DANG_DANH = ['san', 'boss', 'bc'];
@@ -189,6 +202,7 @@ export function buocThoSan(S, dt, R = Math.random) {
     troiThuoc(r, dt); if (h.chai && !h.chet && DANG_DANH.includes(r.st)) uongThuoc(S, h, c, R);
     if (r.keo) buocKeo(S, h, c, dt, R); if (r.keo3) buocKeo(S, h, c, dt, R, 'keo3'); if (h.n3) buocN3(S, h, c, dt, R); if (r.keo4) buocKeo(S, h, c, dt, R, 'keo4'); if (r.ngon) buocN4(S, h, c, dt, R); if (h.n4) buocCay(S, h, c, dt, R); if (r.song && !h.chet) h.hp = Math.min(c.hp, h.hp + c.hp * r.song.he * dt); if (r.an) { if (h.chet) r.an = null; else { h.hp = Math.min(c.hp, h.hp + c.hp * r.an.hoi * Math.min(dt, r.an.t)); if ((r.an.t -= dt) <= 1e-9) r.an = null; } }
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.lay > 0) r.lay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
+    if (coDat(h) && !h.chet && !h.veCho && (r.st === 'di' || r.st === 'trong') && !['eq', 'aca'].includes(r.dich)) { if (r.dich === 'market') r.ban1 = false; quyetDinh(S, h, R); }   // vừa có lệnh mua, học: đi ngay
     if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || coDat(h) || h.diBan || h.diThuoc || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD'));
       let s = c.spd * (r.c === 'tran' || h.chet ? DI_THI_TRAN : 1) * (h.sta > 0 || h.chet ? 1 : HET_THE_LUC) * dt; nhipChan(r, s, dt);
@@ -199,9 +213,9 @@ export function buocThoSan(S, dt, R = Math.random) {
       if (!r.d.length) toiNoi(S, h, R);
     } else if (r.st === 'trong') {
       const k = viecTai(r.dich); if (k) { const nay = Math.min(dt, r.t); h[k] = Math.min(c[k], h[k] + r.hoi * (k === 'sta' ? 1 + (CONG_TRAN.p.hoiSta || 0) : 1) * nay / DICH_VU_TG); }
-      r.t -= dt; if (h.viec) h.viec.t = r.t;
+      r.t -= dt; const lam = trongViec(h); if (lam) h.viec.t = r.t;
       if (r.t <= 0) {
-        if (h.viec) xongViec(S, h, R);
+        if (lam) xongViec(S, h, R);
         if (r.dich === 'altar') { h.chet = false; h.hp = c.hp * r.hoi; noi(h, 'song', R); }
         if (r.dich === 'market') banHang(S, h);
         if (r.dich === 'eq') { const it = nhanMon(S, h, chiSo); if (it) noi(h, 'doMoi', R); if (it) S.r?.tin.push(`${h.ten} đã mặc ${tenMon(it)}`); }
@@ -210,7 +224,7 @@ export function buocThoSan(S, dt, R = Math.random) {
         if (h.goi === k) delete h.goi; r.st = 'ranh'; r.t = .3;
       }
     } else if (r.st === 'san') {
-      if (h.veCho || h.goi || coDat(h) || h.diBan || h.diThuoc || r.ve || khuCua(h) !== r.c || thamGia(S, h) || !sanDuoc(S, h) || duViec(S, h) || NC.some(k => h[k] < c[k] * NGUONG)) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
+      if (h.veCho || h.goi || coDat(h) || h.diBan || h.diThuoc || r.ve || khuCua(h) !== r.c || thamGia(S, h) || !sanDuoc(S, h) || !r.ep && (h.viec || duViec(S, h)) || NC.some(k => h[k] < c[k] * nguong(r, k))) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
     } else if (r.st === 'boss') {
       if (!thamGia(S, h) || h.goi || coDat(h) || r.ve || S.r.boss.m && NC.some(k => h[k] < c[k] * (k === 'hp' && BO[S.r.boss.k].rut || NGUONG))) quyetDinh(S, h, R); else buocDanhBoss(S, h, dt, R);
     } else if (r.st === 'bc') {
@@ -230,8 +244,8 @@ function toiNoi(S, h, R) {
   if (r.dich === 'aca') { if (h.hoc == null && !h.bpCho) { r.st = 'ranh'; r.t = .3; return; } r.st = 'trong'; r.tg = r.t = HOC.tg; r.noi = null; return; }
   if (r.dich === 'hall' && h.veCho) { delete h.veCho; if (h.mua != null) nhanMon(S, h, chiSo); xongHoc(S, h, R); nhanBP(S, h, R); h.o = 'cho'; delete h.r; return; }
   if (r.dich === 'hall' && r.ve) { r.ve = false; r.st = 'ranh'; r.t = NGHI_TRAN; r.nghi = true; return; }
-  if (r.dich === 'tree' || r.dich === 'train') {   // trả tiền rồi vào trong
-    const v = viecTG(S, h); if (v?.o !== r.dich || h.vang < v.gia) { r.st = 'ranh'; r.t = .3; return; }
+  if (r.dich === 'tree' || r.dich === 'train') {   // trả tiền rồi vào trong; quay lại làm tiếp thì không trả nữa
+    const v = viecTG(S, h); if (h.viec?.o === r.dich) { r.st = 'trong'; r.t = h.viec.t; r.tg = Math.max(v?.tg || 0, r.t); r.noi = null; return; } if (v?.o !== r.dich || h.vang < v.gia) { r.st = 'ranh'; r.t = .3; return; }
     tra(S, h, v.gia); h.viec = { o: v.o, t: v.tg }; r.st = 'trong'; r.tg = r.t = v.tg; r.noi = null; return;
   }
   const v = DICH_VU[r.dich], dan = r.dich === 'altar' && h.chet; if (!v && !dan) { r.st = 'ranh'; r.t = .3; return; }
@@ -249,11 +263,12 @@ export function trangThai(h) {
   const r = h.r, giay = () => `còn ${Math.max(1, Math.ceil(r.t))} giây`;
   if (h.chet) return r?.st === 'trong' ? 'Đang hồi sinh, ' + giay() : 'Linh hồn đang về Thánh đàn';
   if (r?.nghi) return 'Đang nghỉ ở thị trấn';
-  if (h.viec) return (h.viec.o === 'tree' ? 'Đang thức tỉnh' : 'Đang luyện cấp') + ', còn ' + phutGiay(h.viec.t);
+  if (h.viec && (!r || trongViec(h))) return (h.viec.o === 'tree' ? 'Đang thức tỉnh' : 'Đang luyện cấp') + ', còn ' + phutGiay(h.viec.t);
   if (r?.doi) return h.cap >= CAP_MAX ? 'Đang chờ đủ vàng để thức tỉnh' : 'Đang chờ đủ vàng để luyện cấp';
   if (!r || r.st === 'ranh') return 'Đang nghĩ xem làm gì';
   if (r.st === 'boss') return r.cho ? 'Đang chờ boss xuất hiện' : 'Đang đánh ' + r.boss;
   if (r.st === 'bc') return r.cho ? `Đang chờ đồng đội ${r.bc === 'ng' ? 'ở cửa Ngục' : 'trong bí cảnh'}` : 'Đang đánh ' + tenBC(r.bc);
+  if (r.st === 'di' && r.cb) return 'Hồi sức để đánh boss';
   if (r.st === 'di' && r.dich === 'bicanh') return r.bc === 'ng' ? 'Đang xuống Ngục Sâu' : 'Đang vào bí cảnh';
   if (r.st === 'di' && r.dich === 'boss') return 'Đang kéo tới chỗ boss';
   if (r.st === 'di') return r.dich === 'hall' ? (h.veCho ? 'Đang về Phòng chờ' : 'Đang về thị trấn') : laKhu(r.dich) ? 'Đang tới ' + KHU[r.dich].ten : 'Đang tới ' + CONG_TRINH[r.dich].ten;
@@ -285,7 +300,7 @@ export function docThoSan(h, co = new Set()) {
   if (h.khoa === true) o.khoa = true; if (typeof h.khu === 'string' && laKhu(h.khu)) o.khu = h.khu; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   o.tb = {}; for (const k of Object.keys(h.tb && typeof h.tb === 'object' ? h.tb : {})) { const it = docMon(h.tb[k], co); if (it && it.o === k && (k !== 'wpn' || it.n === o.nghe)) o.tb[k] = it; }
   if (Number.isInteger(h.mua) && o.o === 'tran') o.mua = h.mua;
-  if (o.o === 'tran' && ['tree', 'train'].includes(h.viec?.o) && h.viec.t > 0 && (h.viec.o === 'train' || o.sao < SAO_MAX)) o.viec = { o: h.viec.o, t: Math.min(h.viec.t, (h.viec.o === 'tree' ? THUC_TINH : TAP).tg * (o.sao + 1)) };
+  if (['tree', 'train'].includes(h.viec?.o) && h.viec.t > 0 && (h.viec.o === 'train' || o.sao < SAO_MAX)) o.viec = { o: h.viec.o, t: Math.min(h.viec.t, (h.viec.o === 'tree' ? THUC_TINH : TAP).tg * (o.sao + 1)) };
   const c = chiSo(o); for (const k of NC) o[k] = Number.isFinite(h[k]) ? kep(h[k], k === 'hp' ? 1 : 0, c[k]) : c[k];
   o.tui = docKho(h.tui); const chai = docChai(h.chai); if (Object.keys(chai).length) o.chai = chai;
   if (h.chet === true) { o.chet = true; o.hp = 0; }
