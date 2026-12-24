@@ -21,6 +21,7 @@ import { trongNha } from '../logic/duong.js';
 import { coXong } from '../logic/bangtin.js';
 import { DS_THU } from '../data/thucung.js';
 import { hinhNguoi, khung, nhich } from './nguoi.js';
+import { DANG, veDang, buocVe, songVaXac } from './quai.js';
 
 const CT = 36, LE = { x: 80, y: 130 }, MANH = ['tran', ...DS_KHU.filter(k => k !== 'dam'), 'dam'], PHONG_MAX = 2.4;   // MANH: xa vẽ trước
 const tamManh = c => ({ x: VI_TRI[c].x + BAN_DO.w / 2, y: VI_TRI[c].y + BAN_DO.h / 2 }), GIUA = { x: THE_GIOI.w / 2, y: THE_GIOI.h / 2 };
@@ -144,18 +145,16 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     if (i || j || h.chet || tinh) g.drawImage(o, i * w, j * ch, w, ch, dx, dy, w, ch); else { g.drawImage(o, 0, hong, w, ch - hong, dx, dy + hong, w, ch - hong); g.drawImage(o, 0, 0, w, hong + 1, dx, dy + .6 * (1 + Math.sin(T * 2.6 + h.id * 1.7)), w, hong + 1); }
     g.restore();
   }
-  // --- quái --- CQ: đơn vị bản đồ cho mỗi điểm ảnh; CHAN: chỗ chân đứng trong từng ô
-  const CQ = .42, CHAN = [[[90, 182], [84, 182]], [[88, 184], [84, 184]], [[80, 182], [76, 181]], [[88, 184], [86, 184]], [[90, 184], [82, 184]], [[89, 185], [80, 185]]];
+  // --- quái --- dáng đi, đánh, ngã ở ui/quai.js; ở đây chỉ vẽ bóng, vầng màu rồi gọi veDang. xac: { t } khi con quái đang ngã. CQ: đơn vị bản đồ cho mỗi điểm ảnh
+  const CQ = .4, moXac = x => x ? Math.max(0, 1 - x.t / .8) : 1;
   const nhuom = (hang, n, mau) => { const c = document.createElement('canvas'); c.width = 384; c.height = 192 * n; const x = c.getContext('2d'), v = () => x.drawImage(hinhQuai, 0, hang * 192, 384, c.height, 0, 0, 384, c.height); v(); x.globalCompositeOperation = 'color'; x.globalAlpha = .7; x.fillStyle = mau; x.fillRect(0, 0, 384, c.height); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; v(); return c; };
-  // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím. Loài 6–8 ở quai-moi.webp, ô 312 × 192, chân ở (130, 186)
-  const hinhDe = nhuom(4, 2, '#6b4a9e');
-  function veQuai(m, T, tinh) {
-    const H = HANG[m.hang], k = .95 * H.to, nhun = tinh || !m.buoc ? 0 : Math.abs(Math.sin(m.buoc)) * 2.5, cot = m.danh > 0 ? 1 : 0, lao = m.danh > .25 ? 5 : 0;
-    if (H.mau) { g.globalAlpha = .5; g.fillStyle = H.mau; g.beginPath(); g.ellipse(m.x, m.y, 24 * H.to, 10 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = H.mau; g.lineWidth = 2; g.stroke(); }
-    g.fillStyle = '#0006'; g.beginPath(); g.ellipse(m.x, m.y, 17 * H.to, 6 * H.to, 0, 0, 7); g.fill();
-    const moi = m.loai > 5, w = moi ? 312 : 192, [ax, ay] = moi ? [130, 186] : CHAN[m.loai][cot], ve = () => g.drawImage(m.de ? hinhDe : moi ? hinhMoi : hinhQuai, cot * w, (m.de ? m.loai - 4 : moi ? m.loai - 6 : m.loai) * 192, w, 192, -ax * CQ, -ay * CQ, w * CQ, 192 * CQ);
-    g.save(); g.translate(m.x + m.mat * lao, m.y - nhun); g.scale(m.mat * k, k); g.imageSmoothingEnabled = true; ve();
-    if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .6; ve(); } g.restore();
+  // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím. Loài 6–8 ở quai-moi.webp
+  const hinhDe = nhuom(4, 2, '#6b4a9e'), DANG_DE = [4, 5].map((i, hang) => ({ ...DANG[i], hang }));
+  function veQuai(m, tinh, dt, xac) {
+    const H = HANG[m.hang];
+    if (H.mau && !xac) { g.globalAlpha = .5; g.fillStyle = H.mau; g.beginPath(); g.ellipse(m.x, m.y, 24 * H.to, 10 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = H.mau; g.lineWidth = 2; g.stroke(); }
+    g.globalAlpha = moXac(xac); g.fillStyle = '#0006'; g.beginPath(); g.ellipse(m.x, m.y, 17 * H.to, 6 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+    veDang(g, m, m.de ? DANG_DE[m.loai - 4] : DANG[m.loai], m.de ? hinhDe : m.loai > 5 ? hinhMoi : hinhQuai, (m.de ? 'de' : '') + m.loai, CQ * H.to, { dt, tinh, xac });
   }
   // choáng: sao quay trên đầu (hóa đá: sao và vòng tím); bị giảm tốc đánh: vòng băng dưới chân; nhận thêm sát thương: vòng đỏ đứt nét; giảm ATK: vòng tím; hoảng loạn: dấu ! trên đầu
   function trangThaiQuai(m, T, tinh) {
@@ -244,15 +243,13 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     if (H.mau && !m.de) { const co = 11 + S.caiDat.chu * 1.5; g.font = `700 ${co}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 3.5; g.strokeText(tenQuai(m), px, py - 6 - co / 2); g.fillStyle = H.mau; g.fillText(tenQuai(m), px, py - 6 - co / 2); }
   }
   const cao = () => H;
-  // --- boss --- CB: đơn vị bản đồ cho mỗi điểm ảnh của art/boss.webp (2 ô 400 × 400: đứng, nện búa)
-  const CB = .6;
-  function veBoss(m, T, tinh) {
-    const cot = m.danh > 0 || m.no > 0 ? 1 : 0, G = BOSS.giam, nhun = m.bao > 0 && !tinh ? -8 * Math.sin((G.bao - m.bao) / G.bao * 1.57) : 0;
+  // --- boss --- art/boss.webp, boss-hu.webp: 2 ô 400 × 400 (đứng, nện búa)
+  function veBoss(m, tinh, dt, xac) {
+    const G = BOSS.giam;
     if (m.bao > 0) { const k = 1 - m.bao / G.bao; g.fillStyle = m.k === 'hu' ? '#8a3dff' : '#ff3b2a'; g.globalAlpha = .16; g.beginPath(); g.ellipse(m.x, m.y, G.tam, G.tam / 2, 0, 0, 7); g.fill(); g.globalAlpha = .3; g.beginPath(); g.ellipse(m.x, m.y, G.tam * k, G.tam / 2 * k, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = m.k === 'hu' ? '#c79bff' : '#ff5a4f'; g.lineWidth = 3; g.beginPath(); g.ellipse(m.x, m.y, G.tam, G.tam / 2, 0, 0, 7); g.stroke(); }
     if (m.no > 0) { const k = 1 - m.no / .45; g.strokeStyle = m.k === 'hu' ? '#c79bff' : '#ffb35a'; g.globalAlpha = 1 - k; g.lineWidth = 8 * (1 - k) + 1; g.beginPath(); g.ellipse(m.x, m.y, G.tam * (.4 + .6 * k), G.tam / 2 * (.4 + .6 * k), 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
-    g.fillStyle = '#0007'; g.beginPath(); g.ellipse(m.x, m.y - 4, 74, 24, 0, 0, 7); g.fill(); if (m.gian) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .5; g.drawImage(quang.d, m.x - 150, m.y - 230, 300, 300); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
-    const ve = () => g.drawImage(m.k === 'hu' ? hinhHu : hinhBoss, cot * 400, 0, 400, 400, -(m.k === 'hu' ? [170, 138][cot] : 160) * CB, -(m.k === 'hu' ? 386 : 378) * CB, 400 * CB, 400 * CB);
-    g.save(); g.translate(m.x, m.y + nhun); g.scale(m.mat, 1); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .25; ve(); } g.restore();
+    g.globalAlpha = moXac(xac); g.fillStyle = '#0007'; g.beginPath(); g.ellipse(m.x, m.y - 4, 74, 24, 0, 0, 7); g.fill(); g.globalAlpha = 1; if (m.gian && !xac) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .5; g.drawImage(quang.d, m.x - 150, m.y - 230, 300, 300); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+    veDang(g, m, DANG[m.k], m.k === 'hu' ? hinhHu : hinhBoss, m.k, .6, { dt, tinh, xac, bao: m.bao > 0 && { con: m.bao, tong: G.bao } });
   }
   // --- Cự Thú Nuốt Trăng (bí cảnh) --- boss-thu.webp, 2 ô 600 × 600 (đứng, đập), phủ màu theo trạng thái
   const mauThu = {};
@@ -266,16 +263,17 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
   // rễ nhọn trồi lên ở chỗ vòng đỏ vừa nổ; k: 0 lúc mới trồi, 1 lúc tan
   function reTroi(v, k) { const cao = 74 * Math.min(1, k * 5); g.save(); g.lineJoin = 'round'; for (const [dx, dy, to, ng] of [[-62, 6, .7, -.25], [-24, -20, .85, -.1], [4, 16, 1.1, .05], [38, -12, .9, .15], [70, 10, .65, .3]]) { const x = v.x + dx, y = v.y + dy, h = cao * to; g.beginPath(); g.moveTo(x - 11 * to, y); g.quadraticCurveTo(x - 5 * to, y - h * .5, x + h * ng, y - h); g.quadraticCurveTo(x + 7 * to, y - h * .45, x + 11 * to, y); g.closePath(); g.fillStyle = '#2b1815'; g.fill(); g.strokeStyle = '#120908'; g.lineWidth = 3; g.stroke(); g.strokeStyle = '#ff6a2a'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + h * ng * .7, y - h * .75); g.stroke(); } g.restore(); g.beginPath(); }
   // --- Cổ Thụ Diệt Thế --- boss-dt.webp, 2 ô 600 × 600 (đứng, quật rễ)
-  function veCay(m, T, tinh) {
-    const a = anhBC.dt?.[1]; if (!a?.naturalWidth) return; const cot = m.danh > 0 ? 1 : 0, k = .72, tho = tinh ? 0 : .006 * Math.sin(T * 1.6), ve = () => g.drawImage(a, cot * 600, 0, 600, 600, -[300, 288][cot] * k, -545 * k, 600 * k, 600 * k);
-    g.fillStyle = '#0009'; g.beginPath(); g.ellipse(m.x, m.y - 8, 120, 34, 0, 0, 7); g.fill(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = tinh ? .4 : .4 + .08 * Math.sin(T * 2.3); g.drawImage(quang.d, m.x - 260, m.y - 130, 520, 230); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    g.save(); g.translate(m.x, m.y); g.transform(1, 0, tho, 1, 0, 0); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .16; ve(); } g.restore();
+  const baoBC = () => { const v = layS().r?.[bi]?.luot?.vong; return v && { con: v.t, tong: BI_CANH.bao }; };
+  function veCay(m, T, tinh, dt, xac) {
+    const a = anhBC.dt?.[1]; if (!a?.naturalWidth) return; const mo = moXac(xac);
+    g.globalAlpha = mo; g.fillStyle = '#0009'; g.beginPath(); g.ellipse(m.x, m.y - 8, 120, 34, 0, 0, 7); g.fill(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = mo * (tinh ? .4 : .4 + .08 * Math.sin(T * 2.3)); g.drawImage(quang.d, m.x - 260, m.y - 130, 520, 230); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    veDang(g, m, DANG.dt, a, 'dt', .72, { dt, tinh, xac, bao: baoBC() });
   }
   // --- Cai Ngục, Chúa Ngục --- boss-ng.webp, 2 × 2 ô 512 × 512 (cột: đứng, đánh)
-  const CHAN_NG = { cai: [[227, 494], [200, 486]], chua: [[226, 492], [204, 486]] };
-  function veTrumNg(m, T, tinh) {
-    const a = anhBC.ng?.[1]; if (!a?.naturalWidth) return; const H = HANG[m.hang], cot = m.danh > 0 || m.vong ? 1 : 0, hang = m.hang === 'chua' ? 1 : 0, k = hang ? .46 : .34, [x, y] = CHAN_NG[m.hang][cot], nhun = tinh || !m.buoc ? 0 : Math.abs(Math.sin(m.buoc)) * 2.5, ve = () => g.drawImage(a, cot * 512, hang * 512, 512, 512, -x * k, -y * k, 512 * k, 512 * k);
-    g.fillStyle = '#0008'; g.beginPath(); g.ellipse(m.x, m.y - 3, 26 * H.to, 9 * H.to, 0, 0, 7); g.fill(); g.save(); g.translate(m.x, m.y - nhun); g.scale(m.mat, 1); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .25; ve(); } g.restore();
+  function veTrumNg(m, tinh, dt, xac) {
+    const a = anhBC.ng?.[1]; if (!a?.naturalWidth) return; const H = HANG[m.hang];
+    g.globalAlpha = moXac(xac); g.fillStyle = '#0008'; g.beginPath(); g.ellipse(m.x, m.y - 3, 26 * H.to, 9 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+    veDang(g, m, DANG[m.hang], a, m.hang, m.hang === 'chua' ? .46 : .34, { dt, tinh, xac, bao: m.vong && { con: m.vong.t, tong: BI_CANH.bao } });
   }
   // vòng đỏ báo trước của Tinh anh, Cai Ngục, Chúa Ngục
   function veVongNg(ds) {
@@ -285,9 +283,10 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     }
   }
   const sau = o => o.k === 'dt' ? o.y - 75 : o.y;   // rễ cây xòe rộng nên người đứng cạnh gốc vẽ đè lên rễ
-  function veCuThu(S, m, T, tinh) {
-    if (!anhBC.bi?.[1].naturalWidth) return; const cot = m.danh > 0 ? 1 : 0, k = .62, tho = tinh ? 1 : 1 + .012 * Math.sin(T * 2), h = hinhThu(trangThaiTuan(S.bc.tuan).mauSac), ve = () => g.drawImage(h, cot * 600, 0, 600, 600, -[310, 298][cot] * k, -528 * k, 600 * k, 600 * k);
-    g.fillStyle = '#0008'; g.beginPath(); g.ellipse(m.x, m.y - 6, 140, 34, 0, 0, 7); g.fill(); g.save(); g.translate(m.x, m.y); g.scale(m.mat, tho); g.imageSmoothingEnabled = true; ve(); if (m.trung > 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .2; ve(); } g.restore();
+  function veCuThu(S, m, tinh, dt, xac) {
+    if (!anhBC.bi?.[1].naturalWidth) return; const mau = trangThaiTuan(S.bc.tuan).mauSac;
+    g.globalAlpha = moXac(xac); g.fillStyle = '#0008'; g.beginPath(); g.ellipse(m.x, m.y - 6, 140, 34, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+    veDang(g, m, DANG.bc, hinhThu(mau), 'bc' + mau, .62, { dt, tinh, xac, bao: baoBC() });
   }
   function mauBoss(S, m) {
     const [px, py] = raMan(m.x, m.y - (m.k === 'dt' ? 396 : m.bc ? 292 : 236), m.khu), w = Math.max(90, 170 * cam.z), co = 13 + S.caiDat.chu * 1.5; if (px < -120 || px > W + 120 || py < -20 || py > H + 20) return;
@@ -375,7 +374,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
   // nét tên bay hoặc tia phép của người đánh xa
   const tiaBan = r => { if (!r.ban) return; const k = 1 - r.ban.t / .18, x0 = r.x + r.mat * 10, y0 = r.y - 24, x = x0 + (r.ban.x - x0) * k, y = y0 + (r.ban.y - y0) * k, d = Math.hypot(r.ban.x - x0, r.ban.y - y0) || 1; if (r.ban.kiem) { g.strokeStyle = '#e8f4ff'; g.lineWidth = 4; const a = Math.atan2(r.ban.y - y0, r.ban.x - x0); g.beginPath(); g.arc(x - Math.cos(a) * 16, y - Math.sin(a) * 16, 17, a - 1, a + 1); g.stroke(); return; } g.strokeStyle = '#ffe9b0'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x - (r.ban.x - x0) / d * 14, y - (r.ban.y - y0) / d * 14); g.stroke(); };
   function ve(T) {
-    const S = layS(), dt = Math.min(.05, T - truoc), tinh = S.caiDat.giamHieuUng; truoc = T;
+    const S = layS(), dt = Math.min(.05, T - truoc), tinh = S.caiDat.giamHieuUng; truoc = T; buocVe(dt);
     const moi = trongTran(S).filter(hien).sort((a, b) => a.r.y - b.r.y), oTran = moi.filter(h => h.r.c === 'tran'), trongSan = oTran.filter(h => trongNha('train', h.r.x, h.r.y)), N = oTran.filter(h => !trongSan.includes(h)), ht = theo && S.thoSan.find(h => h.id === theo); if (!ht) theo = null;
     if (ht?.r && dangTheo) { const o = VI_TRI[ht.r.c]; bay = { x: ht.r.x + o.x, y: ht.r.y - 20 + o.y }; if (vaoBi(ht.r.c)) { cam.x = bay.x; cam.y = bay.y; } doiMoc(ht.r.c); }
     if (bay) {
@@ -396,7 +395,10 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     for (const c of thay) {
       datGoc(c); if (c === 'tran') { veTran(); continue; }
       for (const b of taiKhu(S, c).bay) if (b.vong && !b.kieu && b.t < .5) { const k = tinh ? 1 : .4 + 1.2 * b.t; g.globalAlpha = 1 - b.t * 2; g.strokeStyle = b.mau; g.lineWidth = 5; g.beginPath(); g.ellipse(b.x, b.y, b.vong * k, b.vong * .6 * k, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // vòng đánh lan của vũ khí bậc 6
-      for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : []), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => sau(a) - sau(b))) if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); } else if (o.k === 'dt') veCay(o, T, tinh); else if (o.ng && o.boss) veTrumNg(o, T, tinh); else if (o.bc) veCuThu(S, o, T, tinh); else if (o.boss) veBoss(o, T, tinh); else veQuai(o, T, tinh);
+      for (const o of [...songVaXac(c, [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : [])], tinh), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => sau(a) - sau(b))) {
+        if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); continue; } const m = o.xac || o, x = o.xac && o;
+        if (m.k === 'dt') veCay(m, T, tinh, dt, x); else if (m.ng && m.boss) veTrumNg(m, tinh, dt, x); else if (m.bc) veCuThu(S, m, tinh, dt, x); else if (m.boss) veBoss(m, tinh, dt, x); else veQuai(m, tinh, dt, x);
+      }
       for (const o of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? S.r.boss.de : [])]) if (o.choang > 0 || o.cham || o.them || o.yeu || o.loa || o.hoang > 0) trangThaiQuai(o, T, tinh);
       if (!tinh) for (const b of taiKhu(S, c).bay) if (b.kieu && b.t < .5) veChieu(b);
     }

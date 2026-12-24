@@ -159,6 +159,15 @@ test('động tác: đánh chậm hay nhanh đều chạy đủ khung hình, sá
   const a = { buoc: 0 }, b = { buoc: 0 }; T.nhipChan(a, 1, 1 / 60); T.nhipChan(b, 1.55, 1 / 60); assert.ok(Math.abs(b.buoc / a.buoc - 1.55) < 1e-9);
 });
 
+test('dáng quái: bước đi nối vòng liền, giơ vũ khí trước đòn, hình đánh hiện đúng lúc trúng, chết thì sụp xuống một lúc rồi mất', async () => {
+  const { DANG, doi: uon, dang, songVaXac, buocVe } = await import('../game/ui/quai.js'), khac = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+  for (const k in DANG) for (let y = 0; y <= 1; y += .1) for (let x = -.8; x <= .8; x += .1) assert.ok(khac(uon(DANG[k], x, y, 0), uon(DANG[k], x, y, 2 * Math.PI)) < 1e-9, k);
+  const m = { id: 1, loai: 0, hp: 9, buoc: 0, danh: 0, t: 1, bam: 5 }, D = DANG[0], b = (n = 1) => { let p; while (n--) p = dang(m, D, .016); return p; };
+  const dung = b(); assert.ok(dung.di === null && !dung.gio); m.t = .02; const gio = b(); assert.ok(gio.ch === 0 && gio.gio > .9); m.t = 2; m.danh = .45; assert.equal(b().ch, 1); m.danh = 0; const xong = b(60); assert.ok(xong.ch === 0 && !xong.gio);
+  m.buoc += .13; assert.ok(b().di !== null); assert.equal(b(60).di, null);   // dừng lại thì bước nốt rồi đứng
+  buocVe(.016); assert.deepEqual(songVaXac('rung', [m], false), [m]); m.hp = 0; buocVe(.016); assert.equal(songVaXac('rung', [], false)[0].xac, m); for (let i = 0; i < 60; i++) { buocVe(.016); songVaXac('rung', [], false); } assert.deepEqual(songVaXac('rung', [], false), []);
+});
+
 test('từ thế giới 6: ba loài mới ở mọi khu, rơi nguyên liệu bậc 5 và tinh chất', () => {
   const R = rnd(21), S = banMoi(); S.den = 1e9; S.da = 1e4; T.trieuHoi(S, 1, R); const h = S.thoSan[0]; S.tg = 5; for (let i = 0; i < 50; i++) assert.ok(N.sinhQuai(S, R, null, 'dam').loai < 6);
   S.tg = 6; S.r = null; for (const k of Q.DS_KHU) { const dem = [0, 0, 0]; for (let i = 0; i < 3000; i++) { const m = N.sinhQuai(S, R, null, k); assert.equal(m.khu, k); dem[m.loai - 6]++; S.r[k].quai.length = 0; } assert.ok(dem.every(n => Math.abs(n - 1000) < 120), dem.join()); }
