@@ -1351,6 +1351,9 @@ const NHIEM_VU={so:{san:2,tran:3,da:10,doi:1,ruong:{da:50,tinhThe:2,phut:10,vang
 // Điểm danh (đợt 13, duyệt 24/12/2026). qua: quà 7 ngày (da: đá quý, tinhThe: Tinh thể cộng điểm, còn lại là mã vật phẩm); moc: [tổng số ngày, đá quý] (số game cũ); vang: vắng từ mấy ngày thì Linh mừng trở lại
 const DIEM_DANH={qua:[{da:20},{'cuong.0':100},{'chia.0':3},{da:40},{'sang.0':10},{tinhThe:3},{da:100,'trung.0':1}],moc:[[7,30],[30,100],[100,300]],vang:3};
 
+// Cửa hàng đá quý (đợt 15). gia: đá quý mỗi món như ITM cũ; sach: tổng điểm thợ săn được gọi. Nước Mắt Hư Không (60), Bùa bảo hộ (20) của game cũ không còn trong game mới
+const CUA_HANG={gia:{'nangcap.0':10,'thuoctc.0':30,'thuoctot.0':100,'sachah.0':150,'sachht.0':400},sach:{sachah:[15,19],sachht:[20,24]}};
+
 // Thành tựu (đợt 14, duyệt 24/12/2026). mã:[[số cần đạt],[đá quý]]. Theo bảng ACH cũ, trừ hn mốc cuối 18; thêm mốc cao và j4, rd, bt, pet. boss là bs cũ; st, set tính theo bậc 3–8 và bậc 0, 4, 5, 6; tr là bậc thợ săn
 const THANH_TUU={
  kill:[[100,1e3,5e3,2e4,1e5],[10,30,60,120,300]],el:[[10,50,200,1e3],[20,50,100,250]],ld:[[1,10,50,200],[30,80,200,500]],boss:[[1,5,20,50],[50,100,250,500]],

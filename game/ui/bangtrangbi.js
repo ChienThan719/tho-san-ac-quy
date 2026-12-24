@@ -1,7 +1,7 @@
 // Lò rèn, Shop trang bị, phần trang bị trong Kho và các thẻ: chế tạo, một món, chọn đồ cho một người.
-// U là trạng thái giao diện (không lưu): { lr, viec: cách nâng đang xem, them: có dùng vật phẩm tăng tỉ lệ, khoaD: các dòng đang khóa khi quay lại %, khu: khu đồ ở Lò rèn, nhom, hid, o, sang, sl, kho, loc, locKhu, xep, chon, hoi, bac: bậc đang xem ở Lò rèn và Kho, ra: id các món vừa rèn, doi: xem bangnguyet.js }.
+// U là trạng thái giao diện (không lưu): { quay: quầy đang xem ở Shop, lr, viec: cách nâng đang xem, them: có dùng vật phẩm tăng tỉ lệ, khoaD: các dòng đang khóa khi quay lại %, khu: khu đồ ở Lò rèn, nhom, hid, o, sang, sl, kho, loc, locKhu, xep, chon, hoi, bac: bậc đang xem ở Lò rèn và Kho, ra: id các món vừa rèn, doi: xem bangnguyet.js }.
 import { bacTG } from '../data/thegioi.js';
-import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, CHAT, VAT_PHAM, tenVP, SHOP_SANG, CH, DONG, NHOM_QUAI, KHONG_TANG, nhanPhu, KHONG_REN, soLoai } from '../data/trangbi.js';
+import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, CHAT, VAT_PHAM, tenVP, CH, DONG, NHOM_QUAI, KHONG_TANG, nhanPhu, KHONG_REN, soLoai } from '../data/trangbi.js';
 import { NGUYEN_LIEU, QUAI, KHU, DS_KHU, khuCuaQuai, nhomQuai, TG_QUAI_MOI, QUAI_MOI } from '../data/quai.js';
 import { NGHE } from '../data/thosan.js';
 import * as T from '../logic/trangbi.js';
@@ -14,6 +14,7 @@ import { so, soLe, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon, hinhDD } from './icon.js';
 import { hinhO } from './odo.js';
 import { khoThu } from './bangthu.js';
+import { quayDa } from './bangcuahang.js';
 import { DOI_CT } from '../data/nguyetthuc.js';
 import { khoiTT, khoiBo, chuTon } from './bangnguyet.js';
 
@@ -100,11 +101,10 @@ function khoiDoi(S, U, h, it) {
 }
 
 // --- Shop ---
-export function bangShop(S, ngay) {
-  const ds = S.tb.filter(it => !it.khoa), da = S.sang.ngay === ngay ? S.sang.n : 0, con = SHOP_SANG.moiNgay - da;
-  return `<h3>Đang bày bán</h3>${ds.length ? `<div class="luoi">${ds.map(it => { const h = T.nguoiMua(S, it); return oMon(it, 'mon:' + it.id, '', h ? h.ten + ' đã mua' : vang(T.giaTB(it))); }).join('')}</div>` : '<p class="phu">Chưa có món nào. Rèn đồ ở Lò rèn trước.</p><button class="nut" data-act="ct:smith">Tới Lò rèn</button>'}
-    <p class="phu">Chạm một món để chọn người mua. Món đã khóa trong Kho thì không bày.</p>
-    <h3>Đá Ánh Sáng</h3><div class="dong"><span>${hinhNL('sang.0')} ${vang(SHOP_SANG.gia)}<small>Hôm nay còn ${con} viên</small></span><button class="nut chinh ngan" data-act="muasang" ${con > 0 && S.vang >= SHOP_SANG.gia ? '' : 'disabled'}>Mua 1</button></div>`;
+export function bangShop(S, U, ngay) {
+  const ds = S.tb.filter(it => !it.khoa), ngan = nhom('Quầy', 'quay', [['tb', 'Trang bị'], ['da', 'Cửa hàng']], U.quay); if (U.quay === 'da') return ngan + quayDa(S, ngay);
+  return `${ngan}<h3>Đang bày bán</h3>${ds.length ? `<div class="luoi">${ds.map(it => { const h = T.nguoiMua(S, it); return oMon(it, 'mon:' + it.id, '', h ? h.ten + ' đã mua' : vang(T.giaTB(it))); }).join('')}</div>` : '<p class="phu">Chưa có món nào. Rèn đồ ở Lò rèn trước.</p><button class="nut" data-act="ct:smith">Tới Lò rèn</button>'}
+    <p class="phu">Chạm một món để chọn người mua. Món đã khóa trong Kho thì không bày.</p>`;
 }
 
 // --- một món ---
@@ -147,7 +147,7 @@ function khoNL(S, U, nl) {
   return chonBac(S, U) + DS_KHU.map(k => `<h3>${KHU[k].ten}</h3><div class="luoi">${Object.keys(NGUYEN_LIEU).filter(x => khuCuaQuai(NGUYEN_LIEU[x].quai) === k).map(x => o(x + '.' + bacU(S, U))).join('')}</div>${v && khuCuaQuai(v.quai) === k ? chiTiet() : ''}`).join('') + (S.tg >= TG_QUAI_MOI ? '<h3>Tinh chất quái</h3>' + Object.entries(VAT_PHAM).filter(([, x]) => x.tc).map(([k, x], i) => `<div class="dong"><span>${hinhNL(k + '.0')} ${x.ten}<small>Rơi từ ${QUAI[QUAI_MOI + (i >> 1)]}. Phát triển đồ ${KHU[DS_KHU[i >> 1]].ten}, rèn đồ từ bậc 6.</small></span><b>${so(S.kho[k + '.0'] || 0)}</b></div>`).join('') : '') + (v ? '' : '<p class="phu">Chạm vào một món để xem rơi từ quái nào và rèn được gì.</p>');
 }
 const laVien = k => DOI_CT.loai.includes(k) || k === 'nguyettinh', coVien = S => DOI_CT.loai.some(k => S.kho[k + '.0'] > 0);   // viên Cự Thú đổi qua lại được
-const khoVP = S => dong(hinhDD(0) + ' Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc && !x.tt && !x.thu).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span>${laVien(k) && coVien(S) ? `<span class="nutdong"><b>${so(S.kho[id] || 0)}</b><button class="nut ngan" data-act="doict:${k}" aria-label="Đổi ${v.ten}">Đổi</button></span>` : `<b>${so(S.kho[id] || 0)}</b>`}</div>`)).join('');
+const khoVP = S => dong(hinhDD(0) + ' Tinh thể cộng điểm', so(S.tinhThe)) + (S.loi ? `<div class="dong"><span>${hinhNL('loitg.0')} Lõi thế giới ${S.loi}<small>Dùng ở Tòa thị chính để mở thế giới ${S.loi + 1}.</small></span><b>1</b></div>` : '') + Object.entries(VAT_PHAM).filter(([, x]) => !x.tc && !x.tt && !x.thu).flatMap(([k, v]) => Array.from({ length: v.so || 1 }, (_, b) => k + '.' + b).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span>${laVien(k) && coVien(S) ? `<span class="nutdong"><b>${so(S.kho[id] || 0)}</b><button class="nut ngan" data-act="doict:${k}" aria-label="Đổi ${v.ten}">Đổi</button></span>` : v.dung && S.kho[id] ? `<span class="nutdong"><b>${so(S.kho[id])}</b><button class="nut ngan" data-act="dung:${k}" aria-label="Dùng ${v.ten}">Dùng</button></span>` : `<b>${so(S.kho[id] || 0)}</b>`}</div>`)).join('');
 
 // Đồ cho nghề 3 và Bí Pháp: chỉ hiện loại đang có
 const khoTT = S => Object.entries(VAT_PHAM).filter(([, x]) => x.tt).flatMap(([k, v]) => Array.from({ length: soLoai(k) }, (_, b) => k + '.' + b).filter(id => S.kho[id] > 0).map(id => `<div class="dong"><span>${hinhNL(id)} ${tenVP(id)}<small>${v.ta}</small></span><b>${so(S.kho[id])}</b></div>`)).join('') || '<div class="sapco"><h3>Chưa có gì</h3><p>Cổ Thư, Đá Thức Tỉnh rơi ở Ngục Sâu. Bí Pháp có khi thợ săn mới đến.</p></div><button class="nut chinh" data-act="nguc">Mở Ngục Sâu</button>';

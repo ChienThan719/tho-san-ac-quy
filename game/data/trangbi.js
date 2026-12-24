@@ -129,7 +129,7 @@ export const nhanPhu = en => 1 + .125 * Math.floor(en / 5);   // dòng phụ: t�
 export const GIA_CH = .15;                                             // giá bán lại +15% mỗi cấp
 // Vật phẩm nằm chung kho với nguyên liệu, ghi là 'cuong.0', 'sang.0'
 export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùng để cường hóa trang bị ở Lò rèn.' }, sang: { ten: 'Đá Ánh Sáng', gia: 0, ta: 'Dùng 1 viên khi cường hóa: tỉ lệ thành công +10%.' }, tinh: { ten: 'Tinh chất boss', gia: 0, ta: 'Cần 1 viên để rèn mỗi vũ khí Núi Lửa. Cũng dùng để nâng Tòa thị chính. Rơi khi hạ boss.' },
-  nangcap: { ten: 'Đá Nâng Cấp', gia: 0, ta: 'Tăng bậc trang bị. Rơi từ Tinh anh, Thủ lĩnh và boss.' }, bong: { ten: 'Đá Bóng Tối', gia: 0, ta: 'Dùng 1 viên khi tăng bậc: tỉ lệ +5%. Rơi từ Thủ lĩnh và boss.' },
+  nangcap: { ten: 'Đá Nâng Cấp', gia: 0, ta: 'Tăng bậc trang bị. Rơi từ Tinh anh, Thủ lĩnh và boss, hoặc mua ở Cửa hàng.' }, bong: { ten: 'Đá Bóng Tối', gia: 0, ta: 'Dùng 1 viên khi tăng bậc: tỉ lệ +5%. Rơi từ Thủ lĩnh và boss.' },
   tthe: { ten: 'Tinh thể cường hóa', gia: 0, ta: 'Dùng để cường hóa Thần. Rơi từ Tinh anh, Thủ lĩnh và boss.' }, dathan: { ten: 'Đá Thần', so: 5, gia: 0, ta: 'Dùng 5 viên khi cường hóa Thần cùng bậc: tỉ lệ +5%. Rơi từ quái thường.' },
   hyvong: { ten: 'Đá Hy Vọng', gia: 0, ta: 'Tẩy tiềm ẩn cho đồ từ bậc 5. Rơi từ boss Hư Không.' }, hukhong: { ten: 'Tinh chất hư không', gia: 0, ta: 'Dùng 1 viên khi tẩy tiềm ẩn: chắc chắn thành công. Rơi từ boss Hư Không.' },
   ...Object.fromEntries([['cuongthu', 'Tinh chất Cuồng Thú'], ['thietbi', 'Tinh chất Thiết Bì'], ['oanhon', 'Tinh chất Oán Hồn'], ['tukhi', 'Tinh chất Tử Khí'], ['mahoa', 'Tinh chất Ma Hỏa'], ['magiap', 'Tinh chất Ma Giáp']].map(([k, ten]) => [k, { ten, gia: 160, tc: true, ta: 'Dùng để phát triển trang bị từ bậc 5.' }])),
@@ -138,6 +138,9 @@ export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùn
   nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Rèn vũ khí bậc 8. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' },
   trung: { ten: 'Trứng thú cưng', gia: 0, thu: true, ta: 'Tự ấp ở Kho, ngăn Thú cưng. Rơi ở Ngục Sâu.' },
   chia: { ten: 'Chìa khóa Ngục', gia: 0, ta: 'Mỗi lượt xuống Ngục Sâu tốn 1 chìa. Rơi từ Thủ lĩnh.' },
+  // chỉ mua ở Cửa hàng (data/cuahang.js); dung: có nút Dùng ở Cửa hàng và Kho
+  thuoctc: { ten: 'Thuốc tính cách', gia: 0, dung: true, ta: 'Đổi tính cách của một thợ săn sang tính cách khác, ngẫu nhiên.' }, thuoctot: { ten: 'Thuốc tính cách cao cấp', gia: 0, dung: true, ta: 'Đổi tính cách của một thợ săn sang một tính cách tốt.' },
+  sachah: { ten: 'Sách triệu hồi Anh hùng', gia: 0, dung: true, ta: 'Gọi 1 thợ săn bậc Anh hùng, 15–19 điểm.' }, sachht: { ten: 'Sách triệu hồi Huyền thoại', gia: 0, dung: true, ta: 'Gọi 1 thợ săn bậc Huyền thoại, 20–24 điểm.' },
   // truyền thừa (tt): nhanh là mỗi nhánh nghề 3 một loại, 'cothu.7' là của nhánh số 7
   thuctinh: { ten: 'Đá Thức Tỉnh', gia: 0, tt: true, nhanh: true, ta: 'Để nhận nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ boss Hư Không từ thế giới 6.' }, cothu: { ten: 'Cổ Thư', gia: 100, tt: true, nhanh: true, ta: 'Để nâng nghề 3 ở Học viện. Rơi ở Ngục Sâu từ bậc 5, và từ quái từ thế giới 6.' },
   ngoctk: { ten: 'Ngọc Truyền Kỳ', gia: 0, tt: true, ta: 'Để nhận nghề 4 ở Học viện. Rơi từ Chúa Ngục từ bậc 6, boss tuần và boss thế giới.' },

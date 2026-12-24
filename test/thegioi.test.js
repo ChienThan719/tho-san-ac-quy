@@ -214,3 +214,17 @@ test('thành tựu: số liệu, đếm đúng chỗ, đã đạt thì không m�
   assert.deepEqual(docLuu(chuoiLuu(S)).tt, S.tt); const V = JSON.parse(chuoiLuu(S)); V.tt = { so: { el: -3, tr: 99, la: 5 }, nhan: { el: 99, dd: 'x' }, dat: 7, thu: ['cat', 'rồng'] }; assert.deepEqual(docLuu(JSON.stringify(V)).tt, { so: { tr: 5 }, nhan: { el: 4 }, dat: {}, thu: ['cat'] });
   V.v = 27; delete V.tt; V.huHa = 6; V.thoSan[0].sao = 3; V.bt.chuyen = [1, 2, 0, 0, 0, 0, 0]; const L = docLuu(JSON.stringify(V)); assert.deepEqual(L.tt, { ...A.ttMoi(), so: { boss: 6, aw: 3, bt: 3 } }); assert.ok(A.xetTT(L, R)); assert.ok(L.r.nv.length === 1 && A.choTT(L, 'boss') === 2 && A.choTT(L, 'wd') === 1); A.xetTT(banMoi(), R); assert.equal(A.coQuaTT(banMoi()), false);
 });
+
+test('Cửa hàng đá quý: giá như game cũ, mua, Thuốc tính cách, Sách triệu hồi, bản lưu', async () => {
+  const { CUA_HANG, SACH } = await import('../game/data/cuahang.js'), C = await import('../game/logic/cuahang.js'), { TINH_CACH, BAC } = await import('../game/data/thosan.js'), { BP } = await import('../game/data/biphap.js');
+  const M = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return CUA_HANG')(), dong = readFileSync(new URL('../solieu-cu.js', import.meta.url), 'utf8').split(/\r?\n/).filter(d => /^const (SHOP|ITM)=/.test(d)).join('\n'), cu = new Function(dong + ';return { SHOP, ITM }')();
+  assert.deepEqual(Object.fromEntries(CUA_HANG.map(x => [x[0], x[1]])), M.gia); assert.deepEqual(SACH, M.sach); const ma = { 'nangcap.0': 'ups', 'thuoctc.0': 'tp', 'thuoctot.0': 'tp2', 'sachah.0': 'bkH', 'sachht.0': 'bkL' }; for (const k in ma) { assert.ok(cu.SHOP.includes(ma[k])); assert.equal(M.gia[k], cu.ITM[ma[k]][2]); }
+  const S = banMoi(); S.kho = {}; S.da = 110; assert.equal(C.muaDa(S, 'nangcap.0', 3), false); assert.equal(C.muaDa(S, 'cuong.0', 1), false); assert.ok(C.muaDa(S, 'nangcap.0', 10)); assert.ok(C.muaDa(S, 'nangcap.0', 1)); assert.equal(C.muaDa(S, 'nangcap.0', 1), false); assert.deepEqual([S.da, S.kho['nangcap.0']], [0, 11]);
+  // sách: đúng bậc, tính như triệu hồi, hết chỗ thì không mất sách
+  let s = 9; const R = () => (s = s * 16807 % 2147483647) / 2147483647; S.kho = { 'sachah.0': 9, 'sachht.0': 9 }; const ra = k => { const q = T.docSach(S, k, R); return q.loi || [T.bacCua(q.moi[0]), q.bp]; };
+  for (let i = 0; i < 8; i++) { assert.deepEqual(ra('sachah'), [3, BP.trieuHoi[3]]); assert.deepEqual(ra('sachht'), [4, BP.trieuHoi[4]]); } assert.equal(BAC[4][1], 'Huyền thoại'); assert.ok(S.thoSan.every(h => h.diem.every(d => d <= 3))); assert.deepEqual([S.thoSan.length, S.kho['sachah.0'], S.kho['sachht.0']], [16, 1, 1]);
+  const L = docLuu(chuoiLuu(S)); assert.equal(L.kho['sachht.0'], 1); while (T.choTrong(S)) S.thoSan.push({ ...S.thoSan[0], id: S.idMoi++, o: T.trongTran(S).length < T.sucChua(S) ? 'tran' : 'cho', r: null }); assert.match(ra('sachah'), /Hết chỗ/); assert.equal(S.kho['sachah.0'], 1); assert.match(T.docSach(S, 'cuong').loi, /Chưa có/);
+  // thuốc: luôn đổi sang tính cách khác, chai cao cấp chỉ ra tính cách tốt
+  const h = S.thoSan[0]; assert.equal(C.doiTC(S, h, 'thuoctc'), null); S.kho = { 'thuoctc.0': 60, 'thuoctot.0': 60 }; const ds = [new Set(), new Set()]; for (let i = 0; i < 60; i++) for (const [j, k] of ['thuoctc', 'thuoctot'].entries()) { const c = h.tc; C.doiTC(S, h, k, R); assert.notEqual(h.tc, c); ds[j].add(TINH_CACH[h.tc][1]); }
+  assert.deepEqual([ds[0].size, [...ds[1]]], [2, [1]]); assert.deepEqual(S.kho, {}); assert.equal(C.doiTC(S, h, 'thuoctot'), null);
+});

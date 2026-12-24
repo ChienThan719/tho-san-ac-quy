@@ -7,14 +7,14 @@ import { taoBanDo } from './bando.js';
 import { icon } from './icon.js';
 import { veNguoi } from './nguoi.js';
 import { hinhO } from './odo.js';
-import { O_DO, O_PHU, O_DIEM } from '../data/thosan.js';
+import { O_DO, O_PHU, O_DIEM, TINH_CACH } from '../data/thosan.js';
 import { bangKho, theChe, theMon, theSam, timMon, capNhatTB } from './bangtrangbi.js';
 import * as TB from '../logic/trangbi.js';
 import * as DD from '../logic/doidong.js';
 import { theDoi } from './bangnguyet.js';
 import { DOI_CT } from '../data/nguyetthuc.js';
 import { doiVien, nguonDoi } from '../logic/nguyetthuc.js';
-import { CHAT, LOAI, VAT_PHAM } from '../data/trangbi.js';
+import { CHAT, LOAI, VAT_PHAM, tenVP } from '../data/trangbi.js';
 import { bangThoSan, bangMotNguoi, capNhatSong, tim } from './bangthosan.js';
 import { nhanVangMat } from '../logic/vangmat.js';
 import { nang } from '../logic/thitran.js';
@@ -34,6 +34,9 @@ import { xetTT, coQuaTT, nhanTT, nhanHetTT } from '../logic/thanhtuu.js';
 import { THANH_TUU, LOI_TT } from '../data/thanhtuu.js';
 import { bangHangNgay, capNhatNV, dauNV } from './bangnhiemvu.js';
 import { BP } from '../data/biphap.js';
+import { theUong } from './bangcuahang.js';
+import { muaDa, doiTC, coVP } from '../logic/cuahang.js';
+import { SACH } from '../data/cuahang.js';
 import { datBP, datLaiBP } from '../logic/biphap.js';
 import { datHoc, giaHoc, chanHoc, hoanNghe, hoanNghe3, hoanNghe4, doiNut } from '../logic/hocvien.js';
 import { tenHoc, nutDong4 } from '../logic/kynang.js';
@@ -52,7 +55,7 @@ import { BOSS, BO } from '../data/boss.js';
 import { bacTG } from '../data/thegioi.js';
 import { chanGoi, goiDuoc, choLai, goiBoss, nguoiBoss, dangDanh } from '../logic/boss.js';
 import { CONG_TRINH } from '../data/congtrinh.js';
-import { buocTran, trieuHoi, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo, noi, bacCua } from '../logic/thosan.js';
+import { buocTran, trieuHoi, docSach, vaoTran, vePhong, choDi, goi, congDiem, nhanTinhThe, chiSo, noi, bacCua } from '../logic/thosan.js';
 import { bangCongTrinh, bangXayDung, bangCaiDat, bangVangMat } from './bang.js';
 import { lamLenh, cauLinh, cauDap } from '../logic/lenh.js';
 import { trangThai, trongTran } from '../logic/thosan.js';
@@ -99,10 +102,10 @@ const NOI_DUNG = {
 };
 let dauN = '', luiNg = false, ketXem = 0;   // đang hỏi rút lui khỏi Ngục; mã tổng kết đã xem
 // trạng thái giao diện trang bị, xem đầu bangtrangbi.js; lui: các bảng để nút Đóng của thẻ con quay về
-const U = { lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [], doi: null }; let lui = [], dauHtml = '';
-const THE_CON = ['che', 'mon', 'sam', 'doi'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
-const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : loai === 'doi' ? theDoi(S, U) : NOI_DUNG[loai]();
-const conDo = (loai, id) => loai === 'mon' ? !!timMon(S, id) : loai === 'sam' ? tim(S, id.split('/')[0])?.o === 'tran' : true;
+const U = { quay: 'tb', lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [], doi: null }; let lui = [], dauHtml = '';
+const THE_CON = ['che', 'mon', 'sam', 'doi', 'uong'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
+const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : loai === 'doi' ? theDoi(S, U) : loai === 'uong' ? theUong(S, id) : NOI_DUNG[loai]();
+const conDo = (loai, id) => loai === 'mon' ? !!timMon(S, id) : loai === 'sam' ? tim(S, id.split('/')[0])?.o === 'tran' : loai === 'uong' ? coVP(S, id) > 0 : true;
 let vm = null;   // tóm tắt lần vắng mặt vừa rồi
 function xetVangMat() { if (!S.lucLuu) return; const k = nhanVangMat(S, (Date.now() - S.lucLuu) / 1000); luu(); if (!k || !(k.vang || k.ha)) return; vm = k; if (k.giay >= 300) moBang('vangmat'); else bao('Khi bạn vắng mặt: +' + soGon(k.vang) + ' vàng'); }
 let muc = 'tran', anhCT; // ảnh công trình cho các ô trong tab Xây dựng
@@ -117,7 +120,7 @@ function veO() {
 function veBang(giuCuon) {
   const b = $('bang'), n = $('noidung'), y = n.scrollTop, [loai, id] = (mo || '').split(':');
   document.body.classList.toggle('cobang', !!mo); b.inert = !mo;
-  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', ts: 'thosan', che: 'xaydung', sam: 'thosan', doi: 'kho', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
+  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', ts: 'thosan', che: 'xaydung', sam: 'thosan', doi: 'kho', uong: lui[0] === 'kho' ? 'kho' : 'xaydung', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
   // đóng thẻ thì tắt ngay, không để bảng trượt xuống với nội dung thẻ
   if (!mo && document.body.classList.contains('thets')) { b.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.transition = ''; })); }
   document.body.classList.toggle('thets', laThe(loai));
@@ -180,6 +183,7 @@ function caiDat() { document.documentElement.dataset.chu = S.caiDat.chu; documen
 // Một lệnh đổi dòng cho món đang mặc: x là 'mã người/ô/thêm', viec trả về câu báo hoặc giá trị rỗng nếu chưa làm được
 const doiMon = (x, viec) => { const [hid, o, v] = x.split('/'), h = tim(S, hid), it = h?.tb[o], cau = it && viec(h, it, v); if (cau) { luu(); thanhTren(); bao(cau); } veBang(true); };
 const suaNg = viec => { viec(S.ng); luu(); if (mo) veBang(true); else veBoss(); };
+const daGoi = k => { tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); const [h] = k.moi; bao((k.moi.length === 1 ? h.ten + (h.o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ') + '. ' : '') + `Nhận ${k.bp} điểm Bí Pháp`); };
 const LENH = {
   tab: t => { if (t === 'thitran' && !mo) bando.sangCanh('tran'); moBang(t === 'thitran' || t === mo ? null : t); },
   canh: c => { L = null; if (mo) moBang(null); bando.theo(null); veLenh(); bando.sangCanh(c); veBoss(); },
@@ -240,7 +244,12 @@ const LENH = {
   // thợ săn
   muc: k => { muc = k; veBang(); },
   ts: id => moBang('ts:' + id, tim(S, id)?.o === 'tran'),
-  trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); tam = { moi: k.moi }; luu(); thanhTren(); veBang(true); bao((+n === 1 ? k.moi[0].ten + (k.moi[0].o === 'tran' ? ' đang vào thị trấn' : ' đang đợi ở Phòng chờ') + '. ' : '') + `Nhận ${k.bp} điểm Bí Pháp`); },
+  trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); daGoi(k); },
+  // Cửa hàng đá quý
+  quay: k => { U.quay = k; veBang(); }, cuahang: () => { if (mo === 'ct:eq' && U.quay === 'da') return moBang(null); U.quay = 'da'; moBang('ct:eq'); veBang(); },
+  muada: v => { const [id, n] = v.split('/'); if (muaDa(S, id, +n)) { luu(); thanhTren(); bao(`Đã mua ${n} ${tenVP(id)}`); } veBang(true); },
+  dung: k => { if (!SACH[k]) return moThe('uong:' + k); const q = docSach(S, k); if (q.loi) return bao(q.loi); moBang('ct:hall'); daGoi(q); },
+  uong: v => { const [k, id] = v.split('/'), h = tim(S, id), cu = h && TINH_CACH[h.tc][0], t = doiTC(S, h, k); if (t) { luu(); bao(`${h.ten}: ${cu} → ${t[0]} (${t[3]})`); } veBang(true); },
   thets: k => { tam = { the: k }; veBang(true); },
   odo: k => bao(k === 'pet2' ? 'Mỗi thợ săn dắt theo 1 thú cưng.' : O_DO[k] ? O_DO[k] + ' chưa có.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
   khoa: () => { if (mo.startsWith('mon:')) { const { it } = timMon(S, mo.split(':')[1]); if (TB.nguoiMua(S, it)) return bao('Món này đã có người mua'); if (it.khoa) delete it.khoa; else it.khoa = true; luu(); veBang(true); return bao(it.khoa ? 'Đã khóa: không bán, không phân rã' : 'Đã mở khóa'); }

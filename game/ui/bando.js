@@ -346,6 +346,9 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   }
 
+  // biển tên: tấm gỗ vát góc, viền đồng, cùng kiểu với khung giao diện
+  const vat = (x, y, w, h, c) => { g.beginPath(); g.moveTo(x + c, y); g.lineTo(x + w - c, y); g.lineTo(x + w - c, y + c); g.lineTo(x + w, y + c); g.lineTo(x + w, y + h - c); g.lineTo(x + w - c, y + h - c); g.lineTo(x + w - c, y + h); g.lineTo(x + c, y + h); g.lineTo(x + c, y + h - c); g.lineTo(x, y + h - c); g.lineTo(x, y + c); g.lineTo(x + c, y + c); g.closePath(); g.fill(); };
+  function bien(x, y, w, h, dang) { x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h); for (const [le, mau] of [[-4, '#0b0604'], [-2, dang ? '#fff0bf' : '#8d6d3e'], [0, dang ? '#e9b04f' : '#1c130df2']]) { g.fillStyle = mau; vat(x + le, y + le, w - 2 * le, h - 2 * le, 2); } }
   function nhan(S, c) {
     // chữ giữ nguyên cỡ trên màn hình, dù phóng to hay thu nhỏ
     const [px, py] = raMan(c.x, c.y + 14), co = 12 + S.caiDat.chu * 1.5, mo = daMo(S, c.id);
@@ -355,7 +358,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.font = `700 ${co}px Nunito, sans-serif`; const w1 = g.measureText(chu).width;
     g.font = `700 ${co - 2}px Nunito, sans-serif`; const w2 = phu ? g.measureText(phu).width : 0;
     const w = Math.max(w1, w2) + 16, h = phu ? co * 2 + 8 : co + 9;
-    g.fillStyle = c.id === chon ? '#e9b44cf2' : '#17110de0'; g.beginPath(); g.roundRect(px - w / 2, py, w, h, 5); g.fill();
+    bien(px - w / 2, py, w, h, c.id === chon);
     g.fillStyle = c.id === chon ? '#24160a' : mo ? '#f6ead3' : '#b9afa3'; g.font = `700 ${co}px Nunito, sans-serif`; g.fillText(chu, px, py + co / 2 + 5);
     if (phu) { g.fillStyle = c.id === chon ? '#4a2f10' : mo ? '#e9b44c' : '#a0958a'; g.font = `700 ${co - 2}px Nunito, sans-serif`; g.fillText(phu, px, py + co * 1.5 + 5); }
   }

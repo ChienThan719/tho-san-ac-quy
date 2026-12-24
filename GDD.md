@@ -438,6 +438,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Nhiệm vụ ngày** (`DQP`; đợt 12, mô tả `mota/dot-12.md`): mỗi ngày 5 việc (2 săn, 3 thị trấn), mỗi việc 10 đá quý; đủ 5 việc mở Rương ngày: 50 đá quý, 2 Tinh thể cộng điểm, vàng bằng 10 phút thu nhập.
 - ✅ **Điểm danh** (đợt 13, mô tả `mota/dot-13.md`): vòng 7 ngày, không cần liền ngày: 20 đá quý; 100 Đá cường hóa; 3 Chìa khóa Ngục; 40 đá quý; 10 Đá Ánh Sáng; 3 Tinh thể cộng điểm; 100 đá quý và 1 Trứng thú cưng. Tổng 7, 30, 100 ngày được 30, 100, 300 đá quý.
 - ✅ **Thành tựu** (`ACH`; đợt 14, mô tả `mota/dot-14.md`): 22 thành tựu, 91 mốc, tổng 15.540 đá quý. Mốc cũ giữ nguyên, thêm mốc cao và 4 thành tựu mới (nghề 4, Rương ngày, Bảng tin làng, thú cưng). Giữ thành chờ có quái công thành.
+- ✅ **Cửa hàng đá quý** (`SHOP`, `ITM`; đợt 15, mô tả `mota/dot-15.md`): quầy thứ hai trong Shop trang bị. Giá cũ, tính bằng đá quý: Đá Nâng Cấp 10, Thuốc tính cách 30, Thuốc tính cách cao cấp 100, Sách triệu hồi Anh hùng 150 (15–19 điểm), Sách triệu hồi Huyền thoại 400 (20–24 điểm).
 - **Nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
 - **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
@@ -457,6 +458,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Kế hoạch giao diện mới:**
   - Đợt 2: danh sách thợ săn dạng lưới.
   - Đợt 3: trang chi tiết thợ săn.
+- ✅ **Vỏ pixel** (đợt 15): khung đồng, ván gỗ, nền da, giấy da; hình do `tools/art/ve-khung.mjs` tự vẽ.
 - **Dễ nhìn:** 3 cỡ chữ, tương phản cao, giảm hiệu ứng.
 - **PWA:** chơi offline, sao lưu và khôi phục, báo khi có bản mới.
 
@@ -485,4 +487,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 12. ✅ **Nhiệm vụ ngày:** mô tả ở `mota/dot-12.md`, duyệt và xong 24/12/2026.
 13. ✅ **Điểm danh:** mô tả ở `mota/dot-13.md`, duyệt và xong 24/12/2026.
 14. ✅ **Thành tựu:** mô tả ở `mota/dot-14.md`, duyệt và xong 24/12/2026.
-15. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
+15. ✅ **Cửa hàng đá quý và vỏ giao diện mới:** mô tả ở `mota/dot-15.md`, xong 24/12/2026.
+16. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

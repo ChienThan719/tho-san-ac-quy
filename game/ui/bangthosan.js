@@ -1,6 +1,6 @@
 // Bảng về thợ săn: danh sách, trang một người, khối triệu hồi. Thanh và chữ thay đổi liên tục do capNhatSong ghi, không vẽ lại bảng.
 import { oNghe4 } from './bangnghe4.js';
-import { NGHE, BAC, TINH_CACH, NHU_CAU, NC, O_DO, O_PHU, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI } from '../data/thosan.js';
+import { NGHE, BAC, NHU_CAU, NC, O_DO, O_PHU, CAP_MAX, O_DIEM, TINH_THE, TRIEU_HOI } from '../data/thosan.js';
 import { chiSo, dpsThe, canEXP, bacCua, tongDiem, nhanTinhThe, sucChua, trongTran, phongCho, phongMax, choTrong, trangThai, dangTrong } from '../logic/thosan.js';
 import { so, soLe, phutGiay, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon, hinhDD } from './icon.js';
@@ -20,6 +20,7 @@ import { hinhThuoc } from './bangthuoc.js';
 import { mucThu, hinhThu, chuThu } from './bangthu.js';
 import { tenThu, BAC_THU } from '../data/thucung.js';
 import { THUOC } from '../data/thuoc.js';
+import { mucDoiTC, nutSach, chuTC } from './bangcuahang.js';
 
 const dong = (a, b) => `<div class="dong"><span>${a}</span><b>${b}</b></div>`;
 const xep = ds => [...ds].sort((a, b) => tongDiem(b) - tongDiem(a) || a.id - b.id);
@@ -55,7 +56,7 @@ export function khoiViec(S, o) {   // bảng Cây Thế Giới (tree) và Khu t�
 export function khoiTrieuHoi(S, moi) {
   const nut = n => `<button class="nut chinh" data-act="trieuhoi:${n}" ${S.da < TRIEU_HOI[n] || choTrong(S) < n ? 'disabled' : ''}>${n} người · ${icon('da')} ${TRIEU_HOI[n]}</button>`;
   const ds = (moi || []).filter(h => S.thoSan.includes(h));
-  return `<h3>Triệu hồi thợ săn</h3><div class="doi">${nut(1)}${nut(10)}</div>${ds.length ? `<p class="phu">Vừa đến:</p>${luoi(ds)}` : ''}
+  return `<h3>Triệu hồi thợ săn</h3><div class="doi">${nut(1)}${nut(10)}</div>${nutSach(S)}${ds.length ? `<p class="phu">Vừa đến:</p>${luoi(ds)}` : ''}
     ${dong('Trong thị trấn', `${trongTran(S).length} / ${sucChua(S)}`)}${dong('Người mới tự tìm đến sau', '<span data-song="den"></span>')}`;
 }
 
@@ -76,7 +77,7 @@ const hieuUng = (c, nghe) => { const ds = [...HIEN.filter(d => c.db[d]).map(d =>
 const THE = { chiso: ['Chỉ số', 'giay'], tinhcach: ['Tính cách', 'cuon'], kynang: ['Kỹ năng', 'sach'], biphap: ['Bí Pháp', 'biphap'], thucung: ['Thú cưng', 'pet'], quanly: ['Quản lý', 'tui'] };
 const HINH_PHU = { pet1: 'pet', pet2: 'pet', vkdep: 'wpn', trangphuc: 'ao', phukien: 'sao', khiendep: 'khien' };
 export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
-  const c = chiSo(h), [, bac, mau] = BAC[bacCua(h)], t = TINH_CACH[h.tc], tran = h.o === 'tran', day = trongTran(S).length >= sucChua(S);
+  const c = chiSo(h), [, bac, mau] = BAC[bacCua(h)], tran = h.o === 'tran', day = trongTran(S).length >= sucChua(S);
   const giay = v => (Math.round(v * 100) / 100).toString().replace('.', ',') + 's';
   const o = (k, ten, hinh, loai) => h.tb[k] ? `<button class="odo coco o-${k}" data-act="mon:${h.tb[k].id}" style="--q:${CHAT[h.tb[k].q][2]};--khu:${KHU_TB[h.tb[k].k].mau}" aria-label="${ten}: ${tenMon(h.tb[k])}">${hinhMon(h.tb[k])}${h.tb[k].b ? `<u>B${h.tb[k].b}</u>` : ''}${h.tb[k].en ? `<em>+${h.tb[k].en}</em>` : ''}</button>` : O_TB[k] ? `<button class="odo o-${k}" data-act="sam:${h.id}/${nhomCua(k)}" aria-label="${ten}: trống, chọn đồ">${hinhO(hinh)}</button>` : `<button class="odo ${loai} o-${k}" data-act="odo:${k}" aria-label="${ten}: trống">${hinhO(hinh)}</button>`;
   const oThu = h.thu ? `<button class="odo ophu cothu o-pet1" data-act="thets:thucung" style="--q:${BAC_THU[h.thu.b][1]}" aria-label="Thú cưng: ${tenThu(h.thu)}, ${chuThu(h.thu)}">${hinhThu(h.thu)}</button>` : `<button class="odo ophu o-pet1" data-act="thets:thucung" aria-label="Thú cưng: trống">${hinhO('pet')}</button>`;
@@ -85,7 +86,7 @@ export function bangMotNguoi(S, h, { hoi, the = 'chiso' } = {}) {
       <div class="haicot ${S.tinhThe > 0 ? 'chat' : ''}"><div>${NC.map((k, i) => `<div class="nc">${cong(S, h, i)}<button class="thanh" data-act="goi:${h.id}/${k}" title="${NHU_CAU[k].goi}" ${tran && !h.veCho ? '' : 'disabled'}><i data-k="${k}" style="--mau:${NHU_CAU[k].mau}"></i><span>${NHU_CAU[k].ten} <b data-so="${k}"></b></span></button></div>`).join('')}</div>
       <div>${[so(c.atk), so(c.def), phanTram(c.crit / 100), phanTram(c.cdmg / 100), giay(c.aspd), phanTram(c.eva / 100)].map((v, j) => `<div class="nc">${cong(S, h, j + 4)}${dong(O_DIEM[j + 4][0], v)}</div>`).join('')}</div></div>
       ${h.sao > S.tg ? '<p class="phu">Đã thức tỉnh vượt thế giới đang ở nên chỉ nhận 1% EXP. Mở thế giới mới ở Tòa thị chính để lên cấp tiếp.</p>' : ''}${dongViec(S, h)}${hieuUng(c, h.nghe)}<p class="phu">Chạm vào thanh HP, No đủ, Tâm trạng hoặc Thể lực để gọi ${h.ten} đi hồi.</p>${khoiDiem(S, h)}`,
-    tinhcach: () => `${dong(t[0], t[3])}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}${Object.values(h.chai || {}).some(d => d.length) ? `<p class="phu">Thuốc mang theo:</p><div class="tui">${Object.entries(h.chai).filter(([, d]) => d.length).map(([k, d]) => `<span title="${THUOC[k].ten}">${hinhThuoc(k)}<b>${d.length}</b></span>`).join('')}</div>` : ''}`,
+    tinhcach: () => `<p>${chuTC(h)}</p>${mucDoiTC(S, h)}${dong('Tốc chạy', so(c.spd))}${dong('Quái đã hạ', '<span data-ts="ha"></span>')}${Object.keys(h.tui).length ? `<p class="phu">Trong túi:</p><div class="tui">${Object.entries(h.tui).map(([id, n]) => `<span title="${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)}">${hinhNL(id)}<b>${n}</b></span>`).join('')}</div>` : ''}${Object.values(h.chai || {}).some(d => d.length) ? `<p class="phu">Thuốc mang theo:</p><div class="tui">${Object.entries(h.chai).filter(([, d]) => d.length).map(([k, d]) => `<span title="${THUOC[k].ten}">${hinhThuoc(k)}<b>${d.length}</b></span>`).join('')}</div>` : ''}`,
     kynang: () => [0, 1, 2].map(i => oKyNang(h, i)).join('') + (h.n2 ? oNghe2(h) : '') + (h.n3 ? oNghe3(h) : '') + (h.n4 ? oNghe4(h) : '') + (duAnKy(h) ? anKy(h) : '') + (tran ? `<button class="nut chinh" data-act="hocvien:${h.id}">Nâng ở Học viện</button>` : '<p class="phu">Đưa vào thị trấn để học tiếp ở Học viện.</p>'),
     biphap: () => mucBiPhap(S, h, hoi),
     thucung: () => mucThu(S, h),

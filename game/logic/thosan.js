@@ -33,15 +33,18 @@ import { congThu, catThu, buocThu, docThuCua } from './thucung.js';
 import { buocThuoc, nenMua, muaThuoc, giuLai, heThuoc, troiThuoc, uongThuoc, canThuoc, docChai } from './thuoc.js';
 import { congBP, nhanBP, datLaiBP, quaTrieuHoi, docBP } from './biphap.js';
 import { demTT } from './thanhtuu.js';
+import { SACH } from '../data/cuahang.js';
+import { coVP, botVP } from './cuahang.js';
 
 const nguyen = (R, a, b) => a + Math.floor(R() * (b - a + 1)), chon = (R, ds) => ds[Math.floor(R() * ds.length)], kep = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // --- tạo người và chỉ số ---
 export const tongDiem = h => h.diem.reduce((a, b) => a + b, 0);
 export const bacCua = h => { const n = tongDiem(h); return BAC.findLastIndex(b => n >= b[0]); };
-function chiaDiem(R) {
+// kh: khoảng điểm của Sách triệu hồi; không có thì theo tỉ lệ DIEM
+function chiaDiem(R, kh) {
   let r = R(), i = 0; while (i < DIEM.length - 1 && r >= DIEM[i][0]) r -= DIEM[i++][0];
-  let n = nguyen(R, DIEM[i][1], DIEM[i][2]); const p = Array(10).fill(0);
+  let n = kh ? nguyen(R, ...kh) : nguyen(R, DIEM[i][1], DIEM[i][2]); const p = Array(10).fill(0);
   while (n > 0) { const k = nguyen(R, 0, 9); if (p[k] < 3) { p[k]++; n--; } }
   return p;
 }
@@ -79,8 +82,8 @@ export const canEXP = cap => Math.round(10 * cap ** 1.7);   // EXP để lên c�
 export const dpsThuong = c => c.atk * (1 + Math.min(100, c.crit) / 100 * c.cdmg / 100) * (1 + (c.stThuong || 0)) * (1 + (c.db.stThem || 0)) * (1 + (c.db.than || 0)) * (1 + (c.db.congLy || 0)) * (1 + 2 * Math.min(1, c.db.x3 || 0)) * (c.db.kep ? 2 : 1) / c.aspd;
 // DPS trên thẻ, cũng để xếp đội tự chọn: chỉ đòn thường, không tính kỹ năng và chiêu của vũ khí (người dùng chốt), không đổi theo máu còn lại hay hiệu ứng đang chạy
 export const dpsThe = h => dpsThuong(chiSo({ ...h, hp: Infinity, r: null }));
-export function taoThoSan(S, R = Math.random) {
-  const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R), cap: 1, sao: 0, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran', kn: [1, 1, 1], tb: {} };
+export function taoThoSan(S, R = Math.random, kh = null) {
+  const h = { id: S.idMoi++, ten: chon(R, TEN), gt: R() < .5 ? 'male' : 'female', nghe: chon(R, Object.keys(NGHE)), tc: nguyen(R, 0, TINH_CACH.length - 1), diem: chiaDiem(R, kh), cap: 1, sao: 0, xp: 0, vang: VANG_DAU, no: 0, ha: 0, da: chon(R, DA), toc: chon(R, TOC), o: 'tran', kn: [1, 1, 1], tb: {} };
   const c = chiSo(h); for (const k of NC) h[k] = c[k]; h.tui = {}; return h;
 }
 
@@ -90,13 +93,19 @@ export const trongTran = S => S.thoSan.filter(h => h.o === 'tran');
 export const phongCho = S => S.thoSan.filter(h => h.o === 'cho');
 export const phongMax = S => PHONG_CHO + (S.cay?.phong || 0);
 export const choTrong = S => Math.max(0, sucChua(S) - trongTran(S).length) + phongMax(S) - phongCho(S).length;
-function nhan(S, R) { const h = taoThoSan(S, R); h.o = trongTran(S).length < sucChua(S) ? 'tran' : 'cho'; if (h.o === 'tran') { vaoCong(h, R); h.r.t = S.thoSan.filter(x => x.r?.st === 'ranh' && x.r.y > CONG.y - 20).length * .7; }  S.thoSan.push(h); return h; }
+function nhan(S, R, kh) { const h = taoThoSan(S, R, kh); h.o = trongTran(S).length < sucChua(S) ? 'tran' : 'cho'; if (h.o === 'tran') { vaoCong(h, R); h.r.t = S.thoSan.filter(x => x.r?.st === 'ranh' && x.r.y > CONG.y - 20).length * .7; }  S.thoSan.push(h); return h; }
 function vaoCong(h, R) { h.r = { ...moiR({ x: CONG.x + (R() - .5) * 50, y: CONG.y + (R() - .5) * 30 }) }; noi(h, 'den', R); }
 
 export function trieuHoi(S, n, R = Math.random) {
   if (S.da < TRIEU_HOI[n]) return { loi: 'Không đủ đá quý' };
   if (choTrong(S) < n) return { loi: 'Hết chỗ. Hãy cho bớt người ở Phòng chờ đi' };
   S.da -= TRIEU_HOI[n]; demNV(S, 'sum', n); const moi = Array.from({ length: n }, () => nhan(S, R)); return { moi, bp: quaTrieuHoi(S, moi, bacCua) };
+}
+// Dùng 1 Sách triệu hồi (sachah, sachht): gọi chắc chắn 1 người đúng bậc, tính như một lần triệu hồi
+export function docSach(S, k, R = Math.random) {
+  if (!SACH[k] || !coVP(S, k)) return { loi: 'Chưa có sách này' };
+  if (choTrong(S) < 1) return { loi: 'Hết chỗ. Hãy cho bớt người ở Phòng chờ đi' };
+  botVP(S, k); demNV(S, 'sum', 1); const moi = [nhan(S, R, SACH[k])]; return { moi, bp: quaTrieuHoi(S, moi, bacCua) };
 }
 export function vaoTran(S, h, R = Math.random) { if (h.o === 'tran' || trongTran(S).length >= sucChua(S)) return false; h.o = 'tran'; h.r = moiR(cua('hall')); noi(h, 'den', R); return true; }
 export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= phongMax(S)) return false; h.veCho = true; delete h.goi; if (h.r && h.r.st !== 'trong' && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }

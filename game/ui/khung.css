@@ -1,0 +1,76 @@
+/* Vỏ pixel của giao diện: khung, nút, ô, nền. Bố cục nằm ở kieu.css. Hình do tools/art/ve-khung.mjs vẽ, 4 điểm ảnh = 1 điểm vẽ = 2px. */
+:root { --den: #0b0604; --dong: #c9a25c; --k-o: url(../art/khung/o.png) 32 fill / 16px; --k-vang: url(../art/khung/nut-vang.png) 32 fill / 16px; --k-go: url(../art/khung/nut-go.png) 32 fill / 16px; --k-the: url(../art/khung/the.png) 32 fill / 16px; --k-bang: url(../art/khung/bang.png) 64 / 32px; --k-giay: url(../art/khung/giay.png) 40 fill / 20px; --nen-giay: linear-gradient(#efdcb4, #efdcb4) 50% 50% / calc(100% - 16px) calc(100% - 16px) no-repeat; --k-ranh: url(../art/khung/ranh.png) 16 fill / 8px }
+#bang, #lenh { background: #1b140e url(../art/khung/nen.png) 0 0 / 128px }
+
+/* thanh trên */
+#tren { gap: 4px }
+.the { height: 40px; padding: 0 13px 0 10px; background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-the) }
+.nutda { pointer-events: auto } .nutda:active, .nutnv:active { filter: brightness(1.25) } .nutda::after { content: '+'; margin: 0 -4px 0 2px; color: #ffe08a; font-weight: 800 }
+.nutnv.co { border-image-source: url(../art/khung/o-chon.png) } .nutnv.co::after { top: -3px; right: -3px; border-radius: 0; width: 18px; height: 18px; border: 0; background: url(../art/khung/thoi.png) 0 0 / 100% }
+#canh { padding: 3px 5px } #canh, .chon { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-ranh) } #canh button { min-height: 34px }
+.chon button { border: 2px solid transparent; border-radius: 0; color: #d9c8ab } .chon [aria-pressed=true] { background: none; border-image: var(--k-vang); color: #2a1606; text-shadow: 0 1px #ffe9b0 }
+.chon.rong { padding: 5px }
+#boss > div { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-the); padding: 8px 10px 8px 16px }
+#boss .b-nui, #boss .b-hu, #boss .b-bc, #boss .b-ng { border-color: transparent }
+
+/* thanh dưới: ván gỗ, tab đang mở sáng đèn */
+#duoi { background: linear-gradient(#0b060440, #0b060480), url(../art/khung/go.png) 50% 0 / 192px 64px; border-top: 2px solid var(--den); box-shadow: inset 0 2px #f0d596, inset 0 4px #8d6d3e, inset 0 6px var(--den), 0 -6px 16px #0008 }
+#duoi button { position: relative; border-top: 0; margin-top: 4px; color: #d3bf9f; text-shadow: 0 1px 2px #000, 0 0 3px #000 } #duoi button:active .ic { transform: translateY(2px) }
+#duoi button[aria-current=true] { color: #ffe7b0; background: radial-gradient(75% 90% at 50% 100%, #f0a83c70, transparent), linear-gradient(#0000 30%, #0006) } #duoi button[aria-current=true]::before { content: ''; position: absolute; left: 50%; top: -13px; width: 18px; height: 18px; margin-left: -9px; background: url(../art/khung/thoi.png) 0 0 / 100% }
+
+/* bảng */
+/* khung vẽ ở ::after để góc bọc đồng nằm trên ván tên bảng; hai bên khung thụt ra ngoài màn trên điện thoại */
+#bang { border: 0; padding-top: 14px; box-shadow: 0 -8px 30px #000b } #bang::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; border: 2px solid transparent; border-bottom: 0; border-image: var(--k-bang); border-image-width: 32px 32px 0 }
+.daubang { margin: 0 12px; padding: 6px 14px; background: linear-gradient(#0000 60%, #0007), url(../art/khung/go.png) 50% 0 / 192px 64px; border-bottom: 2px solid var(--den); box-shadow: 0 2px #8d6d3e, 0 4px var(--den); z-index: 1 }
+.daubang h2 { display: flex; justify-content: center; align-items: center; gap: 12px; color: #ffe7b0; text-shadow: 0 2px #000, 0 0 6px #000 } .daubang h2::before, .daubang h2::after { content: ''; flex: 0 99 96px; height: 22px; background: url(../art/khung/hoatiet.png) 100% 50% / 96px 22px no-repeat } .daubang h2::after { transform: scaleX(-1) }
+.vuong { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-go); color: #f0d9ad }
+#noidung { padding-block: 16px 28px; padding-inline: max(24px, 50% - 360px) } #noidung:has(> .luoi, > .tsluoi, > .quay) { padding-inline: max(24px, 50% - 540px) }
+#noidung h3 { display: flex; align-items: center; gap: 8px; color: #f3c869; text-shadow: 0 1px 2px #000 } #noidung h3::before { content: ''; flex: none; width: 18px; height: 18px; background: url(../art/khung/thoi.png) 0 0 / 100% } #noidung h3::after { content: ''; flex: 1; height: 4px; background: linear-gradient(90deg, #8d6d3e, #0000) 0 0 / 100% 2px no-repeat, linear-gradient(90deg, var(--den), #0000) 0 2px / 100% 2px no-repeat }
+#noidung :is(.sapco, .thetb, .tsnd, .togiay) h3 { display: block } #noidung .tsnd .dtde { display: flex } #noidung :is(.sapco, .thetb, .tsnd, .togiay) h3::before, #noidung :is(.sapco, .thetb, .tsnd, .togiay) h3::after { display: none }
+#noidung .nhan, #noidung .nhan.khoa { padding: 7px 16px; background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-the); color: #ffd98a }
+.dong, .viecnv, .nguoimua, .monan, .nangcs, .bphap, .kn { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #5a432b, #5a432b80 70%, #0000) 1 }
+
+/* nút */
+.nut, .nutlenh button, .nguoi button, .haio button, #boss button { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-go); color: #f6e6c6; text-shadow: 0 1px 2px #000 }
+.nut { padding: 8px 14px 10px } .nut:active, .nutlenh button:active, .nguoi button:active, .haio button:active, .vuong:active { background: none; border-image-source: url(../art/khung/nut-go-nhan.png); padding-top: 10px; padding-bottom: 8px }
+.nut.chinh, #boss button { border-color: transparent; border-image: var(--k-vang); background: none; color: #2a1606; text-shadow: 0 1px #ffe9b0 } .nut.chinh:active, #boss button:active { border-image-source: url(../art/khung/nut-vang-nhan.png) }
+.nut.nguy, .nut.dongdo { border-color: transparent; border-image: url(../art/khung/nut-do.png) 32 fill / 16px; background: none; box-shadow: none; color: #ffe6da } .nut.nguy:active, .nut.dongdo:active { border-image-source: url(../art/khung/nut-do-nhan.png) }
+.nut:disabled, #boss button:disabled { opacity: 1; filter: grayscale(.75) brightness(.62) } #boss .ngnut button:not([data-act=ngtiep]) { background: none; border: 2px solid transparent; border-image: var(--k-go); color: #f6e6c6; text-shadow: 0 1px 2px #000 }
+.nutlenh .dang, .nguoi [aria-pressed=true], .nutdong [aria-pressed=true] { background: none; border-image: var(--k-vang); color: #2a1606; text-shadow: 0 1px #ffe9b0 } .nguoi [aria-pressed=true] small { color: #4a2c0c }
+.nut[aria-pressed=true]:not(.chinh) { border-image: var(--k-vang); color: #2a1606; text-shadow: 0 1px #ffe9b0 }
+
+/* ô */
+.o, .ngaydd, .mocdd > div, .ruongnv, .n2luoi > div, .dongphu, .ct4, .nut4s button, .ngo > *, .hang { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-o) }
+.o { padding: 12px 8px 13px } .o.hiem { border-color: transparent; border-image-source: url(../art/khung/o-tim.png) } .o[aria-pressed=true], .mon.dangchon, .ngaydd.nay, .ruongnv.san, .nut4s button.co { background: none; border-color: transparent; border-image-source: url(../art/khung/o-chon.png); box-shadow: none } .o:active { filter: brightness(1.25) } .o.khoa canvas { filter: brightness(.75) }
+.ngo > span { border-image: none; border: 2px dashed #5a432b } .dongphu { padding: 14px 16px } .n2luoi > div, .ct4 { padding: 16px } .ruongnv { padding: 16px } .nut4s button { padding: 10px } .ngaydd { padding: 10px 6px } .mocdd > div { padding: 13px 10px }
+.khung { border-radius: 0; box-shadow: 0 0 0 2px var(--den), inset 0 0 0 2px #0006 } .odo { border-radius: 0; background: #17100b; border: 2px solid #8d6d3e; box-shadow: 0 0 0 2px var(--den), inset 0 0 0 2px #0008 } .ophu { border-color: #8f5fc0 } .hkn { border-radius: 0; border: 2px solid #a98a58; box-shadow: 0 0 0 2px var(--den) }
+
+/* thẻ thợ săn trong danh sách */
+.tsluoi { gap: 12px 10px } .tsthe { margin: 2px; width: calc(100% - 4px); border: 2px solid var(--bac); border-radius: 0; box-shadow: 0 0 0 2px var(--den), inset 0 0 0 2px #0007, inset 0 4px #ffffff24; background: linear-gradient(color-mix(in srgb, var(--bac) 42%, #1a120c), #1a130e 64%) } .tsthe:active { filter: brightness(1.15) } .tsthe b { text-shadow: 0 1px 2px #000 }
+[data-k], .tiennv, .ap, .maubc, #boss .mau, .exp, .togiay .tien { border-radius: 0; box-shadow: inset 0 2px #ffffff38, inset 0 -2px #0006, 0 0 0 1px var(--den) } .tiennv i, .ap i, .maubc i, #boss .mau i, .exp i, .togiay .tien i { box-shadow: inset 0 2px #ffffff45, inset 0 -3px #0004 } .maubc, .tiennv, .ap { border-color: #6b5435 }
+
+/* thẻ giữa màn hình, thanh lệnh */
+.thets #bang { padding: 14px; border-radius: 0; width: min(464px, 100% - 6px); box-shadow: 0 12px 40px #000 } .thets #bang::after { border-bottom: 2px solid transparent; border-image: var(--k-bang) } .thets #bang { max-height: calc(100dvh - var(--duoi) - 6px - env(safe-area-inset-top)) } .thets .daubang { margin: 0 -2px; padding: 2px 16px } .thets #noidung { padding: 12px 8px 0 } .chan { bottom: -28px; padding: 18px 0 14px; background: linear-gradient(#0000, #1b140e 16px) } .thets .chan { bottom: 0; padding: 8px 0 6px }
+.tsnd { background: #120c08a0; border: 2px solid #3b2a1a } .nam { border-bottom: 2px solid var(--dong) } .nam button { border-radius: 0; border: 2px solid #4b3724; border-bottom: 0; background: #261b12 } .nam [aria-pressed=true] { background: linear-gradient(#8d6d3e, #5a432b); border-color: var(--dong) } .tshang .vi { border-radius: 0; background: #120c08; border-color: #6b5435 }
+#lenh { padding: 16px; border: 2px solid transparent; border-radius: 0; border-image: var(--k-bang); box-shadow: 0 10px 30px #000a; background-clip: padding-box }
+.anhlinh { border-radius: 0; border: 2px solid var(--dong); box-shadow: 0 0 0 2px var(--den) }
+
+/* giấy da: câu báo, lời Linh */
+#bao, #lenh .linh p, #noidung .linhnv p { background: var(--nen-giay); border: 2px solid transparent; border-radius: 0; border-image: var(--k-giay); color: #2c1a0b } #bao { padding: 12px 20px; filter: drop-shadow(0 4px 8px #000a) }
+.cobang #bao { bottom: calc(var(--duoi) + var(--cao) + 10px) } .cobang.thets #bao { top: calc(10px + env(safe-area-inset-top)); bottom: auto }
+#noidung .linhnv p, #lenh .linh p { padding: 10px 16px }
+textarea, .gat i, .hthu, .htb { border-radius: 0 } textarea { background: #120c08; border: 2px solid #6b5435 } .gat i { border: 2px solid #6b5435 } .gat i::after { border-radius: 0; top: 2px }
+
+.togiay { background: var(--nen-giay); border: 2px solid transparent; border-image: var(--k-giay); padding: 18px } .togiay.trong { background: none; border: 2px dashed #6b5435; border-image: none } .togiay .nut, .togiay .nut.chinh { background: none; border-color: transparent; color: #f6e6c6 } .togiay .nut.chinh { color: #2a1606 } .togiay .nut:disabled { background: none; color: #f6e6c6 }
+#tai { background: #1d150e url(../art/khung/nen.png) 0 0 / 128px } #tai::after { content: ''; position: absolute; width: 1px; height: 1px; background: url(../art/khung/bang.png) 9px 9px, url(../art/khung/go.png) 9px 9px, url(../art/khung/giay.png) 9px 9px, url(../art/khung/o.png) 9px 9px, url(../art/khung/nut-vang.png) 9px 9px, url(../art/khung/nut-go.png) 9px 9px, url(../art/khung/hoatiet.png) 9px 9px, url(../art/khung/thoi.png) 9px 9px; background-repeat: no-repeat } #tai h1 { text-shadow: 0 3px #000, 0 0 18px #f0a83c80 }
+
+/* Cửa hàng */
+.quay { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; margin-top: 12px } .hang { display: grid; grid-template-columns: 64px 1fr; gap: 4px 12px; align-items: center; padding: 14px } .ohang { display: grid; place-items: center; width: 64px; height: 64px } .ohang .nl { width: 58px; height: 58px } .hang > div > small { display: block; line-height: 1.35 } .hangnut { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin-top: auto } .hangnut small { flex: 1 } .hangnut .nut { width: auto; margin: 0; min-width: 84px }
+.nl.thuoctc { background: url(../art/icon-thuoc.webp) 50% 50% / 300% 300% no-repeat; filter: hue-rotate(150deg) } .nl.thuoctot { background: url(../art/icon-thuoc.webp) 50% 50% / 300% 300% no-repeat; filter: hue-rotate(-75deg) saturate(1.5) brightness(1.25) } .nl:is(.sachah, .sachht) { background: url(../art/icon-nguc.webp) 100% 0 / 300% 200% no-repeat; filter: hue-rotate(245deg) saturate(1.7) } .nl.sachht { filter: saturate(2.4) brightness(1.35) } .xau { color: #ffb3a4 } .dong small.inl { display: inline }
+
+@media (min-width: 760px) {
+  .luoi { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px } .o canvas { width: 90px; height: 75px } .o .nl { width: 60px; height: 60px }
+  #noidung > .nut { max-width: 440px; margin-inline: auto }
+}
+@media (max-width: 759px) { #bang::after { inset: 0 -8px } .daubang { margin: 0 4px } #noidung { padding-inline: 16px } #noidung:has(> .luoi, > .tsluoi, > .quay) { padding-inline: 14px } .thets #bang::after { inset: 0 } .thets #noidung { padding-inline: 6px } }
+@media (max-width: 480px) { .chon.rong button { padding-inline: 3px } .the { padding: 0 9px 0 7px } #canh { padding: 3px 1px } #canh button { padding: 0 5px; font-size: 12.5px } .daubang h2::before, .daubang h2::after { flex-basis: 40px } .luoi { gap: 6px } .o { padding: 10px 5px 11px } }
