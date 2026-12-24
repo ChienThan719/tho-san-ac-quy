@@ -16,6 +16,7 @@ import { sanDuoc } from './thegioi.js';
 import { nhanVang } from './kinhte.js';
 import { themSach } from './nangct.js';
 import { taoMon } from './trangbi.js';
+import { khoaVT } from './vaythanh.js';
 
 const B = NGUC.bai, LANH_DAO = TINH_CACH.findIndex(t => t[0] === 'Nhà lãnh đạo'), GANH_NANG = TINH_CACH.findIndex(t => t[0] === 'Gánh nặng');
 export const ngucMoi = () => ({ cao: [], doi: Array.from({ length: NGUC.soDoi }, () => []), chon: 0, bac: 0, tu: 0, nhanh: 0, auto: true, tuVao: false, huy: 0, ngay: '', dang: 0 });
@@ -64,7 +65,7 @@ export function goiY(S, n = NGUC.doi) {
 }
 export const luatTuan = nay => ((tuanCua(nay) % 4) + 4) % 4, ngayCua = nay => new Date(nay - new Date(nay).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 export function chanVao(S, thu = false, nay = Date.now(), tu = false) {
-  if (S.r?.ng?.luot) return 'Đội đang ở trong Ngục'; const ds = doiDang(S); if (!ds.length) return 'Chưa chọn ai vào đội';
+  if (S.r?.ng?.luot) return 'Đội đang ở trong Ngục'; if (khoaVT(S)) return 'Đêm nay mọi người phải giữ cổng'; const ds = doiDang(S); if (!ds.length) return 'Chưa chọn ai vào đội';
   const ban = ds.find(h => chanNguoi(S, h, tu)); if (ban) return `${ban.ten} ${chanNguoi(S, ban, tu)}`;
   if (thu) return S.ng.ngay === ngayCua(nay) ? 'Hôm nay đã đánh rồi' : luatTuan(nay) === 3 && ds.length > 3 ? 'Tuần này đội tối đa 3 người' : '';
   return S.ng.bac > bacCao(S) ? 'Bậc này chưa mở' : S.kho['chia.0'] > 0 ? '' : 'Hết Chìa khóa Ngục';

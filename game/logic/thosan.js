@@ -31,6 +31,8 @@ import { congDV } from './danhvong.js';
 import { buocBT } from './bangtin.js';
 import { congThu, catThu, buocThu, docThuCua } from './thucung.js';
 import { buocTH } from './thamhiem.js';
+import { buocVT, buocGiu, theoVT, khoaVT } from './vaythanh.js';
+import { CONG_VT } from '../data/vaythanh.js';
 import { buocThuoc, nenMua, muaThuoc, giuLai, heThuoc, troiThuoc, uongThuoc, canThuoc, docChai } from './thuoc.js';
 import { congBP, nhanBP, datLaiBP, quaTrieuHoi, docBP } from './biphap.js';
 import { demTT } from './thanhtuu.js';
@@ -109,15 +111,15 @@ export function docSach(S, k, R = Math.random) {
   botVP(S, k); demNV(S, 'sum', 1); const moi = [nhan(S, R, SACH[k])]; return { moi, bp: quaTrieuHoi(S, moi, bacCua) };
 }
 export function vaoTran(S, h, R = Math.random) { if (h.o === 'tran' || trongTran(S).length >= sucChua(S)) return false; h.o = 'tran'; h.r = moiR(cua('hall')); noi(h, 'den', R); return true; }
-export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || phongCho(S).length >= phongMax(S)) return false; boViec(S, h, R); h.veCho = true; if (h.r && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }
+export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || theoVT(S, h) || phongCho(S).length >= phongMax(S)) return false; boViec(S, h, R); h.veCho = true; if (h.r && !h.chet) { noi(h, 'cho', R); di(h, 'hall'); } return true; }
 export const nhanTinhThe = h => tongDiem(h) >= TINH_THE.tu;   // người này rời đi thì được 1 Tinh thể cộng điểm
 export function congDiem(S, h, i) { if (!(S.tinhThe > 0) || !(h.diem[i] < TINH_THE.max)) return false; S.tinhThe--; h.diem[i]++; return true; }
 // người đã khóa (h.khoa) thì không cho rời đi được
-export const choDi = (S, h) => { if (h.khoa) return false; datLaiBP(S, h); catThu(S, h); S.tb.push(...Object.values(h.tb)); if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
+export const choDi = (S, h) => { if (h.khoa || theoVT(S, h)) return false; datLaiBP(S, h); catThu(S, h); S.tb.push(...Object.values(h.tb)); if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
 
 // Gọi đi làm việc k (hp, sat, mood, sta). Trả về câu trả lời, hoặc null nếu người này không gọi được.
 export function goi(S, h, k, R = Math.random) {
-  if (h.o !== 'tran') return null; const o = NHU_CAU[k].o, ten = CONG_TRINH[o].ten;
+  if (h.o !== 'tran') return null; const o = NHU_CAU[k].o, ten = CONG_TRINH[o].ten; if (theoVT(S, h)) return `${h.ten} phải giữ cổng tới sáng`;
   if (!h.chet && h[k] >= chiSo(h)[k] * .99) return `${h.ten} ${NHU_CAU[k].du} rồi`;
   if (!h.chet && h.r?.st === 'trong' && h.r.dich === o) { h.goi = k; return `${h.ten} đang ở ${ten} rồi`; }
   boViec(S, h, R); h.goi = k; if (h.chet) return `${h.ten} sống lại sẽ tới ${ten}`;
@@ -133,7 +135,7 @@ export function boViec(S, h, R = Math.random) {
 // Đang ngồi hồi đúng thứ còn thiếu: cứ hồi nốt (tối đa 10 giây), vì đó cũng là chuẩn bị
 export const dangHoi = h => { const k = h.r?.st === 'trong' && viecTai(h.r.dich); return !!k && h[k] < chiSo(h)[k] * .9; };
 // Góp vàng cho người này đi thức tỉnh hoặc luyện cấp: đi ngay
-export function diViec(S, h, R = Math.random) { const v = viecTG(S, h); if (!v || h.viec || h.o !== 'tran' || h.vang < v.gia) return false; boViec(S, h, R); if (h.r && !h.chet) { h.r.boBoss = true; di(h, v.o); } return true; }
+export function diViec(S, h, R = Math.random) { const v = viecTG(S, h); if (!v || h.viec || theoVT(S, h) || h.o !== 'tran' || h.vang < v.gia) return false; boViec(S, h, R); if (h.r && !h.chet) { h.r.boBoss = true; di(h, v.o); } return true; }
 
 // --- từng bước ---
 // Hai hàm động tác, chỉ để vẽ. Nhịp chân theo quãng đường s vừa đi để chân khỏi trượt; tối đa 20 khung hình mỗi giây.
@@ -158,6 +160,7 @@ export function quyetDinh(S, h, R = Math.random) {
   h.r.nghi = h.r.doi = h.r.cb = false;
   if (h.chet) return di(h, 'altar');
   if (h.veCho) return di(h, 'hall');
+  if (theoVT(S, h)) return S.r.vt.t < 20 && h.hp < chiSo(h).hp * .5 ? di(h, 'temple') : di(h, 'cong', S.r.vt.cho[h.id]);   // đêm vây thành: ra đúng chỗ ở cổng của mình, trời vừa tối mà yếu máu thì ghé Điện thờ trước
   if (h.mua != null) return di(h, 'eq');   // lệnh Mua đồ
   if (h.hoc != null || h.bpCho) return di(h, 'aca');   // đã trả tiền học, điểm Bí Pháp
   if (h.r.ve) return di(h, 'hall');   // lệnh Về thị trấn
@@ -192,7 +195,7 @@ export const coDat = h => h.mua != null || h.hoc != null || !!h.bpCho;   // đã
 const nguong = (r, k) => r.ep && k !== 'hp' ? KIET : NGUONG;   // r.ep: đang đi săn theo lệnh, chưa đói mệt lắm thì chưa về
 const viecTai = o => NC.find(k => NHU_CAU[k].o === o);
 
-const DANG_DANH = ['san', 'boss', 'bc'];
+const DANG_DANH = ['san', 'boss', 'bc', 'vt'];
 export function buocThoSan(S, dt, R = Math.random) {
   for (const h of trongTran(S)) {
     const r = h.r ||= h.viec ? { ...moiR(cua(h.viec.o)), st: 'trong', dich: h.viec.o, t: h.viec.t, tg: h.viec.t } : moiR({ x: CONG_TRINH.hall.x + (R() - .5) * 220, y: 925 + R() * 70 }), c = chiSo(h);
@@ -203,7 +206,7 @@ export function buocThoSan(S, dt, R = Math.random) {
     troiThuoc(r, dt); if (h.chai && !h.chet && DANG_DANH.includes(r.st)) uongThuoc(S, h, c, R);
     if (r.keo) buocKeo(S, h, c, dt, R); if (r.keo3) buocKeo(S, h, c, dt, R, 'keo3'); if (h.n3) buocN3(S, h, c, dt, R); if (r.keo4) buocKeo(S, h, c, dt, R, 'keo4'); if (r.ngon) buocN4(S, h, c, dt, R); if (h.n4) buocCay(S, h, c, dt, R); if (r.song && !h.chet) h.hp = Math.min(c.hp, h.hp + c.hp * r.song.he * dt); if (r.an) { if (h.chet) r.an = null; else { h.hp = Math.min(c.hp, h.hp + c.hp * r.an.hoi * Math.min(dt, r.an.t)); if ((r.an.t -= dt) <= 1e-9) r.an = null; } }
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.lay > 0) r.lay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
-    if (coDat(h) && !h.chet && !h.veCho && (r.st === 'di' || r.st === 'trong') && !['eq', 'aca'].includes(r.dich)) { if (r.dich === 'market') r.ban1 = false; quyetDinh(S, h, R); }   // vừa có lệnh mua, học: đi ngay
+    if (coDat(h) && !h.chet && !h.veCho && !theoVT(S, h) && (r.st === 'di' || r.st === 'trong') && !['eq', 'aca'].includes(r.dich)) { if (r.dich === 'market') r.ban1 = false; quyetDinh(S, h, R); }   // vừa có lệnh mua, học: đi ngay
     if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || coDat(h) || h.diBan || h.diThuoc || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD'));
       let s = c.spd * (r.c === 'tran' || h.chet ? DI_THI_TRAN : 1) * (h.sta > 0 || h.chet ? 1 : HET_THE_LUC) * dt; nhipChan(r, s, dt);
@@ -228,7 +231,8 @@ export function buocThoSan(S, dt, R = Math.random) {
       if (h.veCho || h.goi || coDat(h) || h.diBan || h.diThuoc || r.ve || khuCua(h) !== r.c || thamGia(S, h) || !sanDuoc(S, h) || !r.ep && (h.viec || duViec(S, h)) || NC.some(k => h[k] < c[k] * nguong(r, k))) quyetDinh(S, h, R); else buocSan(S, h, dt, R);
     } else if (r.st === 'boss') {
       if (!thamGia(S, h) || h.goi || coDat(h) || r.ve || S.r.boss.m && NC.some(k => h[k] < c[k] * (k === 'hp' && BO[S.r.boss.k].rut || NGUONG))) quyetDinh(S, h, R); else buocDanhBoss(S, h, dt, R);
-    } else if (r.st === 'bc') {
+    } else if (r.st === 'vt') { if (theoVT(S, h)) buocGiu(S, h, dt, R); else quyetDinh(S, h, R); }
+    else if (r.st === 'bc') {
       if (!r.bc || h.veCho || r.ve || h.goi || coDat(h)) { r.bc = false; quyetDinh(S, h, R); } else (r.bc === 'ng' ? buocDanhNg : buocDanhBC)(S, h, dt, R);
     }
   }
@@ -237,6 +241,7 @@ export function buocThoSan(S, dt, R = Math.random) {
 export const bacMua = (S, h, id) => { let b = Math.min(5, capCT(S, id)); while (b > 0 && (h.vang < GIA_DICH_VU[b] || !conMon(S, id, b))) b--; return b; };
 function toiNoi(S, h, R) {
   const r = h.r, cap = bacMua(S, h, r.dich);
+  if (r.dich === 'cong') { if (!theoVT(S, h)) return quyetDinh(S, h, R); Object.assign(r, { st: 'vt', t: .3, cho: true, giu: null, mt: null }); return; }
   if (r.dich === 'boss') { if (!thamGia(S, h)) return quyetDinh(S, h, R); r.st = 'boss'; r.t = .3; r.ban1 = false; return; }
   if (r.dich === 'bicanh') { const L = r.bc && S.r[r.bc].luot; if (!L || L.m || L.vao) return quyetDinh(S, h, R); Object.assign(r, r.bc === 'ng' ? choNg(h) : choBC(h, r.bc), { c: r.bc, st: 'bc', t: .3, cho: true, ban1: false }); return; }
   if (laKhu(r.dich)) { r.st = 'san'; r.t = .3; r.ban1 = false; return; }
@@ -255,7 +260,7 @@ function toiNoi(S, h, R) {
 }
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocBep(S); buocThuoc(S); buocBT(S, dt, R); buocThu(S, dt, R); buocTH(S, dt, R); buocThue(S, dt); ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocVT(S, dt, R); buocBep(S); buocThuoc(S); buocBT(S, dt, R); buocThu(S, dt, R); buocTH(S, dt, R); buocThue(S, dt); if (!khoaVT(S)) ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; if (!choTrong(S)) return null; const h = nhan(S, R); quaTrieuHoi(S, [h], bacCua); return h;
 }
 
@@ -267,6 +272,7 @@ export function trangThai(h) {
   if (h.viec && (!r || trongViec(h))) return (h.viec.o === 'tree' ? 'Đang thức tỉnh' : 'Đang luyện cấp') + ', còn ' + phutGiay(h.viec.t);
   if (r?.doi) return h.cap >= CAP_MAX ? 'Đang chờ đủ vàng để thức tỉnh' : 'Đang chờ đủ vàng để luyện cấp';
   if (!r || r.st === 'ranh') return 'Đang nghĩ xem làm gì';
+  if (r.st === 'vt') return (r.cho ? 'Đang canh ' : 'Đang giữ ') + CONG_VT[h.cong].ten; if (r.st === 'di' && r.dich === 'cong') return 'Đang chạy về ' + CONG_VT[h.cong].ten;
   if (r.st === 'boss') return r.cho ? 'Đang chờ boss xuất hiện' : 'Đang đánh ' + r.boss;
   if (r.st === 'bc') return r.cho ? `Đang chờ đồng đội ${r.bc === 'ng' ? 'ở cửa Ngục' : 'trong bí cảnh'}` : 'Đang đánh ' + tenBC(r.bc);
   if (r.st === 'di' && r.cb) return 'Hồi sức để đánh boss';
@@ -298,7 +304,7 @@ export function docThoSan(h, co = new Set()) {
   }
   if (o.o === 'tran' && Number.isInteger(h.hoc) && h.hoc > 10) { const [r, c] = nutCuaMa(h.hoc); if (h.hoc < 13 ? !o.n4 : o.n4 && nutDong4(o, r)[c] && o.n4.cap[r] < N4.cap && (!o.n4.cap[r] || o.n4.chon[r] === c)) o.hoc = h.hoc; }
   docBP(o, h); const thu = docThuCua(h.thu); if (thu) o.thu = thu;
-  if (h.khoa === true) o.khoa = true; if (typeof h.khu === 'string' && laKhu(h.khu)) o.khu = h.khu; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
+  if (h.khoa === true) o.khoa = true; if (typeof h.khu === 'string' && laKhu(h.khu)) o.khu = h.khu; if (CONG_VT[h.cong]) o.cong = h.cong; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   o.tb = {}; for (const k of Object.keys(h.tb && typeof h.tb === 'object' ? h.tb : {})) { const it = docMon(h.tb[k], co); if (it && it.o === k && (k !== 'wpn' || it.n === o.nghe)) o.tb[k] = it; }
   if (Number.isInteger(h.mua) && o.o === 'tran') o.mua = h.mua;
   if (['tree', 'train'].includes(h.viec?.o) && h.viec.t > 0 && (h.viec.o === 'train' || o.sao < SAO_MAX)) o.viec = { o: h.viec.o, t: Math.min(h.viec.t, (h.viec.o === 'tree' ? THUC_TINH : TAP).tg * (o.sao + 1)) };

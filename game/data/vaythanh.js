@@ -1,0 +1,28 @@
+// Quỷ Vây Thành (mota/dot-17.md, duyệt 24/12/2026): cứ đủ giờ thì đêm kế tiếp là đêm trăng máu, quỷ kéo tới bốn cổng, thợ săn tự chia nhau giữ.
+// mo: cấp Tòa thị chính; nguoi: cần chừng này người; cho: giây thật giữa hai đêm; dot: giây của ba đợt tính từ 18:00 trong game; het: trời sáng;
+// hoi: phần HP hồi khi hết một đợt; nhip: giây giữa hai đòn; moiNguoi: số quái cho mỗi người giữ cổng; dap: phần sát thương khi đập cổng; hang: nhiều nhất mấy con chen được tới người (không hơn số người đang đứng giữ); chuan: máu Tinh anh, Thủ lĩnh tính cho cổng có chừng này người, ít hay nhiều hơn thì theo tỉ lệ
+export const VT = { mo: 2, nguoi: 4, cho: 10800, dot: [60, 150, 240], het: 360, hoi: .3, nhip: 2, moiNguoi: 3, them: [[], ['tinhanh', 'tinhanh'], ['thulinh', 'tinhanh']], def: 200, dap: .2, hang: 3, chuan: 4, buGio: 360, lech: .5 };
+export const HANG_VT = { thuong: { hp: 1, atk: 1 }, tinhanh: { hp: 5, atk: 1.5 }, thulinh: { hp: 20, atk: 2.5 } };
+// Mức vây thành: máu một con thường ở mức 1, mỗi mức ×tang. atk: sức công ở vài mức, ở giữa thì nội suy, trên mức cuối thì ×tang. dps: sát thương mỗi giây của đội hợp mức 1.
+export const MUC_VT = { hp: 500, tang: 1.15, dps: 83, atk: [[1, 320], [9, 730], [22, 2100], [29, 5200], [47, 2.5e5], [80, 2e8], [97, 6.5e8], [110, 3.5e9], [116, 5.6e9]] };
+export const KQ_VT = { trangVen: .9, tron: 3, du: 1, thua: -1 };   // giữ đủ 4 cổng và cổng nào cũng còn trên trangVen máu, giữ đủ 4 cổng, giữ được 0 hoặc 1 cổng
+// Nâng cổng: mau, thap là phần cộng mỗi cấp (thap: tháp canh bắn theo ATK trung bình của người giữ, nhipThap giây một phát); vang: giá cấp 1, mỗi cấp gấp đôi; thuong, hiem: nguyên liệu × cấp
+export const NANG_CONG = { max: 10, mau: .1, thap: .05, nhipThap: 2, vang: 2000, thuong: 30, hiem: 3 };
+export const THUONG_VT = { da: 3, thuong: 30, hiem: 4, duDa: 8, quy: 1, mucDa: 5 };   // mỗi cổng giữ được; duDa, quy: thêm khi giữ đủ 4 cổng; mucDa: lập mức cao nhất mới
+// Bốn cổng, đặt ngay khe tường ở đầu cầu. nhom: nhóm quái (0 Thú nhân, 1 Xác sống, 2 Ác quỷ, null là lẫn cả ba); ra: hướng ra ngoài; doc: dọc theo tường; xa: chỗ quái hiện ra; thap: hai tháp canh
+export const CONG_VT = [
+  { ten: 'Cổng Tây Nam', nhom: 0, x: 800, y: 1215, ra: [-.86, .51], doc: [.86, .51], xa: 300, thap: [[708, 1145], [888, 1253]] },
+  { ten: 'Cổng Nam', nhom: 1, x: 1400, y: 1508, ra: [0, 1], doc: [1, 0], xa: 330, thap: [[1298, 1499], [1502, 1499]] },
+  { ten: 'Cổng Đông Nam', nhom: 2, x: 2000, y: 1215, ra: [.86, .51], doc: [.86, -.51], xa: 300, thap: [[2092, 1145], [1912, 1253]] },
+  { ten: 'Cổng Tây Bắc', nhom: null, x: 800, y: 487, ra: [-.86, -.51], doc: [.86, -.51], xa: 175, thap: [[888, 423], [708, 531]] },
+];
+// Lời từ thietke/loi-vaythanh.txt. sang: Linh báo trước, toi: trời tối, thang: giữ đủ 4 cổng, vo: có cổng vỡ; doi, danh: thợ săn đứng chờ và đang đánh; khoa: Linh trả lời lệnh đi chỗ khác trong đêm
+export const LOI_VT = {
+  sang: ['Hội trưởng ơi, đêm trăng máu sắp đến rồi ạ!', 'Em vừa thấy ánh trăng chuyển sang màu đỏ!', 'Hội trưởng cho mọi người chuẩn bị vũ khí nhé!', 'Đêm nay quỷ có thể kéo đến đông hơn mọi khi!', 'Em đã kiểm tra kho lương thực và thuốc men rồi ạ!', 'Bốn cổng thành cần được bố trí thợ săn cẩn thận!', 'Mong đêm nay mọi người đều trở về nguyên vẹn!', 'Hội trưởng, em nghĩ chúng ta nên chuẩn bị ngay!'],
+  toi: ['Trời tối rồi ạ! Mọi người mau ra cổng thôi!', 'Hội trưởng, các đội thợ săn đã sẵn sàng xuất phát!', 'Đèn canh gác đã thắp, bốn cổng đang chờ người!', 'Em đã chuyển lệnh phòng thủ đến các đội rồi ạ!', 'Quỷ có thể xuất hiện bất cứ lúc nào, cẩn thận nhé!', 'Hội trưởng, trận đêm nay chính thức bắt đầu rồi!'],
+  thang: ['Hội trưởng ơi! Cả bốn cổng đều an toàn rồi ạ!', 'Tuyệt quá! Không một con quỷ nào lọt vào thành!', 'Các đội đã hoàn thành nhiệm vụ xuất sắc!', 'Em đã nhận được tin thắng trận từ cả bốn cổng!', 'Hội trưởng giỏi quá, thị trấn lại bình yên rồi!', 'Em sẽ ghi chiến công hôm nay vào sổ hội!', 'Mọi người đã vất vả rồi, mau về nghỉ ngơi nhé!', 'Đêm nay chúng ta lại bảo vệ được mái nhà này!'],
+  vo: ['Hội trưởng ơi, một cổng đã bị quỷ phá vỡ!', 'Tuy có tổn thất, nhưng các đội vẫn đang cố thủ!', 'Em đã cho người hỗ trợ khu vực bị vỡ cổng!', 'Đừng nản lòng nhé, chúng ta vẫn còn cơ hội!', 'Các thợ săn đang tập hợp lại để chặn quỷ!', 'Hội trưởng, xin hãy chỉ huy mọi người thật bình tĩnh!', 'Một cánh cổng mất đi không có nghĩa là thất bại!', 'Em tin chúng ta vẫn có thể bảo vệ thị trấn!'],
+  doi: ['Sao mãi chưa tới? Ta còn phải về ăn tối!', 'Cổng này có ta, quỷ đừng hòng bước qua!', 'Đêm nay gió lạnh thật, quỷ chắc cũng rét nhỉ?', 'Ta đã mài kiếm ba lần, chỉ chờ chúng thôi!', 'Đứng gác lâu quá, chân ta sắp mọc rễ rồi!', 'Có tiếng động! À, hóa ra là bụng ta.', 'Cứ tới đi, ta đang nóng máy đây!', 'Ta không sợ quỷ, chỉ sợ thiếu tiền thưởng!', 'Phía trước tối om, chẳng thấy gì cả!', 'Đội bên cạnh còn thức chứ? Đừng ngủ nhé!', 'Cổng vững, kiếm sắc, tinh thần cũng tạm ổn!', 'Ta nghe tiếng gầm rồi. Chắc không phải gió đâu!', 'Đêm nay mà yên ổn, ta sẽ ngủ ba ngày!', 'Có ai mang trà nóng không? Ta bắt đầu lạnh rồi!'],
+  danh: ['Tới rồi! Chúng đông hơn ta tưởng!', 'Đừng để con nào lọt qua cổng!', 'Kiếm ta còn chưa kịp nguội đâu!', 'Tránh ra! Ta xử con to xác này!', 'Bên trái có quỷ! Chặn nó lại!', 'Cứ đánh đi, cổng vẫn còn đứng vững!', 'Ta chém một con, chúng mọc thêm ba!', 'Đừng chen hàng! Từng con một thôi!', 'Khiên sắp vỡ rồi, đổi người ngay!', 'Đừng có cắn áo ta, mới giặt đấy!', 'Chúng tưởng đông là thắng được à?', 'Giữ đội hình! Đừng ham đuổi theo!', 'Quỷ nhiều thật, kiếm cũng mỏi tay rồi!', 'Còn đứng được là còn đánh được!'],
+  khoa: ['Đêm nay ai cũng phải giữ cổng, sáng mai em sắp xếp nhé!', 'Quỷ đang vây thành, chưa rời cổng được đâu ạ!'],
+};

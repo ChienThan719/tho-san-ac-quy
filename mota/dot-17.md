@@ -1,12 +1,14 @@
-# Đợt 17: Quỷ Vây Thành, thời tiết, Sổ tay quái vật (bản 1, chờ duyệt)
+# Đợt 17: Quỷ Vây Thành, thời tiết, Sổ tay quái vật (bản 2, duyệt 24/12/2026)
 
 Người dùng chốt hướng ngày 24/12/2026: "quỷ vây thành diễn ra vào đêm trăng máu, thợ săn tự chia khu và giữ nguyên vị trí cổng của mình và ý 4" (ý 4 là thời tiết và Sổ tay quái vật).
 
 Mục tiêu: lâu lâu có một đêm cả thị trấn cùng giữ cổng; ngày nào đi săn cũng hơi khác; hạ quái thì mở dần chuyện về từng loài.
 
-Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claude đề xuất, chờ duyệt. Chia làm hai phần: **17a** Quỷ Vây Thành, **17b** thời tiết và Sổ tay.
+Người dùng duyệt ngày 24/12/2026: "F tối đa thành 10% khi đủ 3 nhóm quái, làm". A–E theo đề xuất.
 
-## 0. Các mục cần chọn
+Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claude đề xuất, đã duyệt. Chia làm hai phần: **17a** Quỷ Vây Thành, **17b** thời tiết và Sổ tay.
+
+## 0. Các mục đã chọn
 
 | | Chuyện | Đề xuất |
 |---|---|---|
@@ -15,7 +17,7 @@ Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claud
 | C | Thua thì sao | **Không mất gì**, chỉ không có rương của cổng bị vỡ. |
 | D | Trong đêm đó ra lệnh được không | **Lệnh đi chỗ khác tạm khóa** tới sáng, vì ai cũng phải giữ cổng của mình. |
 | E | Thời tiết | Mưa, sương, giông đều có **một cái hại và một cái lợi**, không kiểu nào chỉ có hại. |
-| F | Sổ tay quái vật | 14 trang, mỗi trang 3 mốc. Quái thường: mỗi mốc **+1% sát thương lên nhóm quái đó**, tối đa +9% mỗi nhóm. |
+| F | Sổ tay quái vật | 14 trang, mỗi trang 3 mốc. Quái thường: mỗi mốc **+1% sát thương lên nhóm quái đó**, tối đa +9% mỗi nhóm; **đủ cả 3 nhóm thì mỗi nhóm thành +10%** [bạn nói]. |
 
 ## 1. Quỷ Vây Thành (17a)
 
@@ -32,6 +34,8 @@ Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claud
 | 23:00 | 2:30 | Đợt 2, có Tinh anh |
 | 2:00 | 4:00 | Đợt 3, có Thủ lĩnh |
 | 6:00 | 6:00 | Mặt trời lên, quái còn lại tan thành tro, mở rương |
+
+Đánh lui hết đợt 3, hoặc cả bốn cổng đều vỡ, thì xong sớm, không phải chờ tới 6:00.
 
 - Đội đang ở Ngục, bí cảnh hay đang đánh boss thì đánh xong lượt đó rồi mới về cổng. Lượt mới không mở trong đêm. Người đang thức tỉnh hoặc tập luyện thì tạm dừng, sáng làm tiếp, giống lúc gọi boss.
 - Tắt game giữa đêm thì đêm đó không tính, lần sau mở game có lại một đêm từ đầu.
@@ -58,7 +62,9 @@ Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claud
 ### Quái và mức vây thành [đề xuất]
 
 - Mỗi cổng mỗi đợt: **3 con cho mỗi người đang giữ cổng**. Đợt 2 thêm 2 Tinh anh, đợt 3 thêm 1 Tinh anh và 1 Thủ lĩnh. Cổng chưa có ai tới thì đợt đó không bị đánh.
-- Quái đánh người giữ cổng trước. Không còn ai đứng thì chúng đập cổng.
+- Mỗi cổng có tối đa 3 con chen được tới người (không hơn số người đang đứng giữ). Những con phía sau ném đá vào cổng, chỉ bằng 20% sát thương. Không còn ai đứng thì cả bầy đập cổng. Có như vậy máu cổng mới vơi dần để biết hôm đó giữ chắc hay suýt vỡ.
+- Người đánh gần (tối đa 4) đứng trước cổng trên đầu cầu, người đánh xa đứng trong cổng bắn qua.
+- Máu Tinh anh, Thủ lĩnh tính cho cổng có 4 người; ít hay nhiều người hơn thì theo tỉ lệ. Quái có 200 DEF ở mọi mức.
 - **Mức vây thành** tăng giảm theo kết quả:
 
 | Kết quả | Mức |
@@ -69,21 +75,30 @@ Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claud
 | Giữ 0 hoặc 1 cổng | −1 |
 
 - Mỗi mức quái hơn mức trước 15% máu, sức công cũng tăng theo. Đội mới nâng đồ thì vài đêm là lên tới mức hợp sức.
-- Mức vừa sức tính từ sát thương mỗi giây trung bình của đội, đo bằng luật thật của game:
+- Mức đầu tiên tính từ sát thương mỗi giây trung bình của đội. Bảng dưới đo bằng luật thật của game (`node tools/do-vay.mjs`), cổng cấp 0:
 
-| Đội | Mức vừa sức |
-|---|---|
-| Cấp 10, chưa có đồ | 1 |
-| Cấp 30, đồ Rừng Sương | 9 |
-| Cấp 60, đồ Đầm Lầy | 20 |
-| Thế giới 2, đồ Núi Lửa bậc 2 | 38 |
-| Thế giới 5, đồ Núi Lửa bậc 5 | 63 |
-| Thế giới 7, nghề 2, đồ bậc 6 | 83 |
-| Thế giới 9, nghề 3, đồ bậc 7 | 91 |
-| Thế giới 10, nghề 4, vũ khí bậc 8 | 96 |
+| Đội | Mức game tự chọn | Giữ đủ 4 cổng tới khoảng mức |
+|---|---|---|
+| 6 người cấp 10, chưa có đồ | 1 | 1 (8 trên 10 đêm) |
+| 8 người cấp 30, đồ Rừng Sương | 10 | 13 (5 trên 8) |
+| 10 người cấp 60, đồ Đầm Lầy | 20 | 23 |
+| 12 người cấp 100, đồ Núi Lửa | 22 | 31 |
+| 14 người thế giới 2, đồ Núi Lửa bậc 2 | 38 | 49 |
+| 16 người thế giới 5, đồ Núi Lửa bậc 5 | 63 | 79 |
+| 18 người thế giới 7, nghề 2, đồ bậc 6 | 83 | 98 |
+| 18 người thế giới 9, nghề 3, đồ bậc 7 | 91 | 112 |
+| 18 người thế giới 10, nghề 4, vũ khí bậc 8 | 96 | 119 |
+
+Máu một con thường: 500 ở mức 1, mỗi mức ×1,15. Sức công một con thường (giữa hai mốc thì tính theo đường cong, trên mức 116 thì ×1,15 mỗi mức):
+
+| Mức | 1 | 9 | 22 | 29 | 47 | 80 | 97 | 110 | 116 |
+|---|---|---|---|---|---|---|---|---|---|
+| Công | 320 | 730 | 2.100 | 5.200 | 250.000 | 200 triệu | 650 triệu | 3,5 tỉ | 5,6 tỉ |
+
+Tinh anh: máu ×5, công ×1,5. Thủ lĩnh: máu ×20, công ×2,5.
 
 - Ở mức vừa sức: một người hạ một con thường trong khoảng 6 giây, Tinh anh bằng 5 con thường, Thủ lĩnh bằng 20 con. Đợt 3 đánh hết khoảng 1 phút trong 2 phút.
-- **Máu và công chính xác thì đo lúc làm, rồi báo bạn duyệt trước khi chốt**, như đã làm với boss. Mục tiêu đo: đúng mức thì giữ đủ 4 cổng khoảng 7 trên 10 đêm.
+- **Máu và công ở trên chờ bạn duyệt.** Mức tăng 1 hoặc 3 mỗi đêm thắng nên vài đêm là lên tới mức hợp sức; tới đó thì giữ đủ 4 cổng khoảng 7 trên 10 đêm.
 
 ### Cổng và tháp canh [đề xuất]
 
@@ -108,8 +123,8 @@ Ký hiệu: **[bạn nói]** người dùng yêu cầu, **[đề xuất]** Claud
 ### Giao diện
 
 - **Tòa thị chính thêm ngăn thứ ba, Phòng thủ:** đêm trăng máu kế tiếp còn bao lâu, mức đang có và mức cao nhất, rồi 4 ô cổng: cấp, ai đang giữ, nút Nâng.
-- **Chạm vào cổng trên bản đồ** cũng mở thẻ của cổng đó.
-- **Trong đêm:** trên mỗi cổng có thanh máu; ô ở góc bản đồ (chỗ ô boss) ghi "Đợt 2 / 3, còn 1:20" và bốn chấm cổng, bấm vào là bản đồ lia về thị trấn.
+- **Chạm vào cổng trên bản đồ** cũng mở thẻ của cổng đó. Ban ngày cổng mở, chỉ thấy hai trụ đá có đuốc.
+- **Trong đêm:** trên mỗi cổng có thanh máu; ô ở góc bản đồ (chỗ ô boss) ghi "Đợt 2 / 3, còn 1:20" và bốn thanh máu cổng, bấm vào là bản đồ lia tới cổng đó. Ban ngày trước đêm trăng máu, ô này báo còn bao lâu quỷ tới.
 - **Sáng ra:** thẻ kết quả ghi cổng nào giữ được, ai hạ nhiều nhất, phần thưởng, lên hay xuống mức. Một nút **Nhận**.
 - Cổng gỗ có 3 hình: nguyên, nứt, vỡ.
 
@@ -145,7 +160,7 @@ Trạng thái của boss tuần cũng có tên "Trăng Máu", không liên quan.
 | Boss: số lần đã hạ | 1 | 10 | 30 |
 | Boss: thưởng | 10 đá quý | 20 đá quý | 40 đá quý |
 
-- **+1%** là sát thương lên cả nhóm của loài đó, cộng chung với dòng phụ cùng loại trên trang bị. Đủ 3 loài thì +9% cho nhóm đó.
+- **+1%** là sát thương lên cả nhóm của loài đó, cộng chung với dòng phụ cùng loại trên trang bị. Đủ 3 loài thì +9% cho nhóm đó. Mở đủ mốc của cả 3 nhóm (9 loài) thì mỗi nhóm lên **+10%** [bạn nói].
 - Trang boss chỉ thưởng đá quý, không cộng sát thương, để máu boss đã chốt không phải đo lại.
 - Tổng cả sổ là 665 đá quý.
 - Đo bằng luật thật: 10 người hạ khoảng 1.100 con mỗi giờ. Mốc 1 chưa tới 1 giờ, mốc 2 khoảng 6 giờ, mốc 3 khoảng 30 giờ cho mỗi loài.

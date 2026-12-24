@@ -40,7 +40,7 @@
 .nut[aria-pressed=true]:not(.chinh) { border-image: var(--k-vang); color: #2a1606; text-shadow: 0 1px #ffe9b0 }
 
 /* ô */
-.o, .ngaydd, .mocdd > div, .ruongnv, .n2luoi > div, .dongphu, .ct4, .nut4s button, .ngo > *, .hang, .chuyendi, .bathu > *, .noidi { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-o) }
+.o, .ngaydd, .mocdd > div, .ruongnv, .n2luoi > div, .dongphu, .ct4, .nut4s button, .ngo > *, .hang, .chuyendi, .bathu > *, .noidi, .kqcong > div { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-o) }
 .o { padding: 12px 8px 13px } .o.hiem { border-color: transparent; border-image-source: url(../art/khung/o-tim.png) } .o[aria-pressed=true], .mon.dangchon, .ngaydd.nay, .ruongnv.san, .nut4s button.co, .chuyendi.san, .noidi[aria-pressed=true] { background: none; border-color: transparent; border-image-source: url(../art/khung/o-chon.png); box-shadow: none } .o:active { filter: brightness(1.25) } .o.khoa canvas { filter: brightness(.75) }
 .ngo > span { border-image: none; border: 2px dashed #5a432b } .dongphu { padding: 14px 16px } .n2luoi > div, .ct4 { padding: 16px } .ruongnv { padding: 16px } .nut4s button { padding: 10px } .ngaydd { padding: 10px 6px } .mocdd > div { padding: 13px 10px }
 .khung { border-radius: 0; box-shadow: 0 0 0 2px var(--den), inset 0 0 0 2px #0006 } .odo { border-radius: 0; background: #17100b; border: 2px solid #8d6d3e; box-shadow: 0 0 0 2px var(--den), inset 0 0 0 2px #0008 } .ophu { border-color: #8f5fc0 } .hkn { border-radius: 0; border: 2px solid #a98a58; box-shadow: 0 0 0 2px var(--den) }

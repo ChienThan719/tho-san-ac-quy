@@ -1360,7 +1360,7 @@ const THANH_TUU={
  dg:[[5,15,30,60,150,300,600],[30,60,120,250,300,400,500]],wd:[[5,10,20,30,40,50],[30,80,200,300,400,500]],hn:[[5,10,15,18],[20,40,80,150]],lv:[[20,40,60,80,100],[20,40,80,150,300]],
  aw:[[1,5,15,30],[30,60,120,250]],tr:[[3,4,5],[30,100,300]],j3:[[1,5,10],[50,120,300]],j4:[[1,5,10],[100,250,500]],die:[[1,10,50],[10,20,40]],
  gold:[[1e4,1e5,1e6,1e7,1e8,1e9],[10,40,120,400,500,600]],bl:[[10,25,40],[20,60,150]],st:[[3,4,5,6,7,8],[20,60,150,200,300,400]],set:[[1,2,3,4],[50,150,400,500]],en:[[5,8,10,15,20],[30,80,200,300,500]],
- dd:[[7,30,100],[30,100,300]],rd:[[7,30,100],[30,100,300]],bt:[[10,50,200],[20,60,150]],pet:[[1,3,5],[20,60,150]],th:[[10,50,200],[20,60,150]]};
+ dd:[[7,30,100],[30,100,300]],rd:[[7,30,100],[30,100,300]],bt:[[10,50,200],[20,60,150]],pet:[[1,3,5],[20,60,150]],th:[[10,50,200],[20,60,150]],sg:[[1,10,50,200],[20,50,120,300]]};
 
 // Thám hiểm (đợt 16, duyệt 24/12/2026): ba con thú đi chung một chuyến, lên cấp riêng, cả nhóm hưởng trung bình cộng điểm kỹ năng.
 // chung: mo cấp Tòa thị chính, EXP lên cấp kế = goc + cấp³ / chia, nang giá đá quý 3 lần nâng EXP mỗi ngày, datLai đá quý đặt lại điểm, xa ô tích Đi xa hơn; kn: [mỗi điểm, tối đa];
@@ -1368,3 +1368,10 @@ const THANH_TUU={
 const THAM_HIEM={chung:{mo:1,capMax:50,lenCap:{goc:20,chia:25},nang:[10,20,30],datLai:50,xa:{gio:2,thuong:2.2}},kn:{xp:[0.03,20],vang:[0.05,20],nl:[0.05,20],quy:[0.05,20]},
  noi:[[1,900,10,3,[45,300],[24,3],'rung',0.09],[10,1800,23,6,[105,700],[54,6],'rung',0.21],[20,3600,52,9,[240,1600],[120,15],'dam',0.45],[30,7200,118,15,[540,3600],[270,33],'nui',1],[40,14400,265,24,[1200,8000],[600,72],null,2.25]],
  quy:[['cuong.0',10,0.35],['sang.0',2,0.2],['chia.0',1,0.18],['tinhThe',1,0.14],['thuoctc.0',1,0.08],['trung.0',1,0.05]]};
+
+// Quỷ Vây Thành (đợt 17a, duyệt 24/12/2026): cứ 3 giờ thật có một đêm trăng máu, ba đợt quái đánh bốn cổng. Ý nghĩa từng số ghi ở game/data/vaythanh.js.
+// muc.hp, muc.atk, chung.dap, chung.def, hang: đo bằng tools/do-vay.mjs, chờ người dùng duyệt
+const VAY_THANH={chung:{mo:2,nguoi:4,cho:10800,dot:[60,150,240],het:360,hoi:.3,nhip:2,moiNguoi:3,them:[[],['tinhanh','tinhanh'],['thulinh','tinhanh']],def:200,dap:.2,hang:3,chuan:4,buGio:360,lech:.5},
+ hang:{thuong:{hp:1,atk:1},tinhanh:{hp:5,atk:1.5},thulinh:{hp:20,atk:2.5}},
+ muc:{hp:500,tang:1.15,dps:83,atk:[[1,320],[9,730],[22,2100],[29,5200],[47,2.5e5],[80,2e8],[97,6.5e8],[110,3.5e9],[116,5.6e9]]},
+ kq:{trangVen:.9,tron:3,du:1,thua:-1},nang:{max:10,mau:.1,thap:.05,nhipThap:2,vang:2000,thuong:30,hiem:3},thuong:{da:3,thuong:30,hiem:4,duDa:8,quy:1,mucDa:5}};

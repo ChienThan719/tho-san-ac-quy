@@ -31,13 +31,16 @@ export function buocTH(S, giay, R = Math.random) { const d = S.th.di; if (!d || 
 
 // Trả về số cấp vừa lên
 export function themXP(c, x) { const cu = c.cap; c.xp += x; while (c.cap < TH.capMax && c.xp >= canXP(c.cap)) c.xp -= canXP(c.cap++); if (c.cap >= TH.capMax) c.xp = 0; return c.cap - cu; }
-const chiaNL = (n, ds, R) => { const o = ds.map(() => Math.floor(n / ds.length)); for (let d = n - tong(o); d > 0; d--) o[Math.floor(R() * o.length)]++; return ds.map((id, i) => [id, o[i]]); };   // chia đều, phần lẻ ngẫu nhiên
+export const chiaNL = (n, ds, R) => { const o = ds.map(() => Math.floor(n / ds.length)); for (let d = n - tong(o); d > 0; d--) o[Math.floor(R() * o.length)]++; return ds.map((id, i) => [id, o[i]]); };   // chia đều, phần lẻ ngẫu nhiên
+// Quay n món đồ quý, cộng vào quy: { mã: số }; nhận đồ vào Kho
+export function quayDo(n, R, quy = {}) { for (; n > 0; n--) { let x = R(), i = 0; while (i < DO_QUY.length - 1 && x >= DO_QUY[i][2]) x -= DO_QUY[i++][2]; quy[DO_QUY[i][0]] = (quy[DO_QUY[i][0]] || 0) + DO_QUY[i][1]; } return quy; }
+export const nhanDo = (S, ds) => { for (const [k, v] of ds) if (k === 'tinhThe') S.tinhThe += v; else S.kho[k] = (S.kho[k] || 0) + v; };
 // Mở rương: { noi, xa, da, vang, xp, nl: { mã: số }, ruong: số rương nguyên liệu, quy: { mã: số }, len: [[con, cấp cũ, cấp mới]], ke: [con, câu chuyện], linh } hoặc null. Vàng là quà nên không tính vào thu nhập gần đây.
 export function moRuongTH(S, R = Math.random) {
   if (!choMo(S)) return null; const { noi, xa } = S.th.di, T = thuongTH(S, noi, xa), b = bacTG(S), nl = {}, quy = {}, ruong = 1 + (R() < T.them), len = [];
   for (let r = 0; r < ruong; r++) { const q = DS_KHU.indexOf(T.khu || chon(DS_KHU, R)) * 2, loai = hiem => Object.keys(NGUYEN_LIEU).filter(k => NGUYEN_LIEU[k].quai >> 1 === q >> 1 && !!NGUYEN_LIEU[k].hiem === hiem); [false, true].forEach((h, i) => { for (const [k, n] of chiaNL(T.nl[i], loai(h), R)) if (n) nl[k + '.' + b] = (nl[k + '.' + b] || 0) + n; }); }
-  let n = Math.floor(T.quy + 1e-9); n += R() < T.quy - n; for (; n > 0; n--) { let x = R(), i = 0; while (i < DO_QUY.length - 1 && x >= DO_QUY[i][2]) x -= DO_QUY[i++][2]; quy[DO_QUY[i][0]] = (quy[DO_QUY[i][0]] || 0) + DO_QUY[i][1]; }
-  S.da += T.da; S.vang += T.vang; for (const [k, v] of [...Object.entries(nl), ...Object.entries(quy)]) if (k === 'tinhThe') S.tinhThe += v; else S.kho[k] = (S.kho[k] || 0) + v;
+  let n = Math.floor(T.quy + 1e-9); n += R() < T.quy - n; quayDo(n, R, quy);
+  S.da += T.da; S.vang += T.vang; nhanDo(S, [...Object.entries(nl), ...Object.entries(quy)]);
   S.th.con.forEach((c, i) => { const cu = c.cap; if (themXP(c, T.xp)) len.push([i, cu, c.cap]); }); S.th.di = null; demNV(S, 'th');
   const i = Math.floor(R() * CON_TH.length), ke = [i, chon(LOI_TH.ke[i], R).replace('{P}', NOI_TH[noi].ten)]; return { noi, xa, da: T.da, vang: T.vang, xp: T.xp, nl, ruong, quy, len, ke, linh: len.length ? loiLen(chon(len, R)[0], R) : '' };
 }

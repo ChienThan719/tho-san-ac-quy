@@ -11,7 +11,7 @@ import { luc } from './san.js';
 import { soGon } from './dinhdang.js';
 
 export const DS_TT = Object.keys(THANH_TUU), TONG_MOC = DS_TT.reduce((a, k) => a + THANH_TUU[k].moc.length, 0);
-const DEM = ['el', 'ld', 'boss', 'aw', 'die', 'gold', 'rd', 'bt', 'th'], SAU_O = Object.keys(O_TB).filter(o => !KHONG_REN[o]);
+const DEM = ['el', 'ld', 'boss', 'aw', 'die', 'gold', 'rd', 'bt', 'th', 'sg'], SAU_O = Object.keys(O_TB).filter(o => !KHONG_REN[o]);
 export const ttMoi = () => ({ so: {}, nhan: {}, dat: {}, thu: [] });
 export function demTT(S, k, n = 1) { if (S.tt && DEM.includes(k)) S.tt.so[k] = (S.tt.so[k] || 0) + n; }
 

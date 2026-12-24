@@ -19,6 +19,7 @@ import { bangHocVien } from './banghocvien.js';
 import { bangThuoc, bangChiSo } from './bangthuoc.js';
 import { bangBangTin, khoiDanhVong } from './bangbangtin.js';
 import { nganThamHiem } from './bangthamhiem.js';
+import { nganPhongThu } from './bangvaythanh.js';
 import { choMo } from '../logic/thamhiem.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
@@ -42,7 +43,7 @@ function hang(S, id) {
 function khoiTG(S, hoi) {
   const x = xetTG(S), dau = `<h3>Thế giới</h3>${dong('Đang ở', 'Thế giới ' + S.tg)}${S.tg < TG_KHO.tu ? dong('Sức quái, vàng, EXP', '×' + soLe(heHP(S))) : dong('Máu quái', '×' + soLe(heHP(S))) + dong('Công và thủ của quái', '×' + soLe(heCong(S))) + dong('Vàng, EXP', '×' + soLe(heVang(S)))}${dong('Tỉ lệ rơi đồ', Math.round(heRoi(S) * 100) + '%')}${dong('Nguyên liệu quái rơi', 'bậc ' + bacTG(S))}`; if (!x) return dau + '<p class="phu">Đây là thế giới cao nhất hiện có.</p>';
   return dau + dong(x.loi ? `Lõi thế giới ${S.tg}` : `Người đã thức tỉnh ${x.n} lần`, `${x.co} / ${x.can}`, x.co < x.can ? 'thieu' : '') + (hoi && x.duoc ? `<p>Mở thế giới ${x.n}${x.loi ? ` sẽ dùng Lõi thế giới ${S.tg} và` : ' rồi thì'} không quay lại được. Quái mạnh hơn hẳn${x.n > BAC_MAX ? '' : ` và rơi nguyên liệu bậc ${x.n}`}.${x.ket ? ` ${x.ket} người trong thị trấn chưa thức tỉnh đủ sẽ không săn được, phải tới Khu tập luyện rồi thức tỉnh.` : ''}</p><div class="doi"><button class="nut" data-act="hoitg">Để sau</button><button class="nut chinh" data-act="motg">Mở luôn</button></div>`
-    : `<button class="nut chinh" data-act="hoitg:co" ${x.duoc ? '' : 'disabled'}>Mở thế giới ${x.n}</button>${x.duoc ? '' : `<p class="phu">${x.boss ? 'Đợi xong trận boss đã.' : x.loi ? `Lõi thế giới ${S.tg} có ${phanTram(HU.thuong.loi)} cơ hội rơi khi hạ ${HU.ten}. Xem Núi Lửa để gọi boss này.` : 'Thợ săn cấp 100 đủ vàng sẽ tới Cây Thế Giới để thức tỉnh.'}</p>`}`);
+    : `<button class="nut chinh" data-act="hoitg:co" ${x.duoc ? '' : 'disabled'}>Mở thế giới ${x.n}</button>${x.duoc ? '' : `<p class="phu">${x.boss ? S.r?.vt ? 'Đợi qua đêm trăng máu đã.' : 'Đợi xong trận boss đã.' : x.loi ? `Lõi thế giới ${S.tg} có ${phanTram(HU.thuong.loi)} cơ hội rơi khi hạ ${HU.ten}. Xem Núi Lửa để gọi boss này.` : 'Thợ săn cấp 100 đủ vàng sẽ tới Cây Thế Giới để thức tỉnh.'}</p>`}`);
 }
 function bangTTC(S, hoi) {
     const mo = Object.entries(CONG_TRINH).filter(([, v]) => v.moO)
@@ -68,8 +69,9 @@ export function bangVangMat(S, kq) {
 const daMoCS = (S, id) => { const ds = chiSo4CT(S, id); return `Đã mở ${ds.filter(c => c.mo).length}/${ds.length} chỉ số`; };
 
 export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG, n2, camOn, goiTH } = {}) {
-  const nut = (k, ten) => `<button data-act="nganhall:${k}" aria-pressed="${(U.hall === 'th') === (k === 'th')}"${k === 'th' && choMo(S) ? ' class="cocham" aria-label="Thám hiểm, có rương chờ mở"' : ''}>${ten}</button>`, ngan = id === 'hall' ? `<div class="chon rong" role="group" aria-label="Phần đang xem">${nut('ttc', 'Tòa thị chính')}${nut('th', 'Thám hiểm')}</div>` : '';
+  const nut = (k, ten) => `<button data-act="nganhall:${k}" aria-pressed="${U.hall === k}"${k === 'th' && choMo(S) ? ' class="cocham" aria-label="Thám hiểm, có rương chờ mở"' : k === 'pt' && S.vt.kq ? ' class="cocham" aria-label="Phòng thủ, có rương chờ mở"' : ''}>${ten}</button>`, ngan = id === 'hall' ? `<div class="chon rong" role="group" aria-label="Phần đang xem">${nut('ttc', 'Tòa thị chính')}${nut('th', 'Thám hiểm')}${nut('pt', 'Phòng thủ')}</div>` : '';
   if (ngan && U.hall === 'th') return { ten: CONG_TRINH.hall.ten, html: ngan + nganThamHiem(S, goiTH) };
+  if (ngan && U.hall === 'pt') return { ten: CONG_TRINH.hall.ten, html: ngan + nganPhongThu(S) };
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);
   const cap = !mo ? `<p class="nhan khoa">${icon('khoa')} Mở khi Tòa thị chính đạt cấp ${c.moO}</p>`
     : c.moO ? `<p class="nhan">${daMoCS(S, id)}</p>` : c.coCap ? `<p class="nhan">Cấp ${capCT(S, id)}${id === 'hall' ? ' / 7' : capCT(S, id) >= gh ? ' · đang bằng cấp Tòa thị chính' : ''}</p>` : '';

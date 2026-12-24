@@ -110,7 +110,7 @@ export function buocN4(S, h, c, dt, R) {
 }
 // Việc chạy theo thời gian của các nút: Rào Cản Thánh, khiêu khích của Tư Thế Sắt Đá
 export function buocCay(S, h, c, dt, R) {
-  const r = h.r, P = c.n4.p; if (h.chet || r.c === 'tran') return;
+  const r = h.r, P = c.n4.p; if (h.chet || r.c === 'tran' && r.st !== 'vt') return;
   if (P.rao && r.hl?.[1] > 0) { if ((r.raoT = (r.raoT ?? P.nhipRao) - dt) <= 1e-9) { r.raoT += P.nhipRao; if (quanh(S, r.c, r).length) haGuc(S, lan(S, h, r.c, r, c, P.rao, false, veHinh(S, h, r.c, r, 'tay')), h, R); } } else if (P.rao) r.raoT = P.nhipRao;
   if (r.satDa && (r.satDa.n -= dt) <= 0) { r.satDa.n += P.khieu || 3; for (const m of quanh(S, r.c, r)) if (!m.boss) { if (m.ng) { m.nham = h.id; m.nhin = 3; } else m.bam = h.id; } }
 }

@@ -30,7 +30,7 @@ const vaoBai = (p, khu) => vaoBau(p, { ...KHU[khu].bai, ...BAI });
 export function choSan(R, khu) { const TAM = KHU[khu].bai, a = R() * 6.283, k = Math.sqrt(R()); return { x: TAM.x + Math.cos(a) * BAI.rx * k, y: TAM.y + Math.sin(a) * BAI.ry * k }; }
 
 // S.r: id quái kế tiếp, tin chờ báo, trận boss (logic/boss.js), và mỗi khu { quai, sinh, bay }
-export const luc = S => S.r ||= { id: 1, tin: [], boss: null, bi: { quai: [], bay: [], luot: null }, dt: { quai: [], bay: [], luot: null }, ng: { quai: [], bay: [], luot: null, kq: null }, ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
+export const luc = S => S.r ||= { id: 1, tin: [], boss: null, vt: null, tran: { quai: [], bay: [] }, bi: { quai: [], bay: [], luot: null }, dt: { quai: [], bay: [], luot: null }, ng: { quai: [], bay: [], luot: null, kq: null }, ...Object.fromEntries(DS_KHU.map(k => [k, { quai: [], sinh: 0, bay: [] }])) };
 export const taiKhu = (S, k) => luc(S)[k];
 export const khuCua = h => h.khu || khuTheoCap(h.cap);   // khu được giao, không thì tự chọn theo cấp
 export const dangSan = (S, k) => S.thoSan.filter(h => h.r?.st === 'san' && (!k || h.r.c === k));
@@ -116,8 +116,8 @@ export function chieu(S, h, m, c, he, mau, def = defCon(m, c), chac = false) {
 // Mọi con còn sống quanh điểm p, kể cả boss và đệ
 export const quanh = (S, k, p, hep = 1) => [...taiKhu(S, k).quai, ...(k === BOSS.khu && S.r.boss ? [S.r.boss.m, ...S.r.boss.de] : CANH_BC.includes(k) ? [S.r[k].luot?.m] : [])].filter(m => m && m.hp > 0 && Math.hypot(m.x - p.x, (m.y - p.y) / .6) <= HIEU_LUC.tam * hep);
 function danhLan(S, h, k, p, c, he, mau) { const ds = quanh(S, k, p), b = taiKhu(S, k).bay; for (const m of ds) chieu(S, h, m, c, he, mau); b.push({ x: p.x, y: p.y, vong: HIEU_LUC.tam, mau, chu: '', t: 0 }); return ds; }
-// Đệ của boss và quái trong Ngục tính riêng, ở logic/boss.js và logic/nguc.js
-export const haGuc = (S, ds, h, R) => { for (const m of new Set(ds)) if (m.hp <= 0 && !m.de && !m.ng) (m.boss ? thangBoss : haQuai)(S, m, h, R); };
+// Đệ của boss, quái trong Ngục và quái vây thành tính riêng, ở logic/boss.js, logic/nguc.js, logic/vaythanh.js
+export const haGuc = (S, ds, h, R) => { for (const m of new Set(ds)) if (m.hp <= 0 && !m.de && !m.ng && !m.vt) (m.boss ? thangBoss : haQuai)(S, m, h, R); };
 // Choáng, hóa đá, hoảng loạn: boss miễn. Giảm tốc đánh và nhận thêm sát thương: không cộng dồn, giữ mức mạnh hơn.
 export const lamChoang = (m, tg, da) => { if (m.boss) return; m.choang = Math.max(m.choang || 0, tg); if (da) m.hoaDa = tg; };
 export const lamHoang = (S, m, tg) => { if (m.boss || m.hp <= 0) return; m.hoang = Math.max(m.hoang || 0, tg); bay(S, m.khu, m, 66 * HANG[m.hang].to, 'Hoảng loạn', '#c79bff'); };
@@ -157,7 +157,7 @@ export const danhGan = (h, c) => c.n3.canChien || !c.n3.danhXa && NGHE[h.nghe].t
 export function danhMotCon(S, h, m, dt, R) {
   const r = h.r, c = chiSo(h), gan = danhGan(h, c), tam = gan ? CHAM : c.n3.danhXa ? N3.xa : NGHE[h.nghe].tam + (c.kn[2].tamDanh || 0), to = HANG[m.hang].to;
   if (r.aura && (r.aura.nhip -= dt) <= 0) { const A = HIEU_LUC.auraDoc; r.aura.nhip += A.nhip; haGuc(S, danhLan(S, h, r.c, r, c, A.he, '#8fe06a'), h, R); if (m.hp <= 0) return; }
-  const toiTam = xa(r, m) <= tam * (gan ? to : 1) + 2; if (r.n3 > 0 && c.n3.tiLeMoiGiay && (r.n3t -= dt) <= 1e-9) { r.n3t += 1; if (toiTam && R() < c.n3.tiLeMoiGiay) { phanQuyet(S, h, m, c, R); if (m.hp <= 0) return; } }
+  const toiTam = r.st === 'vt' || xa(r, m) <= tam * (gan ? to : 1) + 2; if (r.n3 > 0 && c.n3.tiLeMoiGiay && (r.n3t -= dt) <= 1e-9) { r.n3t += 1; if (toiTam && R() < c.n3.tiLeMoiGiay) { phanQuyet(S, h, m, c, R); if (m.hp <= 0) return; } }
   if (tungChieu(S, h, m, c, toiTam, R)) return;
   if (!toiTam) {
     // đánh gần thì mỗi người chọn một chỗ quanh con quái, khỏi đứng chồng lên nhau

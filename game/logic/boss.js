@@ -8,6 +8,7 @@ import { HANG, CHAM, CHAY_QUAI } from '../data/quai.js';
 import { trongTran, quyetDinh, noi, boViec, dangHoi } from './thosan.js';
 import { ketLuot } from './bicanh.js';
 import { ketNguc } from './nguc.js';
+import { khoaVT } from './vaythanh.js';
 import { CANH_BC } from '../data/bicanh.js';
 import { luc, nhipDanh, chayTron, trungDon, danhMotCon, nhanEXP, heSoEXP, heVangRieng } from './san.js';
 import { nhanVang } from './kinhte.js';
@@ -33,7 +34,7 @@ export const choLai = (S, k) => k === 'hu' ? S.huCho : S.bossCho;
 // Lý do chưa gọi được, null nếu gọi được.
 export function chanGoi(S, k = goiDuoc(S)[0]) {
   if (S.r?.boss) return 'Boss đang ở đây rồi';
-  if (choLai(S, k) > 0) return 'Boss chưa quay lại';
+  if (choLai(S, k) > 0) return 'Boss chưa quay lại'; if (khoaVT(S)) return 'Đêm nay mọi người phải giữ cổng';
   const n = nguoiBoss(S).length; return n < BOSS.nguoi ? `Cần ${BOSS.nguoi} thợ săn từ cấp ${BOSS.capTu}, đang có ${n}` : null;
 }
 // Gọi boss: mọi người đủ sức bỏ hết việc đang làm để đi chuẩn bị. Đội trong Ngục rút lui, đội trong bí cảnh ra về, người đang thức tỉnh tạm dừng.

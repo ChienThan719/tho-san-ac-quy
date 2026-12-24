@@ -13,13 +13,15 @@ import { KHU, laKhu } from '../data/quai.js';
 import { khuCua } from './san.js';
 import { sanDuoc } from './thegioi.js';
 import { canThuoc, bacBan } from './thuoc.js';
+import { theoVT } from './vaythanh.js';
+import { LOI_VT } from '../data/vaythanh.js';
 import { DS_THUOC } from '../data/thuoc.js';
 import { so } from './dinhdang.js';
 
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
 export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
 // Nút chưa có trong game mới: lý do hiện khi bấm.
-const CHUA = {};
+const CHUA = {}, KHOA_DEM = ['ban', 'thuoc', 'khu', 'nguc', 'boss', 've', 'song', 'vephong', 'chodi'];   // KHOA_DEM: đêm Quỷ Vây Thành thì phải giữ cổng, mua đồ và học thì sáng ra mới đi
 const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
 
 // Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
@@ -45,6 +47,7 @@ export function nutCua(S, h, nhom, hoi) {
 export function lamLenh(S, h, lenh, R = Math.random) {
   const [ten, p] = lenh.split('/'), n = h.ten;
   if (CHUA[ten]) return { ok: false, tiec: true, linh: 'Ơ... mục này chưa mở ạ: ' + CHUA[ten] + '.' };
+  if (theoVT(S, h) && KHOA_DEM.includes(ten)) return { ok: false, tiec: true, linh: chon(R, LOI_VT.khoa) };
   if (ten === 'tc') return { ok: true, mo: 'the', muc: 'tinhcach', linh: 'Dạ, em mở thẻ của ' + n + ' nhé.' };
   if (ten === 'bp') return { ok: true, mo: 'the', muc: 'biphap', linh: 'Dạ, em mở Bí Pháp của ' + n + ' nhé.' };
   if (ten === 'nguc') return { ok: true, mo: 'nguc', linh: 'Dạ, em mở bảng Ngục Sâu.' };

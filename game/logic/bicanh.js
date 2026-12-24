@@ -36,7 +36,7 @@ function choVao(S, k, h, R) { h.r.bc = k; boBC(S, k).ten[h.id] = h.ten; if (h.r.
 // Lập đội: người mạnh trước; thị trấn có ít người hơn thì đi hết. Đang có boss khác thì để mọi người đánh boss đó trước.
 // Hai bí cảnh không đánh cùng lúc. Boss thế giới cần gần cả thị trấn nên rảnh 6 phần 10 là đi, ai rảnh sau thì vào thêm trong lúc chờ.
 export function lapDoi(S, R, k = 'bi') {
-  const B = BANG_BC[k], W = boBC(S, k), L = luc(S)[k], du = trongTran(S).filter(h => duCap(S, h)), can = Math.min(B.doi, du.length); if (CANH_BC.some(c => S.r[c].luot) || W.tat || W.hp <= 0 || S.r.boss || !can) return false;
+  const B = BANG_BC[k], W = boBC(S, k), L = luc(S)[k], du = trongTran(S).filter(h => duCap(S, h)), can = Math.min(B.doi, du.length); if (CANH_BC.some(c => S.r[c].luot) || W.tat || W.hp <= 0 || S.r.boss || S.r.vt || !can) return false;
   const du6 = n => Math.ceil(Math.min(DIET_THE.doi, n) * .6), D = S.dt; if (k === 'bi' && D?.hp > 0 && !D.tat && du.filter(h => !D.nghi[h.id]).length >= du6(du.length)) return false;   // còn đủ người cho boss thế giới thì nhường
   const ds = du.filter(h => h.r && vaoDuoc(S, h, k)); if (ds.length < (k === 'dt' ? du6(du.length) : can)) return false;
   const doi = ds.map(h => [dpsThe(h), h]).sort((a, b) => b[0] - a[0]).slice(0, can).map(x => x[1]); L.luot = { ids: doi.map(h => h.id), w: B.gom, t: B.danh, m: null, vong: null, vung: [] };

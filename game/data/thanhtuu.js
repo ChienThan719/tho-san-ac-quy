@@ -8,6 +8,7 @@ export const THANH_TUU = {
   ld: { nhom: 0, ten: 'Diệt Thủ lĩnh', viec: 'Hạ {n} Thủ lĩnh', moc: [[1, 30], [10, 80], [50, 200], [200, 500]] },
   boss: { nhom: 0, ten: 'Khắc tinh của boss', viec: 'Hạ boss Núi Lửa, Hư Không {n} lần', moc: [[1, 50], [5, 100], [20, 250], [50, 500]] },
   dg: { nhom: 0, ten: 'Chinh phục Ngục', viec: 'Qua {n} tầng Ngục Sâu, cộng mọi bậc', moc: [[5, 30], [15, 60], [30, 120], [60, 250], [150, 300], [300, 400], [600, 500]] },
+  sg: { nhom: 0, ten: 'Giữ thành', viec: 'Giữ đủ 4 cổng trong {n} đêm trăng máu', moc: [[1, 20], [10, 50], [50, 120], [200, 300]] },
   wd: { nhom: 0, ten: 'Vạn giới', viec: 'Mở tới thế giới {n}', moc: [[5, 30], [10, 80], [20, 200], [30, 300], [40, 400], [50, 500]] },
   hn: { nhom: 1, ten: 'Hội đông người', viec: 'Có {n} thợ săn trong thị trấn', moc: [[5, 20], [10, 40], [15, 80], [18, 150]] },
   lv: { nhom: 1, ten: 'Cao thủ', viec: 'Có thợ săn đạt cấp {n}', moc: [[20, 20], [40, 40], [60, 80], [80, 150], [100, 300]] },
