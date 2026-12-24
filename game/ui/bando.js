@@ -146,7 +146,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamNguoi, vungChe, 
     g.restore();
   }
   // --- quái --- dáng đi, đánh, ngã ở ui/quai.js; ở đây chỉ vẽ bóng, vầng màu rồi gọi veDang. xac: { t } khi con quái đang ngã. CQ: đơn vị bản đồ cho mỗi điểm ảnh
-  const CQ = .4, moXac = x => x ? Math.max(0, 1 - x.t / .8) : 1;
+  const CQ = .4, moXac = x => x ? Math.max(0, 1 - x.t / .3) : 1;   // bóng dưới chân; lúc ngã veDang tự vẽ bóng theo thân
   const nhuom = (hang, n, mau) => { const c = document.createElement('canvas'); c.width = 384; c.height = 192 * n; const x = c.getContext('2d'), v = () => x.drawImage(hinhQuai, 0, hang * 192, 384, c.height, 0, 0, 384, c.height); v(); x.globalCompositeOperation = 'color'; x.globalAlpha = .7; x.fillStyle = mau; x.fillRect(0, 0, 384, c.height); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; v(); return c; };
   // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím. Loài 6–8 ở quai-moi.webp
   const hinhDe = nhuom(4, 2, '#6b4a9e'), DANG_DE = [4, 5].map((i, hang) => ({ ...DANG[i], hang }));

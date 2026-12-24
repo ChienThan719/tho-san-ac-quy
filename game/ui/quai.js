@@ -1,24 +1,24 @@
 // Dáng của quái và boss lúc vẽ. Mỗi con chỉ có hai hình (đứng, đánh): bước đi là uốn chân trên hình đứng, giơ vũ khí là tách lớp tay ra rồi xoay quanh vai.
 // Chỉ là phần nhìn: đọc m.buoc, m.danh, m.t, không ghi gì vào con quái. Mọi độ dài trong DANG tính theo phần của chiều cao (cao, điểm ảnh), x từ giữa hai chân sang phía mặt nhìn, y từ chân lên đầu.
 // chan: chỗ chân đứng trong hai ô. hong: hông cao bao nhiêu; sai: bước xa; nang: nhấc chân; nhip: đi nhanh hay chậm. lay: giây giơ tay trước khi đánh; giu: giây giữ hình đánh.
-// tay: { da: đường bao tay và vũ khí, vai: điểm xoay, gio: giơ lên bao nhiêu độ, truoc: vẽ trước thân, va: lấp chỗ tay che trên thân, qua: quả chùy xoay quanh đầu cán }. gio2: hình đánh chính là lúc giơ vũ khí.
+// tay: { da: đường bao tay và vũ khí, vai: điểm xoay, gio: giơ lên bao nhiêu độ, truoc: vẽ trước thân, va: lấp chỗ tay che trên thân, qua: quả chùy xoay quanh đầu cán }. gio2: hình đánh chính là lúc giơ vũ khí. nga: lúc ngã tay xoay thêm bao nhiêu độ (âm là buông xuôi về phía chân). nam: ngã nghiêng bao nhiêu (radian).
 const o = (w, h, hang, cao, a, b = a) => ({ w, h, hang, cao, chan: [a, b] });
-const NGUOI = { kieu: 'nguoi', hong: .44, sai: .095, nang: .076, nhip: 1.17, lay: .35, giu: .34 }, NANG = { hong: .38, sai: .068, nang: .062, nhip: 1.33 }, TRUM = { ...NGUOI, sai: .075, nang: .06, lay: .5, giu: .5, to: true };
+const NGUOI = { kieu: 'nguoi', hong: .44, sai: .095, nang: .076, nhip: 1.17, lay: .35, giu: .34, nam: 1.72 }, NANG = { hong: .38, sai: .068, nang: .062, nhip: 1.33 }, TRUM = { ...NGUOI, sai: .075, nang: .06, lay: .5, giu: .5, to: true };
 export const DANG = {
-  0: { ...NGUOI, ...o(192, 192, 0, 156, [90, 182], [84, 182]), duoi: 1, tay: { da: [[.2, .72], [.26, .7], [.35, .57], [.44, .45], [.44, .32], [.29, .34], [.28, .47], [.2, .56]], vai: [.21, .66], gio: 100 } },
-  1: { ...NGUOI, ...NANG, ...o(192, 192, 1, 155, [88, 184], [84, 184]), gio2: true },
-  2: { ...NGUOI, ...o(192, 192, 2, 167, [80, 182], [76, 181]), sai: .075, nang: .032, tay: { da: [[.2, .71], [.26, .7], [.34, .58], [.43, .46], [.44, .33], [.31, .38], [.26, .42], [.23, .5], [.2, .56]], vai: [.225, .66], gio: 95 } },
+  0: { ...NGUOI, ...o(192, 192, 0, 156, [90, 182], [84, 182]), duoi: 1, tay: { da: [[.2, .72], [.26, .7], [.35, .57], [.44, .45], [.44, .32], [.29, .34], [.28, .47], [.2, .56]], vai: [.21, .66], gio: 100, nga: -35 } },
+  1: { ...NGUOI, ...NANG, ...o(192, 192, 1, 155, [88, 184], [84, 184]), nam: 1.5, gio2: true },
+  2: { ...NGUOI, ...o(192, 192, 2, 167, [80, 182], [76, 181]), sai: .075, nang: .032, tay: { da: [[.2, .71], [.26, .7], [.34, .58], [.43, .46], [.44, .33], [.31, .38], [.26, .42], [.23, .5], [.2, .56]], vai: [.225, .66], gio: 95, nga: -35 } },
   3: { ...NGUOI, ...o(192, 192, 3, 173, [88, 184], [86, 184]), kieu: 'bay', nhip: .62, tay: { da: [[.13, .66], [.2, .64], [.25, .56], [.31, .42], [.29, .33], [.235, .34], [.225, .22], [.175, .22], [.165, .5], [.13, .55]], vai: [.15, .62], gio: 100 } },
-  4: { ...NGUOI, ...o(192, 192, 4, 167, [90, 184], [82, 184]), duoi: 1, tay: { da: [[.19, .67], [.27, .68], [.33, .58], [.38, .42], [.43, .36], [.43, .25], [.28, .26], [.265, .39], [.2, .5]], vai: [.2, .61], gio: 105 } },
-  5: { ...NGUOI, ...NANG, ...o(192, 192, 5, 162, [89, 185], [80, 185]), tay: { da: [[.29, .84], [.37, .8], [.38, .66], [.44, .6], [.52, .35], [.52, .16], [.31, .16], [.3, .36], [.24, .5], [.22, .6], [.24, .72]], vai: [.29, .72], gio: 120 } },
-  6: { ...NGUOI, ...o(312, 192, 0, 164, [130, 186]), sai: .082, duoi: 1, tay: { da: [[.17, .7], [.27, .72], [.34, .65], [.34, .76], [.46, .85], [.59, .73], [.51, .57], [.44, .48], [.3, .46], [.2, .54], [.165, .6]], vai: [.2, .66], gio: 45 } },
-  7: { ...NGUOI, ...o(312, 192, 1, 179, [130, 186]), sai: .075, duoi: 1, tay: { da: [[.1, .63], [.14, .68], [.21, .62], [.62, 1.03], [.75, 1.01], [.34, .52], [.33, .47], [.28, .42], [.17, .53]], vai: [.18, .52], gio: 48, truoc: true } },
-  8: { ...NGUOI, ...o(312, 192, 2, 176, [130, 186]), sai: .07, canh: 1, tay: { da: [[.17, .62], [.24, .6], [.27, .57], [.39, .57], [.4, .36], [.24, .34], [.22, .42], [.165, .52]], vai: [.19, .59], gio: 70, truoc: true } },
+  4: { ...NGUOI, ...o(192, 192, 4, 167, [90, 184], [82, 184]), duoi: 1, tay: { da: [[.19, .67], [.27, .68], [.33, .58], [.38, .42], [.43, .36], [.43, .25], [.28, .26], [.265, .39], [.2, .5]], vai: [.2, .61], gio: 105, nga: -30 } },
+  5: { ...NGUOI, ...NANG, ...o(192, 192, 5, 162, [89, 185], [80, 185]), tay: { da: [[.29, .84], [.37, .8], [.38, .66], [.44, .6], [.52, .35], [.52, .16], [.31, .16], [.3, .36], [.24, .5], [.22, .6], [.24, .72]], vai: [.29, .72], gio: 120, nga: -12 } },
+  6: { ...NGUOI, ...o(312, 192, 0, 164, [130, 186]), sai: .082, duoi: 1, tay: { da: [[.17, .7], [.27, .72], [.34, .65], [.34, .76], [.46, .85], [.59, .73], [.51, .57], [.44, .48], [.3, .46], [.2, .54], [.165, .6]], vai: [.2, .66], gio: 45, nga: -80 } },
+  7: { ...NGUOI, ...o(312, 192, 1, 179, [130, 186]), nam: 1.55, sai: .075, duoi: 1, tay: { da: [[.1, .63], [.14, .68], [.21, .62], [.62, 1.03], [.75, 1.01], [.34, .52], [.33, .47], [.28, .42], [.17, .53]], vai: [.18, .52], gio: 48, nga: 40, truoc: true } },
+  8: { ...NGUOI, ...o(312, 192, 2, 176, [130, 186]), nam: 1.55, sai: .07, canh: 1, tay: { da: [[.17, .62], [.24, .6], [.27, .57], [.39, .57], [.4, .36], [.24, .34], [.22, .42], [.165, .52]], vai: [.19, .59], gio: 70, nga: -35, truoc: true } },
   // boss: Quỷ Vương bổ búa qua đầu; Kẻ Canh Cổng vung búa ra sau; Cai Ngục quay chùy; Chúa Ngục nâng rìu; Cự Thú chồm lên hai chân sau; Cổ Thụ co rễ rồi bung. tia: màu mảnh văng ra khi đánh trúng
-  nui: { ...TRUM, ...o(400, 400, 0, 358, [160, 378]), duoi: .6, tia: '#ff9a3c', tay: { da: [[.2, .67], [.3, .64], [.4, .64], [.4, .75], [.5, .75], [.5, .55], [.48, .25], [.65, .23], [.65, -.01], [.42, -.02], [.3, .02], [.3, .047], [.257, .05], [.257, .24], [.39, .26], [.4, .46], [.28, .44], [.2, .54]], vai: [.22, .62], gio: 130 } },
-  hu: { ...TRUM, ...o(400, 400, 0, 362, [170, 386], [138, 386]), tia: '#b07cff', tay: { da: [[.14, .62], [.22, .61], [.3, .57], [.33, .7], [.25, .7], [.23, .8], [.27, .93], [.4, .93], [.61, .87], [.59, .62], [.45, .5], [.39, .42], [.34, .42], [.32, .04], [.268, .045], [.215, .075], [.195, .1], [.2, .16], [.236, .2], [.285, .43], [.2, .47], [.14, .52]], vai: [.18, .58], gio: 55 } },
-  cai: { ...TRUM, ...o(512, 512, 0, 454, [227, 494], [200, 486]), tia: '#d8c8a8', tay: { da: [[.17, .8], [.24, .73], [.28, .6], [.34, .5], [.39, .51], [.43, .51], [.43, .465], [.36, .4], [.28, .38], [.23, .43], [.2, .5], [.15, .6], [.14, .72]], vai: [.18, .7], gio: 110, qua: { da: [[.375, .48], [.435, .48], [.445, .29], [.59, .17], [.42, -.01], [.25, .16], [.37, .29]], tam: [.405, .48] } } },
-  chua: { ...TRUM, ...o(512, 512, 1, 474, [226, 492], [204, 486]), duoi: .6, tia: '#b07cff', tay: { da: [[-.27, .37], [-.25, .32], [-.14, .36], [-.09, .42], [.2, .52], [.25, .43], [.42, .43], [.59, .6], [.5, .75], [.27, .77], [.25, .64], [.14, .66], [.13, .56], [-.1, .47], [-.17, .43]], vai: [-.13, .42], gio: 32, truoc: true, va: true } },
+  nui: { ...TRUM, ...o(400, 400, 0, 358, [160, 378]), duoi: .6, tia: '#ff9a3c', tay: { da: [[.2, .67], [.3, .64], [.4, .64], [.4, .75], [.5, .75], [.5, .55], [.48, .25], [.65, .23], [.65, -.01], [.42, -.02], [.3, .02], [.3, .047], [.257, .05], [.257, .24], [.39, .26], [.4, .46], [.28, .44], [.2, .54]], vai: [.22, .62], gio: 130, nga: -45 } },
+  hu: { ...TRUM, ...o(400, 400, 0, 362, [170, 386], [138, 386]), nam: 1.52, tia: '#b07cff', tay: { da: [[.14, .62], [.22, .61], [.3, .57], [.33, .7], [.25, .7], [.23, .8], [.27, .93], [.4, .93], [.61, .87], [.59, .62], [.45, .5], [.39, .42], [.34, .42], [.32, .04], [.268, .045], [.215, .075], [.195, .1], [.2, .16], [.236, .2], [.285, .43], [.2, .47], [.14, .52]], vai: [.18, .58], gio: 55, nga: 22 } },
+  cai: { ...TRUM, ...o(512, 512, 0, 454, [227, 494], [200, 486]), nam: 1.52, tia: '#d8c8a8', tay: { da: [[.17, .8], [.24, .73], [.28, .6], [.34, .5], [.39, .51], [.43, .51], [.43, .465], [.36, .4], [.28, .38], [.23, .43], [.2, .5], [.15, .6], [.14, .72]], vai: [.18, .7], gio: 110, nga: -22, qua: { da: [[.375, .48], [.435, .48], [.445, .29], [.59, .17], [.42, -.01], [.25, .16], [.37, .29]], tam: [.405, .48] } } },
+  chua: { ...TRUM, ...o(512, 512, 1, 474, [226, 492], [204, 486]), nam: 1.52, duoi: .6, tia: '#b07cff', tay: { da: [[-.27, .37], [-.25, .32], [-.14, .36], [-.09, .42], [.2, .52], [.25, .43], [.42, .43], [.59, .6], [.5, .75], [.27, .77], [.25, .64], [.14, .66], [.13, .56], [-.1, .47], [-.17, .43]], vai: [-.13, .42], gio: 32, nga: 62, truoc: true, va: true } },
   bc: { ...TRUM, ...o(600, 600, 0, 451, [310, 528], [298, 528]), kieu: 'bon', tia: '#cfe6ff' }, dt: { ...TRUM, ...o(600, 600, 0, 516, [300, 545], [288, 545]), kieu: 'cay', tia: '#ff7a3a' },
 };
 const N = 12, PI2 = Math.PI * 2, DO = Math.PI / 180, mem = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, ra = x => 1 - (1 - Math.max(0, Math.min(1, x))) ** 3;
@@ -59,11 +59,11 @@ function uon(P, w, h, f) {
 }
 
 // --- trạng thái nhìn của từng con --- không nằm trong con quái
-const TT = new WeakMap(), CU = new Map(), tgSup = D => D.to ? 1.2 : .6; let XAC = [], luot = 0;
+const TT = new WeakMap(), CU = new Map(), tgXac = D => D.to ? 2 : 1.1; let XAC = [], luot = 0;
 export const dangCua = m => DANG[m.boss ? m.ng ? m.hang : m.k : m.loai];
 // Gọi một lần mỗi khung hình, trước khi vẽ
-export function buocVe(dt) { luot++; for (const x of XAC) x.t += dt; if (XAC.length) XAC = XAC.filter(x => x.t < tgSup(dangCua(x.xac))); const t0 = performance.now(); while (viec.length && performance.now() - t0 < 5) viec.shift()(); }
-// Quái của một cảnh đang vẽ → những con còn sống, thêm các con vừa hết máu từ khung trước, đang sụp xuống
+export function buocVe(dt) { luot++; for (const x of XAC) x.t += dt; if (XAC.length) XAC = XAC.filter(x => x.t < tgXac(dangCua(x.xac))); const t0 = performance.now(); while (viec.length && performance.now() - t0 < 5) viec.shift()(); }
+// Quái của một cảnh đang vẽ → những con còn sống, thêm các con vừa hết máu từ khung trước, đang ngã
 export function songVaXac(khu, ds, tinh) {
   const cu = CU.get(khu), song = ds.filter(m => m.hp > 0); if (cu?.luot === luot - 1 && !tinh) for (const m of cu.ds) if (m.hp <= 0) XAC.push({ xac: m, khu, y: m.y, k: m.k, t: 0 }); CU.set(khu, { luot, ds: song }); return tinh ? song : [...song, ...XAC.filter(x => x.khu === khu)];
 }
@@ -76,11 +76,24 @@ export function dang(m, D, dt, bao) {
   else if (bao || sap < D.lay) { p.gio = ra(bao ? (bao.tong - bao.con) / .7 : 1.15 * (1 - sap / D.lay)); p.ng = -.06 * p.gio; if (bao) p.run = Math.sin(bao.con * 60) * (1 - bao.con / bao.tong); if (D.gio2 && p.gio > .4) p.ch = 1; }
   return p;
 }
-// Vẽ con m với hình anh (hai ô đứng, đánh nằm ngang ở hàng D.hang), K: đơn vị bản đồ cho mỗi điểm ảnh. khoa: tên bộ hình. xac: { t } khi đang sụp
+// Vẽ con m với hình anh (hai ô đứng, đánh nằm ngang ở hàng D.hang), K: đơn vị bản đồ cho mỗi điểm ảnh. khoa: tên bộ hình. xac: { t } khi đang ngã
+// Chết: hai chân khuỵu rồi ngã ngửa, nằm một lúc mới mờ đi; Bóng Ma tan lên trên; Cự Thú khuỵu bốn chân; Cổ Thụ gãy ngang thân, để lại gốc. Không ép dẹt hình (người dùng chốt 24/12/2026)
+function veXac(g, D, anh, L, t) {
+  const cao = D.cao, q = Math.min(1, t / tgXac(D)), mo = 1 - mem(.72, 1, q), roi = Math.min(1, Math.max(0, (q - .12) / .33)) ** 2, nay = q > .45 && q < .62 ? Math.sin((q - .45) / .17 * Math.PI) * .07 : 0, T = D.tay, bong = (x, r) => { g.globalAlpha = .38 * mo; g.fillStyle = '#000'; g.beginPath(); g.ellipse(x * cao, 0, r * cao, .09 * cao, 0, 0, 7); g.fill(); g.globalAlpha = mo; };
+  // vẽ một hình, phần dưới hông (cao y0) co còn k; phần trên giữ nguyên, chỉ hạ xuống
+  const khuyu = (c, sx, sy, [cx, F], y0, k) => { const h = Math.round(y0 * cao), y = F - h, ha = h * (1 - k); g.drawImage(c, sx, sy + y, D.w, D.h - y, -cx, -h * k, D.w, (D.h - y) * k); g.drawImage(c, sx, sy, D.w, y + 1, -cx, -F + ha, D.w, y + 1); return ha; };
+  if (D.kieu === 'bay') { g.globalAlpha = 1 - mem(.1, .85, q); g.transform(1 - .25 * q, 0, .1 * Math.sin(q * 9), 1 + .2 * q, 0, -.35 * cao * q * q); g.drawImage(anh, 0, D.hang * D.h, D.w, D.h, -D.chan[0][0], -D.chan[0][1], D.w, D.h); return; }
+  if (D.kieu === 'bon') { const k = 1 - .72 * mem(0, .3, q); bong(0, .45); g.rotate(.05 * mem(.1, .4, q)); khuyu(anh, 0, D.hang * D.h, D.chan[0], .3, k); return; }
+  if (D.kieu === 'cay') { const [cx, F] = D.chan[0], y = F - Math.round(.2 * cao); bong(0, .4); g.drawImage(anh, 0, y, D.w, D.h - y, -cx, y - F, D.w, D.h - y); g.translate(0, y - F); g.rotate(-1.35 * roi + nay); g.drawImage(anh, 0, 0, D.w, y + 2, -cx, -y, D.w, y + 2); return; }
+  const k = 1 - .3 * mem(0, .25, q); bong(-.48 * roi, .24 + .28 * roi); g.translate(0, -.2 * cao * roi); g.rotate(-D.nam * roi + nay);
+  if (!T) { khuyu(anh, D.w, D.hang * D.h, D.chan[1], D.hong, k); return; } const than = () => khuyu(L.than, 0, 0, D.chan[0], D.hong, k), [vx, vy] = T.vai, ha = D.hong * cao * (1 - k), xoay = (x, y, a) => { g.translate(x * cao, -y * cao); g.rotate(-a); g.translate(-x * cao, y * cao); };
+  const tay = () => { g.save(); g.translate(0, ha); xoay(vx, vy, T.nga * DO * roi); g.drawImage(L.tay, -D.chan[0][0], -D.chan[0][1]); if (L.qua) { xoay(...T.qua.tam, -(D.nam + T.nga * DO) * roi); g.drawImage(L.qua, -D.chan[0][0], -D.chan[0][1]); } g.restore(); };
+  if (T.truoc) { than(); tay(); } else { tay(); than(); }
+}
 export function veDang(g, m, D, anh, khoa, K, { dt, tinh, bao, xac }) {
   const cao = D.cao, hinh = (c, [cx, cy]) => g.drawImage(c, -cx, -cy), o = ch => g.drawImage(anh, ch * D.w, D.hang * D.h, D.w, D.h, -D.chan[ch][0], -D.chan[ch][1], D.w, D.h);
   g.save(); g.imageSmoothingEnabled = true; g.translate(m.x, m.y); g.scale(m.mat * K, K); if (tinh) { o(m.danh > 0 ? 1 : 0); g.restore(); return; }
-  if (xac) { const q = Math.min(1, xac.t / tgSup(D)); g.globalAlpha = 1 - mem(.4, 1, q); g.transform(1 + .1 * q, 0, .12 * q * q, 1 - .62 * mem(0, .8, q), D.to ? Math.sin(xac.t * 70) * 3 * (1 - q) : 0, 0); o(0); g.restore(); return; }   // chết: sụp xuống tại chỗ rồi biến mất
+  if (xac) { veXac(g, D, anh, lopCua(khoa, D, anh), xac.t); g.restore(); return; }
   const p = dang(m, D, dt, bao), L = lopCua(khoa, D, anh), T = D.tay; g.transform(1, 0, -p.ng, p.sy, (p.dx + p.run * .006) * cao, 0);
   if (p.ch) o(1); else if (D.kieu === 'cay') { g.transform(1 + .05 * p.gio, 0, .006 * Math.sin(p.tho), 1 - .09 * p.gio, 0, 0); o(0); }
   else if (D.kieu === 'bon') { const x = -.4 * cao, y = -.03 * cao; g.translate(x, y); g.rotate(-.34 * p.gio); g.translate(-x, -y); o(0); }
