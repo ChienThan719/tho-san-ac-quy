@@ -5,7 +5,7 @@
 /* thanh trên */
 #tren { gap: 4px }
 .the { height: 40px; padding: 0 13px 0 10px; background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-the) }
-.nutda { pointer-events: auto } .nutda:active, .nutnv:active { filter: brightness(1.25) } .nutda::after { content: '+'; margin: 0 -4px 0 2px; color: #ffe08a; font-weight: 800 }
+.nutda, .buoi { pointer-events: auto } .buoi:active, .nutda:active, .nutnv:active { filter: brightness(1.25) } .nutda::after { content: '+'; margin: 0 -4px 0 2px; color: #ffe08a; font-weight: 800 }
 .nutnv.co { border-image-source: url(../art/khung/o-chon.png) } .nutnv.co::after { top: -3px; right: -3px; border-radius: 0; width: 18px; height: 18px; border: 0; background: url(../art/khung/thoi.png) 0 0 / 100% }
 #canh { padding: 3px 5px } #canh, .chon { background: none; border: 2px solid transparent; border-radius: 0; border-image: var(--k-ranh) } #canh button { min-height: 34px }
 .chon button { border: 2px solid transparent; border-radius: 0; color: #d9c8ab } .chon [aria-pressed=true] { background: none; border-image: var(--k-vang); color: #2a1606; text-shadow: 0 1px #ffe9b0 }

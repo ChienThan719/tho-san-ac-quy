@@ -1370,8 +1370,13 @@ const THAM_HIEM={chung:{mo:1,capMax:50,lenCap:{goc:20,chia:25},nang:[10,20,30],d
  quy:[['cuong.0',10,0.35],['sang.0',2,0.2],['chia.0',1,0.18],['tinhThe',1,0.14],['thuoctc.0',1,0.08],['trung.0',1,0.05]]};
 
 // Quỷ Vây Thành (đợt 17a, duyệt 24/12/2026): cứ 3 giờ thật có một đêm trăng máu, ba đợt quái đánh bốn cổng. Ý nghĩa từng số ghi ở game/data/vaythanh.js.
-// muc.hp, muc.atk, chung.dap, chung.def, hang: đo bằng tools/do-vay.mjs, chờ người dùng duyệt
+// muc.hp, muc.atk, chung.dap, chung.def, hang: đo bằng tools/do-vay.mjs, người dùng duyệt 26/12/2026
 const VAY_THANH={chung:{mo:2,nguoi:4,cho:10800,dot:[60,150,240],het:360,hoi:.3,nhip:2,moiNguoi:3,them:[[],['tinhanh','tinhanh'],['thulinh','tinhanh']],def:200,dap:.2,hang:3,chuan:4,buGio:360,lech:.5},
  hang:{thuong:{hp:1,atk:1},tinhanh:{hp:5,atk:1.5},thulinh:{hp:20,atk:2.5}},
  muc:{hp:500,tang:1.15,dps:83,atk:[[1,320],[9,730],[22,2100],[29,5200],[47,2.5e5],[80,2e8],[97,6.5e8],[110,3.5e9],[116,5.6e9]]},
  kq:{trangVen:.9,tron:3,du:1,thua:-1},nang:{max:10,mau:.1,thap:.05,nhipThap:2,vang:2000,thuong:30,hiem:3},thuong:{da:3,thuong:30,hiem:4,duDa:8,quy:1,mucDa:5}};
+
+// Thời tiết ở ba khu săn (đợt 17b, duyệt 24/12/2026). Ý nghĩa từng số ghi ở game/data/troi.js
+const THOI_TIET={mua:{tiLe:.3,tg:180,cham:.1,truot:.05,nl:.2},suong:{tiLe:.2,tg:240,tam:.25,truot:.05,bienDi:3},giong:{tiLe:.1,tg:180,cham:.15,truot:.08,hao:.3,set:{nhip:8,hp:.05},exp:.3}};
+// Sổ tay quái vật (đợt 17b, duyệt 24/12/2026). [số đã hạ, đá quý]; cong: % sát thương lên nhóm mỗi mốc, du: khi đủ cả 3 nhóm, vay: một con ở cổng tính bằng mấy con
+const SO_TAY={quai:[[200,5],[2000,10],[10000,20]],boss:[[1,10],[10,20],[30,40]],cong:.01,du:.1,vay:5};

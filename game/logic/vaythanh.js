@@ -1,8 +1,10 @@
 // Quỷ Vây Thành. S.vt (có lưu): { muc: mức vây thành (0 là chưa đánh đêm nào), cao: mức cao nhất, cho: giây thật còn chờ, cap: cấp của 4 cổng, kq: kết quả đêm vừa rồi chưa nhận thưởng hoặc null }; h.cong: cổng người đó giữ (0 → 3), có lưu.
 // S.r.vt (không lưu, tắt game giữa đêm thì lần sau có lại một đêm từ đầu): { t: giây từ 18:00, d: số đợt đã ra, muc, cho: { id: chỗ đứng }, cong: [{ hp, mhp, def, tt: giờ chờ của tháp, danh: đã bị đánh, vo }], ha: { id: số quái }, tong }
 // Quái ở S.r.tran.quai, có vt: true, cg: cổng đang đánh. Người đang giữ cổng: h.r.st = 'vt', đứng yên một chỗ.
+import { SO_TAY } from '../data/sotay.js';
+import { ghiSK } from './sotay.js';
 import { VT, HANG_VT, MUC_VT, KQ_VT, NANG_CONG, THUONG_VT, CONG_VT, LOI_VT } from '../data/vaythanh.js';
-import { NGUYEN_LIEU, TG_QUAI_MOI, QUAI_MOI, nhomQuai } from '../data/quai.js';
+import { QUAI, NGUYEN_LIEU, TG_QUAI_MOI, QUAI_MOI, nhomQuai } from '../data/quai.js';
 import { bacTG } from '../data/thegioi.js';
 import { TOI, NGAY, laDem } from './thoigian.js';
 import { luc, bay, trungDon, danhMotCon, danhGan, nhipDanh, satThuong, nhanEXP } from './san.js';
@@ -125,7 +127,7 @@ export function buocVT(S, dt, R = Math.random) {
     if (toi && W.cho <= 0 && !L.boss && moVT(S)) batDau(S, R); return;   // đang đánh boss thì dời sang đêm sau
   }
   const V = L.vt; V.t += dt; if (V.d < VT.dot.length && V.t >= VT.dot[V.d]) raDot(S, V, V.d++, R); V.cong.forEach((C, i) => buocQuaiVT(S, C, i, dt, R));
-  for (const m of T.quai) if (m.hp <= 0) { V.tong++; S.haQuai++; demNV(S, 'kill'); if (m.hang === 'tinhanh') demNV(S, 'el'); else if (m.hang === 'thulinh') demNV(S, 'ld'); const ke = Object.entries(m.st).sort((a, b) => b[1] - a[1])[0], h = ke && S.thoSan.find(h => h.id === +ke[0]); if (h) { h.ha++; V.ha[h.id] = (V.ha[h.id] || 0) + 1; } }
+  for (const m of T.quai) if (m.hp <= 0) { V.tong++; S.haQuai++; demNV(S, 'kill'); ghiSK(S, m.loai, QUAI[m.loai], SO_TAY.vay); if (m.hang === 'tinhanh') demNV(S, 'el'); else if (m.hang === 'thulinh') demNV(S, 'ld'); const ke = Object.entries(m.st).sort((a, b) => b[1] - a[1])[0], h = ke && S.thoSan.find(h => h.id === +ke[0]); if (h) { h.ha++; V.ha[h.id] = (V.ha[h.id] || 0) + 1; } }
   T.quai = T.quai.filter(m => m.hp > 0 && !(m.tan > 2.5)); if (V.t >= VT.het || V.cong.every(C => C.vo) || V.d === VT.dot.length && !T.quai.length) ket(S, R);   // đánh lui hết đợt cuối thì xong sớm
 }
 

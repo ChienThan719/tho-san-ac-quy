@@ -2,6 +2,7 @@
 // S.bc (có lưu): { tuan, hp, mhp, ruong: số mốc đã nhận, st: {id: sát thương}, ten: {id: tên}, nghi: {id: giây}, tat: không tự vào }. null khi chưa mở.
 // S.dt (có lưu): như trên nhưng không có tuan; cho: giây còn chờ sống lại sau khi bị hạ, ha: số lần đã hạ.
 // S.r[k] (không lưu): { quai, bay, luot }. luot: { ids, w: giây chờ gom, t: giây còn lại, m: boss hoặc null, vong: { t, ds: các vòng đỏ }, vung: các vũng độc }. h.r.bc: mã bí cảnh của đội đang ở.
+import { ghiSK, SK } from './sotay.js';
 import { BI_CANH, DIET_THE, TRANG_THAI, TT_DT, TG_BC, TG_DT, TUAN_DAU, CANH_BC } from '../data/bicanh.js';
 import { heHP, heCong, TG_MAX, theoTG } from '../data/thegioi.js';
 import { NC } from '../data/thosan.js';
@@ -58,7 +59,7 @@ function moRuong(S, k, n, R, themNL = 0) {
 function ghiMau(S, k, m, R) {
   const W = boBC(S, k), B = BANG_BC[k]; W.hp = Math.max(0, m.hp); for (const id in m.st) { W.st[id] = (W.st[id] || 0) + m.st[id]; } m.st = {};
   const moc = Math.min(B.ruong, Math.floor((1 - W.hp / W.mhp) * B.ruong + 1e-9)), n = moc - W.ruong; if (n > 0) { W.ruong = moc; S.r.tin.push(`${B.ten} mất ${moc * 100 / B.ruong}% máu! Nhận ${n} rương: ${moRuong(S, k, n, R)}`); }
-  if (W.hp <= 0) { S.da += B.haDa; S.kho['ngoctk.0'] = (S.kho['ngoctk.0'] || 0) + N4.roi[k]; S.r.tin.push(`Đã hạ gục ${B.ten}! +${B.haDa} đá quý, ${N4.roi[k]} Ngọc Truyền Kỳ, ${B.haRuong ? B.haRuong + ' rương: ' : ''}${moRuong(S, k, B.haRuong, R, B.haNL)}`); if (k === 'dt') { W.cho = B.hoi; W.ha++; } }
+  if (W.hp <= 0) { ghiSK(S, SK[k], B.ten); S.da += B.haDa; S.kho['ngoctk.0'] = (S.kho['ngoctk.0'] || 0) + N4.roi[k]; S.r.tin.push(`Đã hạ gục ${B.ten}! +${B.haDa} đá quý, ${N4.roi[k]} Ngọc Truyền Kỳ, ${B.haRuong ? B.haRuong + ' rương: ' : ''}${moRuong(S, k, B.haRuong, R, B.haNL)}`); if (k === 'dt') { W.cho = B.hoi; W.ha++; } }
 }
 // som: bỏ dở vì có boss được gọi, chỉ nghỉ theo phần thời gian đã đánh
 export function ketLuot(S, k, chu, R = Math.random, som = false) {

@@ -26,6 +26,8 @@ import { choMo } from '../logic/thamhiem.js';
 import { buocDoan, veCon, denBao, trungCon } from './doan.js';
 import { CONG_VT } from '../data/vaythanh.js';
 import { taoAnhSang } from './anhsang.js';
+import { dangTroi } from '../logic/troi.js';
+import { coQuaSK } from '../logic/sotay.js';
 import { hienCong, veCong, denCong, yVe, trungCong, veDan, mauCong, bienCong } from './vevaythanh.js';
 
 const CT = 36, LE = { x: 80, y: 130 }, MANH = ['tran', ...DS_KHU.filter(k => k !== 'dam'), 'dam'], PHONG_MAX = 2.4;   // MANH: xa vẽ trước
@@ -43,7 +45,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   const [hinh, hinhQuai, hinhMoi, hinhBoss, hinhHu, hinhN3, hinhN4, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/quai-moi.webp', 'art/boss.webp', 'art/boss-hu.webp', 'art/icon-nghe3.webp', 'art/icon-nghe4.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
   // Ánh sáng mới: thế giới vẽ vào canvas ẩn `the`, anhsang.js chiếu sáng rồi hiện ở canvas #anhsang nằm dưới; canvas #bando chỉ còn chữ, biển tên, thanh máu. Không dùng được thì vẽ hết vào #bando như cũ.
   let g = canvas.getContext('2d'); const gChu = g, the = document.createElement('canvas'), gThe = the.getContext('2d', { alpha: false }), cGL = document.createElement('canvas'); cGL.id = 'anhsang'; canvas.before(cGL);
-  let AS = null, net = 2, khoaNet = false, fpsCu = 0, camV = null; const doK = { t: 0, n: 0, cham: 0 }; try { AS = taoAnhSang(cGL); } catch (e) { console.warn('Không bật được ánh sáng', e); }
+  let AS = null, net = 2, khoaNet = false, fpsCu = 0, camV = null; const troiV = { mua: 0, suong: 0, giong: 0 }, doK = { t: 0, n: 0, cham: 0 }; try { AS = taoAnhSang(cGL); } catch (e) { console.warn('Không bật được ánh sáng', e); }
   cGL.addEventListener('webglcontextrestored', () => { try { AS = taoAnhSang(cGL); } catch { AS = null; } });
   const bongDen = new WeakMap(), den1 = o => { let c = bongDen.get(o); if (!c) { c = document.createElement('canvas'); c.width = o.naturalWidth || o.width; c.height = o.naturalHeight || o.height; const q = c.getContext('2d'); q.drawImage(o, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#04080c'; q.fillRect(0, 0, c.width, c.height); bongDen.set(o, c); } return c; };   // bản đen của một tờ hình, làm bóng đổ
   const cam = { x: GIUA.x, y: 800, z: 1 }; let canh = 'tran', bi = null; const anhBC = {};   // bi: bí cảnh đang xem ('bi', 'dt', 'ng' là Ngục Sâu) hoặc null, mỗi cái một bản đồ riêng; nền và hình boss chỉ tải khi vào lần đầu
@@ -178,6 +180,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   // Hiệu ứng nghề 2, 3, 4, tên như HINH2, HINH3, HINH4 trong logic/chieu.js. p: 0 → 1, ngau(i): số ngẫu nhiên cố định của lần tung này
   const cung = (x, y, rx, ry, a, dai) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, a, a + dai); g.stroke(); }, keMot = (x, y, u, v) => { g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); };
   const VE2 = {
+    set(b, p, ngau) { const n = Math.floor(b.t * 16); for (const [mau, w] of [['#fff3a066', 13], ['#ffe98a', 5], ['#ffffff', 2]]) { g.strokeStyle = mau; g.lineWidth = w * (1 - p * .5); g.beginPath(); g.moveTo(b.x + 46, b.y - 420); for (let i = 1; i < 9; i++) { const y = b.y - 420 + i * 46; g.lineTo(b.x + 46 - i * 5 + (ngau(i + n) - .5) * 44, y); } g.lineTo(b.x, b.y - 8); g.stroke(); } },
     vong(b, p) { g.fillStyle = '#1a0508'; const k = g.globalAlpha; g.globalAlpha = k * .55; g.beginPath(); g.ellipse(b.x, b.y - 26, 40 * (1 - p * .4), 36 * (1 - p * .4), 0, 0, 7); g.fill(); g.globalAlpha = k; g.lineWidth = 5; for (let i = 0; i < 6; i++) cung(b.x, b.y - 26, 46 - i * 6, 41 - i * 6, i * 1.4 + p * 9, 1.9); },
     bua(b, p, ngau) { g.lineWidth = 5; cung(b.x, b.y, b.vong * p, b.vong * .6 * p, 0, 7); g.lineWidth = 3; for (let i = 0; i < 9; i++) { const a = i * .7 + ngau(i) * .4, d = b.vong * Math.min(1, p * 2) * (.6 + .4 * ngau(i + 9)), x = b.x + Math.cos(a) * d * .5, y = b.y + Math.sin(a) * d * .3; keMot(b.x, b.y, x, y + 5); keMot(x, y + 5, b.x + Math.cos(a) * d, b.y + Math.sin(a) * d * .6); } },
     tenmua(b, p, ngau) { g.lineWidth = 2.5; for (let i = 0; i < 26; i++) { const a = ngau(i) * 6.28, d = b.vong * Math.sqrt(ngau(i + 40)), cao = Math.max(0, 1 - p * 2.2 + ngau(i + 80) * .5) * 190, x = b.x + Math.cos(a) * d, y = b.y + Math.sin(a) * d * .6 - cao; keMot(x - 6, y - 28, x, y); keMot(x - 5, y - 7, x, y); keMot(x + 3, y - 8, x, y); } },
@@ -369,7 +372,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
     g.font = `700 ${co - 2}px Nunito, sans-serif`; const w2 = phu ? g.measureText(phu).width : 0;
     const w = Math.max(w1, w2) + 16, h = phu ? co * 2 + 8 : co + 9;
     bien(px - w / 2, py, w, h, c.id === chon);
-    if (c.id === 'hall' && (choMo(S) || S.vt.kq)) { const x = px + w / 2 - 1, r = 9; g.beginPath(); g.moveTo(x, py - r); g.lineTo(x + r, py); g.lineTo(x, py + r); g.lineTo(x - r, py); g.closePath(); g.fillStyle = '#ffcf5a'; g.strokeStyle = '#0b0604'; g.lineWidth = 3; g.stroke(); g.fill(); }   // rương thám hiểm hoặc rương đêm trăng máu chờ mở
+    if (c.id === 'hall' && (choMo(S) || S.vt.kq) || c.id === 'library' && mo && coQuaSK(S)) { const x = px + w / 2 - 1, r = 9; g.beginPath(); g.moveTo(x, py - r); g.lineTo(x + r, py); g.lineTo(x, py + r); g.lineTo(x - r, py); g.closePath(); g.fillStyle = '#ffcf5a'; g.strokeStyle = '#0b0604'; g.lineWidth = 3; g.stroke(); g.fill(); }   // rương thám hiểm, rương đêm trăng máu hoặc thưởng Sổ tay chờ nhận
     g.fillStyle = c.id === chon ? '#24160a' : mo ? '#f6ead3' : '#b9afa3'; g.font = `700 ${co}px Nunito, sans-serif`; g.fillText(chu, px, py + co / 2 + 5);
     if (phu) { g.fillStyle = c.id === chon ? '#4a2f10' : mo ? '#e9b44c' : '#a0958a'; g.font = `700 ${co - 2}px Nunito, sans-serif`; g.fillText(phu, px, py + co * 1.5 + 5); }
   }
@@ -404,14 +407,21 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
         for (const [x, y] of [[-178, -40], [178, -40], [-178, 70], [178, 70]]) them(1400 + x + o0.x, 808 + y + o0.y, 120 * nhay(x + y), VANG, 1);
       }
     }
+    { const k = bi ? '' : dangTroi(S); for (const m in troiV) troiV[m] = Math.max(0, Math.min(1, troiV[m] + (m === k ? dt : -dt) / 2.5)); }   // trời đổi dần trong 2,5 giây
     const f = S.gio / 840, chieu = bi === 'ng' ? 0 : Math.min(1, Math.max(0, 1 - Math.abs(f - .93) / .16) + Math.max(0, 1 - f / .06) * .5) * (1 - d * .8), manh = (bi ? [bi] : MANH).map(c => ({ c, ...tamManh(c) })), t0 = bi ? tamManh(bi) : GIUA;
-    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS });
+    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS, troi: troiV });
   }
   // máy chạy chậm thì giảm độ nét của lớp thế giới (chữ vẫn nét); giảm mà không nhanh hơn thì trả lại, quá chậm thì vẽ như cũ
   function doMay(dt) {
     if (dt > .25 || document.body.classList.contains('cobang')) { doK.t = doK.n = 0; return; } doK.t += dt; doK.n++; if (doK.t < 2) return; const f = doK.n / doK.t; doK.t = doK.n = 0;
     if (fpsCu) { if (f < fpsCu * 1.1) { net = Math.min(2, net + (net < 1.5 ? .25 : .5)); khoaNet = true; } fpsCu = 0; doK.cham = 0; return; }
     doK.cham = f < 45 ? doK.cham + 1 : 0; if (doK.cham < 3) return; if (!khoaNet && Math.min(net, dpr) > 1.25) { fpsCu = f; net = Math.min(net, dpr) > 1.5 ? 1.5 : 1.25; } else if (f < 24) AS = null; doK.cham = 0;
+  }
+  // cách vẽ cũ (Giảm hiệu ứng hoặc máy không có WebGL2): chỉ đổi màu trời, thêm vài vệt mưa
+  function troiCu(S, T, tinh) {
+    const k = bi ? '' : dangTroi(S); if (!k) return; g.setTransform(dpr, 0, 0, dpr, 0, 0); if (k === 'suong') { g.globalAlpha = .26; g.fillStyle = '#c4cfd1'; } else { g.globalCompositeOperation = 'multiply'; g.fillStyle = k === 'mua' ? '#b0c0da' : '#7f8bab'; }
+    g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (tinh || k === 'suong') return;
+    g.strokeStyle = '#c5d6ee66'; g.lineWidth = 1.5; g.beginPath(); for (let i = 0; i < 70; i++) { const y = ((i * 97 % 100) / 100 + T * (1.1 + i % 7 * .06)) % 1 * (H + 60) - 40, x = (i * 61 % 101) / 101 * (W + 160) - y * .2; g.moveTo(x, y); g.lineTo(x - 6, y + 30); } g.stroke();
   }
   function ve(T) {
     if (AS?.hong) AS = null; const lopMoi = !!AS && !layS().caiDat.giamHieuUng, dc = dpr; if (lopMoi) { doMay(T - truoc); dpr = Math.min(dc, net); const w = Math.round(W * dpr), h = Math.round(H * dpr); if (the.width !== w || the.height !== h) { the.width = w; the.height = h; } g = gThe; } else g = gChu; if (cGL.hidden === lopMoi) cGL.hidden = !lopMoi;
@@ -444,7 +454,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
       if (!tinh) for (const b of taiKhu(S, c).bay) if (b.kieu && b.t < .5) veChieu(b);
     }
 
-    if (lopMoi) { if (AS) chieuSang(S, T, thay, moi, ox, oy, boss, luot); dpr = dc; g = gChu; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); } else { datGoc('tran'); dem(S, T, tinh); } g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (lopMoi) { if (AS) chieuSang(S, T, thay, moi, ox, oy, boss, luot); dpr = dc; g = gChu; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); } else { datGoc('tran'); dem(S, T, tinh); troiCu(S, T, tinh); } g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }
     if (thay.includes('tran')) { dauTin(S, T, tinh); if (hienCong(S)) { if (S.r?.vt) mauCong(g, S, raMan, bien); else if (cam.z > .45) bienCong(g, S, raMan, bien); } }
     for (const c of TT) if (c.nhom === 'dichvu' && ro) vongCho(S, c);

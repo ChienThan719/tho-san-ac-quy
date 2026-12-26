@@ -7,8 +7,9 @@ import { TRUNG } from '../data/thucung.js';
 import { N4 } from '../data/kynang.js';
 import { LOI, TINH_CACH } from '../data/thosan.js';
 import { NGUC, QUAI_NG, MAU_CHUA, TANG_NG, HANG_NG, SO_NG, DOC_NG, NE_NG, DO_NG, THUONG_NG, THU_THACH, DS_NHANH3 } from '../data/nguc.js';
-import { NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
+import { QUAI, NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
 import { heCong, heVang, TG_MAX } from '../data/thegioi.js';
+import { ghiSK, SK } from './sotay.js';
 import { luc, trungDon, danhMotCon, danhGan, chayTron, nhipDanh, nhanEXP, heVangRieng, bay, khienTrang } from './san.js';
 import { chiSo, trongTran, quyetDinh, veLinhHon, noi, dpsThe, coDat, boViec, dangHoi, CONG_TRAN, nhipChan } from './thosan.js';
 import { thanhVien, tuanCua } from './bicanh.js';
@@ -126,6 +127,7 @@ const tay = (S, L, id, n) => { if (n) { S.kho[id] = (S.kho[id] || 0) + n; L.nhat
 export const taoDai = (S, b, R, tu = 0) => taoMon(S, { k: b <= 1 ? 'rung' : b <= 3 ? 'dam' : 'nui', o: 'belt', l: R() < .5 ? 'cong' : 'thu', b: Math.min(5, b) }, R, tu);
 export const sachNg = (b, hang) => { const T = THUONG_NG[hang], n = Math.min(THUONG_NG.bacSach, b); return { sach: b >= NGUC.tuSach ? T.sach * n : 0, toanNang: b >= NGUC.tuSach ? (T.toanNang || 0) * n : 0 }; };
 function thuong(S, L, m, R) {
+  if (m.hang === 'chua') ghiSK(S, SK.chua, m.ten); else if (QUAI[m.loai] && m.hang !== 'cai') ghiSK(S, m.loai, QUAI[m.loai]);
   const ds = thanhVien(S, 'ng').filter(h => !h.chet), g = heVang({ tg: L.b }), v = THUONG_NG.vang * HANG_NG[m.hang].vang * g, x = THUONG_NG.xp * g;
   for (const h of ds) {   // không tính vào thu nhập lúc vắng mặt
     const cu = S.nhip.xp[h.id]; L.vang += nhanVang(S, h, v / ds.length * heVangRieng(h)); nhanEXP(S, h, x / ds.length); L.xp += x / ds.length; if (cu == null) delete S.nhip.xp[h.id]; else S.nhip.xp[h.id] = cu;

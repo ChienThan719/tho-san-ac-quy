@@ -98,7 +98,7 @@ Máu một con thường: 500 ở mức 1, mỗi mức ×1,15. Sức công một
 Tinh anh: máu ×5, công ×1,5. Thủ lĩnh: máu ×20, công ×2,5.
 
 - Ở mức vừa sức: một người hạ một con thường trong khoảng 6 giây, Tinh anh bằng 5 con thường, Thủ lĩnh bằng 20 con. Đợt 3 đánh hết khoảng 1 phút trong 2 phút.
-- **Máu và công ở trên chờ bạn duyệt.** Mức tăng 1 hoặc 3 mỗi đêm thắng nên vài đêm là lên tới mức hợp sức; tới đó thì giữ đủ 4 cổng khoảng 7 trên 10 đêm.
+- **Máu và công ở trên bạn đã duyệt 26/12/2026.** Mức tăng 1 hoặc 3 mỗi đêm thắng nên vài đêm là lên tới mức hợp sức; tới đó thì giữ đủ 4 cổng khoảng 7 trên 10 đêm.
 
 ### Cổng và tháp canh [đề xuất]
 
@@ -165,6 +165,7 @@ Trạng thái của boss tuần cũng có tên "Trăng Máu", không liên quan.
 - Tổng cả sổ là 665 đá quý.
 - Đo bằng luật thật: 10 người hạ khoảng 1.100 con mỗi giờ. Mốc 1 chưa tới 1 giờ, mốc 2 khoảng 6 giờ, mốc 3 khoảng 30 giờ cho mỗi loài.
 - **Loài cũ sau thế giới 6:** từ thế giới 6 sáu loài đầu không còn ngoài bãi săn. Đêm Quỷ Vây Thành thì **cả 9 loài đều kéo tới**, và mỗi con hạ ở cổng tính bằng 5 con trong Sổ tay, nên vẫn mở đủ trang.
+- Quái hạ lúc vắng mặt cũng tính, chia đều cho các loài ở khu đang có người săn. Quái Ngục tính vào đúng loài.
 - **Bản lưu cũ:** số quái đã hạ trước đây chia đều cho các loài đã gặp, để không phải đếm lại từ 0. Bấm nhận mới có thưởng.
 
 ## 4. Không làm trong đợt này

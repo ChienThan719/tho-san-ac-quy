@@ -10,6 +10,7 @@ import { ketLuot } from './bicanh.js';
 import { ketNguc } from './nguc.js';
 import { khoaVT } from './vaythanh.js';
 import { CANH_BC } from '../data/bicanh.js';
+import { ghiSK, SK } from './sotay.js';
 import { luc, nhipDanh, chayTron, trungDon, danhMotCon, nhanEXP, heSoEXP, heVangRieng } from './san.js';
 import { nhanVang } from './kinhte.js';
 import { themVien } from './nangct.js';
@@ -98,7 +99,7 @@ function ket(S, thang, R, loi, coLoi) {
   S.r.boss = null; if (k === 'hu') { S.huCho = HU.nghi; if (thang) S.huHa++; } else S.bossCho = BOSS.nghi;
 }
 export function thangBoss(S, m, ke, R = Math.random) {
-  if (S.r.boss?.m !== m) return; const BOSS = BO[S.r.boss.k], T = BOSS.thuong, g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0), them = (k, n) => { S.kho[k] = (S.kho[k] || 0) + n; }; ke.ha++; demNV(S, 'boss');
+  if (S.r.boss?.m !== m) return; const BOSS = BO[S.r.boss.k], T = BOSS.thuong, g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0), them = (k, n) => { S.kho[k] = (S.kho[k] || 0) + n; }; ke.ha++; demNV(S, 'boss'); ghiSK(S, SK[S.r.boss.k], BOSS.ten);
   for (const h of S.thoSan) { const q = (m.st[h.id] || 0) / tong; if (!q) continue; nhanVang(S, h, T.vang * g * q * heVangRieng(h)); nhanEXP(S, h, T.xp * g * q * heSoEXP(h.cap, BOSS.khu)); }
   const sang = R() < T.sang, coLoi = !T.loi || S.loi === S.tg, loi = !coLoi && R() < T.loi; if (loi) S.loi = S.tg;   // mỗi thế giới chỉ có 1 Lõi
   them('tinh.0', T.tinh); const cuong = T.cuong + themVien('cuong.0', R); them('cuong.0', cuong); if (sang) them('sang.0', 1); S.da += T.da; const roi = ROI_BOSS[S.r.boss.k].filter(x => x[2] >= 1 || R() < x[2]); if (S.r.boss.k === 'hu' && S.tg >= N3.tu) roi.push(['thuctinh.' + Math.floor(R() * DS_NHANH3.length), N3.daHu]); for (const [id, n] of roi) them(id, n); const mu = S.r.boss.k === 'hu' && R() < MU_HU.tiLe ? taoMon(S, { k: MU_HU.k, o: 'helm', l: R() < .5 ? 'cong' : 'thu', b: MU_HU.b }, R) : null; ket(S, true, R, loi, coLoi);

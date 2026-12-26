@@ -17,6 +17,8 @@ import { heHP, heCong, heVang, heRoi, bacTG, BAC_MAX, TG_KHO } from '../data/the
 import { khoiTrieuHoi, khoiViec, khoiPhucVu } from './bangthosan.js';
 import { bangHocVien } from './banghocvien.js';
 import { bangThuoc, bangChiSo } from './bangthuoc.js';
+import { nganSoTay } from './bangsotay.js';
+import { coQuaSK } from '../logic/sotay.js';
 import { bangBangTin, khoiDanhVong } from './bangbangtin.js';
 import { nganThamHiem } from './bangthamhiem.js';
 import { nganPhongThu } from './bangvaythanh.js';
@@ -69,7 +71,8 @@ export function bangVangMat(S, kq) {
 const daMoCS = (S, id) => { const ds = chiSo4CT(S, id); return `Đã mở ${ds.filter(c => c.mo).length}/${ds.length} chỉ số`; };
 
 export function bangCongTrinh(S, id, { moi, U, ngay, hoiTG, n2, camOn, goiTH } = {}) {
-  const nut = (k, ten) => `<button data-act="nganhall:${k}" aria-pressed="${U.hall === k}"${k === 'th' && choMo(S) ? ' class="cocham" aria-label="Thám hiểm, có rương chờ mở"' : k === 'pt' && S.vt.kq ? ' class="cocham" aria-label="Phòng thủ, có rương chờ mở"' : ''}>${ten}</button>`, ngan = id === 'hall' ? `<div class="chon rong" role="group" aria-label="Phần đang xem">${nut('ttc', 'Tòa thị chính')}${nut('th', 'Thám hiểm')}${nut('pt', 'Phòng thủ')}</div>` : '';
+  const nut = (k, ten) => `<button data-act="nganhall:${k}" aria-pressed="${U.hall === k}"${k === 'th' && choMo(S) ? ' class="cocham" aria-label="Thám hiểm, có rương chờ mở"' : k === 'pt' && S.vt.kq ? ' class="cocham" aria-label="Phòng thủ, có rương chờ mở"' : ''}>${ten}</button>`, ngan = id === 'hall' ? `<div class="chon rong" role="group" aria-label="Phần đang xem">${nut('ttc', 'Tòa thị chính')}${nut('th', 'Thám hiểm')}${nut('pt', 'Phòng thủ')}</div>` : id === 'library' && daMo(S, id) ? `<div class="chon rong" role="group" aria-label="Phần đang xem"><button data-act="nganlib:cs" aria-pressed="${U.lib !== 'sk'}">Thư viện</button><button data-act="nganlib:sk" aria-pressed="${U.lib === 'sk'}"${coQuaSK(S) ? ' class="cocham" aria-label="Sổ tay quái vật, có thưởng chờ nhận"' : ''}>Sổ tay quái vật</button></div>` : '';
+  if (id === 'library' && ngan && U.lib === 'sk') return { ten: CONG_TRINH.library.ten, html: ngan + nganSoTay(S) };
   if (ngan && U.hall === 'th') return { ten: CONG_TRINH.hall.ten, html: ngan + nganThamHiem(S, goiTH) };
   if (ngan && U.hall === 'pt') return { ten: CONG_TRINH.hall.ten, html: ngan + nganPhongThu(S) };
   const c = CONG_TRINH[id], mo = daMo(S, id), gh = gioiHanCap(S, id);

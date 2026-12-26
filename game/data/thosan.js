@@ -111,6 +111,10 @@ export const SUC_CHUA = { dau: 4, moiCap: 2 };    // người trong thị trấn
 
 // Lời bong bóng, soạn bằng ChatGPT (thietke/loi-bong-bong.txt). Bỏ câu Ít ra nó không đánh trả vì bù nhìn đang đánh trả.
 export const LOI = {
+  // thời tiết: thietke/loi-vaythanh.txt nhóm 7–9
+  mua: ['Mưa thế này, quỷ cũng biết chọn ngày thật!', 'Kiếm ướt trơn quá, phải cầm cho chắc!', 'Áo giáp nặng thêm rồi, khổ thân ta!', 'Mưa cứ rơi, ta cứ chém!', 'Đừng ai bảo ta đang run vì lạnh nhé!', 'Ước gì có mái hiên ngay giữa chiến trường!', 'Đất trơn thế này, quỷ ngã trước ta đấy!', 'Trời mưa mà vẫn phải làm, đúng là nghề ta!'],
+  suong: ['Sương dày quá, ta chẳng thấy mũi kiếm đâu!', 'Đứng gần nhau thôi, đừng để lạc đội!', 'Vừa có bóng đen lướt qua! Hay ta nhìn nhầm?', 'Quỷ mà bước ra, ta chém trước hỏi sau!', 'Đèn đâu rồi? Ta chỉ thấy toàn màu trắng!', 'Im lặng thế này còn đáng sợ hơn tiếng gầm!', 'Có ai ở đó không? Trả lời một tiếng coi!', 'Sương mù che mắt chứ không che được kiếm ta!'],
+  giong: ['Ầm! Ta chỉ giật mình một chút thôi!', 'Sấm to thật, quỷ nghe còn phải chạy!', 'Ta không sợ sét, chỉ không thích tiếng ồn!', 'Ai vừa hét thế? Không phải ta đâu nhé!', 'Đừng đứng dưới cây! Ta còn muốn sống!', 'Sấm đánh một cái, tim ta nhảy ba nhịp!', 'Quỷ thì ta đánh được, trời thì chịu!', 'Mong trận này kết thúc trước khi sét đánh!'],
   // Tiệm thuốc: thietke/loi-dot11.txt
   muaThuoc: ['Có thuốc rồi, giờ thì yên tâm!', 'Túi thuốc đầy, túi tiền vơi!', 'Thuốc mới, hy vọng vị dễ uống!', 'Bà chủ bán hàng mát tay thật!', 'Chuẩn bị sẵn vẫn hơn nằm đất!', 'Lần này ta mua đủ dùng rồi!', 'Thuốc tốt thế này, đáng từng xu!', 'Mong là không phải dùng đến!'],
   uongThuoc: ['Khà! Khỏe lại rồi, đánh tiếp thôi!', 'Thuốc đắng thật, quỷ còn đắng hơn!', 'Uống một ngụm, sống thêm một trận!', 'Suýt nữa thì phải về nằm dưỡng sức!', 'Hồi sức xong, tới lượt các ngươi!', 'Vị thuốc này tỉnh cả linh hồn!', 'Còn thở là còn đánh được!', 'May mà ta nhớ mang thuốc theo!'],

@@ -247,13 +247,13 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Bậc thế giới:** đến bậc 50. Từ thế giới 5, mở thế giới kế cần Lõi của thế giới đang ở, rơi từ boss Hư Không; mỗi thế giới chỉ 1 Lõi, chỉ dùng để mở thế giới ngay sau. Hệ số chung của quái ở thế giới 0 → 9: 1 / 3 / 7,2 / 14,3 / 24 / 35,6 / 47,5 / 58,7 / 68,4 / 76,3. **Từ thế giới 10 (chốt 22/12/2026):** lấy thế giới 9 làm gốc, mỗi thế giới cộng thêm máu 100%, công và thủ 25%, vàng (kèm thuế, EXP) 10%, không nhân dồn; áp dụng cho cả boss, đệ, boss bí cảnh. **Tỉ lệ rơi đồ của quái (chốt 22/12/2026)** nhân vào tỉ lệ gốc: thế giới 0 là 50%, mỗi thế giới +5% (thế giới 9: 95%), từ thế giới 10 mỗi thế giới +1% (thế giới 50: 136%); thứ chắc chắn rơi thì nhân vào số lượng. Quà boss, rương bí cảnh, đá quý không đổi. Từ thế giới 6 trở lên có thêm nội dung (`hi()`).
 - **Ngày đêm** (`DAYL`): ban đêm quái ×1,2 và rơi đồ ×1,3.
   - **Đồng hồ (mới):** thanh trên hiện giờ trong game dạng 24 giờ. 6:00–18:00 là ngày (14 phút thật), 18:00–6:00 là đêm (6 phút thật).
-- **Thời tiết** (`WXD`):
+- ✅ **Thời tiết** (cũ là `WXD`; đợt 17b, số ở `game/data/troi.js`): mỗi ngày trong game quay một lần, 40% trời quang, chỉ ban ngày, chỉ ảnh hưởng người đang săn ở ba khu:
 
-  | Thời tiết | Tỉ lệ | Ảnh hưởng |
-  |---|---|---|
-  | Mưa | 30% | đánh chậm, trượt nhiều hơn |
-  | Sương | 20% | cung thủ, pháp sư mất 25% tầm |
-  | Giông | 10% | đánh chậm 15%, hao thể lực, sét đánh |
+  | Thời tiết | Tỉ lệ | Kéo dài | Hại | Lợi |
+  |---|---|---|---|---|
+  | Mưa | 30% | 3 phút | đánh chậm 10%, trượt 5% | nguyên liệu +20% |
+  | Sương mù | 20% | 4 phút | Cung thủ, Pháp sư giảm 25% tầm, trượt 5% | Biến dị ra gấp 3 |
+  | Giông | 10% | 3 phút | đánh chậm 15%, trượt 8%, thể lực hao thêm 30%, 8 giây một tia sét mất 5% HP | EXP +30% |
 - **Quái Biến dị:** chia làm 2 loại, mỗi loại xuất hiện với tỉ lệ 1/200. Đây là thay đổi so với game cũ: game cũ chỉ có 1 loại (`VRP`, `VRHP`, `VRD`) với máu ×5, nguyên liệu ×3, rơi Tinh chất.
 
   | | 🟢 Biến dị Xanh | 🔴 Biến dị Đỏ |
@@ -420,7 +420,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Bậc 0–5 dùng số thường. Từ bậc 6 máu Chúa Ngục bằng **1%** sát thương đội mạnh nhất **có nghề 2** ở bậc đó gây ra trong 5 phút (người dùng chốt 23/12/2026, có nghề 3, 4 hay đồ mới cũng không đo lại), và mỗi tầng qua lần đầu cộng cả thị trấn **+0,5% ATK và DEF** vĩnh viễn.
   - Rơi Đá Nâng Cấp, Đá Bóng Tối, Đai; từ bậc 5 thêm Cổ Thư, Đá Thức Tỉnh của nhánh nghề 3 đã chọn. Quái Ngục né 10% → 30%.
 - ✅ **Thử thách tuần:** 4 luật xoay vòng, mỗi ngày 1 lượt không tốn chìa, qua tầng 5 được 1 Huy hiệu, 5 Huy hiệu đổi 1 Đai từ Hiếm trở lên.
-- ✅ **Quỷ Vây Thành** (thay cho Quái công thành `SG*`; đợt 17a, mô tả `mota/dot-17.md`): cứ 3 giờ thật thì đêm kế tiếp là đêm trăng máu, cần Tòa thị chính cấp 2 và 4 thợ săn. Ba đợt quái đánh bốn cổng, mỗi người giữ cổng có 3 con; đợt 2 thêm 2 Tinh anh, đợt 3 thêm 1 Tinh anh và 1 Thủ lĩnh. Thợ săn tự chia cổng và giữ nguyên cổng của mình. Mức vây thành riêng: +3, +1, 0, −1 theo kết quả, mỗi mức quái thêm 15% máu. Thua không mất gì. Thưởng: 6 phút vàng và EXP; mỗi cổng giữ được 3 đá quý, 30 nguyên liệu thường, 4 hiếm; đủ 4 cổng thêm 8 đá quý và 1 đồ quý; lập mức cao nhất thêm 5 đá quý. Máu và công của quái đo bằng `tools/do-vay.mjs`, **chờ người dùng duyệt**.
+- ✅ **Quỷ Vây Thành** (thay cho Quái công thành `SG*`; đợt 17a, mô tả `mota/dot-17.md`): cứ 3 giờ thật thì đêm kế tiếp là đêm trăng máu, cần Tòa thị chính cấp 2 và 4 thợ săn. Ba đợt quái đánh bốn cổng, mỗi người giữ cổng có 3 con; đợt 2 thêm 2 Tinh anh, đợt 3 thêm 1 Tinh anh và 1 Thủ lĩnh. Thợ săn tự chia cổng và giữ nguyên cổng của mình. Mức vây thành riêng: +3, +1, 0, −1 theo kết quả, mỗi mức quái thêm 15% máu. Thua không mất gì. Thưởng: 6 phút vàng và EXP; mỗi cổng giữ được 3 đá quý, 30 nguyên liệu thường, 4 hiếm; đủ 4 cổng thêm 8 đá quý và 1 đồ quý; lập mức cao nhất thêm 5 đá quý. Máu và công của quái đo bằng `tools/do-vay.mjs`, người dùng duyệt 26/12/2026.
 - ✅ **Bí cảnh, boss tuần Cự Thú Nuốt Trăng** (trước gọi là boss thế giới, đổi tên 22/12/2026): từ thế giới 6, bản đồ riêng, máu đặt riêng từng thế giới (120 / 600 / 3.000 / 15.000 / 75.000 tỉ ở thế giới 6 → 10, sau đó tăng theo hệ số máu; chốt 24/12/2026), công 13 / 53 / 62 / 240 / 258 tỉ (chốt 24/12/2026), giữ máu cả tuần, 10 rương mỗi tuần, 4 trạng thái đổi theo tuần. Xem `mota/bi-canh.md`.
 - ✅ **Quái từ thế giới 6:** cả 3 khu chỉ còn 3 loài, tỉ lệ bằng nhau: Hổ Nhân (thú), Kỵ Sĩ Xương (xác sống), Quỷ Cánh Đen (ác quỷ). Chỉ số theo khu như cũ. Mỗi con rơi cả 6 nguyên liệu bậc 5 của khu với nửa tỉ lệ, và 2 loại tinh chất quái của loài (chưa nhân tỉ lệ rơi theo thế giới): quái thường và Biến dị 50%, Tinh anh 2, Thủ lĩnh 10 mỗi loại. Thợ săn bán tinh chất cho thị trấn 160 vàng một cái.
 - ✅ **Bí cảnh Diệt Thế, boss thế giới Cổ Thụ Diệt Thế** (duyệt 22/12/2026): từ thế giới 10, bí cảnh và bản đồ riêng, máu 2.500 tỉ × hệ số thế giới (chốt 24/12/2026) và không hồi theo tuần, hạ xong 24 giờ sau mọc lại, đội 10 người, 5 phút mỗi lượt, rơi Nhựa Diệt Thế. Sức công 2,7 tỉ × hệ số thế giới (chốt 24/12/2026). Xem `mota/boss-the-gioi.md`.
@@ -442,7 +442,8 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - **Nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
 - **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
-- **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**, **Sổ tay quái vật**.
+- **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**.
+- ✅ **Sổ tay quái vật** (đợt 17b, ngăn trong Thư viện tri thức): 14 trang, mỗi trang 3 mốc mở 3 đoạn chuyện. Quái 200 / 2.000 / 10.000 con: 5 / 10 / 20 đá quý và +1% sát thương lên nhóm đó; đủ mốc cả 9 loài thì mỗi nhóm +10%. Boss 1 / 10 / 30 lần: 10 / 20 / 40 đá quý. Một con hạ ở cổng tính bằng 5 con.
 - **Vắng mặt:** khi quay lại nhận 50% thu nhập, tối đa 8 giờ.
 - ✅ **Mã quà** (`RWD` cũ; bản tạm 24/12/2026): tạo ở trang `game/giftcode.html`, nhập trong Cài đặt; mỗi mã nhận một lần trong một bản lưu, có thể đặt hạn. Danh sách quà ở `data/maqua.js`, chỉ được thêm vào cuối.
 
@@ -491,6 +492,6 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 14. ✅ **Thành tựu:** mô tả ở `mota/dot-14.md`, duyệt và xong 24/12/2026.
 15. ✅ **Cửa hàng đá quý và vỏ giao diện mới:** mô tả ở `mota/dot-15.md`, xong 24/12/2026.
 16. ✅ **Thám hiểm:** 3 con thú đi chung một chuyến, thay cho thợ săn (người dùng đổi hướng 24/12/2026), mô tả ở `mota/dot-16.md`, duyệt và xong 24/12/2026.
-17. **Quỷ Vây Thành, thời tiết, Sổ tay quái vật:** mô tả ở `mota/dot-17.md`, duyệt 24/12/2026. **17a** ✅ Quỷ Vây Thành (gồm cả Tái thiết tường cũ), **17b** thời tiết và Sổ tay.
+17. **Quỷ Vây Thành, thời tiết, Sổ tay quái vật:** mô tả ở `mota/dot-17.md`, duyệt 24/12/2026. **17a** ✅ Quỷ Vây Thành (gồm cả Tái thiết tường cũ), **17b** ✅ thời tiết và Sổ tay quái vật (26/12/2026).
 18. **Ánh sáng mới** ✅ (người dùng duyệt 26/12/2026 sau bản thử Rừng Sương): cả game có ánh sáng theo giờ, đèn và đuốc ban đêm, bóng đổ, sương ở rìa bản đồ, hạt bay riêng từng khu, tia lửa và chớp sáng khi đánh. Chỉ là phần nhìn, không đổi luật chơi. Bật Giảm hiệu ứng thì vẽ như cũ. Thời tiết ở 17b dùng lớp này.
 18. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

@@ -18,7 +18,8 @@ import { ROI_NANG, HIEU_TA } from '../data/nangdo.js';
 import { tungChieu, noiTai, noiTai4, phanQuyet } from './chieu.js';
 import { AN_KY, N3 } from '../data/kynang.js';
 import { duAnKy } from './hocvien.js';
-import { CONG_TRAN } from './thosan.js';
+import { CONG_TRAN, troiCua } from './thosan.js';
+import { ghiSK } from './sotay.js';
 import { themVien, themSach } from './nangct.js';
 import { heNhat } from './thuoc.js';
 import { NGUC, DS_NHANH3 } from '../data/nguc.js';
@@ -44,7 +45,7 @@ export const tenQuai = m => m.ten ? m.ten : (m.hang === 'thuong' ? '' : HANG[m.h
 export function sinhQuai(S, R = Math.random, ep, khu = ep ? khuCuaQuai(ep.loai) : 'rung') {
   const g = taiKhu(S, khu), K = KHU[khu], loai = ep?.loai ?? (S.tg >= TG_QUAI_MOI ? QUAI_MOI + Math.floor(R() * 3) : DS_KHU.indexOf(khu) * 2 + (R() < .5 ? 0 : 1)), con = k => g.quai.filter(m => m.hang === k).length; let hang = ep?.hang || 'thuong';
   if (!ep) for (const [so, L, k] of [[S.demTL, THU_LINH, 'thulinh'], [S.dem, TINH_ANH, 'tinhanh']]) if (hang === 'thuong' && so[loai] >= L.moi) { so[loai] = 0; if (R() < L.tiLe && con(k) < L.toiDa) hang = k; }
-  if (!ep && hang === 'thuong') { const x = R(); hang = x < TI_LE_BIEN_DI ? 'xanh' : x < 2 * TI_LE_BIEN_DI ? 'do' : 'thuong'; }
+  if (!ep && hang === 'thuong') { const x = R(), p = TI_LE_BIEN_DI * (CONG_TRAN.troi?.bienDi || 1); hang = x < p ? 'xanh' : x < 2 * p ? 'do' : 'thuong'; }
   const H = HANG[hang], bac = heCong(S), dem = laDem(S.gio) ? DEM : 1, n = dem * bac, hp = Math.round(K.hp * H.hp * dem * heHP(S)), p = choSan(R, khu);
   const m = { id: S.r.id++, khu, loai, hang, hp, mhp: hp, atk: K.atk * H.atk * n, def: K.def * bac, x: p.x, y: p.y, mat: R() < .5 ? 1 : -1, t: 1, dao: 0, di: null, bam: null, st: {}, trung: 0, danh: 0, buoc: 0, nguyen: 0 };
   g.quai.push(m); if (hang !== 'thuong') S.r.tin.push(`${tenQuai(m)} xuất hiện ở ${K.ten}!`); return m;
@@ -97,6 +98,7 @@ export const defCon = (m, c) => m.def * (1 - (c.db.xuyen || 0));
 export const matMau = (S, h, m, c, d, chu, mau, to) => { if (!d) { bay(S, m.khu, m, 52 * HANG[m.hang].to, 'Né', '#bfe3ff'); return 0; } if (c.db.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * c.db.hutMau); m.hp -= d; m.trung = .15; m.st[h.id] = (m.st[h.id] || 0) + d; m.bam ??= h.id; bay(S, m.khu, m, 52 * HANG[m.hang].to, chu + Math.round(d), mau, to); return d; };
 function trung(S, h, m, c, R) {
   const xuyen = c.xuyen3 > 0 && R() < c.xuyen3; if (!xuyen && neDon(m)) return matMau(S, h, m, c, 0);
+  const tr = troiCua(h); if (tr && !xuyen && R() < tr.truot) { bay(S, m.khu, m, 52 * HANG[m.hang].to, 'Trượt', '#bfe3ff'); return 0; }   // trời xấu thì đòn thường dễ trượt
   const P = c.n4.p, E = c.db, cm = E.luonCrit || R() * 100 < c.crit, x3 = E.x3 && R() < E.x3;
   const d = satThuong(c.atk + (xuyen ? c.atkGoc * (P.atkXuyen || 0) : 0), xuyen ? 0 : defCon(m, c)) * (cm ? 1 + cdMT(m, c) : 1) * (1 + (E.stThem || 0)) * nhanMT(h, m, c) * (x3 ? 3 : 1) * (cm ? 1 : m.giam || 1) * (1 + (E.than || 0)) * (1 + (E.congLy || 0)) * (1 + (c.stThuong || 0)) * (c.n3.stDon || 1), z = c.kn[2];
   if (z.hutMau) h.hp = Math.min(c.hp, h.hp + Math.min(d, m.hp) * z.hutMau); if (cm && z.congDon) h.r.satY = { n: Math.min(z.congDon, (h.r.satY?.n || 0) + 1), t: z.tgTocDanh };
@@ -155,7 +157,7 @@ export function buocSan(S, h, dt, R) {
 // Lại gần rồi đánh một con quái hoặc boss.
 export const danhGan = (h, c) => c.n3.canChien || !c.n3.danhXa && NGHE[h.nghe].tam < 40;
 export function danhMotCon(S, h, m, dt, R) {
-  const r = h.r, c = chiSo(h), gan = danhGan(h, c), tam = gan ? CHAM : c.n3.danhXa ? N3.xa : NGHE[h.nghe].tam + (c.kn[2].tamDanh || 0), to = HANG[m.hang].to;
+  const r = h.r, c = chiSo(h), gan = danhGan(h, c), tam = gan ? CHAM : c.n3.danhXa ? N3.xa : (NGHE[h.nghe].tam + (c.kn[2].tamDanh || 0)) * (1 - (troiCua(h)?.tam || 0)), to = HANG[m.hang].to;
   if (r.aura && (r.aura.nhip -= dt) <= 0) { const A = HIEU_LUC.auraDoc; r.aura.nhip += A.nhip; haGuc(S, danhLan(S, h, r.c, r, c, A.he, '#8fe06a'), h, R); if (m.hp <= 0) return; }
   const toiTam = r.st === 'vt' || xa(r, m) <= tam * (gan ? to : 1) + 2; if (r.n3 > 0 && c.n3.tiLeMoiGiay && (r.n3t -= dt) <= 1e-9) { r.n3t += 1; if (toiTam && R() < c.n3.tiLeMoiGiay) { phanQuyet(S, h, m, c, R); if (m.hp <= 0) return; } }
   if (tungChieu(S, h, m, c, toiTam, R)) return;
@@ -169,9 +171,10 @@ export function danhMotCon(S, h, m, dt, R) {
   r.t = c.aspd; vungDon(r, D, da ? NGHE[h.nghe].trung / NGHE[h.nghe].khung : 0); h.sat = Math.max(0, h.sat - hao(h, c, 'satD'));
   if (!gan) r.ban = { x: m.x, y: m.y - 22, t: .18, ...(c.n3.danhXa ? { kiem: true } : {}) }; danhThuong(S, h, m, c, R);
 }
-export function nhanEXP(S, h, x) {
-  if (duAnKy(h)) { S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; h.ak = (h.ak || 0) + x * (h.sao > S.tg ? THUC_TINH.xpDu : 1) / AN_KY.exp * (1 + (CONG_TRAN.p.ak || 0)); return 0; }   // hết cấp để lên: EXP đổi thành Ấn Ký
-  if (h.cap >= CAP_MAX) return 0; S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; h.xp += x * (h.sao > S.tg ? THUC_TINH.xpDu : 1) * (1 + (CONG_TRAN.p.exp || 0)); const cu = h.cap;   // nhip ghi EXP trước khi giảm, lúc nhận bù sẽ tự giảm
+// them: phần EXP thêm của riêng lần này (thời tiết), cộng chung với phần của Thư viện
+export function nhanEXP(S, h, x, them = 0) {
+  if (duAnKy(h)) { S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; h.ak = (h.ak || 0) + x * (h.sao > S.tg ? THUC_TINH.xpDu : 1) / AN_KY.exp * (1 + (CONG_TRAN.p.ak || 0) + them); return 0; }   // hết cấp để lên: EXP đổi thành Ấn Ký
+  if (h.cap >= CAP_MAX) return 0; S.nhip.xp[h.id] = (S.nhip.xp[h.id] || 0) + x; h.xp += x * (h.sao > S.tg ? THUC_TINH.xpDu : 1) * (1 + (CONG_TRAN.p.exp || 0) + them); const cu = h.cap;   // nhip ghi EXP trước khi giảm, lúc nhận bù sẽ tự giảm
   while (h.cap < CAP_MAX && h.xp >= canEXP(h.cap)) { h.xp -= canEXP(h.cap); h.cap++; } if (h.cap >= CAP_MAX) h.xp = 0;
   if (h.cap > cu && h.r) { if (h.r.c !== 'tran') bay(S, h.r.c, h.r, 66, 'Lên cấp ' + h.cap, '#ffd45a', true); if (h.cap % 5 === 0) noi(h, 'cap', Math.random); }
   return h.cap - cu;
@@ -181,7 +184,7 @@ export const heSoEXP = (cap, khu) => { const d = DS_KHU.indexOf(khuTheoCap(cap))
 // Người ra đòn cuối nhặt nguyên liệu; ban đêm rơi nhiều hơn. Loài mới rơi cả 6 loại của khu cùng nhóm, mỗi loại một nửa.
 // q: hệ số rơi của thế giới. Thứ chắc chắn rơi thì q nhân vào số lượng, còn lại nhân vào tỉ lệ.
 export function roiDo(S, m, h, R) {
-  const q = heRoi(S), soLg = (p, n) => p >= 1 ? Math.floor(n * q + R()) : R() < p * q ? n : 0, them = (laDem(S.gio) ? ROI.dem : 1) * q, T = ROI[m.hang], moi = m.loai >= QUAI_MOI, nua = moi ? .5 : 1, nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
+  const q = heRoi(S), soLg = (p, n) => p >= 1 ? Math.floor(n * q + R()) : R() < p * q ? n : 0, them = (laDem(S.gio) ? ROI.dem : 1) * (1 + (CONG_TRAN.troi?.nl || 0)) * q, T = ROI[m.hang], moi = m.loai >= QUAI_MOI, nua = moi ? .5 : 1, nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
   for (const [k, v] of Object.entries(NGUYEN_LIEU)) {
     if (moi ? nhomQuai(v.quai) !== nhomQuai(m.loai) : v.quai !== m.loai) continue; let n = 0;
     if (nhieu) { const [a, b] = v.hiem ? T.hiem : T.thuong; n = Math.floor((a + Math.floor(R() * (b - a + 1))) * them * nua + (them * nua !== 1 ? R() : 0)); }
@@ -205,9 +208,9 @@ export function haQuai(S, m, ke, R = Math.random) {
   for (const h of S.thoSan) {
     const q = (m.st[h.id] || 0) / tong; if (!q) continue;
     const v = nhanVang(S, h, K.vang * H.vang * g * q * heVangRieng(h)); if (h.r?.c === m.khu && !h.chet) bay(S, m.khu, h.r, 34, '+' + v, '#e9b44c');
-    nhanEXP(S, h, K.xp * H.xp * g * q * heSoEXP(h.cap, m.khu));
+    nhanEXP(S, h, K.xp * H.xp * g * q * heSoEXP(h.cap, m.khu), CONG_TRAN.troi?.exp);
   }
-  if (m.hang === 'thulinh') luc(S).tin.push(`${ke.ten} hạ gục ${tenQuai(m)}!`);
+  ghiSK(S, m.loai, QUAI[m.loai]); if (m.hang === 'thulinh') luc(S).tin.push(`${ke.ten} hạ gục ${tenQuai(m)}!`);
   roiDo(S, m, ke, R); if (ke.r && !ke.chet && R() < .08) noi(ke, 'ha', R);
   const [p, n] = DA_ROI[m.hang]; if (R() < p) { S.da += n; luc(S).tin.push(`${ke.ten} nhặt được ${n} đá quý`); }
   if (m.hang === 'thulinh' && R() < NGUC.chia) { S.kho['chia.0'] = (S.kho['chia.0'] || 0) + 1; luc(S).tin.push(`${ke.ten} nhặt được Chìa khóa Ngục`); }   // không nhân tỉ lệ rơi của thế giới
