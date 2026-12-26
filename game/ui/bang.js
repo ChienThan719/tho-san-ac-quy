@@ -92,7 +92,7 @@ export function bangCaiDat(S, { ma, loi, hoiXoa, loiQua, qua } = {}) {
   return { ten: 'Cài đặt', html: `
   <h3>Hiển thị</h3>
   <div class="dong"><span>Cỡ chữ</span><div class="chon" role="group" aria-label="Cỡ chữ">${CHU.map((t, i) => `<button data-act="chu:${i}" aria-pressed="${d.chu === i}">${t}</button>`).join('')}</div></div>
-  <div class="dong"><span>Giảm hiệu ứng<small>Tắt khói, lửa cháy và chuyển động</small></span><button class="gat" role="switch" data-act="hieuung" aria-checked="${d.giamHieuUng}" aria-label="Giảm hiệu ứng"><i></i></button></div>
+  <div class="dong"><span>Giảm hiệu ứng<small>Tắt ánh sáng, bóng đổ, khói, lửa và chuyển động; máy mát hơn</small></span><button class="gat" role="switch" data-act="hieuung" aria-checked="${d.giamHieuUng}" aria-label="Giảm hiệu ứng"><i></i></button></div>
   <h3>Mã quà</h3>
   <label for="maqua">Nhập mã quà</label>
   <textarea id="maqua" rows="2" placeholder="QUA-" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>

@@ -21,6 +21,12 @@ async function may(ten, viewport) {
 
   await p.evaluate(() => { TSAQ.S.vt.cho = 1e9; });   // các bước khác không gặp đêm trăng máu
   await chup('1-ban-do');
+  // ánh sáng mới đang chạy; bật Giảm hiệu ứng hoặc mất card đồ họa thì vẽ như cũ, không để màn trống
+  const coSang = v => p.waitForFunction(v => TSAQ.anhSang === v, v), day = () => p.evaluate(() => { const c = document.getElementById('bando'); return c.getContext('2d').getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3]; });
+  if (await p.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
+    await coSang(true); await p.evaluate(() => { TSAQ.S.caiDat.giamHieuUng = true; }); await coSang(false); assert.equal(await day(), 255); await p.evaluate(() => { TSAQ.S.caiDat.giamHieuUng = false; }); await coSang(true);
+    await p.evaluate(() => { window.mat = document.getElementById('anhsang').getContext('webgl2').getExtension('WEBGL_lose_context'); mat.loseContext(); }); await coSang(false); assert.equal(await day(), 255); await p.evaluate(() => mat.restoreContext()); await coSang(true);
+  } else console.log(ten, 'không có WebGL2, bỏ qua phần ánh sáng');
   // bấm thẳng vào Tòa thị chính trên bản đồ
   const [x, y] = await p.evaluate(() => TSAQ.raMan(1400, 635)); await p.mouse.click(x, y);
   assert.equal(await p.textContent('#tenbang'), 'Tòa thị chính'); await chup('2-toa-thi-chinh'); await tran('Tòa thị chính');

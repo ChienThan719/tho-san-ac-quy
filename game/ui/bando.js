@@ -25,6 +25,7 @@ import { DANG, veDang, buocVe, songVaXac } from './quai.js';
 import { choMo } from '../logic/thamhiem.js';
 import { buocDoan, veCon, denBao, trungCon } from './doan.js';
 import { CONG_VT } from '../data/vaythanh.js';
+import { taoAnhSang } from './anhsang.js';
 import { hienCong, veCong, denCong, yVe, trungCong, veDan, mauCong, bienCong } from './vevaythanh.js';
 
 const CT = 36, LE = { x: 80, y: 130 }, MANH = ['tran', ...DS_KHU.filter(k => k !== 'dam'), 'dam'], PHONG_MAX = 2.4;   // MANH: xa vẽ trước
@@ -40,7 +41,11 @@ const anhThu = new Image(); anhThu.src = 'art/thucung.webp';   // 3 × 5 ô 96, 
 
 export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, bamCon, vungChe, doiCanh }) {
   const [hinh, hinhQuai, hinhMoi, hinhBoss, hinhHu, hinhN3, hinhN4, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/quai-moi.webp', 'art/boss.webp', 'art/boss-hu.webp', 'art/icon-nghe3.webp', 'art/icon-nghe4.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
-  const g = canvas.getContext('2d', { alpha: false });
+  // Ánh sáng mới: thế giới vẽ vào canvas ẩn `the`, anhsang.js chiếu sáng rồi hiện ở canvas #anhsang nằm dưới; canvas #bando chỉ còn chữ, biển tên, thanh máu. Không dùng được thì vẽ hết vào #bando như cũ.
+  let g = canvas.getContext('2d'); const gChu = g, the = document.createElement('canvas'), gThe = the.getContext('2d', { alpha: false }), cGL = document.createElement('canvas'); cGL.id = 'anhsang'; canvas.before(cGL);
+  let AS = null, net = 2, khoaNet = false, fpsCu = 0, camV = null; const doK = { t: 0, n: 0, cham: 0 }; try { AS = taoAnhSang(cGL); } catch (e) { console.warn('Không bật được ánh sáng', e); }
+  cGL.addEventListener('webglcontextrestored', () => { try { AS = taoAnhSang(cGL); } catch { AS = null; } });
+  const bongDen = new WeakMap(), den1 = o => { let c = bongDen.get(o); if (!c) { c = document.createElement('canvas'); c.width = o.naturalWidth || o.width; c.height = o.naturalHeight || o.height; const q = c.getContext('2d'); q.drawImage(o, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#04080c'; q.fillRect(0, 0, c.width, c.height); bongDen.set(o, c); } return c; };   // bản đen của một tờ hình, làm bóng đổ
   const cam = { x: GIUA.x, y: 800, z: 1 }; let canh = 'tran', bi = null; const anhBC = {};   // bi: bí cảnh đang xem ('bi', 'dt', 'ng' là Ngục Sâu) hoặc null, mỗi cái một bản đồ riêng; nền và hình boss chỉ tải khi vào lần đầu
   const vaoBi = c => { c = CANH_RIENG.includes(c) ? c : null; if (c === bi) return false; bi = c; if (bi && !anhBC[bi]) { const [nen, boss] = anhBC[bi] = [new Image(), new Image()]; nen.src = `art/nen-${bi}.webp`; boss.src = `art/boss-${bi === 'bi' ? 'thu' : bi}.webp`; } return true; };
   let W = 0, H = 0, dpr = 1, chon = null, theo = null, bay = null, quan = { x: 0, y: 0 };
@@ -380,7 +385,36 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   function sangCanh(c) { cam.z = Math.max(cam.z, Math.min(.72, Math.max(.5, W / 1500))); bayToi(c === 'tran' ? { x: 1400, y: 790 } : BANG_BC[c] ? { x: BANG_BC[c].bai.x, y: BANG_BC[c].bai.y - (c === 'dt' ? 215 : 40) } : c === 'ng' ? { x: NGUC.bai.x, y: NGUC.bai.y - 40 } : KHU[c].bai, c); }
   // nét tên bay hoặc tia phép của người đánh xa
   const tiaBan = r => { if (!r.ban) return; const k = 1 - r.ban.t / .18, x0 = r.x + r.mat * 10, y0 = r.y - 24, x = x0 + (r.ban.x - x0) * k, y = y0 + (r.ban.y - y0) * k, d = Math.hypot(r.ban.x - x0, r.ban.y - y0) || 1; if (r.ban.kiem) { g.strokeStyle = '#e8f4ff'; g.lineWidth = 4; const a = Math.atan2(r.ban.y - y0, r.ban.x - x0); g.beginPath(); g.arc(x - Math.cos(a) * 16, y - Math.sin(a) * 16, 17, a - 1, a + 1); g.stroke(); return; } g.strokeStyle = '#ffe9b0'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x - (r.ban.x - x0) / d * 14, y - (r.ban.y - y0) / d * 14); g.stroke(); };
+  // bóng đổ theo mặt trời: sáng đổ về bên trái, chiều đổ về bên phải, đêm trăng mờ
+  const toiCua = S => bi === 'ng' ? .8 : doToi(S.gio);   // Ngục Sâu dưới lòng đất, lúc nào cũng tối như nhau
+  function bongDo(S, c, moi, lon) {
+    const d = toiCua(S), f = Math.min(1, S.gio / 840), xien = d > .5 ? .7 : -1.25 + 2.5 * f, dai = d > .5 ? .42 : .34 + .22 * Math.abs(2 * f - 1), ve1b = (x, y, f) => { g.save(); g.translate(x, y); g.transform(1, 0, -xien, dai, 0, 0); f(); g.restore(); }; g.globalAlpha = d > .5 ? .26 : .36; g.imageSmoothingEnabled = true;
+    for (const h of moi) if (h.r.c === c && !h.chet) { const o = hinhNguoi(h), [i, j] = khung(h); if (o) ve1b(h.r.x, h.r.y, () => { g.scale(h.r.mat * KN, KN); const { w, h: ch, x, y } = o.k; g.drawImage(den1(o), i * w, j * ch, w, ch, -32 - x, -61 - y, w, ch); }); }
+    for (const [m, D, a, k] of [...taiKhu(S, c).quai.filter(m => !m.boss).map(m => [m, DANG[m.loai], m.loai > 5 ? hinhMoi : hinhQuai, CQ * HANG[m.hang].to]), ...lon]) { const cot = m.danh > 0 ? 1 : 0, [cx, F] = D.chan[cot]; ve1b(m.x, m.y, () => { g.scale((m.mat || 1) * k, k); g.drawImage(den1(a), cot * D.w, (D.hang || 0) * D.h, D.w, D.h, -cx, -F, D.w, D.h); }); } g.globalAlpha = 1;
+  }
+  function chieuSang(S, T, thay, moi, ox, oy, boss, luot) {
+    const d = toiCua(S), dt = Math.min(.05, T - (camV ?? T)), o0 = VI_TRI.tran, denS = [], them = (x, y, r, c, w) => denS.push({ x, y, r, c, w: w * d }), VANG = [1, .62, .32], nhay = x => 1 + .06 * Math.sin(T * 7 + x) + .04 * Math.sin(T * 3.1 + x * 2); camV = T;
+    for (const c of thay) { const o = VI_TRI[c], K = taiKhu(S, c); AS.ghiNhan({ c, nguoi: moi.filter(h => h.r.c === c), quai: [...K.quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : [])], bay: K.bay, dx: o.x, dy: o.y }, dt); }
+    if (d > .02) {
+      for (const h of moi) if (!h.chet) { const o = VI_TRI[h.r.c], tran = h.r.c === 'tran' && h.r.st !== 'vt'; them(h.r.x + o.x, h.r.y + o.y - 14, (tran ? 95 : 180) * nhay(h.id * 3), [1, .6, .3], tran ? .7 : 1.6); }
+      for (const m of [boss, luot?.m]) if (m) { const o = VI_TRI[m === boss ? 'nui' : bi]; them(m.x + o.x, m.y + o.y - 60, 300, m.k === 'hu' || m.bc ? [.62, .42, 1] : [1, .36, .2], 1.1); }
+      if (thay.includes('tran')) {
+        for (const c of VE) { if (!c.vat && !daMo(S, c.id)) continue; const lat = c.lat ? -1 : 1, e = HIEU_UNG[c.id] || {}; for (const [x, y, r, m] of [...(e.sang || []), ...(e.lua || []).map(l => [l[0], l[1] - 14, 60 * l[2] + 30, 'v'])]) them(c.x + x * lat + o0.x, c.y + y + o0.y, r * 1.9 * nhay(x), m === 'x' ? [.35, .85, .9] : m === 'd' ? [1, .3, .2] : VANG, 1.1); }
+        if (hienCong(S)) for (const [x, y] of denCong()) them(x + o0.x, y + o0.y, 95 * nhay(x), VANG, 1.2); const den = denBao(); if (den) them(den.x + o0.x, den.y + o0.y, 90, VANG, 1);
+        for (const [x, y] of [[-178, -40], [178, -40], [-178, 70], [178, 70]]) them(1400 + x + o0.x, 808 + y + o0.y, 120 * nhay(x + y), VANG, 1);
+      }
+    }
+    const f = S.gio / 840, chieu = bi === 'ng' ? 0 : Math.min(1, Math.max(0, 1 - Math.abs(f - .93) / .16) + Math.max(0, 1 - f / .06) * .5) * (1 - d * .8), manh = (bi ? [bi] : MANH).map(c => ({ c, ...tamManh(c) })), t0 = bi ? tamManh(bi) : GIUA;
+    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS });
+  }
+  // máy chạy chậm thì giảm độ nét của lớp thế giới (chữ vẫn nét); giảm mà không nhanh hơn thì trả lại, quá chậm thì vẽ như cũ
+  function doMay(dt) {
+    if (dt > .25 || document.body.classList.contains('cobang')) { doK.t = doK.n = 0; return; } doK.t += dt; doK.n++; if (doK.t < 2) return; const f = doK.n / doK.t; doK.t = doK.n = 0;
+    if (fpsCu) { if (f < fpsCu * 1.1) { net = Math.min(2, net + (net < 1.5 ? .25 : .5)); khoaNet = true; } fpsCu = 0; doK.cham = 0; return; }
+    doK.cham = f < 45 ? doK.cham + 1 : 0; if (doK.cham < 3) return; if (!khoaNet && Math.min(net, dpr) > 1.25) { fpsCu = f; net = Math.min(net, dpr) > 1.5 ? 1.5 : 1.25; } else if (f < 24) AS = null; doK.cham = 0;
+  }
   function ve(T) {
+    if (AS?.hong) AS = null; const lopMoi = !!AS && !layS().caiDat.giamHieuUng, dc = dpr; if (lopMoi) { doMay(T - truoc); dpr = Math.min(dc, net); const w = Math.round(W * dpr), h = Math.round(H * dpr); if (the.width !== w || the.height !== h) { the.width = w; the.height = h; } g = gThe; } else g = gChu; if (cGL.hidden === lopMoi) cGL.hidden = !lopMoi;
     const S = layS(), dt = Math.min(.05, T - truoc), tinh = S.caiDat.giamHieuUng; truoc = T; buocVe(dt);
     const moi = trongTran(S).filter(hien).sort((a, b) => a.r.y - b.r.y), oTran = moi.filter(h => h.r.c === 'tran'), trongSan = oTran.filter(h => trongNha('train', h.r.x, h.r.y)), N = oTran.filter(h => !trongSan.includes(h)), ht = theo && S.thoSan.find(h => h.id === theo); if (!ht) theo = null;
     if (ht?.r && dangTheo) { const o = VI_TRI[ht.r.c]; bay = { x: ht.r.x + o.x, y: ht.r.y - 20 + o.y }; if (vaoBi(ht.r.c)) { cam.x = bay.x; cam.y = bay.y; } doiMoc(ht.r.c); }
@@ -400,7 +434,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
     const boss = S.r?.boss?.m, luot = bi && S.r?.[bi]?.luot; if (luot?.m) { datGoc(bi); veVung(luot, T, tinh); }
     if (bi === 'ng') { const [, mau, dam] = canhTang(luot?.tang || tangDau(S)); datGoc(bi); g.globalCompositeOperation = 'multiply'; g.globalAlpha = dam; g.fillStyle = mau; g.fillRect(-LE.x, -LE.y, BAN_DO.w + 160, BAN_DO.h + 210); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; veVongNg(S.r?.ng?.quai || []); }
     for (const c of thay) {
-      datGoc(c); if (c === 'tran') { veTran(); continue; }
+      datGoc(c); if (lopMoi) { bongDo(S, c, moi, [...(c === 'nui' && boss ? [[boss, DANG[boss.k], boss.k === 'hu' ? hinhHu : hinhBoss, .6]] : []), ...(c === 'bi' && luot?.m && anhBC.bi[1].naturalWidth ? [[luot.m, DANG.bc, anhBC.bi[1], .62]] : [])]); g.imageSmoothingEnabled = cam.z * dpr < 1.3; } if (c === 'tran') { veTran(); continue; }
       for (const b of taiKhu(S, c).bay) if (b.vong && !b.kieu && b.t < .5) { const k = tinh ? 1 : .4 + 1.2 * b.t; g.globalAlpha = 1 - b.t * 2; g.strokeStyle = b.mau; g.lineWidth = 5; g.beginPath(); g.ellipse(b.x, b.y, b.vong * k, b.vong * .6 * k, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }   // vòng đánh lan của vũ khí bậc 6
       for (const o of [...songVaXac(c, [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : [])], tinh), ...moi.filter(h => h.r.c === c).map(h => ({ h, y: h.r.y }))].sort((a, b) => sau(a) - sau(b))) {
         if (o.h) { veTS(o.h, T, tinh); tiaBan(o.h.r); continue; } const m = o.xac || o, x = o.xac && o;
@@ -410,7 +444,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
       if (!tinh) for (const b of taiKhu(S, c).bay) if (b.kieu && b.t < .5) veChieu(b);
     }
 
-    datGoc('tran'); dem(S, T, tinh); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (lopMoi) { if (AS) chieuSang(S, T, thay, moi, ox, oy, boss, luot); dpr = dc; g = gChu; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); } else { datGoc('tran'); dem(S, T, tinh); } g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }
     if (thay.includes('tran')) { dauTin(S, T, tinh); if (hienCong(S)) { if (S.r?.vt) mauCong(g, S, raMan, bien); else if (cam.z > .45) bienCong(g, S, raMan, bien); } }
     for (const c of TT) if (c.nhom === 'dichvu' && ro) vongCho(S, c);
@@ -483,7 +517,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   }
 
   return {
-    ve, raMan, sangCanh, bayToi, get canh() { return canh; },
+    ve, raMan, sangCanh, bayToi, get canh() { return canh; }, get anhSang() { return !!AS && !cGL.hidden; },
     theo(id, bam) { theo = id; dangTheo = !!(id && bam); if (dangTheo) { quan = { x: 0, y: 0 }; cam.z = Math.max(cam.z, 1); } },
     chon(id, tuiDen) { chon = id; if (id && tuiDen) { const c = CONG_TRINH[id]; cam.z = Math.max(cam.z, .6); bayToi({ x: c.x, y: Math.max(120, c.y - 70) }, 'tran'); } },
   };

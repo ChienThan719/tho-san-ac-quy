@@ -492,4 +492,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 15. ✅ **Cửa hàng đá quý và vỏ giao diện mới:** mô tả ở `mota/dot-15.md`, xong 24/12/2026.
 16. ✅ **Thám hiểm:** 3 con thú đi chung một chuyến, thay cho thợ săn (người dùng đổi hướng 24/12/2026), mô tả ở `mota/dot-16.md`, duyệt và xong 24/12/2026.
 17. **Quỷ Vây Thành, thời tiết, Sổ tay quái vật:** mô tả ở `mota/dot-17.md`, duyệt 24/12/2026. **17a** ✅ Quỷ Vây Thành (gồm cả Tái thiết tường cũ), **17b** thời tiết và Sổ tay.
+18. **Ánh sáng mới** ✅ (người dùng duyệt 26/12/2026 sau bản thử Rừng Sương): cả game có ánh sáng theo giờ, đèn và đuốc ban đêm, bóng đổ, sương ở rìa bản đồ, hạt bay riêng từng khu, tia lửa và chớp sáng khi đánh. Chỉ là phần nhìn, không đổi luật chơi. Bật Giảm hiệu ứng thì vẽ như cũ. Thời tiết ở 17b dùng lớp này.
 18. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

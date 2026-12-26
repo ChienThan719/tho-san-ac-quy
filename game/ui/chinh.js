@@ -365,6 +365,6 @@ async function chay() {
   requestAnimationFrame(vong);
   addEventListener('pagehide', luu); document.addEventListener('visibilitychange', () => { if (document.hidden) luu(); else xetVangMat(); });
   // cho test màn hình
-  window.TSAQ = { get S() { return S; }, raMan: bando.raMan, get canh() { return bando.canh; }, xetVangMat, sinh: (loai, hang) => sinhQuai(S, Math.random, { loai, hang }), vayThanh: () => batDau(S), tua: giay => { for (let t = 0; t < giay; t += .1) buocTran(S, .1); } };
+  window.TSAQ = { get S() { return S; }, raMan: bando.raMan, get canh() { return bando.canh; }, get anhSang() { return bando.anhSang; }, xetVangMat, sinh: (loai, hang) => sinhQuai(S, Math.random, { loai, hang }), vayThanh: () => batDau(S), tua: giay => { for (let t = 0; t < giay; t += .1) buocTran(S, .1); } };
 }
 chay().catch(e => { console.error(e); $('tai').innerHTML = '<p>Game chưa tải được. Kiểm tra mạng rồi mở lại trang.</p>'; });
