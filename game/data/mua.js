@@ -1,15 +1,16 @@
 // Sự kiện theo mùa (mota/dot-18.md, duyệt 27/12/2026). Cả ba mùa chung một luật, chỉ khác hình, tên và lời.
 // quai: tiLe con quái mới ra là quái mùa, hp gấp mấy quái thường, chay giây chạy trốn sau khi trúng đòn, nghi giây đứng thở trước khi chạy tiếp, toc tốc chạy; ngay: số vật phẩm tối đa mỗi ngày từ quái;
-// hop: số vật phẩm trong hộp quà mỗi ngày; doi: hết mùa mấy vật phẩm đổi 1 Đá Nâng Cấp; danhHieu: tự tay hạ mấy con thì có danh hiệu; nhac: còn mấy ngày thì Linh nhắc
-export const LE = { quai: { tiLe: .01, hp: 3, chay: 1.2, nghi: 2.2, toc: 50 }, ngay: 40, hop: 10, doi: 5, danhHieu: 50, nhac: 2 };
+// hop: số vật phẩm trong hộp quà mỗi ngày; doi: hết mùa mấy vật phẩm đổi 1 Đá Nâng Cấp; danhHieu: tự tay hạ mấy con thì có danh hiệu; nhac: còn mấy ngày thì Linh nhắc;
+// lixi: từ mùng 1 tới mùng den, hộp quà Tết có thêm da đá quý, cả thị trấn đứng chúc Tết tg giây
+export const LE = { quai: { tiLe: .01, hp: 3, chay: 1.2, nghi: 2.2, toc: 50 }, ngay: 40, hop: 10, doi: 5, danhHieu: 50, nhac: 2, lixi: { den: 3, da: 20, tg: 7 } };
 // Mùng 1 Tết và rằm tháng 8, lấy từ TET, TTH trong solieu-cu.js
 export const MUNG_1 = { 2026: '2026-02-17', 2027: '2027-02-06', 2028: '2028-01-26', 2029: '2029-02-13', 2030: '2030-02-03', 2031: '2031-01-23', 2032: '2032-02-11' };
 export const RAM_8 = { 2026: '2026-09-25', 2027: '2027-09-15', 2028: '2028-10-03', 2029: '2029-09-22', 2030: '2030-09-12', 2031: '2031-10-01', 2032: '2032-09-19' };
-// mo: mùa đã làm xong hình và phần riêng (Tết ở đợt 18b, Trung thu ở 18c). Ngày: tu, den là [tháng, ngày], den có thể sang năm sau; hoặc quanh một ngày trong bảng (moc), từ truoc ngày trước tới sau ngày sau.
+// mo: mùa đã làm xong hình và phần riêng (Trung thu ở đợt 18c). Ngày: tu, den là [tháng, ngày], den có thể sang năm sau; hoặc quanh một ngày trong bảng (moc), từ truoc ngày trước tới sau ngày sau.
 // vp: mã vật phẩm trong S.kho (thêm '.0'), thu: mã thú cưng, mau: màu tên quái mùa. Thứ tự khóa cũng là hàng trong art/quai-mua.webp và cột trong art/icon-mua.webp
 export const MUA = {
   xmas: { mo: true, ten: 'Giáng sinh', tu: [12, 18], den: [1, 5], quai: 'Người Tuyết Lạc', vp: 'tuyetbac', mu: 'Mũ Noel', thu: 'pen', danhHieu: 'Bạn Của Người Tuyết', mau: '#9fdcff' },
-  tet: { mo: false, ten: 'Tết', moc: MUNG_1, truoc: 7, sau: 10, quai: 'Lân Con Nghịch Ngợm', vp: 'lixi', mu: 'Khăn đỏ ngày Tết', thu: 'lxc', danhHieu: 'Người Gặt Lộc Xuân', mau: '#ff8a7a' },
+  tet: { mo: true, ten: 'Tết', moc: MUNG_1, truoc: 7, sau: 10, quai: 'Lân Con Nghịch Ngợm', vp: 'lixi', mu: 'Khăn đỏ ngày Tết', thu: 'lxc', danhHieu: 'Người Gặt Lộc Xuân', mau: '#ff8a7a' },
   moon: { mo: false, ten: 'Trung thu', moc: RAM_8, truoc: 7, sau: 7, quai: 'Thỏ Đèn Lồng', vp: 'banhtt', mu: 'Mặt nạ Trung thu', thu: 'dth', danhHieu: 'Kẻ Rước Đèn', mau: '#ffc46b' },
 };
 export const DS_MUA = Object.keys(MUA);
@@ -35,7 +36,7 @@ export const LOI_MUA = {
     hop: ['Hội trưởng ơi, hộp quà Trung thu đã sẵn sàng!', 'Em gửi hội trưởng một chút quà dưới ánh trăng!', 'Hôm nay có bánh ngon hay vật phẩm quý đây?', 'Hộp quà đang đợi, hội trưởng mở thử nhé!', 'Nhận quà rồi cùng em ngắm trăng nào ạ!'],
   },
 };
-// Lời thợ săn, nhập chung vào LOI (data/thosan.js): dao_ đi dạo trong thị trấn, gap_ gặp quái mùa, mu_ được tặng mũ, chucTet dùng ở đợt 18b
+// Lời thợ săn, nhập chung vào LOI (data/thosan.js): dao_ đi dạo trong thị trấn, gap_ gặp quái mùa, mu_ được tặng mũ, chucTet chúc Tết từ mùng 1 tới mùng 3
 export const LOI_THO_SAN = {
   dao_xmas: ['Tuyết phủ mái nhà, nhìn đâu cũng thấy đẹp!', 'Hôm nay đi săn hay đi ngắm đèn đây?', 'Mùi bánh nướng thơm quá, ta đói rồi!', 'Cây thông năm nay cao hơn cả tháp canh!', 'Có ai biết quầy rượu nóng ở đâu không?', 'Ta vừa mua bánh, giờ chỉ thiếu người ăn cùng!', 'Đêm nay chắc phải thức ngắm tuyết thôi!', 'Đường phố sáng thế này, quỷ cũng khó trốn!', 'Ta thích mùa này, chẳng cần mặc giáp vẫn ấm!', 'Ai treo tất lên cửa nhà ta thế?', 'Tuyết đẹp thật, nhưng dọn đường thì chẳng vui!', 'Ước gì ngày nào thị trấn cũng có lễ!'],
   gap_xmas: ['Này người tuyết, ngươi đang tìm nhà à?', 'Đứng lại nào! Ta chỉ muốn hỏi đường thôi!', 'Nó chạy mất rồi, nhanh hơn cả ta nữa!', 'Người tuyết gì mà nghịch như trẻ con thế!', 'Khoan đã, ngươi vừa lấy mất củ cà rốt à?', 'Ta không đánh đâu, đừng chạy nữa!', 'Nó lăn nhanh thật, suýt cán trúng chân ta!', 'Thôi được, chúc ngươi tìm được đường về!'],

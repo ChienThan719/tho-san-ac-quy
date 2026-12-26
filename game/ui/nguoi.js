@@ -3,7 +3,7 @@
 import { LOP, MAU } from '../art/thosan.js';
 import { SKIN } from '../art/skin.js';
 import { NGHE } from '../data/thosan.js';
-import { coMu, veMu } from './vemua.js';
+import { coMu, muHo, veMu } from './vemua.js';
 
 const anh = new Map(), xong = new Map(), dangLam = new Map();
 const nap = k => { if (!anh.has(k)) anh.set(k, new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { anh.delete(k); loi(new Error('Không tải được hình thợ săn')); }; i.src = `art/${k}`; })); return anh.get(k); };
@@ -31,7 +31,7 @@ export function sanSang(h) {
     const chep = (a, y) => { if (!K) g.drawImage(a, 0, y, W, 192, 0, 0, W, 192); else for (let c = 0; c < cot; c++) for (let r = 0; r < 2; r++) g.drawImage(a, c * 64, y + r * 64, 64, 64, c * K.w + K.x, r * K.h + K.y, 64, 64); };
     const nhom = (q, n) => { const k = KS[q]; if (k) for (let c = 0; c < cot; c++) for (let r = 0; r < 2; r++) g.drawImage(sk[q], c * k.w, (n * 2 + r) * k.h, k.w, k.h, c * K.w + K.x - k.x, r * K.h + K.y - k.y, k.w, k.h); };   // q: 0 bộ nghề 2, 1 nghề 3, 2 nghề 4; n: 0 sau lưng, 1 giữa thân và đầu, 2 mũ, 3 trước cùng
     const DAU = coMu(h.mu) && hopDau(im, L.head0[1]), moiDau = f => DAU.forEach((d, c) => d.forEach((q, r) => q && f(q, c, r)));   // đội mũ mùa lễ: bỏ mũ của nghề, tóc và đỉnh đầu nằm trong mũ thì xóa đi
-    const catTren = DAU && (tg => moiDau(([x, y], c, r) => tg.clearRect(c * 64 + Math.max(0, x - 6), r * 64, 36, y + 6))), doiMu = () => moiDau((q, c, r) => veMu(g, h.mu, K ? c * K.w + K.x : c * 64, K ? r * K.h + K.y : r * 64, q));
+    const catTren = DAU && !muHo(h.mu) && (tg => moiDau(([x, y], c, r) => tg.clearRect(c * 64 + Math.max(0, x - 6), r * 64, 36, y + 6))), doiMu = () => moiDau((q, c, r) => veMu(g, h.mu, K ? c * K.w + K.x : c * 64, K ? r * K.h + K.y : r * 64, q));
     const lop = (ten, i, mau, sua) => {
       const r = L[ten]?.[i] ?? -1; if (r < 0) return;
       if (!mau) { chep(im, r * 192); return; }
@@ -71,7 +71,7 @@ export function nhich(h) {
 export function khung(h) {
   const r = h.r; if (!r) return [0, 0]; const p = tienDon(h), n = NGHE[h.nghe].khung;
   if (p >= 0) return [Math.min(n - 1, Math.floor(p * n + 1e-6)), 1];
-  return r.st === 'di' || r.chay > 0 ? [1 + Math.floor(r.buoc) % 8, 0] : [0, 0];
+  return r.st === 'di' && !(r.chuc > 0) || r.chay > 0 ? [1 + Math.floor(r.buoc) % 8, 0] : [0, 0];
 }
 // Vẽ người vào canvas của thẻ: 'mat' = nửa người trên, 'than' = cả người, 1 điểm vẽ = 1,5 px nên nghề nào người cũng to bằng nhau và không chạm ô đồ hai bên.
 export async function veNguoi(c, h, kieu) {

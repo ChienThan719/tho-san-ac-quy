@@ -2,7 +2,7 @@
 //   dau: đã nhận mũ tặng đầu mùa, nhac: Linh đã nhắc sắp hết mùa, da: số lần đã mua từng món ở quầy trong mùa này, mu: số mũ đang rảnh từng mùa }
 // Trên thợ săn: h.mu mã mùa của mũ đang đội, h.hm số quái mùa đã tự tay hạ, h.dh mã mùa của danh hiệu mới nhất.
 // sangMua do giao diện gọi (như sangNgay), không nằm trong buocTran, nên test logic không tự có mùa nào.
-import { LE, MUA, DS_MUA, QUAY, LOI_MUA, BAC_THU_MUA } from '../data/mua.js';
+import { LE, MUA, MUNG_1, DS_MUA, QUAY, LOI_MUA, BAC_THU_MUA } from '../data/mua.js';
 import { tenVP } from '../data/trangbi.js';
 import { luc, bay } from './san.js';
 import { noi, trongTran } from './thosan.js';
@@ -24,6 +24,8 @@ export const kMua = S => S.mua?.ma ? S.mua.ma.split('-')[0] : '';   // mã mùa 
 export const vpMua = k => MUA[k].vp + '.0';
 export const coVPMua = S => S.kho[vpMua(kMua(S))] || 0;
 export const conMua = S => lichMua(...S.mua.ma.split('-').map((x, i) => i ? +x : x))[1] - S.mua.ngay + 1;   // còn mấy ngày, tính cả hôm nay
+export const ngayTet = S => kMua(S) === 'tet' ? S.mua.ngay - soNgay(...MUNG_1[S.mua.ma.split('-')[1]].split('-').map(Number)) + 1 : -99;   // hôm nay mùng mấy: 1 là mùng 1, 0 là giao thừa, -99 là không phải mùa Tết
+export const coLiXi = S => ngayTet(S) >= 1 && ngayTet(S) <= LE.lixi.den;
 
 // Hết mùa: vật phẩm thừa tự đổi thành Đá Nâng Cấp, lẻ thì bỏ
 function hetMua(S) {
@@ -48,8 +50,10 @@ export const danhHieu = h => h.dh ? MUA[h.dh].danhHieu : '';
 
 // --- hộp quà, quầy quà ---
 export const coHop = S => !!kMua(S) && !S.mua.hop;
-// Mở hộp quà hôm nay, trả về { n: số vật phẩm, mu: có mũ tặng đầu mùa } hoặc null
-export function moHop(S) { const k = kMua(S), M = S.mua; if (!coHop(S)) return null; M.hop = true; const id = vpMua(k), mu = !M.dau; S.kho[id] = (S.kho[id] || 0) + LE.hop; if (mu) { M.dau = true; M.mu[k]++; } return { n: LE.hop, mu }; }
+// Cả thị trấn chúc Tết: ai đang đi lại trong thị trấn thì đứng lại, ai đang săn thì vừa săn vừa chúc. r.chuc: còn đứng bao nhiêu giây
+export function chucTet(S, R = Math.random) { if (S.r?.vt) return; for (const h of trongTran(S)) { const r = h.r; if (h.chet || !r || !['di', 'ranh', 'san'].includes(r.st)) continue; noi(h, 'chucTet', R); r.noi.t = LE.lixi.tg; if (r.c === 'tran') r.chuc = LE.lixi.tg; } }
+// Mở hộp quà hôm nay, trả về { n: số vật phẩm, mu: có mũ tặng đầu mùa, da: đá quý lì xì đầu năm nếu có } hoặc null
+export function moHop(S, R = Math.random) { const k = kMua(S), M = S.mua; if (!coHop(S)) return null; M.hop = true; const id = vpMua(k), mu = !M.dau; S.kho[id] = (S.kho[id] || 0) + LE.hop; if (mu) { M.dau = true; M.mu[k]++; } const q = { n: LE.hop, mu }; if (coLiXi(S)) { S.da += q.da = LE.lixi.da; chucTet(S, R); } return q; }
 export const conMuaDuoc = (S, q) => q.max ? q.max - (S.mua.da[q.id] || 0) : Infinity;
 export function muaQuay(S, i) {
   const k = kMua(S), q = QUAY[i]; if (!k || !q || conMuaDuoc(S, q) <= 0 || coVPMua(S) < q.gia) return null; const id = vpMua(k); if (!(S.kho[id] -= q.gia)) delete S.kho[id]; S.mua.da[q.id] = (S.mua.da[q.id] || 0) + 1;
@@ -61,7 +65,7 @@ export function catMu(S, h) { if (!h?.mu) return false; S.mua.mu[h.mu]++; delete
 export function doiMu(S, h, k, R = Math.random) { if (!h || !(S.mua.mu[k] > 0)) return false; S.mua.mu[k]--; catMu(S, h); h.mu = k; noi(h, 'mu_' + k, R); return true; }
 
 const TIENG = 45;   // đi trong thị trấn vào mùa, trung bình ngần này giây nói một câu
-export function buocMua(S, dt, R = Math.random) { const k = kMua(S); if (k) for (const h of trongTran(S)) if (!h.chet && h.r?.c === 'tran' && h.r.st === 'di' && !h.r.noi && R() < dt / TIENG) noi(h, 'dao_' + k, R); }
+export function buocMua(S, dt, R = Math.random) { const k = kMua(S); if (k) for (const h of trongTran(S)) if (!h.chet && h.r?.c === 'tran' && h.r.st === 'di' && !h.r.noi && R() < dt / TIENG) noi(h, coLiXi(S) && R() < .5 ? 'chucTet' : 'dao_' + k, R); }
 
 // --- đọc bản lưu ---
 const nguyen = (v, b) => Number.isFinite(v) ? Math.min(b, Math.max(0, Math.floor(v))) : 0;

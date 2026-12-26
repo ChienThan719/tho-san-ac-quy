@@ -162,7 +162,7 @@ export function di(h, dich, toi) {
   else r.d = [...ra, ...lech(duongDi(tu, toi))];
 }
 export function quyetDinh(S, h, R = Math.random) {
-  h.r.nghi = h.r.doi = h.r.cb = false;
+  h.r.nghi = h.r.doi = h.r.cb = false; h.r.chuc = 0;
   if (h.chet) return di(h, 'altar');
   if (h.veCho) return di(h, 'hall');
   if (theoVT(S, h)) return S.r.vt.t < 20 && h.hp < chiSo(h).hp * .5 ? di(h, 'temple') : di(h, 'cong', S.r.vt.cho[h.id]);   // đêm vây thành: ra đúng chỗ ở cổng của mình, trời vừa tối mà yếu máu thì ghé Điện thờ trước
@@ -212,7 +212,8 @@ export function buocThoSan(S, dt, R = Math.random) {
     if (r.keo) buocKeo(S, h, c, dt, R); if (r.keo3) buocKeo(S, h, c, dt, R, 'keo3'); if (h.n3) buocN3(S, h, c, dt, R); if (r.keo4) buocKeo(S, h, c, dt, R, 'keo4'); if (r.ngon) buocN4(S, h, c, dt, R); if (h.n4) buocCay(S, h, c, dt, R); if (r.song && !h.chet) h.hp = Math.min(c.hp, h.hp + c.hp * r.song.he * dt); if (r.an) { if (h.chet) r.an = null; else { h.hp = Math.min(c.hp, h.hp + c.hp * r.an.hoi * Math.min(dt, r.an.t)); if ((r.an.t -= dt) <= 1e-9) r.an = null; } }
     r.danh = Math.max(0, r.danh - dt); if (r.chay > 0) r.chay -= dt; if (r.lay > 0) r.lay -= dt; if (r.ban && (r.ban.t -= dt) <= 0) r.ban = null;
     if (coDat(h) && !h.chet && !h.veCho && !theoVT(S, h) && (r.st === 'di' || r.st === 'trong') && !['eq', 'aca'].includes(r.dich)) { if (r.dich === 'market') r.ban1 = false; quyetDinh(S, h, R); }   // vừa có lệnh mua, học: đi ngay
-    if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || coDat(h) || h.diBan || h.diThuoc || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
+    if (r.chuc > 0 && (r.st === 'ranh' || r.st === 'di')) r.chuc -= dt;   // đang đứng chúc Tết hội trưởng
+    else if (r.st === 'ranh') { if ((r.t -= dt) <= 0 || r.nghi && (h.goi || coDat(h) || h.diBan || h.diThuoc || h.veCho || NC.some(k => h[k] < c[k] * NGUONG))) quyetDinh(S, h, R); } else if (r.st === 'di') {
       if (!h.chet) h.sta = Math.max(0, h.sta - dt * HAO_THE_LUC * hao(h, c, 'staD'));
       let s = c.spd * (r.c === 'tran' || h.chet ? DI_THI_TRAN : 1) * (h.sta > 0 || h.chet ? 1 : HET_THE_LUC) * dt; nhipChan(r, s, dt);
       while (s > 0 && r.d.length) {

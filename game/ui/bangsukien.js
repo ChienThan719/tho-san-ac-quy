@@ -2,9 +2,9 @@
 import { LE, MUA, DS_MUA, QUAY, LOI_MUA, BAC_THU_MUA } from '../data/mua.js';
 import { VAT_PHAM, tenVP } from '../data/trangbi.js';
 import { tenThu } from '../data/thucung.js';
-import { kMua, vpMua, coVPMua, conMua, conMuaDuoc } from '../logic/mua.js';
+import { kMua, vpMua, coVPMua, conMua, conMuaDuoc, ngayTet, coLiXi } from '../logic/mua.js';
 import { so } from '../logic/dinhdang.js';
-import { hinhNL } from './icon.js';
+import { hinhNL, icon } from './icon.js';
 import { hinhThu, chuThu } from './bangthu.js';
 
 // art/icon-mua.webp 3 × 3: hàng 0 vật phẩm, 1 hộp quà, 2 mũ; cột theo mùa
@@ -20,7 +20,7 @@ export function bangSuKien(S, { hop } = {}) {
   };
   return { ten: 'Mùa ' + M.ten, html: `${linh(ds[T.ngay % ds.length])}
     <div class="dong vidq"><span>${ten} đang có</span><b>${vpNho(k)} ${so(co)}</b></div>
-    <div class="ruongnv ${T.hop ? '' : 'san'}">${hinhMua(k, 1)}<div><b>Hộp quà hôm nay</b><p class="quanv"><span>${vpNho(k)} ${LE.hop} ${ten}</span>${T.dau ? '' : `<span class="vpmua2">${hinhMua(k, 2)} 1 ${M.mu}</span>`}</p></div>${T.hop ? `<b class="hop">${hop?.mu ? 'Đã mở, có cả ' + M.mu : 'Đã mở hôm nay'}</b>` : '<button class="nut chinh" data-act="mohop">Mở hộp quà</button>'}</div>
+    <div class="ruongnv ${T.hop ? '' : 'san'}">${hinhMua(k, 1)}<div><b>Hộp quà hôm nay</b><p class="quanv"><span>${vpNho(k)} ${LE.hop} ${ten}</span>${coLiXi(S) ? `<span>${icon('da')} ${LE.lixi.da} đá quý lì xì</span>` : ''}${T.dau ? '' : `<span class="vpmua2">${hinhMua(k, 2)} 1 ${M.mu}</span>`}</p></div>${T.hop ? `<b class="hop">${hop?.mu ? 'Đã mở, có cả ' + M.mu : 'Đã mở hôm nay'}</b>` : '<button class="nut chinh" data-act="mohop">Mở hộp quà</button>'}</div>${k === 'tet' && ngayTet(S) < LE.lixi.den ? `<p class="phu">Từ mùng 1 tới mùng ${LE.lixi.den}, hộp quà có thêm ${LE.lixi.da} đá quý lì xì đầu năm.</p>` : ''}
     <div class="tiennv" role="img" aria-label="Hôm nay đã nhặt ${T.quai} trên ${LE.ngay} ${ten} từ quái"><i style="width:${T.quai / LE.ngay * 100}%"></i><b>Hôm nay nhặt từ quái: ${T.quai} / ${LE.ngay}</b></div>
     <p class="phu">${M.quai} thỉnh thoảng chạy lạc vào ba khu săn, hạ được một con thì nhặt được 1 ${ten}.</p>
     <h3>Quầy quà</h3><div class="quay">${QUAY.map(mon).join('')}</div>

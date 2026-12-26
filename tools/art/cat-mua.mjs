@@ -44,9 +44,10 @@ function veTam() {
 
 const kq = await p.evaluate(`(async () => {${ma.slice(i, j)}
   // nền xanh lá, xanh dương: chỉ tách ở sát nền, bên trong giữ nguyên màu (người tuyết quàng khăn xanh lá, bông tuyết xanh nhạt). kn: kênh màu của nền
-  const tachMau = (a, kn) => {
+  // quang: quầng sáng của đèn vẽ trên nền xanh dương thì đổi thành quầng vàng cam trong suốt
+  const tachMau = (a, kn, quang) => {
     const { w, h, d } = a, k1 = kn === 1 ? 0 : 1, k2 = kn === 1 ? 2 : 0, gan = new Uint8Array(w * h), R = 5, cu = Uint8ClampedArray.from(d); for (let i = 0; i < w * h; i++) if (cu[i * 4 + kn] > 150 && cu[i * 4 + kn] - Math.max(cu[i * 4 + k1], cu[i * 4 + k2]) > 95) { const x = i % w, y = i / w | 0; for (let v = Math.max(0, y - R); v <= Math.min(h - 1, y + R); v++) for (let u = Math.max(0, x - R); u <= Math.min(w - 1, x + R); u++) gan[v * w + u] = 1; }
-    for (let i = 0; i < w * h; i++) if (gan[i]) { const o = i * 4, m = Math.max(d[o + k1], d[o + k2]); let al = 1 - kep((d[o + kn] - m - 24) / 200, 0, 1); if (al < .1) al = 0; const q = Math.max(al, .1); d[o + kn] = Math.min(m, kep((d[o + kn] - (1 - al) * 250) / q, 0, 255)); d[o + 3] = al * 255; } return a;
+    for (let i = 0; i < w * h; i++) if (gan[i]) { const o = i * 4, m = Math.max(d[o + k1], d[o + k2]); if (quang && d[o + kn] > m + 16 && d[o] > 26 && d[o + 1] < d[o] * .92) { const r = d[o], t = d[o + 1] / r; d[o] = 255; d[o + 1] = 255 * t; d[o + 2] = 120 * t; d[o + 3] = r * .75; continue; } let al = 1 - kep((d[o + kn] - m - 24) / 200, 0, 1); if (al < .1) al = 0; const q = Math.max(al, .1); d[o + kn] = Math.min(m, kep((d[o + kn] - (1 - al) * 250) / q, 0, 255)); d[o + 3] = al * 255; } return a;
   };
   // quầng đèn vàng vẽ trên nền xanh lá thì ám xanh: kéo về vàng, mờ bớt
   const boXanh = a => { const d = a.d; for (let i = 0; i < d.length; i += 4) if (d[i + 3] && d[i + 3] < 252 && d[i + 1] > d[i] * .8 && d[i + 1] > d[i + 2] + 18) { d[i] = 255; d[i + 1] = 200; d[i + 2] = 100; d[i + 3] *= .4; } return a; };
@@ -57,7 +58,7 @@ const kq = await p.evaluate(`(async () => {${ma.slice(i, j)}
   const T = ve(3, 8, 96, 96); dung(T, tachNen(await nap(${JSON.stringify(doc('thu-cung'))})), 3, 5, 0, 96, 90, 90, 93); dung(T, tachMau(await nap(${JSON.stringify(doc('thu-mua'))}), 1), 3, 3, 5, 96, 90, 90, 93, (o, j) => j === 2 ? boXanh(o) : o);
   const I = ve(3, 3, 96, 96), ai = tachMau(await nap(${JSON.stringify(doc('icon-mua'))}), 2), iw = Math.floor(ai.w / 3), ih = Math.floor(ai.h / 3); for (let n = 0; n < 9; n++) { let o = cat(ai, n % 3 * iw, Math.floor(n / 3) * ih, iw, ih); o = cat(o, ...vien(o, 60)); const t = 88 / Math.max(o.w, o.h); o = thuNho(o, Math.round(o.w * t), Math.round(o.h * t)); I.dat(o, n % 3, Math.floor(n / 3), (96 - o.w) / 2, (96 - o.h) / 2); }
   let D; const trang = ${JSON.stringify(doc('trangtri-mua'))};
-  if (trang) { const N = 324, CAO = [288, 108, 200], a = tachMau(await nap(trang), 2), w = Math.floor(a.w / 3), h = Math.floor(a.h / 3); D = ve(3, 3, N, N); for (let n = 0; n < 9; n++) { let o = cat(a, n % 3 * w, Math.floor(n / 3) * h, w, h); o = cat(o, ...vien(o, 60)); const t = Math.min(CAO[n % 3] / o.h, 312 / o.w); o = thuNho(o, Math.round(o.w * t), Math.round(o.h * t)); D.dat(o, n % 3, Math.floor(n / 3), (N - o.w) / 2, 316 - o.h); } } else D = { c: (${veTam})() };
+  if (trang) { const N = 324, CAO = [288, 108, 200], a = tachMau(await nap(trang), 2, true), w = Math.floor(a.w / 3), h = Math.floor(a.h / 3); D = ve(3, 3, N, N); for (let n = 0; n < 9; n++) { let o = cat(a, n % 3 * w, Math.floor(n / 3) * h, w, h); o = cat(o, ...vien(o, 60)); const t = Math.min(CAO[n % 3] / o.h, 312 / o.w); o = thuNho(o, Math.round(o.w * t), Math.round(o.h * t)); D.dat(o, n % 3, Math.floor(n / 3), (N - o.w) / 2, 316 - o.h); } } else D = { c: (${veTam})() };
   return { 'quai-mua.webp': url(Q), 'thucung.webp': url(T), 'icon-mua.webp': url(I), 'trangtri-mua.webp': url(D) };
 })()`);
 for (const t in kq) if (!process.argv[2] || t === process.argv[2] + '.webp') { const d = Buffer.from(kq[t].split(',')[1], 'base64'); writeFileSync(new URL('game/art/' + t, goc), d); console.log(t, d.length >> 10, 'KB'); } await b.close();

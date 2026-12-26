@@ -278,7 +278,7 @@ const LENH = {
   doiyc: i => { if (doiYC(S, +i)) luu(); veBang(true); }, nangcay: k => { if (nangDV(S, k)) luu(); veBang(true); },
   // sự kiện theo mùa
   sukien: () => moBang(mo === 'sukien' ? null : 'sukien'),
-  mohop: () => { const k = kMua(S), q = moHop(S); if (q) { tam = { hop: q }; luu(); thanhTren(); bao(`+${q.n} ${tenVP(MUA[k].vp + '.0')}${q.mu ? ` và 1 ${MUA[k].mu}` : ''}`); } veBang(true); },
+  mohop: () => { const k = kMua(S), q = moHop(S); if (q) { tam = { hop: q }; luu(); thanhTren(); bao(`+${q.n} ${tenVP(MUA[k].vp + '.0')}${q.da ? `, ${q.da} đá quý lì xì` : ''}${q.mu ? ` và 1 ${MUA[k].mu}` : ''}`); if (q.da) { moBang(null); bando.theo(null); return bando.bayToi({ x: 1400, y: 910 }, 'tran'); } } veBang(true); },   // mùng 1 tới mùng 3: đóng bảng, về quảng trường nghe chúc Tết
   muask: i => { const k = kMua(S), q = muaQuay(S, +i); if (q) { luu(); thanhTren(); bao(`Đã đổi được ${q.id === 'mu' ? MUA[k].mu + ', đội ở thẻ thợ săn' : q.id === 'thu' ? tenThu({ l: MUA[k].thu, b: 1 }) + ', giao ở thẻ thợ săn' : `${q.sl} ${tenVP(q.id)}`}`); } veBang(true); },
   mudoi: v => { const [id, k] = v.split('/'), h = tim(S, id); if (doiMu(S, h, k)) { luu(); bao(`${h.ten} đã đội ${MUA[k].mu}`); } veBang(true); }, mucat: id => { if (catMu(S, tim(S, id))) luu(); veBang(true); },
   // nhiệm vụ ngày

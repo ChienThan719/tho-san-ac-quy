@@ -32,6 +32,14 @@ test('mùa: bắt đầu, sang ngày, nhắc, kết thúc thì đổi vật ph�
   S.kho[VP] = 63; M.sangMua(S, luc(2027, 1, 6), R); assert.deepEqual([S.mua.ma, S.kho[VP], S.kho['nangcap.0'], S.mua.mu.xmas], ['', undefined, 12, 1]); assert.match(S.r.nv.at(-1), /63 Bông Tuyết Bạc đổi thành 12 Đá Nâng Cấp/);
 });
 
+test('Tết: lì xì đầu năm từ mùng 1 tới mùng 3, thị trấn đứng chúc Tết', () => {
+  const R = rnd(7), S = doi(4, R), [a, b, c, d] = S.thoSan, vao = (t, n) => M.sangMua(S, luc(2027, t, n), R); vao(1, 29); assert.equal(M.kMua(S), ''); vao(1, 30); assert.deepEqual([S.mua.ma, M.ngayTet(S)], ['tet-2027', -6]); vao(2, 5); let da = S.da; assert.deepEqual([M.ngayTet(S), M.moHop(S, R), S.da], [0, { n: 10, mu: true }, da]);
+  S.thoSan.forEach(h => { h.r.noi = null; }); Object.assign(a.r, { c: 'tran', st: 'di', d: [{ x: a.r.x + 500, y: a.r.y }], dich: 'inn' }); Object.assign(b.r, { c: 'tran', st: 'ranh', t: 1 }); c.chet = true;
+  vao(2, 6); assert.deepEqual([M.ngayTet(S), M.moHop(S, R), S.da - da], [1, { n: 10, mu: false, da: 20 }, 20]); assert.deepEqual(S.thoSan.map(h => D.LOI_THO_SAN.chucTet.includes(h.r.noi?.chu)), [true, true, false, true]); assert.ok(!d.r.chuc, 'người đang săn vẫn săn'); c.chet = false;
+  const x = a.r.x; for (let i = 0; i < 60; i++) T.buocThoSan(S, .1, R); assert.equal(a.r.x, x); for (let i = 0; i < 20; i++) T.buocThoSan(S, .1, R); assert.ok(a.r.x > x, 'chúc xong đi tiếp'); a.r.chuc = 5; T.quyetDinh(S, a, R); assert.equal(a.r.chuc, 0, 'có lệnh thì đi ngay');
+  vao(2, 8); assert.equal(M.moHop(S, R).da, 20); vao(2, 9); assert.equal(M.moHop(S, R).da, undefined); vao(2, 16); assert.equal(M.conMua(S), 1); vao(2, 17); assert.deepEqual([S.mua.ma, M.ngayTet(S), S.kho['lixi.0'], S.kho['nangcap.0']], ['', -99, undefined, 8]);
+});
+
 test('quái mùa: khoảng 1%, máu gấp 3, không đánh, trúng đòn thì chạy, hạ thì rơi vật phẩm', () => {
   const R = rnd(9), S = doi(5, R), h = S.thoSan[0], g = S.r.rung; M.sangMua(S, luc(2026, 12, 27), R);
   let n = 0; for (let i = 0; i < 20000; i++) { S.dem.fill(0); S.demTL.fill(0); g.quai.length = 0; if (Sa.sinhQuai(S, R).mua) n++; } assert.ok(n > 140 && n < 260, 'quái mùa ' + n); g.quai.length = 0; S.r.tin.length = 0;

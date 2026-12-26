@@ -28,9 +28,9 @@ import { CONG_VT } from '../data/vaythanh.js';
 import { taoAnhSang } from './anhsang.js';
 import { dangTroi } from '../logic/troi.js';
 import { coQuaSK } from '../logic/sotay.js';
-import { kMua, coHop, danhHieu } from '../logic/mua.js';
+import { kMua, coHop, danhHieu, ngayTet } from '../logic/mua.js';
 import { MUA } from '../data/mua.js';
-import { dsTrang, veTrang, denTrang, trungCay, veLac, veTuyet, hinhLac, dangLac, KQ } from './vemua.js';
+import { dsTrang, veTrang, denTrang, trungCay, veLac, veTuyet, veHoa, vePhao, hinhLac, dangLac, KQ } from './vemua.js';
 import { hienCong, veCong, denCong, yVe, trungCong, veDan, mauCong, bienCong } from './vevaythanh.js';
 
 const CT = 36, LE = { x: 80, y: 130 }, MANH = ['tran', ...DS_KHU.filter(k => k !== 'dam'), 'dam'], PHONG_MAX = 2.4;   // MANH: xa vẽ trước
@@ -48,7 +48,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
   const [hinh, hinhQuai, hinhMoi, hinhBoss, hinhHu, hinhN3, hinhN4, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/quai-moi.webp', 'art/boss.webp', 'art/boss-hu.webp', 'art/icon-nghe3.webp', 'art/icon-nghe4.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
   // Ánh sáng mới: thế giới vẽ vào canvas ẩn `the`, anhsang.js chiếu sáng rồi hiện ở canvas #anhsang nằm dưới; canvas #bando chỉ còn chữ, biển tên, thanh máu. Không dùng được thì vẽ hết vào #bando như cũ.
   let g = canvas.getContext('2d'); const gChu = g, the = document.createElement('canvas'), gThe = the.getContext('2d', { alpha: false }), cGL = document.createElement('canvas'); cGL.id = 'anhsang'; canvas.before(cGL);
-  let AS = null, net = 2, khoaNet = false, fpsCu = 0, camV = null; let tuyetV = 0; const troiV = { mua: 0, suong: 0, giong: 0 }, doK = { t: 0, n: 0, cham: 0 }; try { AS = taoAnhSang(cGL); } catch (e) { console.warn('Không bật được ánh sáng', e); }
+  let AS = null, net = 2, khoaNet = false, fpsCu = 0, camV = null; let tuyetV = 0, hoaV = 0; const mucPhao = S => { const n = ngayTet(S); return n < -50 || S.r?.vt ? 0 : n >= 0 && n <= 3 ? 2 : 1; }, troiV = { mua: 0, suong: 0, giong: 0 }, doK = { t: 0, n: 0, cham: 0 }; try { AS = taoAnhSang(cGL); } catch (e) { console.warn('Không bật được ánh sáng', e); }
   cGL.addEventListener('webglcontextrestored', () => { try { AS = taoAnhSang(cGL); } catch { AS = null; } });
   const bongDen = new WeakMap(), den1 = o => { let c = bongDen.get(o); if (!c) { c = document.createElement('canvas'); c.width = o.naturalWidth || o.width; c.height = o.naturalHeight || o.height; const q = c.getContext('2d'); q.drawImage(o, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#04080c'; q.fillRect(0, 0, c.width, c.height); bongDen.set(o, c); } return c; };   // bản đen của một tờ hình, làm bóng đổ
   const cam = { x: GIUA.x, y: 800, z: 1 }; let canh = 'tran', bi = null; const anhBC = {};   // bi: bí cảnh đang xem ('bi', 'dt', 'ng' là Ngục Sâu) hoặc null, mỗi cái một bản đồ riêng; nền và hình boss chỉ tải khi vào lần đầu
@@ -416,9 +416,9 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
       }
     }
     { const k = bi ? '' : dangTroi(S); for (const m in troiV) troiV[m] = Math.max(0, Math.min(1, troiV[m] + (m === k ? dt : -dt) / 2.5)); }   // trời đổi dần trong 2,5 giây
-    tuyetV = Math.max(0, Math.min(1, tuyetV + (kMua(S) === 'xmas' && !bi && !dangTroi(S) && !S.r?.vt ? dt : -dt) / 2.5));
+    { const k = bi || dangTroi(S) || S.r?.vt ? '' : kMua(S), dan = (v, co) => Math.max(0, Math.min(1, v + (co ? dt : -dt) / 2.5)); tuyetV = dan(tuyetV, k === 'xmas'); hoaV = dan(hoaV, k === 'tet'); }
     const f = S.gio / 840, chieu = bi === 'ng' ? 0 : Math.min(1, Math.max(0, 1 - Math.abs(f - .93) / .16) + Math.max(0, 1 - f / .06) * .5) * (1 - d * .8), manh = (bi ? [bi] : MANH).map(c => ({ c, ...tamManh(c) })), t0 = bi ? tamManh(bi) : GIUA;
-    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS, troi: troiV, tuyet: tuyetV });
+    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS, troi: troiV, tuyet: tuyetV, hoa: hoaV, phao: bi ? 0 : mucPhao(S) });
   }
   // máy chạy chậm thì giảm độ nét của lớp thế giới (chữ vẫn nét); giảm mà không nhanh hơn thì trả lại, quá chậm thì vẽ như cũ
   function doMay(dt) {
@@ -428,7 +428,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
   }
   // cách vẽ cũ (Giảm hiệu ứng hoặc máy không có WebGL2): chỉ đổi màu trời, thêm vài vệt mưa
   function troiCu(S, T, tinh) {
-    const k = bi ? '' : dangTroi(S); if (!k) { if (!bi && !tinh && kMua(S) === 'xmas' && !S.r?.vt) { g.setTransform(dpr, 0, 0, dpr, 0, 0); veTuyet(g, W, H, T); } return; } g.setTransform(dpr, 0, 0, dpr, 0, 0); if (k === 'suong') { g.globalAlpha = .26; g.fillStyle = '#c4cfd1'; } else { g.globalCompositeOperation = 'multiply'; g.fillStyle = k === 'mua' ? '#b0c0da' : '#7f8bab'; }
+    const k = bi ? '' : dangTroi(S), le = bi || tinh || S.r?.vt ? '' : kMua(S); if (le === 'tet' && doToi(S.gio) > .6) { g.setTransform(dpr, 0, 0, dpr, 0, 0); vePhao(g, W, H, T, mucPhao(S) > 1); }
+    if (!k) { if (le === 'xmas' || le === 'tet') { g.setTransform(dpr, 0, 0, dpr, 0, 0); (le === 'tet' ? veHoa : veTuyet)(g, W, H, T); } return; } g.setTransform(dpr, 0, 0, dpr, 0, 0); if (k === 'suong') { g.globalAlpha = .26; g.fillStyle = '#c4cfd1'; } else { g.globalCompositeOperation = 'multiply'; g.fillStyle = k === 'mua' ? '#b0c0da' : '#7f8bab'; }
     g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (tinh || k === 'suong') return;
     g.strokeStyle = '#c5d6ee66'; g.lineWidth = 1.5; g.beginPath(); for (let i = 0; i < 70; i++) { const y = ((i * 97 % 100) / 100 + T * (1.1 + i % 7 * .06)) % 1 * (H + 60) - 40, x = (i * 61 % 101) / 101 * (W + 160) - y * .2; g.moveTo(x, y); g.lineTo(x - 6, y + 30); } g.stroke();
   }
