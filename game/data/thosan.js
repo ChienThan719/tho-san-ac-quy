@@ -1,4 +1,5 @@
 // Số liệu thợ săn. Lấy từ solieu-cu.js; số mới ở khối TS trong solieu-moi.js (test/thosan.test.js kiểm tra).
+import { LOI_THO_SAN } from './mua.js';
 
 // khung: số khung hình của một đòn đánh; trung: khung mà đòn chạm mục tiêu, sát thương hiện đúng lúc đó
 export const NGHE = {
@@ -111,6 +112,7 @@ export const SUC_CHUA = { dau: 4, moiCap: 2 };    // người trong thị trấn
 
 // Lời bong bóng, soạn bằng ChatGPT (thietke/loi-bong-bong.txt). Bỏ câu Ít ra nó không đánh trả vì bù nhìn đang đánh trả.
 export const LOI = {
+  ...LOI_THO_SAN,   // sự kiện theo mùa
   // thời tiết: thietke/loi-vaythanh.txt nhóm 7–9
   mua: ['Mưa thế này, quỷ cũng biết chọn ngày thật!', 'Kiếm ướt trơn quá, phải cầm cho chắc!', 'Áo giáp nặng thêm rồi, khổ thân ta!', 'Mưa cứ rơi, ta cứ chém!', 'Đừng ai bảo ta đang run vì lạnh nhé!', 'Ước gì có mái hiên ngay giữa chiến trường!', 'Đất trơn thế này, quỷ ngã trước ta đấy!', 'Trời mưa mà vẫn phải làm, đúng là nghề ta!'],
   suong: ['Sương dày quá, ta chẳng thấy mũi kiếm đâu!', 'Đứng gần nhau thôi, đừng để lạc đội!', 'Vừa có bóng đen lướt qua! Hay ta nhìn nhầm?', 'Quỷ mà bước ra, ta chém trước hỏi sau!', 'Đèn đâu rồi? Ta chỉ thấy toàn màu trắng!', 'Im lặng thế này còn đáng sợ hơn tiếng gầm!', 'Có ai ở đó không? Trả lời một tiếng coi!', 'Sương mù che mắt chứ không che được kiếm ta!'],

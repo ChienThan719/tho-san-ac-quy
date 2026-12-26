@@ -1343,7 +1343,7 @@ const BANG_TIN={so:3,cho:600,doi:3600,mat:30,hunt:100,str:3,dv:5,da:5,phut:3,van
 const DANH_VONG={gia:5,nut:{gold:[0.02,10],giaCT:[-0.04,10],thue:[0.03,10],atk:[0.01,10],def:[0.01,10],exp:[0.03,10],hoiSta:[0.05,10],haoNC:[-0.03,10],phong:[1,3]}};
 
 // Thú cưng (đợt 11c, duyệt 24/12/2026). thu: [chỉ số, Thường, Hiếm, Huyền thoại]; trung: roi mỗi tầng Ngục vượt qua, ap giây ấp, tiLe nở ra từng bậc, ghep số con để lên bậc
-const THU_CUNG={trung:{roi:0.02,ap:1800,tiLe:[0.7,0.25,0.05],ghep:3},thu:{wolf:['atk',0.05,0.1,0.15],tur:['def',0.05,0.1,0.15],owl:['crit',0.03,0.06,0.09],cat:['aspd',0.05,0.1,0.15],rab:['spd',0.1,0.2,0.3]}};
+const THU_CUNG={trung:{roi:0.02,ap:1800,tiLe:[0.7,0.25,0.05],ghep:3},thu:{wolf:['atk',0.05,0.1,0.15],tur:['def',0.05,0.1,0.15],owl:['crit',0.03,0.06,0.09],cat:['aspd',0.05,0.1,0.15],rab:['spd',0.1,0.2,0.3],pen:['def',0.05,0.1,0.15],lxc:['aspd',0.05,0.1,0.15],dth:['spd',0.1,0.2,0.3]}};   // pen, lxc, dth: thú theo mùa, chỉ đổi ở Quầy quà
 
 // Nhiệm vụ ngày (đợt 12, duyệt 24/12/2026). so: số việc săn, việc thị trấn mỗi ngày, đá quý mỗi việc, lượt đổi, Rương ngày (vàng bằng phut phút thu nhập, ít nhất vangIt); viec: số cần làm
 const NHIEM_VU={so:{san:2,tran:3,da:10,doi:1,ruong:{da:50,tinhThe:2,phut:10,vangIt:2000}},viec:{kill:500,el:10,ld:1,dg:1,boss:1,sum:1,sk:3,en:2,cr:1,bt:2,ct:1,th:2}};
@@ -1380,3 +1380,7 @@ const VAY_THANH={chung:{mo:2,nguoi:4,cho:10800,dot:[60,150,240],het:360,hoi:.3,n
 const THOI_TIET={mua:{tiLe:.3,tg:180,cham:.1,truot:.05,nl:.2},suong:{tiLe:.2,tg:240,tam:.25,truot:.05,bienDi:3},giong:{tiLe:.1,tg:180,cham:.15,truot:.08,hao:.3,set:{nhip:8,hp:.05},exp:.3}};
 // Sổ tay quái vật (đợt 17b, duyệt 24/12/2026). [số đã hạ, đá quý]; cong: % sát thương lên nhóm mỗi mốc, du: khi đủ cả 3 nhóm, vay: một con ở cổng tính bằng mấy con
 const SO_TAY={quai:[[200,5],[2000,10],[10000,20]],boss:[[1,10],[10,20],[30,40]],cong:.01,du:.1,vay:5};
+
+// Sự kiện theo mùa (đợt 18, duyệt 27/12/2026). so: ý nghĩa ghi ở game/data/mua.js; ngay: Giáng sinh từ, tới [tháng, ngày], Tết và Trung thu [số ngày trước, sau] mùng 1 và rằm (TET, TTH trong solieu-cu.js);
+// quay: [vật phẩm, số món, giá, số lần mỗi mùa (0 là không giới hạn)]
+const SU_KIEN={so:{quai:{tiLe:.01,hp:3,chay:1.2,nghi:2.2,toc:50},ngay:40,hop:10,doi:5,danhHieu:50,nhac:2},ngay:{xmas:[[12,18],[1,5]],tet:[7,10],moon:[7,7]},quay:[['nangcap.0',1,5,0],['sang.0',3,10,10],['chia.0',1,15,5],['mu',1,20,0],['sachah.0',1,60,1],['thu',1,80,3]]};

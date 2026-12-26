@@ -1,6 +1,6 @@
 // Thú cưng. S.thu = { ap: giây còn lại của quả trứng đang ấp (0 là không ấp), co: { loài: [số con rảnh từng bậc] } }
 // Trứng chờ ấp là S.kho['trung.0']. Con đang đi theo thợ săn ở h.thu = { l: loài, b: bậc }, không tính trong co.
-import { THU, DS_THU, TRUNG, tenThu } from '../data/thucung.js';
+import { THU, DS_THU, DS_TRUNG, TRUNG, tenThu } from '../data/thucung.js';
 import { noi, trongTran } from './thosan.js';
 import { luc } from './san.js';
 
@@ -15,7 +15,7 @@ export function giaoThu(S, h, l, b, R = Math.random) { if (!dung({ l, b }) || !(
 export function catThu(S, h) { const t = h.thu; if (!t) return false; S.thu.co[t.l][t.b]++; delete h.thu; return true; }
 export const ghepDuoc = (S, l, b) => b < 2 && S.thu.co[l][b] >= TRUNG.ghep;
 export function ghepThu(S, l, b) { if (!dung({ l, b }) || !ghepDuoc(S, l, b)) return null; S.thu.co[l][b] -= TRUNG.ghep; S.thu.co[l][b + 1]++; return { l, b: b + 1 }; }
-export function noTrung(S, R) { let x = R(), b = 0; while (b < 2 && x >= TRUNG.tiLe[b]) x -= TRUNG.tiLe[b++]; const l = DS_THU[Math.floor(R() * DS_THU.length)]; S.thu.co[l][b]++; return { l, b }; }
+export function noTrung(S, R) { let x = R(), b = 0; while (b < 2 && x >= TRUNG.tiLe[b]) x -= TRUNG.tiLe[b++]; const l = DS_TRUNG[Math.floor(R() * DS_TRUNG.length)]; S.thu.co[l][b]++; return { l, b }; }
 // Ấp lần lượt từng quả, xong quả này tự sang quả kế; lúc vắng mặt cũng gọi hàm này với số giây đã vắng
 export function apTrung(S, giay, R = Math.random) {
   const no = []; while (true) {

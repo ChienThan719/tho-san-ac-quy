@@ -136,6 +136,8 @@ export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùn
   huyettinh: { ten: 'Huyết Tinh Cự Thú', gia: 0, ta: 'Phát triển vũ khí, rèn vũ khí bậc 6. Rơi ở Bí cảnh tuần Trăng Máu.' }, thachtinh: { ten: 'Thạch Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn áo, quần, găng bậc 6. Rơi ở Bí cảnh tuần Trăng Đá.' },
   doctinh: { ten: 'Độc Tinh Cự Thú', gia: 0, ta: 'Phát triển và rèn nhẫn, dây chuyền bậc 6. Rơi ở Bí cảnh tuần Trăng Độc.' }, nguyettinh: { ten: 'Nguyệt Tinh Cự Thú', gia: 0, ta: 'Rèn trang bị bậc 7. Rơi ở Bí cảnh tuần Nguyệt Thực, cũng đổi được từ ba loại Cự Thú kia.' },
   nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Rèn vũ khí bậc 8. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' },
+  // sự kiện theo mùa (data/mua.js)
+  tuyetbac: { ten: 'Bông Tuyết Bạc', gia: 0, ta: 'Đổi quà ở Quầy quà mùa Giáng sinh. Rơi từ Người Tuyết Lạc.' }, lixi: { ten: 'Bao Lì Xì', gia: 0, ta: 'Đổi quà ở Quầy quà mùa Tết. Rơi từ Lân Con Nghịch Ngợm.' }, banhtt: { ten: 'Bánh Trung Thu', gia: 0, ta: 'Đổi quà ở Quầy quà mùa Trung thu. Rơi từ Thỏ Đèn Lồng.' },
   trung: { ten: 'Trứng thú cưng', gia: 0, thu: true, ta: 'Tự ấp ở Kho, ngăn Thú cưng. Rơi ở Ngục Sâu.' },
   chia: { ten: 'Chìa khóa Ngục', gia: 0, ta: 'Mỗi lượt xuống Ngục Sâu tốn 1 chìa. Rơi từ Thủ lĩnh.' },
   // chỉ mua ở Cửa hàng (data/cuahang.js); dung: có nút Dùng ở Cửa hàng và Kho

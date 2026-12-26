@@ -10,6 +10,8 @@ import { troiBT } from './bangtin.js';
 import { apTrung } from './thucung.js';
 import { buocTH } from './thamhiem.js';
 import { thuVang } from './kinhte.js';
+import { kMua, vpMua, themVPMua } from './mua.js';
+import { LE } from '../data/mua.js';
 
 export const nhipMoi = () => ({ t: 0, vang: 0, ha: 0, xp: {}, nl: {} });
 // Ghi lại thu nhập lúc đang chơi; quá 30 phút thì giảm nửa để số gần đây nặng hơn.
@@ -24,6 +26,7 @@ export function nhanVangMat(S, giay) {
   const k = el / n.t, kq = { giay, vang: Math.max(0, Math.round(n.vang * k * VANG_MAT.vang)), ha: Math.round(n.ha * k * VANG_MAT.vang), nl: {}, cap: [], ak: 0 };
   thuVang(S, kq.vang); S.haQuai += kq.ha; vangSK(S, S.tg >= TG_QUAI_MOI ? [0, 1, 2].map(i => QUAI_MOI + i) : [...new Set(trongTran(S).map(h => DS_KHU.indexOf(khuCua(h))))].flatMap(i => [i * 2, i * 2 + 1]), kq.ha);
   for (const id in n.nl) { const sl = Math.floor(n.nl[id] * k * VANG_MAT.vang); if (sl > 0 && (NGUYEN_LIEU[id.split('.')[0]] || laVatPham(id.split('.')[0]))) { S.kho[id] = (S.kho[id] || 0) + sl; kq.nl[id] = sl; } }
+  const le = themVPMua(S, Math.floor(kq.ha * LE.quai.tiLe)); if (le) kq.nl[vpMua(kMua(S))] = le;
   for (const h of trongTran(S)) { if (h.viec) continue; const x = (n.xp[h.id] || 0) * k * VANG_MAT.exp, cu = h.cap, ak = h.ak || 0; if (x > 0 && nhanEXP(S, h, x)) kq.cap.push([h.ten, cu, h.cap]); kq.ak += (h.ak || 0) - ak; }
   return kq;
 }

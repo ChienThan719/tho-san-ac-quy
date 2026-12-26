@@ -1,4 +1,6 @@
-# Đợt 18: Sự kiện theo mùa (bản 1, chờ duyệt)
+# Đợt 18: Sự kiện theo mùa (đã duyệt 27/12/2026)
+
+**Tiến độ:** 18a (khung chung, Giáng sinh) ✅ · 18b (Tết, xong trước 30/1/2027) · 18c (Trung thu). Ảnh `thietke/trangtri-mua.jpeg` chưa có, cây thông, người tuyết và cột đèn đang là hình tạm tự vẽ.
 
 Người dùng chọn ngày 26/12/2026: "làm sk theo mùa".
 

@@ -441,7 +441,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 - ✅ **Cửa hàng đá quý** (`SHOP`, `ITM`; đợt 15, mô tả `mota/dot-15.md`): quầy thứ hai trong Shop trang bị. Giá cũ, tính bằng đá quý: Đá Nâng Cấp 10, Thuốc tính cách 30, Thuốc tính cách cao cấp 100, Sách triệu hồi Anh hùng 150 (15–19 điểm), Sách triệu hồi Huyền thoại 400 (20–24 điểm).
 - **Nhiệm vụ người mới** (`NQ`, 10 bước).
 - **Sự kiện tuần** (`ES`): vàng ×2, rơi ×2…
-- **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`): Giáng sinh, Tết, Trung thu. Có quái riêng, quầy quà và mũ theo mùa.
+- **Sự kiện theo mùa** (`EVT`, `EVSH`, `TET`, `TTH`; đợt 18, mô tả `mota/dot-18.md`): ✅ Giáng sinh 18/12 tới 5/1; ◻ Tết từ 7 ngày trước mùng 1 tới mùng 11; ◻ Trung thu trước và sau rằm 7 ngày. Quái mùa 1% số quái mới, máu gấp 3, không đánh, trúng đòn thì chạy, rơi 1 vật phẩm mùa, tối đa 40 mỗi ngày. Hộp quà mỗi ngày 10 vật phẩm, hộp đầu mùa có thêm 1 mũ. Quầy quà: Đá Nâng Cấp 5; 3 Đá Ánh Sáng 10 (10 lần); Chìa khóa Ngục 15 (5 lần); mũ 20; Sách triệu hồi Anh hùng 60 (1 lần); thú cưng mùa bậc Hiếm 80 (3 lần). Hạ 50 quái mùa thì được danh hiệu. Hết mùa 5 vật phẩm thừa đổi 1 Đá Nâng Cấp.
 - **Bảng vinh danh** (`HOF*`), **kỷ lục** (`REC`), **thống kê**.
 - ✅ **Sổ tay quái vật** (đợt 17b, ngăn trong Thư viện tri thức): 14 trang, mỗi trang 3 mốc mở 3 đoạn chuyện. Quái 200 / 2.000 / 10.000 con: 5 / 10 / 20 đá quý và +1% sát thương lên nhóm đó; đủ mốc cả 9 loài thì mỗi nhóm +10%. Boss 1 / 10 / 30 lần: 10 / 20 / 40 đá quý. Một con hạ ở cổng tính bằng 5 con.
 - **Vắng mặt:** khi quay lại nhận 50% thu nhập, tối đa 8 giờ.
@@ -494,4 +494,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 16. ✅ **Thám hiểm:** 3 con thú đi chung một chuyến, thay cho thợ săn (người dùng đổi hướng 24/12/2026), mô tả ở `mota/dot-16.md`, duyệt và xong 24/12/2026.
 17. **Quỷ Vây Thành, thời tiết, Sổ tay quái vật:** mô tả ở `mota/dot-17.md`, duyệt 24/12/2026. **17a** ✅ Quỷ Vây Thành (gồm cả Tái thiết tường cũ), **17b** ✅ thời tiết và Sổ tay quái vật (26/12/2026).
 18. **Ánh sáng mới** ✅ (người dùng duyệt 26/12/2026 sau bản thử Rừng Sương): cả game có ánh sáng theo giờ, đèn và đuốc ban đêm, bóng đổ, sương ở rìa bản đồ, hạt bay riêng từng khu, tia lửa và chớp sáng khi đánh. Chỉ là phần nhìn, không đổi luật chơi. Bật Giảm hiệu ứng thì vẽ như cũ. Thời tiết ở 17b dùng lớp này.
-18. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.
+19. **Sự kiện theo mùa** (duyệt 27/12/2026): **18a** ✅ khung chung và Giáng sinh; **18b** Tết, xong trước 30/1/2027; **18c** Trung thu.
+20. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

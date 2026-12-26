@@ -4,7 +4,7 @@ import { ghepDuoc } from '../logic/thucung.js';
 import { so, phanTram } from '../logic/dinhdang.js';
 import { hinhNL } from './icon.js';
 
-export const hinhThu = t => `<span class="hthu" aria-hidden="true" style="--q:${BAC_THU[t.b][1]};background-position:0 ${DS_THU.indexOf(t.l) * 25}%"></span>`;
+export const hinhThu = t => `<span class="hthu" aria-hidden="true" style="--q:${BAC_THU[t.b][1]};background-position:0 ${DS_THU.indexOf(t.l) / (DS_THU.length - 1) * 100}%"></span>`;
 export const chuThu = t => `+${phanTram(THU[t.l].so[t.b])} ${THU[t.l].chu}`;
 const trung = b => `<span class="hth" aria-hidden="true" style="background-position:${b * 50}% 100%"></span>`;
 const ten = t => `<b style="color:${BAC_THU[t.b][1]}">${tenThu(t)}</b>`;

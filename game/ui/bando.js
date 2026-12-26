@@ -28,6 +28,9 @@ import { CONG_VT } from '../data/vaythanh.js';
 import { taoAnhSang } from './anhsang.js';
 import { dangTroi } from '../logic/troi.js';
 import { coQuaSK } from '../logic/sotay.js';
+import { kMua, coHop, danhHieu } from '../logic/mua.js';
+import { MUA } from '../data/mua.js';
+import { dsTrang, veTrang, denTrang, trungCay, veLac, veTuyet, hinhLac, dangLac, KQ } from './vemua.js';
 import { hienCong, veCong, denCong, yVe, trungCong, veDan, mauCong, bienCong } from './vevaythanh.js';
 
 const CT = 36, LE = { x: 80, y: 130 }, MANH = ['tran', ...DS_KHU.filter(k => k !== 'dam'), 'dam'], PHONG_MAX = 2.4;   // MANH: xa vẽ trước
@@ -39,13 +42,13 @@ const VE = [...TT, ...VAT.map(([id, x, y, lat]) => ({ id, x, y, lat, vat: true }
 
 const taiAnh = src => new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => loi(new Error('Không tải được hình ' + src)); i.src = src; });
 
-const anhThu = new Image(); anhThu.src = 'art/thucung.webp';   // 3 × 5 ô 96, hàng theo DS_THU
+const anhThu = new Image(); anhThu.src = 'art/thucung.webp';   // 3 × 8 ô 96, hàng theo DS_THU
 
-export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, bamCon, vungChe, doiCanh }) {
+export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, bamNguoi, bamCon, vungChe, doiCanh }) {
   const [hinh, hinhQuai, hinhMoi, hinhBoss, hinhHu, hinhN3, hinhN4, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/quai-moi.webp', 'art/boss.webp', 'art/boss-hu.webp', 'art/icon-nghe3.webp', 'art/icon-nghe4.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
   // Ánh sáng mới: thế giới vẽ vào canvas ẩn `the`, anhsang.js chiếu sáng rồi hiện ở canvas #anhsang nằm dưới; canvas #bando chỉ còn chữ, biển tên, thanh máu. Không dùng được thì vẽ hết vào #bando như cũ.
   let g = canvas.getContext('2d'); const gChu = g, the = document.createElement('canvas'), gThe = the.getContext('2d', { alpha: false }), cGL = document.createElement('canvas'); cGL.id = 'anhsang'; canvas.before(cGL);
-  let AS = null, net = 2, khoaNet = false, fpsCu = 0, camV = null; const troiV = { mua: 0, suong: 0, giong: 0 }, doK = { t: 0, n: 0, cham: 0 }; try { AS = taoAnhSang(cGL); } catch (e) { console.warn('Không bật được ánh sáng', e); }
+  let AS = null, net = 2, khoaNet = false, fpsCu = 0, camV = null; let tuyetV = 0; const troiV = { mua: 0, suong: 0, giong: 0 }, doK = { t: 0, n: 0, cham: 0 }; try { AS = taoAnhSang(cGL); } catch (e) { console.warn('Không bật được ánh sáng', e); }
   cGL.addEventListener('webglcontextrestored', () => { try { AS = taoAnhSang(cGL); } catch { AS = null; } });
   const bongDen = new WeakMap(), den1 = o => { let c = bongDen.get(o); if (!c) { c = document.createElement('canvas'); c.width = o.naturalWidth || o.width; c.height = o.naturalHeight || o.height; const q = c.getContext('2d'); q.drawImage(o, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#04080c'; q.fillRect(0, 0, c.width, c.height); bongDen.set(o, c); } return c; };   // bản đen của một tờ hình, làm bóng đổ
   const cam = { x: GIUA.x, y: 800, z: 1 }; let canh = 'tran', bi = null; const anhBC = {};   // bi: bí cảnh đang xem ('bi', 'dt', 'ng' là Ngục Sâu) hoặc null, mỗi cái một bản đồ riêng; nền và hình boss chỉ tải khi vào lần đầu
@@ -162,6 +165,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   // đệ Hư Không: hai loài quái Núi Lửa nhuộm tím. Loài 6–8 ở quai-moi.webp
   const hinhDe = nhuom(4, 2, '#6b4a9e'), DANG_DE = [4, 5].map((i, hang) => ({ ...DANG[i], hang }));
   function veQuai(m, tinh, dt, xac) {
+    if (m.mua) { g.globalAlpha = .4 * moXac(xac); g.fillStyle = MUA[m.mua].mau; g.beginPath(); g.ellipse(m.x, m.y, 22, 9, 0, 0, 7); g.fill(); g.globalAlpha = 1; return veLac(g, m, truoc, { tinh, xac }); }
     const H = HANG[m.hang];
     if (H.mau && !xac) { g.globalAlpha = .5; g.fillStyle = H.mau; g.beginPath(); g.ellipse(m.x, m.y, 24 * H.to, 10 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.strokeStyle = H.mau; g.lineWidth = 2; g.stroke(); }
     g.globalAlpha = moXac(xac); g.fillStyle = '#0006'; g.beginPath(); g.ellipse(m.x, m.y, 17 * H.to, 6 * H.to, 0, 0, 7); g.fill(); g.globalAlpha = 1;
@@ -250,7 +254,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
     g.restore();
   }
   function mauQuai(S, m) {
-    const H = HANG[m.hang], [px, py] = raMan(m.x, m.y - 70 * H.to, m.khu); if (px < -60 || px > W + 60 || py < -20 || py > cao() + 20) return; const w = 34 * H.to;
+    const H = m.mua ? { to: 1, mau: MUA[m.mua].mau } : HANG[m.hang], [px, py] = raMan(m.x, m.y - 70 * H.to, m.khu); if (px < -60 || px > W + 60 || py < -20 || py > cao() + 20) return; const w = 34 * H.to;
     if (m.hp < m.mhp || H.mau) { g.fillStyle = '#17110ddd'; g.fillRect(px - w / 2 - 1, py - 3, w + 2, 6); g.fillStyle = H.mau || '#d9604a'; g.fillRect(px - w / 2, py - 2, w * Math.max(0, m.hp / m.mhp), 4); }
     if (H.mau && !m.de) { const co = 11 + S.caiDat.chu * 1.5; g.font = `700 ${co}px Nunito, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#17110d'; g.lineWidth = 3.5; g.strokeText(tenQuai(m), px, py - 6 - co / 2); g.fillStyle = H.mau; g.fillText(tenQuai(m), px, py - 6 - co / 2); }
   }
@@ -323,9 +327,10 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     if (ro) { g.font = `700 ${co}px Nunito, sans-serif`; g.strokeStyle = '#17110d'; g.lineWidth = 3.5; g.strokeText(h.ten, px, py - 6 - co / 2); g.fillStyle = h.id === theo ? '#ffd888' : '#f6ead3'; g.fillText(h.ten, px, py - 6 - co / 2); }
     // mũi tên chỉ vào người đang theo; có bong bóng nói thì nằm trên bong bóng
-    if (h.id === theo) { const y = py - co - 14 - (h.r.noi ? co + 16 : 0) - (S.caiDat.giamHieuUng ? 0 : Math.abs(Math.sin(truoc * 4)) * 6); g.fillStyle = '#e9b44c'; g.strokeStyle = '#17110d'; g.lineWidth = 3; g.beginPath(); g.moveTo(px - 10, y - 13); g.lineTo(px + 10, y - 13); g.lineTo(px, y); g.closePath(); g.stroke(); g.fill(); }
+    if (h.id === theo) { const y = py - co - 14 - (h.r.noi ? co + 16 : 0) - (ro && h.dh ? co : 0) - (S.caiDat.giamHieuUng ? 0 : Math.abs(Math.sin(truoc * 4)) * 6); g.fillStyle = '#e9b44c'; g.strokeStyle = '#17110d'; g.lineWidth = 3; g.beginPath(); g.moveTo(px - 10, y - 13); g.lineTo(px + 10, y - 13); g.lineTo(px, y); g.closePath(); g.stroke(); g.fill(); }
+    const dh = ro && danhHieu(h), cao2 = dh ? co : 0; if (dh) { g.font = `700 ${co - 2}px Nunito, sans-serif`; g.strokeStyle = '#17110d'; g.lineWidth = 3; g.strokeText(dh, px, py - 5 - co * 1.5); g.fillStyle = MUA[h.dh].mau; g.fillText(dh, px, py - 5 - co * 1.5); }
     if (h.r.noi && px > 0 && px < W && py > 30) {
-      g.font = `700 ${co}px Nunito, sans-serif`; const w = g.measureText(h.r.noi.chu).width + 16, y = py - (ro ? co + 12 : 8), x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, px));
+      g.font = `700 ${co}px Nunito, sans-serif`; const w = g.measureText(h.r.noi.chu).width + 16, y = py - (ro ? co + 12 : 8) - cao2, x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, px));
       if (oNoi.some(b => Math.abs(b[0] - x) < (b[2] + w) / 2 && Math.abs(b[1] - y) < co + 14)) return; oNoi.push([x, y, w]);   // không đè lên bong bóng khác
       g.fillStyle = '#f6ead3'; g.beginPath(); g.roundRect(x - w / 2, y - co - 10, w, co + 10, 7); g.fill(); g.beginPath(); g.moveTo(px - 5, y - 1); g.lineTo(px + 5, y - 1); g.lineTo(px, y + 5); g.fill();
       g.fillStyle = '#24160a'; g.fillText(h.r.noi.chu, x, y - co / 2 - 5);
@@ -338,9 +343,10 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
     g.fillStyle = '#f6ead3'; g.font = '700 12px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ds.length, px, py + 1);
   }
 
-  // dấu chấm than trên Bảng tin làng khi có yêu cầu đã xong
-  function dauTin(S, T, tinh) {
-    if (!coXong(S)) return; const c = TT.find(c => c.id === 'board'), [px, py] = raMan(c.x, hop(c).y), y = py - 12 - (tinh ? 0 : 3 * Math.abs(Math.sin(T * 3)));
+  // dấu chấm than trên Bảng tin làng khi có yêu cầu đã xong, trên cây ở quảng trường khi còn hộp quà của mùa lễ
+  function dauTin(S, T, tinh) { if (coXong(S)) { const c = TT.find(c => c.id === 'board'); dau1(c.x, hop(c).y, T, tinh); } if (coHop(S) && cam.z > .3) { const t = dsTrang(kMua(S))[0]; if (t) dau1(t.x, t.y - 158, T, tinh); } }
+  function dau1(x, y0, T, tinh) {
+    const [px, py] = raMan(x, y0), y = py - 12 - (tinh ? 0 : 3 * Math.abs(Math.sin(T * 3)));
     g.fillStyle = '#e9b44c'; g.strokeStyle = '#24160a'; g.lineWidth = 2.5; g.beginPath(); g.arc(px, y, 13, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#24160a'; g.font = '800 19px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', px, y + 1);
   }
 
@@ -354,6 +360,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
       for (const [x, y, r, mau] of L) { const n = tinh ? 1 : 1 + .08 * Math.sin(T * 7 + x) + .05 * Math.sin(T * 3.1 + y), R = r * 1.5 * n; g.globalAlpha = d * .62; g.drawImage(quang[mau], c.x + x * lat - R, c.y + y - R, R * 2, R * 2); }
     }
     if (hienCong(S)) for (const [x, y] of denCong()) { const R = 46 * (tinh ? 1 : 1 + .08 * Math.sin(T * 7 + x)); g.globalAlpha = d * .7; g.drawImage(quang.v, x - R, y - R, R * 2, R * 2); }
+    for (const [x, y, r] of denTrang(kMua(S))) { g.globalAlpha = d * .5; g.drawImage(quang.v, x - r * .8, y - r * .8, r * 1.6, r * 1.6); }
     const den = denBao(); if (den) { g.globalAlpha = d * .7; g.drawImage(quang.v, den.x - 34, den.y - 34, 68, 68); }
     for (const [x, y] of [[-178, -40], [178, -40], [-178, 70], [178, 70]]) { g.globalAlpha = d * .7; g.drawImage(quang.v, 1400 + x - 60, 840 + y - 92, 120, 120); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
@@ -393,7 +400,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   function bongDo(S, c, moi, lon) {
     const d = toiCua(S), f = Math.min(1, S.gio / 840), xien = d > .5 ? .7 : -1.25 + 2.5 * f, dai = d > .5 ? .42 : .34 + .22 * Math.abs(2 * f - 1), ve1b = (x, y, f) => { g.save(); g.translate(x, y); g.transform(1, 0, -xien, dai, 0, 0); f(); g.restore(); }; g.globalAlpha = d > .5 ? .26 : .36; g.imageSmoothingEnabled = true;
     for (const h of moi) if (h.r.c === c && !h.chet) { const o = hinhNguoi(h), [i, j] = khung(h); if (o) ve1b(h.r.x, h.r.y, () => { g.scale(h.r.mat * KN, KN); const { w, h: ch, x, y } = o.k; g.drawImage(den1(o), i * w, j * ch, w, ch, -32 - x, -61 - y, w, ch); }); }
-    for (const [m, D, a, k] of [...taiKhu(S, c).quai.filter(m => !m.boss).map(m => [m, DANG[m.loai], m.loai > 5 ? hinhMoi : hinhQuai, CQ * HANG[m.hang].to]), ...lon]) { const cot = m.danh > 0 ? 1 : 0, [cx, F] = D.chan[cot]; ve1b(m.x, m.y, () => { g.scale((m.mat || 1) * k, k); g.drawImage(den1(a), cot * D.w, (D.hang || 0) * D.h, D.w, D.h, -cx, -F, D.w, D.h); }); } g.globalAlpha = 1;
+    for (const [m, D, a, k] of [...taiKhu(S, c).quai.filter(m => !m.boss && (!m.mua || hinhLac())).map(m => m.mua ? [m, dangLac(m), hinhLac(), KQ] : [m, DANG[m.loai], m.loai > 5 ? hinhMoi : hinhQuai, CQ * HANG[m.hang].to]), ...lon]) { const cot = m.danh > 0 ? 1 : 0, [cx, F] = D.chan[cot]; ve1b(m.x, m.y, () => { g.scale((m.mat || 1) * k, k); g.drawImage(den1(a), cot * D.w, (D.hang || 0) * D.h, D.w, D.h, -cx, -F, D.w, D.h); }); } g.globalAlpha = 1;
   }
   function chieuSang(S, T, thay, moi, ox, oy, boss, luot) {
     const d = toiCua(S), dt = Math.min(.05, T - (camV ?? T)), o0 = VI_TRI.tran, denS = [], them = (x, y, r, c, w) => denS.push({ x, y, r, c, w: w * d }), VANG = [1, .62, .32], nhay = x => 1 + .06 * Math.sin(T * 7 + x) + .04 * Math.sin(T * 3.1 + x * 2); camV = T;
@@ -404,12 +411,14 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
       if (thay.includes('tran')) {
         for (const c of VE) { if (!c.vat && !daMo(S, c.id)) continue; const lat = c.lat ? -1 : 1, e = HIEU_UNG[c.id] || {}; for (const [x, y, r, m] of [...(e.sang || []), ...(e.lua || []).map(l => [l[0], l[1] - 14, 60 * l[2] + 30, 'v'])]) them(c.x + x * lat + o0.x, c.y + y + o0.y, r * 1.9 * nhay(x), m === 'x' ? [.35, .85, .9] : m === 'd' ? [1, .3, .2] : VANG, 1.1); }
         if (hienCong(S)) for (const [x, y] of denCong()) them(x + o0.x, y + o0.y, 95 * nhay(x), VANG, 1.2); const den = denBao(); if (den) them(den.x + o0.x, den.y + o0.y, 90, VANG, 1);
+        for (const [x, y, r, c] of denTrang(kMua(S))) them(x + o0.x, y + o0.y, r * nhay(x), c, 1.1);
         for (const [x, y] of [[-178, -40], [178, -40], [-178, 70], [178, 70]]) them(1400 + x + o0.x, 808 + y + o0.y, 120 * nhay(x + y), VANG, 1);
       }
     }
     { const k = bi ? '' : dangTroi(S); for (const m in troiV) troiV[m] = Math.max(0, Math.min(1, troiV[m] + (m === k ? dt : -dt) / 2.5)); }   // trời đổi dần trong 2,5 giây
+    tuyetV = Math.max(0, Math.min(1, tuyetV + (kMua(S) === 'xmas' && !bi && !dangTroi(S) && !S.r?.vt ? dt : -dt) / 2.5));
     const f = S.gio / 840, chieu = bi === 'ng' ? 0 : Math.min(1, Math.max(0, 1 - Math.abs(f - .93) / .16) + Math.max(0, 1 - f / .06) * .5) * (1 - d * .8), manh = (bi ? [bi] : MANH).map(c => ({ c, ...tamManh(c) })), t0 = bi ? tamManh(bi) : GIUA;
-    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS, troi: troiV });
+    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS, troi: troiV, tuyet: tuyetV });
   }
   // máy chạy chậm thì giảm độ nét của lớp thế giới (chữ vẫn nét); giảm mà không nhanh hơn thì trả lại, quá chậm thì vẽ như cũ
   function doMay(dt) {
@@ -419,7 +428,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   }
   // cách vẽ cũ (Giảm hiệu ứng hoặc máy không có WebGL2): chỉ đổi màu trời, thêm vài vệt mưa
   function troiCu(S, T, tinh) {
-    const k = bi ? '' : dangTroi(S); if (!k) return; g.setTransform(dpr, 0, 0, dpr, 0, 0); if (k === 'suong') { g.globalAlpha = .26; g.fillStyle = '#c4cfd1'; } else { g.globalCompositeOperation = 'multiply'; g.fillStyle = k === 'mua' ? '#b0c0da' : '#7f8bab'; }
+    const k = bi ? '' : dangTroi(S); if (!k) { if (!bi && !tinh && kMua(S) === 'xmas' && !S.r?.vt) { g.setTransform(dpr, 0, 0, dpr, 0, 0); veTuyet(g, W, H, T); } return; } g.setTransform(dpr, 0, 0, dpr, 0, 0); if (k === 'suong') { g.globalAlpha = .26; g.fillStyle = '#c4cfd1'; } else { g.globalCompositeOperation = 'multiply'; g.fillStyle = k === 'mua' ? '#b0c0da' : '#7f8bab'; }
     g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; if (tinh || k === 'suong') return;
     g.strokeStyle = '#c5d6ee66'; g.lineWidth = 1.5; g.beginPath(); for (let i = 0; i < 70; i++) { const y = ((i * 97 % 100) / 100 + T * (1.1 + i % 7 * .06)) % 1 * (H + 60) - 40, x = (i * 61 % 101) / 101 * (W + 160) - y * .2; g.moveTo(x, y); g.lineTo(x - 6, y + 30); } g.stroke();
   }
@@ -462,8 +471,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
     if (boss) mauBoss(S, boss); if (luot?.m) mauBoss(S, luot.m); oNoi = []; if (ht && hien(ht)) tenTS(S, ht); if (ro) { for (const h of moi) if (h.id !== theo) tenTS(S, h); for (const c of thay) chuBay(S, c, tinh); }
     function veTran() {
     let iN = 0; const Q = taiKhu(S, 'tran'), cong = hienCong(S), yG = p => cong ? yVe(p) : p.y;
-    const V = [...N.map(h => ({ h, y: yG(h.r) })), ...buocDoan(S, T, tinh).map(o => ({ o, y: o.y })), ...songVaXac('tran', Q.quai, tinh).map(q => ({ q, y: yG(q.xac || q) })), ...(cong ? CONG_VT.map((G, i) => ({ cg: i, y: G.y })) : [])].sort((a, b) => a.y - b.y);
-    const veToi = y => { for (; iN < V.length && V[iN].y < y; iN++) { const v = V[iN]; if (v.o) veCon(g, v.o, T); else if (v.q) veQuai(v.q.xac || v.q, tinh, dt, v.q.xac && v.q); else if (v.h) { veTS(v.h, T, tinh); if (v.h.r.st === 'vt') tiaBan(v.h.r); } else veCong(g, S, v.cg, T, tinh); } };
+    const V = [...N.map(h => ({ h, y: yG(h.r) })), ...buocDoan(S, T, tinh).map(o => ({ o, y: o.y })), ...songVaXac('tran', Q.quai, tinh).map(q => ({ q, y: yG(q.xac || q) })), ...(cong ? CONG_VT.map((G, i) => ({ cg: i, y: G.y })) : []), ...dsTrang(kMua(S)).map(t => ({ t, y: t.y }))].sort((a, b) => a.y - b.y);
+    const veToi = y => { for (; iN < V.length && V[iN].y < y; iN++) { const v = V[iN]; if (v.o) veCon(g, v.o, T); else if (v.t) veTrang(g, v.t, T, tinh); else if (v.q) veQuai(v.q.xac || v.q, tinh, dt, v.q.xac && v.q); else if (v.h) { veTS(v.h, T, tinh); if (v.h.r.st === 'vt') tiaBan(v.h.r); } else veCong(g, S, v.cg, T, tinh); } };
     for (const c of VE) {
       veToi(c.y); if (c.vat) { veVat(c); continue; }
       if (c.id === chon) { g.strokeStyle = '#e9b44c'; g.lineWidth = 3 / cam.z; g.globalAlpha = .55 + (tinh ? .3 : .3 * Math.sin(T * 4)); const b = hop(c); g.beginPath(); g.ellipse(c.x, c.y + 4, Math.max(60, b.w * .52), Math.max(26, b.w * .2), 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
@@ -505,7 +514,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCong, bamNguoi, 
   });
   const tha = e => {
     const p = ngon.get(e.pointerId); if (!p) return; ngon.delete(e.pointerId);
-    if (e.type === 'pointerup' && keo && !keo.di) { const [x, y] = raDat(p.x, p.y), id = trungNguoi(x, y); if (id) bamNguoi(id); else { const i = cam.z < .3 || bi ? null : trungCon(x - VI_TRI.tran.x, y - VI_TRI.tran.y, cam.z); if (i != null) bamCon(i); else { const ct = trung(x, y), cg = ct || bi || cam.z < .3 ? null : trungCong(layS(), x - VI_TRI.tran.x, y - VI_TRI.tran.y); if (cg != null) bamCong(cg); else bamCongTrinh(ct); } } }
+    if (e.type === 'pointerup' && keo && !keo.di) { const [x, y] = raDat(p.x, p.y), id = trungNguoi(x, y); if (id) bamNguoi(id); else { const i = cam.z < .3 || bi ? null : trungCon(x - VI_TRI.tran.x, y - VI_TRI.tran.y, cam.z); if (i != null) bamCon(i); else if (!bi && cam.z >= .3 && trungCay(kMua(layS()), x - VI_TRI.tran.x, y - VI_TRI.tran.y)) bamCay(); else { const ct = trung(x, y), cg = ct || bi || cam.z < .3 ? null : trungCong(layS(), x - VI_TRI.tran.x, y - VI_TRI.tran.y); if (cg != null) bamCong(cg); else bamCongTrinh(ct); } } }
     if (keo && performance.now() - keo.luc > 80) quan = { x: 0, y: 0 };
     if (ngon.size) { keo = { di: true, luc: performance.now() }; quan = { x: 0, y: 0 }; }
   };

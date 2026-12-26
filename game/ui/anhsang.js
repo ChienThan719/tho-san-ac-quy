@@ -6,12 +6,14 @@ export const KHI = { tran: [[.76, .82, .84], .22, .5, 'bui', 1.15], rung: [[.66,
 const VS = `#version 300 es
 in vec2 a; void main(){ gl_Position=vec4(a,0.,1.); }`;
 const FS = `#version 300 es
-precision highp float; uniform sampler2D anh, den; uniform vec2 co, goc, cam, giat; uniform float z, T, toi, chieu; uniform vec3 dem; uniform vec4 bien, manh[4]; uniform vec4 suong[4]; uniform vec4 troi; out vec4 ra;
+precision highp float; uniform sampler2D anh, den; uniform vec2 co, goc, cam, giat; uniform float z, T, toi, chieu; uniform vec3 dem; uniform vec4 bien, manh[4]; uniform vec4 suong[4]; uniform vec4 troi; uniform float tuyet; out vec4 ra;
 float bam(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
 float nhieu(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(bam(i),bam(i+vec2(1,0)),f.x),mix(bam(i+vec2(0,1)),bam(i+1.),f.x),f.y); }
 float may(vec2 p){ return nhieu(p)*.55+nhieu(p*2.1+7.)*.3+nhieu(p*4.3+3.)*.15; }
 // một lớp mưa: mỗi cột 9 px rơi một nhịp riêng, hơi xiên
 float giot(vec2 p){ p.x+=p.y*.2; float cot=floor(p.x/9.),r=bam(vec2(cot,7.)),y=p.y/190.-T*(3.2+r)+r*19.,f=fract(y); return step(.8,bam(vec2(cot,floor(y)+500.)))*smoothstep(1.3,.2,abs(fract(p.x/9.)*9.-4.5))*smoothstep(0.,.25,f)*smoothstep(.42,.25,f); }
+// một lớp tuyết: mỗi ô o px có thể có một bông, vừa rơi vừa đung đưa
+float bong(vec2 p, float o, float v, float co_){ p-=vec2(T*v*.22,T*v); vec2 c=floor(p/o); float r=bam(c+3.); vec2 d=fract(p/o)-vec2(.5+.26*sin(T*(.7+r)+r*40.),.3+.4*bam(c+17.)); return step(.45,bam(c+31.))*smoothstep(co_,co_*.35,length(d)*o); }
 void main(){
   vec2 uv=gl_FragCoord.xy/co, p=vec2(uv.x,1.-uv.y)*goc.xy*2.; vec3 c=texture(anh,vec2(uv.x,1.-uv.y)+giat).rgb; vec2 w=cam+(p-goc)/z;
   float x=dot(c,vec3(.3,.59,.11)); c=mix(vec3(x),c,1.16); c=mix(c,c*c*(3.-2.*c),.3);                    // đậm màu, tương phản
@@ -24,6 +26,7 @@ void main(){
   float tia=pow(nhieu(vec2((w.x*.8-w.y)*.008+T*.03,3.)),3.)*mk.y*(1.-toi); c+=mix(vec3(.9,.95,.7),vec3(1.,.62,.3),chieu)*tia*(.10+.20*chieu)*smoothstep(.80,.97,q)*smoothstep(1.06,1.,q);   // tia nắng xiên qua tán cây
   float trong_=smoothstep(1.05,.99,q); if(troi.y>.01){ float lop=may(w*vec2(.0018,.0036)+vec2(T*.035,T*.006))*.6+may(w*vec2(.004,.008)-vec2(T*.05,0.))*.4; c=mix(c,vec3(.72,.79,.81),troi.y*trong_*(.16+.5*smoothstep(.3,.75,lop))); }
   float mua=max(troi.x,troi.z); if(mua>.01){ vec2 m=p+cam*z; c+=vec3(.62,.72,.86)*(giot(m)*.42+giot(m*1.6+73.)*.26)*mua*trong_; }
+  if(tuyet>.01){ vec2 m=p+cam*z; float b=bong(m,34.,34.,2.1)*.55+bong(m+211.,52.,48.,3.)*.8+bong(m+57.,88.,66.,4.2)*.95; c=mix(c,vec3(.96,.98,1.)*(1.-.3*toi),min(1.,b)*tuyet*trong_); }   // tuyết mùa Giáng sinh
   float v=length((uv-.5)*vec2(1.,.9)); c*=1.-smoothstep(.35,.85,v)*(.28+.3*toi);
   ra=vec4(c,1.);
 }`;
@@ -47,7 +50,7 @@ export function taoAnhSang(canvas) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' }); if (!gl) return null;
   let hong = false, anhDen, boDen, coDen = ''; canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); hong = true; });
   const chuong = (v, f) => { const P = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(P, h); } gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P); return P; };
-  const PC = chuong(VS, FS), PH = chuong(VH, FH), U = (P, ds) => Object.fromEntries(ds.map(k => [k, gl.getUniformLocation(P, k)])), uc = U(PC, ['co', 'goc', 'cam', 'giat', 'z', 'T', 'toi', 'chieu', 'dem', 'bien', 'manh', 'suong', 'troi', 'anh', 'den']), uh = U(PH, ['goc', 'cam', 'z']);
+  const PC = chuong(VS, FS), PH = chuong(VH, FH), U = (P, ds) => Object.fromEntries(ds.map(k => [k, gl.getUniformLocation(P, k)])), uc = U(PC, ['co', 'goc', 'cam', 'giat', 'z', 'T', 'toi', 'chieu', 'dem', 'bien', 'manh', 'suong', 'troi', 'tuyet', 'anh', 'den']), uh = U(PH, ['goc', 'cam', 'z']);
   const bo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const MAX = 900, D = new Float32Array(MAX * 11), va = gl.createVertexArray(), bh = gl.createBuffer(); gl.bindVertexArray(va); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.bindBuffer(gl.ARRAY_BUFFER, bh); gl.bufferData(gl.ARRAY_BUFFER, D.byteLength, gl.DYNAMIC_DRAW); let vt = 0; for (const [k, c] of [['cho', 4], ['mau', 4], ['kieu', 3]]) { const l = gl.getAttribLocation(PH, k); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, gl.FLOAT, false, 44, vt * 4); gl.vertexAttribDivisor(l, 1); vt += c; }
@@ -85,7 +88,7 @@ export function taoAnhSang(canvas) {
   function veHat(k, n, tron) { const nw = k.anh.width / k.net / 2, nh = k.anh.height / k.net / 2; gl.useProgram(PH); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, bh); gl.bufferSubData(gl.ARRAY_BUFFER, 0, D.subarray(0, n * 11)); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, tron); gl.uniform2f(uh.goc, nw, nh); gl.uniform2f(uh.cam, k.cam[0] + (nw - k.goc[0]) / k.z, k.cam[1] + (nh - k.goc[1]) / k.z); gl.uniform1f(uh.z, k.z); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); }
   return {
     rung: s => { rung = Math.max(rung, s); }, get so() { return H.length; }, get hong() { return hong || gl.isContextLost(); }, ghiNhan, xoa() { H = []; den = []; song = {}; },
-    // k: { anh, goc: [ox, oy], cam: [x, y], z, T, toi 0–1, chieu 0–1, dem: màu trời đêm, manh: [{ c, x, y }] tâm các mảnh, bien: [x, y, rx, ry] hình thoi ngoài, denS: [{ x, y, r, c, w }] theo bản đồ lớn, troi: { mua, suong, giong } 0–1 }
+    // k: { anh, goc: [ox, oy], cam: [x, y], z, T, toi 0–1, chieu 0–1, dem: màu trời đêm, manh: [{ c, x, y }] tâm các mảnh, bien: [x, y, rx, ry] hình thoi ngoài, denS: [{ x, y, r, c, w }] theo bản đồ lớn, troi: { mua, suong, giong } 0–1, tuyet 0–1 }
     ve(k) {
       const dt = Math.min(.05, Math.max(0, k.T - cu)); cu = k.T; troi(k, dt, k.toi); const Wp = k.anh.width, Hp = k.anh.height; if (canvas.width !== Wp || canvas.height !== Hp) { canvas.width = Wp; canvas.height = Hp; } gl.viewport(0, 0, Wp, Hp);
       den = den.filter(d => (d.t -= dt) > 0); rung = Math.max(0, rung - dt); loe = Math.max(0, loe - dt * 3.2); if (k.troi.giong > .8 && Math.random() < dt / 9) loe = Math.max(loe, .55); const nx = k.goc[0] / k.z + 60, ny = k.goc[1] / k.z + 60, L = [...den.map(d => ({ ...d, w: d.w * d.t / d.T })), ...k.denS].filter(d => Math.abs(d.x - k.cam[0]) < nx * 1.4 + d.r && Math.abs(d.y - k.cam[1]) < ny * 1.4 + d.r).slice(0, 300);
@@ -95,7 +98,7 @@ export function taoAnhSang(canvas) {
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, anhDen); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, k.anh); gl.uniform1i(uc.anh, 0); gl.uniform1i(uc.den, 1);
       const mv = new Float32Array(16).fill(1e7), sv = new Float32Array(16); k.manh.forEach((m, i) => { const [mau, dam, tia, , sang] = KHI[m.c]; mv.set([m.x, m.y, dam, tia], i * 4); sv.set([...mau, sang], i * 4); });
       gl.uniform2f(uc.co, Wp, Hp); gl.uniform2f(uc.goc, k.anh.width / k.net / 2, k.anh.height / k.net / 2); gl.uniform2f(uc.cam, k.cam[0] + (k.anh.width / k.net / 2 - k.goc[0]) / k.z, k.cam[1] + (k.anh.height / k.net / 2 - k.goc[1]) / k.z); gl.uniform2f(uc.giat, rung ? Math.sin(k.T * 71) * rung * .014 : 0, rung ? Math.cos(k.T * 63) * rung * .014 : 0);
-      gl.uniform1f(uc.z, k.z); gl.uniform1f(uc.T, k.T % 3600); gl.uniform1f(uc.toi, k.toi); gl.uniform1f(uc.chieu, k.chieu); gl.uniform3f(uc.dem, ...k.dem); gl.uniform4f(uc.bien, ...k.bien); gl.uniform4fv(uc.manh, mv); gl.uniform4fv(uc.suong, sv); gl.uniform4f(uc.troi, k.troi.mua, k.troi.suong, k.troi.giong, loe * loe); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.uniform1f(uc.z, k.z); gl.uniform1f(uc.T, k.T % 3600); gl.uniform1f(uc.toi, k.toi); gl.uniform1f(uc.chieu, k.chieu); gl.uniform3f(uc.dem, ...k.dem); gl.uniform4f(uc.bien, ...k.bien); gl.uniform4fv(uc.manh, mv); gl.uniform4fv(uc.suong, sv); gl.uniform4f(uc.troi, k.troi.mua, k.troi.suong, k.troi.giong, loe * loe); gl.uniform1f(uc.tuyet, k.tuyet || 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       let n = 0; H = H.filter(h => (h.t -= dt) > 0); for (const h of H) { h.vy += h.g * dt; const m = Math.exp(-h.tat * dt); h.vx *= m; h.vy *= m; h.x += (h.vx + (h.luon ? Math.sin(k.T * 1.3 + h.T * 9) * 9 : 0)) * dt; h.y += (h.vy + (h.luon ? Math.cos(k.T * 1.1 + h.T * 7) * 6 : 0)) * dt; h.q += h.vq * dt; const p = h.t / h.T, a = h.a * (h.mem ? Math.min(1, p * 4, (1 - p) * 4) : p) * (h.nhay ? .35 + .65 * Math.max(0, Math.sin(k.T * h.nhay + h.T * 20)) : 1), s = 1 + h.lon * (1 - p); D.set([h.x, h.y, h.w * s, h.h * s, ...h.c, a, h.huong ? Math.atan2(h.vy, h.vx) : h.q, h.k, h.add], n++ * 11); }
       if (n) veHat(k, n, gl.ONE_MINUS_SRC_ALPHA);
     },
