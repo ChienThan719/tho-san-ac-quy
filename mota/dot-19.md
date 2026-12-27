@@ -1,6 +1,8 @@
-# Đợt 19: Âm thanh và nhạc, sự kiện cuối tuần, Mũ và Đai bậc 6 (chờ duyệt)
+# Đợt 19: Âm thanh và nhạc, sự kiện cuối tuần, Mũ và Đai bậc 6 (đã duyệt)
 
-Người dùng chọn ba việc này ngày 27/12/2026.
+Người dùng chọn ba việc này và duyệt mọi đề xuất ngày 27/12/2026.
+
+**Tiến độ:** 19a ✅ xong 27/12/2026, đang dùng bài tạm chọn, chờ người dùng nghe và chọn; 19b, 19c chưa làm (ảnh và lời đã có).
 
 Ký hiệu: **[cũ]** lấy từ game cũ, **[đề xuất]** Claude đề xuất, chờ duyệt.
 
@@ -17,7 +19,7 @@ Ký hiệu: **[cũ]** lấy từ game cũ, **[đề xuất]** Claude đề xuấ
 
 ## 1. Âm thanh và nhạc (19a) [đề xuất]
 
-Bản ghi nguồn của game cũ không có âm thanh nào, nên phải tìm mới. Tất cả lấy ở OpenGameArt, giấy phép CC0 hoặc CC-BY, ghi nguồn từng bài. Mình không nghe được nên chỉ chọn theo tên và mô tả, **bạn nghe và quyết**.
+Bản ghi nguồn của game cũ không có âm thanh nào, nên phải tìm mới. Tất cả lấy ở OpenGameArt, giấy phép CC0 hoặc CC-BY (riêng tiếng bắn cung là CC-BY-SA), ghi nguồn từng bài. Mình không nghe được nên chỉ chọn theo tên và mô tả, **bạn nghe và quyết**.
 
 ### Nhạc nền
 
@@ -35,7 +37,7 @@ Bản ghi nguồn của game cũ không có âm thanh nào, nên phải tìm m�
 | Mùa Tết, ở thị trấn | liyan (elerya) | CC-BY 3.0 |
 
 - Đang xem bản đồ nào thì nghe nhạc bản đồ đó, đổi chỗ thì nhạc nhỏ dần rồi chuyển trong 2 giây. Có trận boss ở chỗ đang xem thì chuyển sang nhạc boss.
-- Bài nào tới lượt mới tải bài đó. Tổng các file khoảng 8 MB.
+- Bài nào tới lượt mới tải bài đó. Tổng các file khoảng 11 MB.
 
 ### Tiếng động
 

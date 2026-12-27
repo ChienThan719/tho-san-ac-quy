@@ -30,6 +30,7 @@ import { dangTroi } from '../logic/troi.js';
 import { coQuaSK } from '../logic/sotay.js';
 import { kMua, coHop, danhHieu, ngayTet } from '../logic/mua.js';
 import { MUA } from '../data/mua.js';
+import { AM } from './am.js';
 import { dsTrang, veTrang, denTrang, trungCay, veLac, veTuyet, veHoa, vePhao, hinhLac, dangLac, KQ } from './vemua.js';
 import { hienCong, veCong, denCong, yVe, trungCong, veDan, mauCong, bienCong } from './vevaythanh.js';
 
@@ -402,9 +403,14 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
     for (const h of moi) if (h.r.c === c && !h.chet) { const o = hinhNguoi(h), [i, j] = khung(h); if (o) ve1b(h.r.x, h.r.y, () => { g.scale(h.r.mat * KN, KN); const { w, h: ch, x, y } = o.k; g.drawImage(den1(o), i * w, j * ch, w, ch, -32 - x, -61 - y, w, ch); }); }
     for (const [m, D, a, k] of [...taiKhu(S, c).quai.filter(m => !m.boss && (!m.mua || hinhLac())).map(m => m.mua ? [m, dangLac(m), hinhLac(), KQ] : [m, DANG[m.loai], m.loai > 5 ? hinhMoi : hinhQuai, CQ * HANG[m.hang].to]), ...lon]) { const cot = m.danh > 0 ? 1 : 0, [cx, F] = D.chan[cot]; ve1b(m.x, m.y, () => { g.scale((m.mat || 1) * k, k); g.drawImage(den1(a), cot * D.w, (D.hang || 0) * D.h, D.w, D.h, -cx, -F, D.w, D.h); }); } g.globalAlpha = 1;
   }
-  function chieuSang(S, T, thay, moi, ox, oy, boss, luot) {
+  // người, quái, chữ bay của từng mảnh đang hiện: phần ánh sáng và phần tiếng động cùng đọc
+  const gomManh = (S, thay, moi, boss, luot) => thay.map(c => { const o = VI_TRI[c], K = taiKhu(S, c); return { c, nguoi: moi.filter(h => h.r.c === c), quai: [...K.quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : [])], bay: K.bay, dx: o.x, dy: o.y }; });
+  // chỗ (x, y) trên bản đồ lớn nghe to cỡ nào và lệch bên nào: ngoài màn hình thì im, thu nhỏ thì nhỏ dần
+  const choNghe = (x, y) => { const [px, py] = raDo(x, y), le = Math.max(-px, px - W, -py, py - H) / 90; return [Math.max(0, 1 - Math.max(0, le)) * Math.min(1, Math.max(0, cam.z - .18) * 1.3), (px / W * 2 - 1) * .6]; }, loRen = [CONG_TRINH.smith.x + VI_TRI.tran.x, CONG_TRINH.smith.y - 30 + VI_TRI.tran.y];
+  const nghe = (S, ds, boss, luot) => AM.nghe({ manh: ds, canh, cho: choNghe, z: cam.z, toi: doToi(S.gio), troi: bi ? '' : dangTroi(S), mua: kMua(S), boss: canh === 'nui' ? !!boss : canh === bi && !!(luot?.m || S.r.ng?.quai.some(m => m.boss)), vay: canh === 'tran' ? S.r?.vt : null, bi: !!bi, lua: loRen, che: document.body.classList.contains('cobang') });
+  function chieuSang(S, T, thay, ds, moi, ox, oy) {
     const d = toiCua(S), dt = Math.min(.05, T - (camV ?? T)), o0 = VI_TRI.tran, denS = [], them = (x, y, r, c, w) => denS.push({ x, y, r, c, w: w * d }), VANG = [1, .62, .32], nhay = x => 1 + .06 * Math.sin(T * 7 + x) + .04 * Math.sin(T * 3.1 + x * 2); camV = T;
-    for (const c of thay) { const o = VI_TRI[c], K = taiKhu(S, c); AS.ghiNhan({ c, nguoi: moi.filter(h => h.r.c === c), quai: [...K.quai, ...(c === 'nui' && boss ? [boss, ...S.r.boss.de] : c === bi && luot?.m ? [luot.m] : [])], bay: K.bay, dx: o.x, dy: o.y }, dt); }
+    const boss = S.r?.boss?.m, luot = bi && S.r?.[bi]?.luot; for (const m of ds) AS.ghiNhan(m, dt);
     if (d > .02) {
       for (const h of moi) if (!h.chet) { const o = VI_TRI[h.r.c], tran = h.r.c === 'tran' && h.r.st !== 'vt'; them(h.r.x + o.x, h.r.y + o.y - 14, (tran ? 95 : 180) * nhay(h.id * 3), [1, .6, .3], tran ? .7 : 1.6); }
       for (const m of [boss, luot?.m]) if (m) { const o = VI_TRI[m === boss ? 'nui' : bi]; them(m.x + o.x, m.y + o.y - 60, 300, m.k === 'hu' || m.bc ? [.62, .42, 1] : [1, .36, .2], 1.1); }
@@ -418,7 +424,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
     { const k = bi ? '' : dangTroi(S); for (const m in troiV) troiV[m] = Math.max(0, Math.min(1, troiV[m] + (m === k ? dt : -dt) / 2.5)); }   // trời đổi dần trong 2,5 giây
     { const k = bi || dangTroi(S) || S.r?.vt ? '' : kMua(S), dan = (v, co) => Math.max(0, Math.min(1, v + (co ? dt : -dt) / 2.5)); tuyetV = dan(tuyetV, k === 'xmas'); hoaV = dan(hoaV, k === 'tet'); }
     const f = S.gio / 840, chieu = bi === 'ng' ? 0 : Math.min(1, Math.max(0, 1 - Math.abs(f - .93) / .16) + Math.max(0, 1 - f / .06) * .5) * (1 - d * .8), manh = (bi ? [bi] : MANH).map(c => ({ c, ...tamManh(c) })), t0 = bi ? tamManh(bi) : GIUA;
-    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS, troi: troiV, tuyet: tuyetV, hoa: hoaV, phao: bi ? 0 : mucPhao(S) });
+    AS.ve({ anh: the, net: dpr, goc: [ox, oy], cam: [cam.x, cam.y], z: cam.z, T, toi: d, chieu, dem: bi === 'ng' ? [.5, .48, .56] : bi ? [.55, .55, .64] : S.r?.vt ? [.56, .27, .34] : [.30, .39, .70], manh, bien: [t0.x, t0.y, bi ? 1400 : GIUA.x, bi ? 840 : GIUA.y], denS, troi: troiV, tuyet: tuyetV, hoa: hoaV, phao: bi ? 0 : mucPhao(S), tieng: (ten, x, y, v = 1) => { const [g, pan] = x == null ? [1, 0] : choNghe(x, y); AM.phat(ten, { v: g * v, pan }); } });
   }
   // máy chạy chậm thì giảm độ nét của lớp thế giới (chữ vẫn nét); giảm mà không nhanh hơn thì trả lại, quá chậm thì vẽ như cũ
   function doMay(dt) {
@@ -464,7 +470,8 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
       if (!tinh) for (const b of taiKhu(S, c).bay) if (b.kieu && b.t < .5) veChieu(b);
     }
 
-    if (lopMoi) { if (AS) chieuSang(S, T, thay, moi, ox, oy, boss, luot); dpr = dc; g = gChu; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); } else { datGoc('tran'); dem(S, T, tinh); troiCu(S, T, tinh); } g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dsManh = gomManh(S, thay, moi, boss, luot); nghe(S, dsManh, boss, luot);
+    if (lopMoi) { if (AS) chieuSang(S, T, thay, dsManh, moi, ox, oy); dpr = dc; g = gChu; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); } else { datGoc('tran'); dem(S, T, tinh); troiCu(S, T, tinh); } g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }
     if (thay.includes('tran')) { dauTin(S, T, tinh); if (hienCong(S)) { if (S.r?.vt) mauCong(g, S, raMan, bien); else if (cam.z > .45) bienCong(g, S, raMan, bien); } }
     for (const c of TT) if (c.nhom === 'dichvu' && ro) vongCho(S, c);

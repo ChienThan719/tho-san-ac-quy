@@ -12,8 +12,10 @@ skin = {}
 for n in json.load(open(P('tools/art/goc/lpc-skin.json'), encoding='utf8')):
     m = skin.setdefault(' / '.join(sorted(n['gp'].split(' / '))), (dict(), dict())); m[0].update(dict.fromkeys(n['bo'])); m[1].update(dict.fromkeys(n['tg'].split(', ')))
 for i, (gp, (bo, tg)) in enumerate(sorted(skin.items())): c.insert(-2, dict(ten=f"Skin nghề 2, 3, 4 từ LPC, nhóm {i + 1}: {', '.join(sorted(bo))}", tg=', '.join(tg), gp=gp, link='github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator'))
+# Nhạc và tiếng động: tools/am/cat-am.mjs ghi ra nguon.json
+c += [dict(ten='Âm thanh: ' + a, tg=b, gp=g, link=l) for a, b, g, l in json.load(open(P('tools/am/nguon.json'), encoding='utf8'))]
 with open(P('CREDITS.md'), 'w', encoding='utf8') as f:
-    f.write('# Ghi nguồn\n\nHình và chữ dùng trong Thợ Săn Ác Quỷ. Tạo tự động bởi `tools/art/ghi-nguon.py`; danh sách này cũng hiện trong game ở Cài đặt → Ghi nguồn.\n\nHình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa giữ nguyên giấy phép của từng bộ.\n')
+    f.write('# Ghi nguồn\n\nHình, chữ, nhạc và tiếng động dùng trong Thợ Săn Ác Quỷ. Tạo tự động bởi `tools/art/ghi-nguon.py`; danh sách này cũng hiện trong game ở Cài đặt → Ghi nguồn.\n\nHình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa giữ nguyên giấy phép của từng bộ. Nhạc và tiếng động đã được cắt, chỉnh to nhỏ và đổi sang mp3.\n')
     for n in c: f.write(f"\n## {n['ten']}\n\n- **Tác giả:** {n['tg']}\n- **Giấy phép:** {n['gp']}\n- **Nguồn:** {n['link']}\n")
 open(P('game/data/nguon.js'), 'w', encoding='utf8').write('// Tạo tự động bởi tools/art/ghi-nguon.py\nexport const NGUON = ' + json.dumps(c, ensure_ascii=False, indent=1) + ';\n')
 print(len(c), 'nguon')

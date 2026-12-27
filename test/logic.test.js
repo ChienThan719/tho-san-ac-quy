@@ -10,6 +10,9 @@ import * as T from '../game/logic/thitran.js';
 import { laDem, dongHo, doToi } from '../game/logic/thoigian.js';
 import { so, soGon, phanTram, phutGiay } from '../game/logic/dinhdang.js';
 
+import { baiNhac } from '../game/ui/am.js';
+import { NHAC, TIENG, LAP } from '../game/data/am.js';
+
 const M = JSON.parse(vm.runInNewContext(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';JSON.stringify({DV,DVGIA,TTC,TTC4,D3})'));
 
 test('số liệu trong game khớp solieu-moi.js', () => {
@@ -67,4 +70,11 @@ test('mã quà: tạo, đọc, nhận một lần, hết hạn, gõ sai; tên kh
   const S = L.banMoi(), v = S.vang, m = Q.taoQua([['vang', 5000], ['tinhThe', 2], ['cothu.14', 300]], 0, 77); assert.deepEqual(Q.nhanQua(S, ' ' + m.toLowerCase().replaceAll('-', ' ')), [['Vàng', 5000], ['Tinh thể cộng điểm', 2], ['Cổ Thư Long Kỵ', 300]]); assert.deepEqual([S.vang - v, S.tinhThe, S.kho['cothu.14'], S.maQua], [5000, 2, 300, [77]]);
   assert.throws(() => Q.nhanQua(S, m), /đã nhận rồi/); assert.throws(() => Q.nhanQua(L.docLuu(L.chuoiLuu(S)), m), /đã nhận rồi/); const t = Date.UTC(2026, 11, 24), h = Q.taoQua([['da', 9]], t); assert.throws(() => Q.nhanQua(S, h, t + 36e5 + 1), /hết hạn/); assert.equal(Q.nhanQua(S, h, t)[0][1], 9);
   for (let i = 4; i < m.length; i++) if (m[i] !== '-') assert.throws(() => Q.docQua(m.slice(0, i) + (m[i] === '7' ? '8' : '7') + m.slice(i + 1)), /không đúng/); for (const x of ['', 'QUA-', 'TSAQ1.abc', m.slice(0, -2)]) assert.throws(() => Q.docQua(x), /không đúng/); assert.throws(() => Q.taoQua([['vang', 0]]));
+});
+
+test('âm thanh: chọn bài theo nơi đang xem, đủ file, mức to nhỏ trong bản lưu', () => {
+  assert.equal(baiNhac({ canh: 'tran' }), 'tran'); assert.equal(baiNhac({ canh: 'tran', dem: true }), 'dem'); assert.equal(baiNhac({ canh: 'tran', dem: true, mua: 'tet' }), 'tet'); assert.equal(baiNhac({ canh: 'tran', mua: 'trungthu' }), 'tran');
+  assert.equal(baiNhac({ canh: 'tran', dem: true, mua: 'tet', vay: {} }), 'vay'); assert.equal(baiNhac({ canh: 'rung', mua: 'tet' }), 'rung'); assert.equal(baiNhac({ canh: 'nui', boss: true }), 'boss'); assert.equal(baiNhac({ canh: 'ng' }), 'nguc'); assert.equal(baiNhac({ canh: 'bi', boss: true }), 'boss');
+  for (const f of [...Object.keys(NHAC).map(k => 'n-' + k), ...Object.entries(TIENG).flatMap(([k, [n]]) => Array.from({ length: n }, (_, i) => 't-' + k + i)), ...Object.keys(LAP).map(k => 't-' + k + 0)]) assert.ok(readFileSync(new URL('../game/am/' + f + '.mp3', import.meta.url)).length > 500, f);
+  const d = c => { const x = docLuu(JSON.stringify({ v: 1, caiDat: c })).caiDat; return [x.nhac, x.tieng]; }; assert.deepEqual(d({}), [1, 2]); assert.deepEqual(d({ nhac: 0, tieng: 3 }), [0, 3]); assert.deepEqual(d({ nhac: 9, tieng: '1' }), [1, 2]);
 });
