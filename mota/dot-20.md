@@ -2,7 +2,7 @@
 
 Người dùng yêu cầu 27/12/2026: ra lệnh cho thợ săn (ví dụ mua đồ) thì người đó phải đi tới nơi, tới rồi hiện biểu tượng trên đầu để người chơi bấm làm tiếp, không còn đứng đâu cũng mua, cũng học được.
 
-**Trạng thái: chờ duyệt, chưa làm.** Phần nào không ghi [yêu cầu] là Claude đề xuất.
+**Trạng thái: duyệt và xong 27/12/2026** (chọn hai đề xuất ở mục 6). Phần nào không ghi [yêu cầu] là Claude đề xuất.
 
 ## 1. Hiện nay và sau khi đổi
 
@@ -19,7 +19,7 @@ Giá, thời gian học và tỉ lệ **giữ nguyên**.
 1. Bấm thợ săn → Đồ đạc → **Mua đồ**. Linh nói người đó đang tới Shop. Người đó bỏ việc đang làm và đi ngay.
 2. Tới trước cửa Shop thì đứng lại, trên đầu hiện **biểu tượng nảy nhẹ** (túi đồ; ở Học viện là quyển sách) [yêu cầu]. Linh báo một câu.
 3. Bấm biểu tượng hoặc bấm người đó → mở thẳng thẻ chọn đồ của họ.
-4. Mua xong thì mặc luôn, thẻ đóng, họ quay lại tự sống.
+4. Mua xong thì mặc luôn. Thẻ **vẫn mở** để mua hoặc học tiếp (lúc làm đổi lại, để khỏi gọi lại từng lần); đang mở thẻ thì giờ chờ đứng lại, đóng thẻ thì 3 giây sau họ quay lại tự sống.
 
 ## 3. Mở từ bảng công trình
 
@@ -36,7 +36,7 @@ Bán nguyên liệu, mua thuốc, ăn, chơi, nghỉ, hồi máu, đi săn, về
 - Tắt game thì bỏ lượt chờ. Món đã trả tiền từ bản cũ vẫn được nhận.
 - Nhiều người chờ cùng lúc: mỗi người một biểu tượng; ở mép màn có nút nhỏ ghi số người đang chờ, bấm thì bản đồ bay tới từng người.
 
-## 6. Cần người dùng chọn
+## 6. Người dùng đã chọn theo đề xuất
 
 - **A.** Mục 3: gọi tới từ bảng công trình cũng phải chờ đi tới nơi (đề xuất), hay bảng vẫn mua, học được ngay như cũ?
 - **B.** Chờ 60 giây rồi tự đi (đề xuất), hay đứng chờ tới khi được bấm?

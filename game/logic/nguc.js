@@ -58,7 +58,7 @@ export const trongNg = S => thanhVien(S, 'ng').filter(h => h.r.st === 'bc' && !h
 export function chanNguoi(S, h, tu = false) {
   if (h.o !== 'tran') return 'không ở thị trấn'; if (!sanDuoc(S, h)) return 'chưa thức tỉnh đủ'; if (h.chet) return 'đang chờ hồi sinh'; if (!tu) return '';
   if (h.veCho) return 'đang về Phòng chờ'; if (h.viec) return h.viec.o === 'tree' ? 'đang thức tỉnh' : 'đang luyện cấp';
-  if (h.r?.bc) return 'đang trong bí cảnh'; if (S.r?.boss) return 'đang đánh boss'; return coDat(h) || h.goi || h.diBan || h.r?.ve ? 'đang bận việc khác' : '';
+  if (h.r?.bc) return 'đang trong bí cảnh'; if (S.r?.boss) return 'đang đánh boss'; return coDat(h) || h.r?.hen || h.goi || h.diBan || h.r?.ve ? 'đang bận việc khác' : '';
 }
 export const coTheChon = S => trongTran(S).filter(h => !h.veCho && sanDuoc(S, h));
 export function goiY(S, n = NGUC.doi) {

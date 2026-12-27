@@ -1,5 +1,6 @@
 // Lò rèn, Shop trang bị, phần trang bị trong Kho và các thẻ: chế tạo, một món, chọn đồ cho một người.
 // U là trạng thái giao diện (không lưu): { quay: quầy đang xem ở Shop, lr, viec: cách nâng đang xem, them: có dùng vật phẩm tăng tỉ lệ, khoaD: các dòng đang khóa khi quay lại %, khu: khu đồ ở Lò rèn, nhom, hid, o, sang, sl, kho, loc, locKhu, xep, chon, hoi, bac: bậc đang xem ở Lò rèn và Kho, ra: id các món vừa rèn, doi: xem bangnguyet.js }.
+import { taiCho, dangToi } from '../logic/hen.js';
 import { bacTG } from '../data/thegioi.js';
 import { VU_KHI, O_TB, NHOM_TB, nhomCua, LOAI, KHU_TB, TEN_CS, CHAT, VAT_PHAM, tenVP, CH, DONG, NHOM_QUAI, KHONG_TANG, nhanPhu, KHONG_REN, soLoai } from '../data/trangbi.js';
 import { NGUYEN_LIEU, QUAI, KHU, DS_KHU, khuCuaQuai, nhomQuai, TG_QUAI_MOI, QUAI_MOI } from '../data/quai.js';
@@ -32,8 +33,11 @@ const bacU = (S, U) => Math.min(U.bac, bacTG(S)), nhanBac = it => it.b ? `<u>B${
 export const oMon = (it, act, lop = '', duoi = cs(it)) => `<button class="o mon ${lop}" data-act="${act}" style="--q:${CHAT[it.q][2]};${khuVT(it)}"><span class="khung">${hinhMon(it)}${nhanBac(it)}${it.en ? `<em>+${it.en}</em>` : ''}</span><b>${T.tenMon({ ...it, en: 0 })}</b><small>${duoi}</small>${it.khoa ? `<i class="okhoa">${hinhO('khoa')}</i>` : it.moi ? '<i class="moi" aria-label="mới"></i>' : ''}</button>`;
 const dauMon = it => `<div class="daumon"><span class="khung to" style="--q:${CHAT[it.q ?? 2][2]};${khuVT(it)}">${hinhMon(it)}${nhanBac(it)}${it.en ? `<em>+${it.en}</em>` : ''}</span></div>`;
 // Đủ tiền thì làm luôn; thiếu thì thị trấn góp phần thiếu rồi làm. act: 'mua:12/5' → 'gopmua:12/5'
-export const nutTra = (S, h, gia, act, ten, chan = '') => chan ? `<button class="nut" disabled>${chan}</button>` : h.vang >= gia ? `<button class="nut chinh" data-act="${act}">${ten}</button>`
-  : `<button class="nut chinh" data-act="gop${act}" ${S.vang < T.thieu(h, gia) ? 'disabled' : ''}>Góp <span data-gop="${h.id}/${gia}"></span> rồi ${ten.toLowerCase()}</button>`;
+// Người này chưa có mặt ở nơi mua, học (k: 'mua', 'hoc', 'bp') thì nút là Gọi tới; đã có mặt thì trả về rỗng
+export const nutGoi = (h, k, them = '') => taiCho(h, k) ? '' : dangToi(h, k) ? `<button class="nut" disabled>Đang tới${them}</button>` : `<button class="nut" data-act="goitoi:${h.id}/${k}">Gọi tới${them}</button>`;
+const canTai = act => ({ mua: 'mua', hoc: 'hoc' })[act.split(':')[0]];
+export const nutTra = (S, h, gia, act, ten, chan = '') => !chan && canTai(act) && nutGoi(h, canTai(act)) || (chan ? `<button class="nut" disabled>${chan}</button>` : h.vang >= gia ? `<button class="nut chinh" data-act="${act}">${ten}</button>`
+  : `<button class="nut chinh" data-act="gop${act}" ${S.vang < T.thieu(h, gia) ? 'disabled' : ''}>Góp <span data-gop="${h.id}/${gia}"></span> rồi ${ten.toLowerCase()}</button>`);
 export const tuiTien = h => `<span class="phu tien">Có <b data-ts="vang"></b> vàng<span data-ts="no2"></span></span>`;
 
 // --- Lò rèn ---

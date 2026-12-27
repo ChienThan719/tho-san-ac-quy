@@ -32,12 +32,12 @@ function cay(S, U, h, dang) {
 export function khoiNghe4(S, U, h, hoi) {
   const dang = hoiCua(h, hoi), ds = NGHE4[h.nghe];
   if (h.n4) {
-    const ch = chanHoan4(S, h), dangHoc = h.hoc > 12 ? `<p>${h.ten} đang tới ${tenHoc(h, h.hoc)}.</p>` : '';
+    const ch = chanHoan4(S, h), dangHoc = h.hoc > 12 ? `<p>${h.ten} đang ${tenHoc(h, h.hoc)}.</p>` : '';
     return `<h3>Nghề 4: ${ds[h.n4.i].ten}</h3>${anKy(h)}${dangHoc}${cay(S, U, h, dang)}
       ${dang === 'choan' ? `<p>${h.ten} sẽ bỏ nghề ${ds[h.n4.i].ten} và cả cây kỹ năng, nhận lại đủ ${so(akDaDung4(h))} Ấn Ký. ${N4.ngoc} Ngọc Truyền Kỳ không trả lại. Dùng ${N4.doi} đá quý mua Lệnh Hoàn Nghề 4?</p>${hai('Giữ nghề này', 'hoannghe4:' + h.id, 'Đổi nghề')}` : nut(`hoin2:${h.id}/choan`, `Lệnh Hoàn Nghề 4 · ${icon('da')} ${N4.doi}`, ch && `Lệnh Hoàn Nghề 4: ${ch.toLowerCase()}`).replace('nut chinh', 'nut')}`;
   }
   if (!h.n2 || !h.n3) return `<h3>Nghề 4</h3><p class="phu">Cần có nghề ${h.n2 ? '3' : '2 và nghề 3'} trước.</p>`;
   const di = h.hoc === 11 || h.hoc === 12;
-  return `<h3>Nghề 4</h3>${di ? `<p>${h.ten} đang tới ${tenHoc(h, h.hoc)}.</p>` : `<p class="phu">Chọn 1 trong 2 hướng, không phụ thuộc nghề 2 và nghề 3. Cần ${so(N4.mo)} Ấn Ký và ${N4.ngoc} Ngọc Truyền Kỳ. Nhận nghề là có luôn kỹ năng dòng 1.</p>`}${anKy(h)}<p>${hinhNL('ngoctk.0')} Kho có <b>${so(ngocCo(S))}</b> / ${N4.ngoc} Ngọc Truyền Kỳ</p>
+  return `<h3>Nghề 4</h3>${di ? `<p>${h.ten} đang ${tenHoc(h, h.hoc)}.</p>` : `<p class="phu">Chọn 1 trong 2 hướng, không phụ thuộc nghề 2 và nghề 3. Cần ${so(N4.mo)} Ấn Ký và ${N4.ngoc} Ngọc Truyền Kỳ. Nhận nghề là có luôn kỹ năng dòng 1.</p>`}${anKy(h)}<p>${hinhNL('ngoctk.0')} Kho có <b>${so(ngocCo(S))}</b> / ${N4.ngoc} Ngọc Truyền Kỳ</p>
     <div class="n2luoi hai4">${ds.map((d, i) => `<div>${hinhKN4(h.nghe, i)}<p><b>${d.ten}</b><br><small>${d.k[0]} · ${d.k[1]}</small></p><p class="phu">${moTaKN(d.k, 1)}</p>${di ? '' : dang === 'c' + i ? `<p>Nhận nghề này tốn ${so(N4.mo)} Ấn Ký và ${N4.ngoc} Ngọc Truyền Kỳ. Đổi hướng sau này không lấy lại được Ngọc.</p>${hai('Để sau', `hoc:${h.id}/${i + 11}`, 'Nhận nghề')}` : nut(`hoin2:${h.id}/c${i}`, 'Chọn', chanN4(S, h, i + 11))}</div>`).join('')}</div>`;
 }

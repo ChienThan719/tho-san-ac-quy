@@ -30,7 +30,7 @@ export function tuanMoi(S, tuan) {
   return S.bc = { tuan, hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: S.bc?.nghi || {}, tat: !!S.bc?.tat };
 }
 export function songLai(S) { const mhp = Math.round(DIET_THE.hp * heHP(S)), W = S.dt; return S.dt = { hp: mhp, mhp, ruong: 0, st: {}, ten: {}, nghi: W?.nghi || {}, tat: !!W?.tat, cho: 0, ha: W?.ha || 0 }; }
-export const vaoDuoc = (S, h, k = 'bi') => duCap(S, h) && !h.chet && !h.goi && !coDat(h) && !h.diBan && !h.r?.ve && !h.r?.nghi && !h.r?.bc && !boBC(S, k).nghi[h.id];
+export const vaoDuoc = (S, h, k = 'bi') => duCap(S, h) && !h.chet && !h.goi && !h.r?.hen && !coDat(h) && !h.diBan && !h.r?.ve && !h.r?.nghi && !h.r?.bc && !boBC(S, k).nghi[h.id];
 export const thanhVien = (S, k = 'bi') => { const L = S.r?.[k]?.luot; return L ? S.thoSan.filter(h => L.ids.includes(h.id) && h.r?.bc === k) : []; };
 export const dangTrongBC = (S, k = 'bi') => thanhVien(S, k).filter(h => h.r.st === 'bc');
 function choVao(S, k, h, R) { h.r.bc = k; boBC(S, k).ten[h.id] = h.ten; if (h.r.st === 'san' || h.r.st === 'ranh' || h.r.st === 'di') quyetDinh(S, h, R); }

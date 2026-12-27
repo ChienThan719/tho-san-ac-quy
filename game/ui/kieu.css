@@ -258,3 +258,5 @@ input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; 
 @media (max-width: 480px) { .sk3 .o { --c: 58px; padding-inline: 4px } .sk3 b { font-size: .86em } }
 /* chơi không mạng: phần trăm đang tải, nút có bản mới; nằm trên cả màn chờ để game lỗi vẫn cập nhật được */
 #banmoi { position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: calc(var(--duoi) + 92px); /* trên ô thông báo */ width: max-content; max-width: calc(100% - 32px) } #banmoi:disabled { opacity: .92; pointer-events: none } .cobang #banmoi, .colenh #banmoi { display: none }
+/* số thợ săn đang đứng chờ ở Shop, Học viện */
+#nutcho { position: fixed; z-index: 2; right: calc(10px + env(safe-area-inset-right)); bottom: calc(var(--duoi) + 96px); width: auto; margin: 0; min-height: 48px; padding: 4px 12px 4px 8px; display: flex; align-items: center; gap: 6px; font-size: 1.1em } #nutcho span { width: 32px; height: 32px; background: url(../art/linh-nhom.webp) 0 0 / 500% 100% } :is(.cobang, .colenh) #nutcho { display: none }

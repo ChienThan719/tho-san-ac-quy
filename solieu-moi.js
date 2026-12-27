@@ -1388,3 +1388,6 @@ const SU_KIEN={so:{quai:{tiLe:.01,hp:3,chay:1.2,nghi:2.2,toc:50},ngay:40,hop:10,
 
 // Sự kiện cuối tuần (đợt 19b, duyệt 27/12/2026): thứ Bảy, Chủ nhật, xoay vòng vang, bau, hoc, ren từ ngày tu. Ý nghĩa từng số ghi ở game/data/tuan.js
 const CUOI_TUAN={tu:'2027-01-02',vang:1,bau:2,hoc:.5,ren:.1};
+
+// Đi tới nơi rồi mới tương tác (đợt 20, duyệt 27/12/2026): giây đứng chờ người chơi bấm; mua, học xong mà thẻ đóng thì chừng này giây sau đi. Ở game/data/thosan.js
+const HEN={tg:60,xong:3};

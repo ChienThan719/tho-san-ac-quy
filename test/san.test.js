@@ -99,6 +99,24 @@ test('một giờ chơi: lên cấp, thị trấn có tiền, không ai kẹt, q
   }
 });
 
+test('đi tới nơi rồi mới mua, học: đứng chờ, làm tại chỗ, quá giờ thì thôi, lệnh khác thì bỏ', async () => {
+  const He = await import('../game/logic/hen.js'), Lh = await import('../game/logic/lenh.js'), TB = await import('../game/logic/trangbi.js'), R = rnd(5), S = doi(3, R), [h, b] = S.thoSan; S.vt.cho = 1e9; S.tuHoc = false;
+  const khoe = () => { for (const x of S.thoSan) { const c = T.chiSo(x); for (const k of NC) x[k] = c[k]; } }, chay = (dk, n = 4000) => { let i = 0; while (!dk() && i++ < n) { khoe(); T.buocTran(S, .1, R); } return i <= n; };
+  assert.ok(chay(() => S.thoSan.every(x => x.r?.st === 'san')));
+  const it = TB.taoMon(S, { k: 'rung', o: 'wpn', l: 'cong', n: h.nghe, b: 0 }, R); if (!S.tb.includes(it)) S.tb.push(it); h.vang = 1e6; const v0 = h.vang;
+  assert.equal(He.muaTaiCho(S, h, it, R), false, 'chưa tới Shop thì chưa mua được'); const k = Lh.lamLenh(S, h, 'mua', R); assert.ok(k.ok && !k.mo); assert.ok(He.dangToi(h, 'mua')); assert.equal(h.vang, v0);
+  assert.ok(chay(() => h.r.st === 'hen')); assert.equal(h.vang, v0); assert.deepEqual(He.dsHen(S), [h]); assert.match(T.trangThai(h), /Đang chờ hội trưởng ở Shop/); assert.ok(S.r.tin.some(t => /bấm biểu tượng/.test(t))); assert.equal(Lh.lamLenh(S, h, 'mua', R).mo, 'sam');
+  // đang mở thẻ thì giờ chờ đứng lại; mua xong mặc luôn rồi tự đi
+  const t0 = h.r.t; h.r.giu = 1; T.buocTran(S, .5, R); assert.equal(h.r.t, t0); assert.match(He.muaTaiCho(S, h, it, R), /đã mặc/); assert.equal(h.tb.wpn, it); assert.equal(h.vang, v0 - TB.giaTB(it)); assert.equal(He.dsHen(S).length, 0); assert.ok(chay(() => h.r.st === 'di', 60)); assert.equal(h.r.hen, null);
+  // học: hai người cùng tới, mỗi người một chỗ; học xong vẫn đứng đó một lát
+  h.vang = b.vang = 1e6; assert.equal(He.goiToi(S, h, 'hoc', R), ''); assert.equal(He.goiToi(S, b, 'bp', R), ''); assert.ok(chay(() => h.r.st === 'hen' && b.r.st === 'hen')); assert.ok(Math.abs(h.r.x - b.r.x) > 30); assert.ok(!He.taiCho(h, 'mua'));
+  const kn = h.kn[1]; assert.ok(He.hocTaiCho(S, h, 1)); assert.ok(chay(() => h.kn[1] === kn + 1, 60)); assert.equal(h.r.st, 'hen'); S.kho['biphap.0'] = 500; assert.equal(He.bpTaiCho(S, b, 'hp', 1), 1); assert.ok(chay(() => b.bp?.hp === 1, 60)); assert.ok(chay(() => !h.r.hen && !b.r.hen, 100));
+  // không ai bấm thì 60 giây sau tự đi; lệnh khác thì thôi chờ; tắt game thì bỏ
+  He.goiToi(S, h, 'mua', R); assert.ok(chay(() => h.r.st === 'hen')); let n = 0; while (h.r.st === 'hen' && n++ < 2000) { khoe(); T.buocTran(S, .1, R); } assert.ok(Math.abs(n - 600) < 5, 'chờ ' + n);
+  He.goiToi(S, h, 'mua', R); assert.ok(chay(() => h.r.st === 'hen')); Lh.lamLenh(S, h, 'khu/rung', R); assert.ok(!h.r.hen); assert.ok(chay(() => h.r.st === 'san')); He.goiToi(S, h, 'hoc', R); assert.equal(T.docThoSan(JSON.parse(JSON.stringify(h))).r?.hen, undefined);
+  h.chet = true; h.r.hen = null; assert.match(He.goiToi(S, h, 'mua', R), /hồi sinh/);
+});
+
 test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán, về thị trấn, góp, xóa nợ, cho đi', async () => {
   const D = await import('../game/data/linh.js'), Lh = await import('../game/logic/lenh.js'), { NGUYEN_LIEU } = Q;
   const C = doc('solieu-cu.js', ['LNL', 'RHV', 'RHT', 'RHO', 'RHN']);
@@ -106,7 +124,7 @@ test('thanh lệnh của Linh: lời thoại, nút gạch chéo, gọi đi, bán
   const R = rnd(11), S = doi(1, R), h = S.thoSan[0];
   // nút chưa có: không làm gì, thợ săn đáp câu tiếc
   assert.match(Lh.lamLenh(S, h, 'mua', R).linh, /Kho chưa có/); assert.equal(Lh.lamLenh(S, h, 'ren', R).mo, 'ren');
-  assert.equal(Lh.lamLenh(S, h, 'kn', R).mo, 'hoc'); assert.equal(Lh.lamLenh(S, h, 'nguc', R).mo, 'nguc'); assert.equal(Lh.lamLenh(S, h, 'bp', R).muc, 'biphap'); { h.vang = 0; assert.equal(Lh.lamLenh(S, h, 'thuoc', R).ok, false); h.vang = 100; assert.equal(Lh.lamLenh(S, h, 'thuoc', R).ok, true); assert.ok(h.diThuoc); delete h.diThuoc; }
+  assert.equal(Lh.lamLenh(S, h, 'nguc', R).mo, 'nguc'); { h.vang = 0; assert.equal(Lh.lamLenh(S, h, 'thuoc', R).ok, false); h.vang = 100; assert.equal(Lh.lamLenh(S, h, 'thuoc', R).ok, true); assert.ok(h.diThuoc); delete h.diThuoc; }
   assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'thuoc').lk); assert.ok(!Lh.nutCua(S, h, 'do').find(b => b.v === 'ban').lk);
   assert.ok(D.DAP_TIEC.includes(Lh.cauDap(h, 'tiec', R))); h.mood = 0; assert.ok(D.DAP_MET.includes(Lh.cauDap(h, 'nhan', R))); h.mood = T.chiSo(h).mood;
   // sinh hoạt: đầy thì từ chối, thiếu thì đi
