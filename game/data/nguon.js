@@ -185,5 +185,149 @@ export const NGUON = [
   "tg": "Chủ dự án tạo bằng Google Gemini cho game này",
   "gp": "dùng riêng cho game này, phi thương mại",
   "link": "thietke/"
+ },
+ {
+  "ten": "Âm thanh: medieval town",
+  "tg": "syncopika",
+  "gp": "CC-BY 3.0",
+  "link": "opengameart.org/content/medieval-town"
+ },
+ {
+  "ten": "Âm thanh: Fantasy Music: Night Town",
+  "tg": "Amacnaughton",
+  "gp": "CC-BY 4.0",
+  "link": "opengameart.org/content/fantasy-music-night-town"
+ },
+ {
+  "ten": "Âm thanh: Forest Exploration",
+  "tg": "Tsorthan Grove",
+  "gp": "CC0",
+  "link": "opengameart.org/content/forest-exploration"
+ },
+ {
+  "ten": "Âm thanh: Dark Forest Theme",
+  "tg": "cynicmusic",
+  "gp": "CC0",
+  "link": "opengameart.org/content/dark-forest-theme"
+ },
+ {
+  "ten": "Âm thanh: Fire Level",
+  "tg": "Spring Spring",
+  "gp": "CC0",
+  "link": "opengameart.org/content/fire-level"
+ },
+ {
+  "ten": "Âm thanh: Dark Cavern Ambient",
+  "tg": "Paul Wortmann",
+  "gp": "CC0",
+  "link": "opengameart.org/content/dark-cavern-ambient"
+ },
+ {
+  "ten": "Âm thanh: Epic Boss Battle",
+  "tg": "Juhani Junkala (SubspaceAudio)",
+  "gp": "CC0",
+  "link": "opengameart.org/content/boss-battle-music"
+ },
+ {
+  "ten": "Âm thanh: Battle Theme A",
+  "tg": "cynicmusic",
+  "gp": "CC0",
+  "link": "opengameart.org/content/battle-theme-a"
+ },
+ {
+  "ten": "Âm thanh: Cheerful Christmas Time",
+  "tg": "Tarush Singhal",
+  "gp": "CC0",
+  "link": "opengameart.org/content/cheerful-christmas-time"
+ },
+ {
+  "ten": "Âm thanh: liyan",
+  "tg": "elerya",
+  "gp": "CC-BY 3.0",
+  "link": "opengameart.org/content/liyan"
+ },
+ {
+  "ten": "Âm thanh: RPG Sound Pack",
+  "tg": "artisticdude",
+  "gp": "CC0",
+  "link": "opengameart.org/content/rpg-sound-pack"
+ },
+ {
+  "ten": "Âm thanh: 50 RPG sound effects",
+  "tg": "Kenney",
+  "gp": "CC0",
+  "link": "opengameart.org/content/50-rpg-sound-effects"
+ },
+ {
+  "ten": "Âm thanh: Bow and arrow shot",
+  "tg": "dorkster",
+  "gp": "CC-BY-SA 3.0",
+  "link": "opengameart.org/content/bow-arrow-shot"
+ },
+ {
+  "ten": "Âm thanh: 80 CC0 RPG SFX",
+  "tg": "rubberduck",
+  "gp": "CC0",
+  "link": "opengameart.org/content/80-cc0-rpg-sfx"
+ },
+ {
+  "ten": "Âm thanh: 25 CC0 bang / firework SFX",
+  "tg": "rubberduck",
+  "gp": "CC0",
+  "link": "opengameart.org/content/25-cc0-bang-firework-sfx"
+ },
+ {
+  "ten": "Âm thanh: Blacksmith's hammer",
+  "tg": "VishwaJai",
+  "gp": "CC0",
+  "link": "opengameart.org/content/blacksmiths-hammer"
+ },
+ {
+  "ten": "Âm thanh: Completion sound",
+  "tg": "HaelDB",
+  "gp": "CC0",
+  "link": "opengameart.org/content/completion-sound"
+ },
+ {
+  "ten": "Âm thanh: Level up, power up, coin get",
+  "tg": "wobbleboxx",
+  "gp": "CC0",
+  "link": "opengameart.org/content/level-up-power-up-coin-get-13-sounds"
+ },
+ {
+  "ten": "Âm thanh: 51 UI sound effects",
+  "tg": "Kenney",
+  "gp": "CC0",
+  "link": "opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks"
+ },
+ {
+  "ten": "Âm thanh: Rain + Long Thunder",
+  "tg": "WuxiaScrub",
+  "gp": "CC0",
+  "link": "opengameart.org/content/rain-long-thunder"
+ },
+ {
+  "ten": "Âm thanh: AMB Rain Loop 1",
+  "tg": "Kresiek The Furry",
+  "gp": "CC0",
+  "link": "opengameart.org/content/amb-rain-loop-1"
+ },
+ {
+  "ten": "Âm thanh: Park ambiences",
+  "tg": "Thimras",
+  "gp": "CC0",
+  "link": "opengameart.org/content/park-ambiences"
+ },
+ {
+  "ten": "Âm thanh: Crickets ambient noise",
+  "tg": "Wolfgang_",
+  "gp": "CC0",
+  "link": "opengameart.org/content/crickets-ambient-noise-loopable"
+ },
+ {
+  "ten": "Âm thanh: Fire crackling",
+  "tg": "AntumDeluge",
+  "gp": "CC0",
+  "link": "opengameart.org/content/fire-crackling"
  }
 ];

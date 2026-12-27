@@ -1,8 +1,8 @@
 # Ghi nguồn
 
-Hình và chữ dùng trong Thợ Săn Ác Quỷ. Tạo tự động bởi `tools/art/ghi-nguon.py`; danh sách này cũng hiện trong game ở Cài đặt → Ghi nguồn.
+Hình, chữ, nhạc và tiếng động dùng trong Thợ Săn Ác Quỷ. Tạo tự động bởi `tools/art/ghi-nguon.py`; danh sách này cũng hiện trong game ở Cài đặt → Ghi nguồn.
 
-Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa giữ nguyên giấy phép của từng bộ.
+Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa giữ nguyên giấy phép của từng bộ. Nhạc và tiếng động đã được cắt, chỉnh to nhỏ và đổi sang mp3.
 
 ## [LPC] Trees
 
@@ -189,3 +189,147 @@ Hình LPC đã được cắt, ghép và đổi tông màu; bản đã sửa gi�
 - **Tác giả:** Chủ dự án tạo bằng Google Gemini cho game này
 - **Giấy phép:** dùng riêng cho game này, phi thương mại
 - **Nguồn:** thietke/
+
+## Âm thanh: medieval town
+
+- **Tác giả:** syncopika
+- **Giấy phép:** CC-BY 3.0
+- **Nguồn:** opengameart.org/content/medieval-town
+
+## Âm thanh: Fantasy Music: Night Town
+
+- **Tác giả:** Amacnaughton
+- **Giấy phép:** CC-BY 4.0
+- **Nguồn:** opengameart.org/content/fantasy-music-night-town
+
+## Âm thanh: Forest Exploration
+
+- **Tác giả:** Tsorthan Grove
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/forest-exploration
+
+## Âm thanh: Dark Forest Theme
+
+- **Tác giả:** cynicmusic
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/dark-forest-theme
+
+## Âm thanh: Fire Level
+
+- **Tác giả:** Spring Spring
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/fire-level
+
+## Âm thanh: Dark Cavern Ambient
+
+- **Tác giả:** Paul Wortmann
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/dark-cavern-ambient
+
+## Âm thanh: Epic Boss Battle
+
+- **Tác giả:** Juhani Junkala (SubspaceAudio)
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/boss-battle-music
+
+## Âm thanh: Battle Theme A
+
+- **Tác giả:** cynicmusic
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/battle-theme-a
+
+## Âm thanh: Cheerful Christmas Time
+
+- **Tác giả:** Tarush Singhal
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/cheerful-christmas-time
+
+## Âm thanh: liyan
+
+- **Tác giả:** elerya
+- **Giấy phép:** CC-BY 3.0
+- **Nguồn:** opengameart.org/content/liyan
+
+## Âm thanh: RPG Sound Pack
+
+- **Tác giả:** artisticdude
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/rpg-sound-pack
+
+## Âm thanh: 50 RPG sound effects
+
+- **Tác giả:** Kenney
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/50-rpg-sound-effects
+
+## Âm thanh: Bow and arrow shot
+
+- **Tác giả:** dorkster
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/bow-arrow-shot
+
+## Âm thanh: 80 CC0 RPG SFX
+
+- **Tác giả:** rubberduck
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/80-cc0-rpg-sfx
+
+## Âm thanh: 25 CC0 bang / firework SFX
+
+- **Tác giả:** rubberduck
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/25-cc0-bang-firework-sfx
+
+## Âm thanh: Blacksmith's hammer
+
+- **Tác giả:** VishwaJai
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/blacksmiths-hammer
+
+## Âm thanh: Completion sound
+
+- **Tác giả:** HaelDB
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/completion-sound
+
+## Âm thanh: Level up, power up, coin get
+
+- **Tác giả:** wobbleboxx
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/level-up-power-up-coin-get-13-sounds
+
+## Âm thanh: 51 UI sound effects
+
+- **Tác giả:** Kenney
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+
+## Âm thanh: Rain + Long Thunder
+
+- **Tác giả:** WuxiaScrub
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/rain-long-thunder
+
+## Âm thanh: AMB Rain Loop 1
+
+- **Tác giả:** Kresiek The Furry
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/amb-rain-loop-1
+
+## Âm thanh: Park ambiences
+
+- **Tác giả:** Thimras
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/park-ambiences
+
+## Âm thanh: Crickets ambient noise
+
+- **Tác giả:** Wolfgang_
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/crickets-ambient-noise-loopable
+
+## Âm thanh: Fire crackling
+
+- **Tác giả:** AntumDeluge
+- **Giấy phép:** CC0
+- **Nguồn:** opengameart.org/content/fire-crackling
