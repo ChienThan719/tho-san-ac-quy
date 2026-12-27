@@ -72,6 +72,10 @@ textarea, .gat i, .hthu, .htb { border-radius: 0 } textarea { background: #120c0
   .cobang:not(.thenguoi) #bao { left: calc(50% + 205px); max-width: calc(100% - 430px) }   /* bên phải ô vàng, đá quý, giờ */
   .luoi { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px } .o canvas { width: 90px; height: 75px } .o .nl { width: 60px; height: 60px }
   #noidung > .nut { max-width: 440px; margin-inline: auto }
+  /* máy tính bảng: thẻ to vừa, còn thấy bản đồ xung quanh; thẻ thợ săn và thẻ con thu cả chữ lẫn hình */
+  #bang { width: 620px; max-height: min(640px, var(--het)) } #bang[data-co~=lon] { width: 720px } #bang[data-co~=cao] { height: min(620px, var(--het)) }
+  .thets #bang, .thets #bang[data-co] { width: 400px; max-height: var(--het); zoom: .9 }
+  .luoidd { grid-template-columns: repeat(6, 1fr) }
 }
 @media (max-width: 759px) { #bang, #bang[data-co~=lon], .thets #bang { width: calc(100% - 6px) } #noidung, .thets #noidung { padding-inline: 6px } }
 @media (max-width: 480px) { .chon.rong button { padding-inline: 3px } .the { padding: 0 9px 0 7px } #canh { padding: 3px 1px } #canh button { padding: 0 5px; font-size: 12.5px } .daubang h2::before, .daubang h2::after { max-width: 40px } .luoi { gap: 6px } .o { padding: 10px 5px 11px } }
