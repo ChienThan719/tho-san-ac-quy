@@ -1,0 +1,22 @@
+# Đẩy lên main là đăng bản chơi không mạng: https://chienthan719.github.io/tho-san-ac-quy/
+name: Đăng bản chơi
+on:
+  push:
+    branches: [main]
+    paths: ['game/**', 'tools/dong-goi.mjs', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm test
+      - run: node tools/dong-goi.mjs _site
+      - uses: actions/upload-pages-artifact@v5
+      - id: d
+        uses: actions/deploy-pages@v5

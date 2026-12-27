@@ -11,7 +11,7 @@ async function may(ten, viewport) {
   const c = await b.newContext({ viewport, hasTouch: true }); await c.addInitScript(d => { const that = Date.now, lech = new Date(...d).getTime() - that(); Date.now = () => that() + lech + (+localStorage.lechNgay || 0) * 864e5; }, [2026, 11, 10, 12]);   // ngày cố định 10/12/2026, không vào mùa lễ nào
   const p = await c.newPage(), loi = [];
   p.setDefaultTimeout(8000);
-  p.on('pageerror', e => loi.push(String(e))); p.on('console', e => e.type() === 'error' && loi.push(e.text()));
+  p.on('pageerror', e => { loi.push(String(e)); console.error(ten, 'trang lỗi:', e.stack); }); p.on('console', e => e.type() === 'error' && loi.push(e.text()));
   await p.goto(url); await p.waitForSelector('body.xong');
   const bam = a => p.click(`[data-act="${a}"]`), chup = async n => { await p.waitForTimeout(650); await p.screenshot({ path: `${anh}${ten}-${n}.png` }); };
   const tran = async n => assert.deepEqual(await p.evaluate(() => {
@@ -203,7 +203,7 @@ async function may(ten, viewport) {
   await p.evaluate(() => { TSAQ.S.lucLuu = Date.now() - 3 * 3600e3; TSAQ.xetVangMat(); }); assert.equal(await p.textContent('#tenbang'), 'Chào mừng trở lại'); await chup('9d-vang-mat'); await tran('Vắng mặt'); await bam('dong');
   const vang0 = await p.evaluate(() => TSAQ.S.vang); assert.ok(vang0 > 500, 'thị trấn có thu ' + vang0);
   // thức tỉnh và thế giới: góp vàng ở Cây Thế Giới, mở thế giới 1, bậc ở Lò rèn và Kho
-  const [ta, tb] = await p.evaluate(() => { const S = TSAQ.S, ds = S.thoSan.filter(h => h.o === 'tran'); S.vang = 90000; for (const h of ds) { h.chet = false; h.hp = h.sat = h.mood = h.sta = 1e6; delete h.goi; } ds[0].cap = 100; ds[0].vang = 10; ds[0].no = 0; ds[1].sao = 1; return [ds[0].id, ds[1].id]; });
+  const [ta, tb] = await p.evaluate(() => { const S = TSAQ.S, ds = S.thoSan.filter(h => h.o === 'tran'); S.vang = 90000; for (const h of ds) { if (h.chet && h.r) Object.assign(h.r, { st: 'ranh', t: .1, d: [] }); /* đang hồi sinh mà cho sống lại ngang thì thẻ báo lỗi */ h.chet = false; h.hp = h.sat = h.mood = h.sta = 1e6; delete h.goi; } ds[0].cap = 100; ds[0].vang = 10; ds[0].no = 0; ds[1].sao = 1; return [ds[0].id, ds[1].id]; });
   await bam('tab:xaydung'); await bam('ct:tree'); assert.match(await p.textContent('#noidung'), /thức tỉnh lần 1/); await chup('11-cay-the-gioi'); await tran('Cây Thế Giới'); await bam('gopviec:' + ta); assert.match(await p.textContent('#bao'), /đang tới Cây Thế Giới/);
   await p.evaluate(id => { const h = TSAQ.S.thoSan.find(h => h.id === id); for (let i = 0; !h.viec && i < 3000; i++) { h.hp = h.sat = h.mood = h.sta = 1e6; TSAQ.tua(.2); } }, ta); await p.waitForFunction(() => document.querySelector('[data-song="trong:tree"]').textContent !== 'Chưa có ai');
   await bam('ve'); await bam('ct:hall'); await bam('hoitg:co'); await p.locator('[data-act="motg"]').scrollIntoViewIfNeeded(); await chup('11b-mo-the-gioi'); await tran('Mở thế giới'); await bam('motg'); assert.equal(await p.evaluate(() => TSAQ.S.tg), 1); assert.match(await p.textContent('#noidung'), /Thế giới 1/); await tran('Thế giới 1');

@@ -92,6 +92,7 @@ export const bangXayDung = S => ({
 
 const CHU = ['Vừa', 'Lớn', 'Rất lớn'];
 import { MUC_AM } from '../data/am.js';
+import { htmlOF } from './offline.js';
 export function bangCaiDat(S, { ma, loi, hoiXoa, loiQua, qua } = {}) {
   const d = S.caiDat;
   return { ten: 'Cài đặt', html: `
@@ -100,6 +101,7 @@ export function bangCaiDat(S, { ma, loi, hoiXoa, loiQua, qua } = {}) {
   <div class="dong"><span>Giảm hiệu ứng<small>Tắt ánh sáng, bóng đổ, khói, lửa và chuyển động; máy mát hơn</small></span><button class="gat" role="switch" data-act="hieuung" aria-checked="${d.giamHieuUng}" aria-label="Giảm hiệu ứng"><i></i></button></div>
   <h3>Âm thanh</h3>
   ${[['nhac', 'Nhạc'], ['tieng', 'Tiếng động']].map(([k, ten]) => `<div class="dong"><span>${ten}</span><div class="chon" role="group" aria-label="${ten}">${MUC_AM.map((t, i) => `<button data-act="${k}:${i}" aria-pressed="${d[k] === i}">${t}</button>`).join('')}</div></div>`).join('')}
+  ${htmlOF()}
   <h3>Mã quà</h3>
   <label for="maqua">Nhập mã quà</label>
   <textarea id="maqua" rows="2" placeholder="QUA-" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>

@@ -78,6 +78,7 @@ import { bangCongTrinh, bangXayDung, bangCaiDat, bangVangMat } from './bang.js';
 import { lamLenh, cauLinh, cauDap } from '../logic/lenh.js';
 import { trangThai, trongTran } from '../logic/thosan.js';
 import { htmlLenh, htmlNut, dauNut } from './thanhlenh.js';
+import { bamOF } from './offline.js';
 
 const $ = id => document.getElementById(id);
 let S, bando, mo = null, tam = {}, baoLoi = false, L = null;   // L: thanh lệnh của Linh { id, nhom, linh, dap, hoi }   // mo = bảng đang mở: 'ct:hall', 'xaydung', 'caidat'…
@@ -348,6 +349,7 @@ const LENH = {
     try { tam = { qua: nhanQua(S, nhap) }; luu(); thanhTren(); veBang(true); bao('Đã nhận quà'); }
     catch (e) { tam = { loiQua: nhap.trim() ? e.message : 'Hãy dán mã quà vào ô trên trước' }; veBang(true); $('maqua').value = nhap; }
   },
+  offline: () => bamOF(),
   saoluu: () => { tam = { ma: taoMa(S) }; veBang(true); },
   chepma: async () => { try { await navigator.clipboard.writeText(tam.ma); bao('Đã chép mã sao lưu'); } catch { $('ma').focus(); $('ma').select(); bao('Mã đã được chọn. Bấm giữ rồi chọn Sao chép.'); } },
   khoiphuc: () => {
@@ -359,6 +361,7 @@ const LENH = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const [l, v] = b.dataset.act.split(':'), so = AM.so; LENH[l]?.(v); if (AM.so === so) AM.phat('bam'); });   // nút nào chưa có tiếng riêng thì kêu tiếng bấm
 document.addEventListener('input', e => { if (e.target.id === 'soluong') { U.sl = +e.target.value; capNhatTB(S, U, $('noidung')); } });
+document.addEventListener('offline', e => bao(e.detail));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && mo) moBang(null); });
 
 // --- chạy ---
