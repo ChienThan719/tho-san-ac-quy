@@ -291,7 +291,7 @@ export function trangThai(h) {
   if (r.dich === 'eq') return 'Đang nhận đồ ở Shop trang bị';
   if (r.dich === 'shop') return 'Đang mua thuốc';
   if (r.dich === 'aca') return 'Đang ' + (h.hoc == null ? h.bpCho ? 'học Bí Pháp' : 'học' : tenHoc(h, h.hoc));
-  return `${NHU_CAU[viecTai(r.dich)].viec}, ${giay()}`;
+  const k = viecTai(r.dich); return k ? `${NHU_CAU[k].viec}, ${giay()}` : 'Đang nghĩ xem làm gì';   // trạng thái lạ thì không ném lỗi, kẻo cả game đứng hình
 }
 export const dangTrong = (S, id) => trongTran(S).filter(h => h.r?.st === 'trong' && h.r.dich === id);
 
