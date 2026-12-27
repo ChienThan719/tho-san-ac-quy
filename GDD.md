@@ -495,5 +495,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 17. **Quỷ Vây Thành, thời tiết, Sổ tay quái vật:** mô tả ở `mota/dot-17.md`, duyệt 24/12/2026. **17a** ✅ Quỷ Vây Thành (gồm cả Tái thiết tường cũ), **17b** ✅ thời tiết và Sổ tay quái vật (26/12/2026).
 18. **Ánh sáng mới** ✅ (người dùng duyệt 26/12/2026 sau bản thử Rừng Sương): cả game có ánh sáng theo giờ, đèn và đuốc ban đêm, bóng đổ, sương ở rìa bản đồ, hạt bay riêng từng khu, tia lửa và chớp sáng khi đánh. Chỉ là phần nhìn, không đổi luật chơi. Bật Giảm hiệu ứng thì vẽ như cũ. Thời tiết ở 17b dùng lớp này.
 19. **Sự kiện theo mùa** (duyệt 27/12/2026): **18a** ✅ khung chung và Giáng sinh; **18b** ✅ Tết; **18c** Trung thu.
-20. **Âm thanh và nhạc, sự kiện cuối tuần, Mũ và Đai bậc 6** (duyệt 27/12/2026, mô tả `mota/dot-19.md`): **19a** ✅ âm thanh và nhạc; **19b** sự kiện cuối tuần; **19c** Mũ và Đai bậc 6.
+20. **Âm thanh và nhạc, sự kiện cuối tuần, Mũ và Đai bậc 6** (duyệt 27/12/2026, mô tả `mota/dot-19.md`): **19a** ✅ âm thanh và nhạc; **19b** ✅ sự kiện cuối tuần (số ở `game/data/tuan.js`); **19c** Mũ và Đai bậc 6.
 21. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

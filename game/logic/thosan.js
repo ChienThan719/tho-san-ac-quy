@@ -11,6 +11,7 @@ import { buocBep, conMon } from './bep.js';
 import { duongDi, cua, CONG, CONG_SAN, MEP } from './duong.js';
 import { tra, buocThue, banHang, coHang } from './kinhte.js';
 import { ghiNhip } from './vangmat.js';
+import { kTuan, buocTuan } from './tuan.js';
 import { NGHI_TRAN } from '../data/linh.js';
 import { BAN_TG, NGUYEN_LIEU, KHU, laKhu, VI_TRI, doiCho } from '../data/quai.js';
 import { BOSS, BO } from '../data/boss.js';
@@ -66,9 +67,9 @@ function chiaDiem(R, kh) {
 // n4: số của cây nghề 4 (kn4); atk, hp của dòng 3 và Thiết Kỵ Xung Phong
 // CONG_TRAN: phần cộng cho cả thị trấn, đặt lại mỗi bước vì chiSo không nhận S. v: ATK, DEF từ Ngục Sâu (congTran của logic/nguc.js); p: bốn công trình (congCT của logic/nangct.js), khóa như KHOA_CS; troi: thời tiết đang diễn ra hoặc null (data/troi.js); n: Sổ tay quái vật cộng sát thương lên từng nhóm quái.
 // Thuốc sức mạnh, phòng ngự cộng chung với các % khác; thuốc tốc độ nhân tốc đánh, tốc chạy, không vào aspdGoc.
-export const CONG_TRAN = { v: 0, p: {}, troi: null, n: [0, 0, 0] };
+export const CONG_TRAN = { v: 0, p: {}, troi: null, n: [0, 0, 0], tuan: '' };
 export const troiCua = h => h.r?.st === 'san' ? CONG_TRAN.troi : null;   // thời tiết chỉ ảnh hưởng người đang săn
-export const datCong = S => { CONG_TRAN.v = congTran(S); CONG_TRAN.p = congDV(S, congCT(S)); CONG_TRAN.troi = TROI[dangTroi(S)] || null; CONG_TRAN.n = congSK(S); };
+export const datCong = S => { CONG_TRAN.v = congTran(S); CONG_TRAN.p = congDV(S, congCT(S)); CONG_TRAN.troi = TROI[dangTroi(S)] || null; CONG_TRAN.n = congSK(S); CONG_TRAN.tuan = kTuan(S); };
 const KHONG_TT = Object.freeze({}), CHE = BO7[5].chuKy - BO7[5].tg;
 export const dangChe = r => r?.pha > CHE;   // đang trong 5 giây Trăng che của bộ 5 món; r.pha: giây trong chu kỳ, 0 khi không đánh
 export function chiSo(h) {
@@ -266,7 +267,7 @@ function toiNoi(S, h, R) {
 }
 // Cả thị trấn và các khu săn, cùng người mới tự tìm đến. Trả về người vừa đến, nếu có.
 export function buocTran(S, dt, R = Math.random) {
-  buocTroi(S, dt, R); datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocVT(S, dt, R); buocBep(S); buocThuoc(S); buocBT(S, dt, R); buocThu(S, dt, R); buocMua(S, dt, R); buocTH(S, dt, R); buocThue(S, dt); if (!khoaVT(S)) ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
+  buocTroi(S, dt, R); datCong(S); const v = S.vang, q = S.haQuai; buocThoSan(S, dt, R); buocKhu(S, dt, R); buocBoss(S, dt, R); buocBC(S, dt, R); buocNguc(S, dt, R); buocVT(S, dt, R); buocBep(S); buocThuoc(S); buocBT(S, dt, R); buocThu(S, dt, R); buocMua(S, dt, R); buocTuan(S, dt, R); buocTH(S, dt, R); buocThue(S, dt); if (!khoaVT(S)) ghiNhip(S, dt, v, q); S.den -= dt; if (S.den > 0) return null;
   S.den += TU_DEN; if (!choTrong(S)) return null; const h = nhan(S, R); quaTrieuHoi(S, [h], bacCua); return h;
 }
 

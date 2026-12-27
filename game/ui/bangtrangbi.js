@@ -9,6 +9,8 @@ import { DONG_TA, LA_MA, PHAT_TRIEN, TIEM_AN, DOI } from '../data/nangdo.js';
 import { xetNang, viecDuoc, chuThan, chuTA, demTA, mucTA } from '../logic/nangdo.js';
 import { giaQuay } from '../logic/doidong.js';
 import { trongTran } from '../logic/thosan.js';
+import { kTuan } from '../logic/tuan.js';
+import { LOAI_TUAN } from '../data/tuan.js';
 import { giaNL } from '../logic/kinhte.js';
 import { so, soLe, phanTram } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhMon, hinhDD } from './icon.js';
@@ -66,7 +68,7 @@ function khoiCuong(S, U) {
   const c = T.canCH(it, U.sang); if (!c) return t + `<p class="nhan">${T.tenMon(it)} đã đạt mức cao nhất</p>`;
   const a = `${h.id}/${it.o}`, tut = it.en >= CH.tut;
   return t + `<div data-h="${h.id}"><h3>${T.tenMon(it)} → +${it.en + 1}</h3>${dong(TEN_CS[T.loaiCua(it).cs], `${so(T.chinh(it))} → ${so(T.chinh(it, it.en + 1))}`)}${T.dongCua(it).map((d, i) => T.phu(it, i, it.en + 1) > T.phu(it, i) ? dong('Dòng phụ ' + (it.p.length > 1 ? i + 1 : ''), `${soLe(T.phu(it, i))}% → ${soLe(T.phu(it, i, it.en + 1))}%`) : '').join('')}
-    ${dong('Tỉ lệ thành công', phanTram(Math.round(c.tiLe * 1000) / 1000))}${dong(hinhNL('cuong.0') + ' Đá cường hóa', `${so(c.da)} / ${so(S.kho['cuong.0'] || 0)}`, (S.kho['cuong.0'] || 0) < c.da ? 'thieu' : '')}${dong('Giá, ' + h.ten + ' trả', vang(c.vang))}
+    ${dong('Tỉ lệ thành công' + (kTuan(S) === 'ren' ? `<small>${LOAI_TUAN.ren.ten} đang cộng 10%</small>` : ''), phanTram(Math.round(c.tiLe * 1000) / 1000))}${dong(hinhNL('cuong.0') + ' Đá cường hóa', `${so(c.da)} / ${so(S.kho['cuong.0'] || 0)}`, (S.kho['cuong.0'] || 0) < c.da ? 'thieu' : '')}${dong('Giá, ' + h.ten + ' trả', vang(c.vang))}
     <div class="dong"><span>${hinhNL('sang.0')} Dùng Đá Ánh Sáng<small>Tỉ lệ +10%, đang có ${so(S.kho['sang.0'] || 0)}</small></span><button class="gat" role="switch" data-act="sang" aria-checked="${!!U.sang}" aria-label="Dùng Đá Ánh Sáng"><i></i></button></div>
     <p class="phu">${tuiTien(h)}. Trượt thì mất đá và vàng${tut ? ', món này tụt 1 cấp' : ', món giữ nguyên cấp'}.</p>${nutTra(S, h, c.vang, 'cuong:' + a, 'Cường hóa', T.chanCH(S, h, it, U.sang))}</div>`;
 }

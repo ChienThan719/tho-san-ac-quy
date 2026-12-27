@@ -17,6 +17,7 @@ import { vtMoi, docVT } from './vaythanh.js';
 import { troiMoi, docTroi } from './troi.js';
 import { skMoi, docSK, skCu } from './sotay.js';
 import { muaMoi, docMua } from './mua.js';
+import { tuanMoi, docTuan } from './tuan.js';
 import { ddMoi, docDD } from './diemdanh.js';
 import { ttMoi, docTT, ttCu } from './thanhtuu.js';
 import { BP } from '../data/biphap.js';
@@ -36,7 +37,7 @@ function boSkd(it) {
   const i = Array.isArray(it?.d) ? it.d.indexOf('skd') : -1; if (i < 0) return it; const d = Object.keys(KHO_DONG).find(k => !it.d.includes(k)), [a, b] = KHO_DONG[d];
   return { ...it, d: it.d.map((x, j) => j === i ? d : x), p: it.p.map((x, j) => j === i ? Math.round(a + (b - a) * Math.min(1, Math.max(0, (x - 20) / 15))) : x) };
 }
-export const PHIEN_BAN = 32;
+export const PHIEN_BAN = 33;
 export const KHOA = 'tsaq-luu';
 // CHUYEN_DOI[n] đổi bản lưu phiên bản n thành n + 1.
 export const CHUYEN_DOI = {
@@ -71,6 +72,7 @@ export const CHUYEN_DOI = {
   29: S => ({ ...S, vt: vtMoi() }),   // Quỷ Vây Thành (h.cong chưa có thì thôi)
   30: S => ({ ...S, troi: troiMoi(), sk: skCu(S) }),   // thời tiết, Sổ tay quái vật
   31: S => ({ ...S, mua: muaMoi() }),   // sự kiện theo mùa (h.mu, h.hm, h.dh chưa có thì thôi)
+  32: S => ({ ...S, tuan: tuanMoi() }),   // sự kiện cuối tuần
 };
 
 export const banMoi = () => ({
@@ -98,7 +100,7 @@ export const banMoi = () => ({
   vt: vtMoi(),     // Quỷ Vây Thành: mức, giờ chờ, cấp 4 cổng, xem logic/vaythanh.js
   troi: troiMoi(), // thời tiết của hôm nay, xem logic/troi.js
   sk: skMoi(),     // Sổ tay quái vật, xem logic/sotay.js
-  mua: muaMoi(),   // sự kiện theo mùa, xem logic/mua.js
+  mua: muaMoi(), tuan: tuanMoi(),   // sự kiện theo mùa, sự kiện cuối tuần, xem logic/mua.js, logic/tuan.js
   maQua: [],       // số riêng của các mã quà đã nhận, xem logic/maqua.js
   tuHoc: true,     // đủ vàng thì thợ săn tự đi học kỹ năng
   tb: [], idTb: 1, sang: { ngay: '', n: 0 },   // trang bị trong kho, số thứ tự món, số Đá Ánh Sáng đã mua hôm nay
@@ -133,9 +135,9 @@ export function docLuu(chuoi) {
   for (const h of thoSan) if (h.mua != null && (!tb.some(x => x.id === h.mua) || giu.has(h.mua))) delete h.mua; else if (h.mua != null) giu.add(h.mua);
   const sang = { ngay: String(S.sang?.ngay || '').slice(0, 10), n: Math.floor(soDuong(S.sang?.n, 0)) };
   delete S.r; const n = S.nhip || {}, so = o => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Number.isFinite(v) && v > 0));
-  const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl) };
+  const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl), tv: soDuong(n.tv, 0), tn: soDuong(n.tn, 0) };
   const kho = docKho(S.kho); if (chiaBu(S.ng)) kho['chia.0'] = (kho['chia.0'] || 0) + 1;
-  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho, ng, cs, cay, dv: Math.floor(soDuong(S.dv, 0)), bt: docBT(S.bt), thu: docThu(S.thu), nv: docNV(S.nv), dd: docDD(S.dd), tt: docTT(S.tt), th: docTH(S.th), vt: docVT(S.vt), troi: docTroi(S.troi), sk, mua: docMua(S.mua), maQua: docMaQua(S.maQua), thuoc: docThuoc(S.thuoc), bep: docBep(S.bep), tuHoc: S.tuHoc !== false, bc: docBC(S.bc), dt: docDT(S.dt), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
+  return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho, ng, cs, cay, dv: Math.floor(soDuong(S.dv, 0)), bt: docBT(S.bt), thu: docThu(S.thu), nv: docNV(S.nv), dd: docDD(S.dd), tt: docTT(S.tt), th: docTH(S.th), vt: docVT(S.vt), troi: docTroi(S.troi), sk, mua: docMua(S.mua), tuan: docTuan(S.tuan), maQua: docMaQua(S.maQua), thuoc: docThuoc(S.thuoc), bep: docBep(S.bep), tuHoc: S.tuHoc !== false, bc: docBC(S.bc), dt: docDT(S.dt), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
     caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng, nhac: [0, 1, 2, 3].includes(cd.nhac) ? cd.nhac : 1, tieng: [0, 1, 2, 3].includes(cd.tieng) ? cd.tieng : 2 } };
 }
 

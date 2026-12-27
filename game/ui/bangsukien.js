@@ -6,13 +6,21 @@ import { kMua, vpMua, coVPMua, conMua, conMuaDuoc, ngayTet, coLiXi } from '../lo
 import { so } from '../logic/dinhdang.js';
 import { hinhNL, icon } from './icon.js';
 import { hinhThu, chuThu } from './bangthu.js';
+import { LOAI_TUAN } from '../data/tuan.js';
+import { kTuan } from '../logic/tuan.js';
+import { bangTuan } from './bangtuan.js';
 
 // art/icon-mua.webp 3 × 3: hàng 0 vật phẩm, 1 hộp quà, 2 mũ; cột theo mùa
 export const hinhMua = (k, hang) => `<span class="hmua" aria-hidden="true" style="background-position:${DS_MUA.indexOf(k) * 50}% ${hang * 50}%"></span>`;
 const vpNho = k => `<span class="vpmua">${hinhMua(k, 0)}</span>`, linh = loi => `<div class="linhnv"><span class="anhlinh" aria-hidden="true"></span><p><b>Linh</b>${loi}</p></div>`;
-export const dauSuKien = S => JSON.stringify([S.mua, coVPMua(S)]);
+export const dauSuKien = S => JSON.stringify([S.mua, coVPMua(S), kTuan(S)]);
 
-export function bangSuKien(S, { hop } = {}) {
+// Trùng mùa lễ và cuối tuần thì bảng có hai ngăn, tam.nganSK là ngăn đang xem
+export function bangSuKien(S, tam = {}) {
+  const km = kMua(S), kt = kTuan(S), n = !km ? 'tuan' : kt && tam.nganSK === 'tuan' ? 'tuan' : 'mua', b = n === 'tuan' ? bangTuan(S, linh) : bangMua(S, tam), nut = (k, ten) => `<button data-act="ngansk:${k}" aria-pressed="${n === k}"${k === 'mua' && !S.mua.hop ? ` class="cocham" aria-label="${ten}, có hộp quà chưa mở"` : ''}>${ten}</button>`;
+  return km && kt ? { ...b, html: `<div class="chon rong" role="group" aria-label="Phần đang xem">${nut('mua', 'Mùa ' + MUA[km].ten)}${nut('tuan', LOAI_TUAN[kt].ten)}</div>${b.html}` } : b;
+}
+function bangMua(S, { hop } = {}) {
   const k = kMua(S), M = MUA[k], T = S.mua, co = coVPMua(S), con = conMua(S), ten = tenVP(vpMua(k)), L = LOI_MUA[k], ds = !T.hop ? L.hop : con <= LE.nhac ? L.het : L.dau, thu = { l: M.thu, b: BAC_THU_MUA };
   const mon = (q, i) => {
     const m = conMuaDuoc(S, q), v = VAT_PHAM[q.id.split('.')[0]], [hinh, tenM, ta, dang] = q.id === 'mu' ? [hinhMua(k, 2), M.mu, 'Đội cho thợ săn nào cũng được. Chỉ để đẹp, không cộng chỉ số.', T.mu[k]] : q.id === 'thu' ? [hinhThu(thu), tenThu(thu), `${chuThu(thu)} cho người dắt theo. Ba con ghép thành một con Huyền thoại.`, S.thu.co[M.thu][BAC_THU_MUA]] : [hinhNL(q.id), (q.sl > 1 ? q.sl + ' ' : '') + tenVP(q.id), v.ta, S.kho[q.id] || 0];

@@ -1384,3 +1384,6 @@ const SO_TAY={quai:[[200,5],[2000,10],[10000,20]],boss:[[1,10],[10,20],[30,40]],
 // Sự kiện theo mùa (đợt 18, duyệt 27/12/2026). so: ý nghĩa ghi ở game/data/mua.js; ngay: Giáng sinh từ, tới [tháng, ngày], Tết và Trung thu [số ngày trước, sau] mùng 1 và rằm (TET, TTH trong solieu-cu.js);
 // quay: [vật phẩm, số món, giá, số lần mỗi mùa (0 là không giới hạn)]
 const SU_KIEN={so:{quai:{tiLe:.01,hp:3,chay:1.2,nghi:2.2,toc:50},ngay:40,hop:10,doi:5,danhHieu:50,nhac:2,lixi:{den:3,da:20,tg:7}},ngay:{xmas:[[12,18],[1,5]],tet:[7,10],moon:[7,7]},quay:[['nangcap.0',1,5,0],['sang.0',3,10,10],['chia.0',1,15,5],['mu',1,20,0],['sachah.0',1,60,1],['thu',1,80,3]]};
+
+// Sự kiện cuối tuần (đợt 19b, duyệt 27/12/2026): thứ Bảy, Chủ nhật, xoay vòng vang, bau, hoc, ren từ ngày tu. Ý nghĩa từng số ghi ở game/data/tuan.js
+const CUOI_TUAN={tu:'2027-01-02',vang:1,bau:2,hoc:.5,ren:.1};

@@ -6,6 +6,8 @@ import { VU_KHI, NHOM_TB, nhomCua, KHU_TB, LOAI, DONG3, DONG6, DONG, KHONG_TANG,
 import { tra, nhanVang } from './kinhte.js';
 import { soLe } from './dinhdang.js';
 import { BO7 } from '../data/nguyetthuc.js';
+import { TUAN } from '../data/tuan.js';
+import { CONG_TRAN } from './thosan.js';
 import { nhanPT, congNang, chuNang, docNang } from './nangdo.js';
 
 export const loaiCua = it => LOAI[it.k][nhomCua(it.o)][it.l];
@@ -75,7 +77,7 @@ export function thao(S, h, o, chiSo) { const it = h.tb[o]; if (!it) return false
 export function nhanMon(S, h, chiSo) { const it = S.tb.find(x => x.id === h.mua); delete h.mua; if (it) mac(S, h, it, chiSo); return it || null; }
 
 // --- cường hóa ---
-export const canCH = (it, sang) => it.en >= CH.max ? null : { vang: vangCH(it.en + 1, it.b), da: DA_CH[it.en], tiLe: Math.min(1, tiLeCH(it.en + 1) + (sang ? CH.sang : 0)) };
+export const canCH = (it, sang) => it.en >= CH.max ? null : { vang: vangCH(it.en + 1, it.b), da: DA_CH[it.en], tiLe: Math.min(1, tiLeCH(it.en + 1) + (sang ? CH.sang : 0) + (CONG_TRAN.tuan === 'ren' ? TUAN.ren : 0)) };
 export function chanCH(S, h, it, sang) {   // không xét tiền
   if (!it || h.tb[it.o] !== it) return 'Phải có người mặc trước'; const c = canCH(it, sang); if (!c) return 'Đã đạt +' + CH.max;
   return (S.kho['cuong.0'] || 0) < c.da ? 'Thiếu đá cường hóa' : sang && !S.kho['sang.0'] ? 'Hết Đá Ánh Sáng' : '';
