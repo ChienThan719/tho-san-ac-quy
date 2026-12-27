@@ -126,6 +126,7 @@ export const LOI = {
   // thú cưng: vừa được giao, đang đi trong thị trấn cùng thú
   thuMoi: ['Ồ, từ nay ta có bạn rồi!', 'Nhìn bé thế mà gan cũng to!', 'Chào nhé, đồng đội bé nhỏ!', 'Có ngươi, đường về đỡ buồn rồi!', 'Ta sẽ chia phần ăn cho ngươi!', 'Đừng cắn giày ta là được!', 'Trông ngươi đáng tin hơn ta đấy!', 'Từ nay cùng nhau lập chiến công!'],
   thuDao: ['Đi chậm thôi, ta còn chưa ăn!', 'Hôm nay không săn, chỉ đi chơi!', 'Ngươi thích chỗ này à?', 'Đi dạo thế này cũng vui phết!', 'Đừng chạy xa, ta lười đuổi lắm!', 'Có ngươi đi cùng, phố vui hẳn!', 'Thấy quầy bánh kia không? Đi thôi!', 'Chuyến này không có quỷ, tuyệt thật!'],
+  thu2Moi: ['Thêm một người bạn đồng hành nữa!', 'Hai đứa đi cùng, chắc vui lắm đây!', 'Ta phải chia đồ ăn thành hai phần rồi!', 'Mong hai đứa đừng tranh nhau ngủ nhé!', 'Đội săn của ta ngày càng đông vui!', 'Có thêm bạn, chuyến đi chắc đỡ buồn!', 'Một đứa đã đủ nghịch, giờ thêm đứa nữa!', 'Hy vọng chúng phối hợp tốt hơn chủ nhân!'],   // vừa có con thứ hai: thietke/loi-ruong.txt, nhóm 7
   // Học viện, lúc tung chiêu và lúc nhận nghề 2: thietke/loi-hoc-vien.txt
   // nghề 4: thietke/loi-nghe4.txt. duocGiup: vừa được đồng đội tăng sức hoặc che chở
   nghe4Moi: ['Cuối cùng ta cũng tới đỉnh!', 'Nghề này sinh ra cho ta!', 'Từ nay gọi ta là huyền thoại!', 'Bao năm khổ luyện, đáng thật!', 'Đám quái vật hết ngày yên ổn!', 'Ta đã chờ ngày này lâu rồi!', 'Đỉnh cao cũng chỉ vậy thôi à?', 'Giờ thì ai dám cản ta?', 'Lưng đau, nhưng nghề vẫn lên!', 'Từ nay tiền thưởng phải tăng!'],

@@ -1344,7 +1344,7 @@ const BANG_TIN={so:3,cho:600,doi:3600,mat:30,hunt:100,str:3,dv:5,da:5,phut:3,van
 const DANH_VONG={gia:5,nut:{gold:[0.02,10],giaCT:[-0.04,10],thue:[0.03,10],atk:[0.01,10],def:[0.01,10],exp:[0.03,10],hoiSta:[0.05,10],haoNC:[-0.03,10],phong:[1,3]}};
 
 // Thú cưng (đợt 11c, duyệt 24/12/2026). thu: [chỉ số, Thường, Hiếm, Huyền thoại]; trung: roi mỗi tầng Ngục vượt qua, ap giây ấp, tiLe nở ra từng bậc, ghep số con để lên bậc
-const THU_CUNG={trung:{roi:0.02,ap:1800,tiLe:[0.7,0.25,0.05],ghep:3},thu:{wolf:['atk',0.05,0.1,0.15],tur:['def',0.05,0.1,0.15],owl:['crit',0.03,0.06,0.09],cat:['aspd',0.05,0.1,0.15],rab:['spd',0.1,0.2,0.3],pen:['def',0.05,0.1,0.15],lxc:['aspd',0.05,0.1,0.15],dth:['spd',0.1,0.2,0.3]}};   // pen, lxc, dth: thú theo mùa, chỉ đổi ở Quầy quà
+const THU_CUNG={trung:{roi:0.02,ap:1800,tiLe:[0.7,0.25,0.05],ghep:3},thu:{wolf:['atk',0.05,0.1,0.15],tur:['def',0.05,0.1,0.15],owl:['crit',0.03,0.06,0.09],cat:['aspd',0.05,0.1,0.15],rab:['spd',0.1,0.2,0.3],pen:['def',0.05,0.1,0.15],lxc:['aspd',0.05,0.1,0.15],dth:['spd',0.1,0.2,0.3],rong:['atk',0.05,0.1,0.15],cao:['crit',0.03,0.06,0.09],doi:['aspd',0.05,0.1,0.15]}};   // pen, lxc, dth: thú theo mùa, chỉ đổi ở Quầy quà; rong, cao, doi: chỉ ra từ rương Thú cưng (đợt 21). Ô thú thứ hai mở khi thức tỉnh 3 lần, cộng đủ như ô thứ nhất, hai con phải khác loài
 
 // Nhiệm vụ ngày (đợt 12, duyệt 24/12/2026). so: số việc săn, việc thị trấn mỗi ngày, đá quý mỗi việc, lượt đổi, Rương ngày (vàng bằng phut phút thu nhập, ít nhất vangIt); viec: số cần làm
 const NHIEM_VU={so:{san:2,tran:3,da:10,doi:1,ruong:{da:50,tinhThe:2,phut:10,vangIt:2000}},viec:{kill:500,el:10,ld:1,dg:1,boss:1,sum:1,sk:3,en:2,cr:1,bt:2,ct:1,th:2}};
@@ -1352,8 +1352,8 @@ const NHIEM_VU={so:{san:2,tran:3,da:10,doi:1,ruong:{da:50,tinhThe:2,phut:10,vang
 // Điểm danh (đợt 13, duyệt 24/12/2026). qua: quà 7 ngày (da: đá quý, tinhThe: Tinh thể cộng điểm, còn lại là mã vật phẩm); moc: [tổng số ngày, đá quý] (số game cũ); vang: vắng từ mấy ngày thì Linh mừng trở lại
 const DIEM_DANH={qua:[{da:20},{'cuong.0':100},{'chia.0':3},{da:40},{'sang.0':10},{tinhThe:3},{da:100,'trung.0':1}],moc:[[7,30],[30,100],[100,300]],vang:3};
 
-// Cửa hàng đá quý (đợt 15). gia: đá quý mỗi món như ITM cũ; sach: tổng điểm thợ săn được gọi. Nước Mắt Hư Không (60), Bùa bảo hộ (20) của game cũ không còn trong game mới
-const CUA_HANG={gia:{'nangcap.0':10,'thuoctc.0':30,'thuoctot.0':100,'sachah.0':150,'sachht.0':400},sach:{sachah:[15,19],sachht:[20,24]}};
+// Cửa hàng đá quý (đợt 15). gia: đá quý mỗi món như ITM cũ; sach: tổng điểm thợ săn được gọi. Nước Mắt Hư Không (60), Bùa bảo hộ (20) của game cũ không còn trong game mới. Từ cuong.0 trở đi thêm ở đợt 21; ngay: mỗi ngày tối đa mấy món
+const CUA_HANG={gia:{'nangcap.0':10,'thuoctc.0':30,'thuoctot.0':100,'sachah.0':150,'sachht.0':400,'cuong.0':0.2,'chia.0':30,'trung.0':100,tinhThe:150},ngay:{'chia.0':3,'trung.0':1,tinhThe:1},sach:{sachah:[15,19],sachht:[20,24]}};
 
 // Thành tựu (đợt 14, duyệt 24/12/2026). mã:[[số cần đạt],[đá quý]]. Theo bảng ACH cũ, trừ hn mốc cuối 18; thêm mốc cao và j4, rd, bt, pet. boss là bs cũ; st, set tính theo bậc 3–8 và bậc 0, 4, 5, 6; tr là bậc thợ săn
 const THANH_TUU={
@@ -1391,3 +1391,6 @@ const CUOI_TUAN={tu:'2027-01-02',vang:1,bau:2,hoc:.5,ren:.1};
 
 // Đi tới nơi rồi mới tương tác (đợt 20, duyệt 27/12/2026): giây đứng chờ người chơi bấm; mua, học xong mà thẻ đóng thì chừng này giây sau đi. Ở game/data/thosan.js
 const HEN={tg:60,xong:3};
+
+// Rương (đợt 21, duyệt 27/12/2026). gia: đá quý; tiepte.ra: [mã, số lượng, tỉ lệ]; thu.tiLe: Thường, Hiếm, Huyền thoại, chac: từng này rương chắc chắn có Huyền thoại. Ở game/data/ruong.js
+const RUONG={tiepte:{gia:40,free:1,ra:[['cuong.0',100,0.4],['nangcap.0',4,0.25],['sang.0',5,0.15],['chia.0',2,0.12],['tinhThe',1,0.05],['sachah.0',1,0.03]]},thu:{gia:150,tiLe:[0.7,0.25,0.05],chac:20}};

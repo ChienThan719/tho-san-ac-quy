@@ -55,6 +55,9 @@ import { BP } from '../data/biphap.js';
 import { theUong } from './bangcuahang.js';
 import { muaDa, doiTC, coVP } from '../logic/cuahang.js';
 import { SACH } from '../data/cuahang.js';
+import { moRuongS } from '../logic/ruong.js';
+import { theBoc } from './bangruong.js';
+import { tenQua } from '../logic/diemdanh.js';
 import { goiToi, taiCho, noiHen, dsHen, muaTaiCho, hocTaiCho, bpTaiCho } from '../logic/hen.js';
 import { datLaiBP } from '../logic/biphap.js';
 import { giaHoc, chanHoc, hoanNghe, hoanNghe3, hoanNghe4, doiNut } from '../logic/hocvien.js';
@@ -124,11 +127,11 @@ const NOI_DUNG = {
 };
 let dauS = null, dauN = '', dauM = '', luiNg = false, ketXem = 0;   // đang hỏi rút lui khỏi Ngục; mã tổng kết đã xem
 // trạng thái giao diện trang bị, xem đầu bangtrangbi.js; lui: các bảng để nút Đóng của thẻ con quay về
-const U = { hall: 'ttc', lib: 'cs', kqTH: null, quay: 'tb', lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [], doi: null }; let lui = [], dauHtml = '';
+const U = { hall: 'ttc', lib: 'cs', kqTH: null, kqR: null, quay: 'tb', lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [], doi: null }; let lui = [], dauHtml = '';
 const CO_THE = { xaydung: 'lon cao', thosan: 'lon cao', kho: 'lon cao', 'ct:eq': 'lon cao', 'ct:smith': 'lon cao', nhiemvu: 'cao', 'ct:hall': 'cao', 'ct:library': 'cao' };   // cỡ thẻ: lon là rộng, cao là cao cố định để đổi ngăn không nhảy; không khai thì cỡ vừa, cao theo nội dung
-const THE_CON = ['che', 'mon', 'sam', 'doi', 'uong', 'noith', 'thuth', 'ruongth', 'cong', 'kqvt', 'sotay', 'troi'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
-const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : loai === 'doi' ? theDoi(S, U) : loai === 'uong' ? theUong(S, id) : loai === 'noith' ? theNoi(S, tam.noi) : loai === 'thuth' ? theThuTH(S, +id, tam.hoi) : loai === 'ruongth' ? theRuongTH(S, U.kqTH) : loai === 'cong' ? theCong(S, +id) : loai === 'kqvt' ? theKQVT(S) : loai === 'sotay' ? theSoTay(S, +id) : loai === 'troi' ? theTroi(S) : NOI_DUNG[loai]();
-const conDo = (loai, id) => loai === 'mon' ? !!timMon(S, id) : loai === 'sam' ? tim(S, id.split('/')[0])?.o === 'tran' : loai === 'uong' ? coVP(S, id) > 0 : loai === 'noith' ? moTH(S) && !S.th.di : loai === 'thuth' ? moTH(S) : loai === 'ruongth' ? !!U.kqTH : loai === 'cong' ? hienCong(S) : loai === 'kqvt' ? !!S.vt.kq : loai === 'sukien' ? !!(kMua(S) || kTuan(S)) : true;
+const THE_CON = ['che', 'mon', 'sam', 'doi', 'uong', 'noith', 'thuth', 'ruongth', 'cong', 'kqvt', 'sotay', 'troi', 'boc'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
+const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : loai === 'doi' ? theDoi(S, U) : loai === 'uong' ? theUong(S, id) : loai === 'noith' ? theNoi(S, tam.noi) : loai === 'thuth' ? theThuTH(S, +id, tam.hoi) : loai === 'ruongth' ? theRuongTH(S, U.kqTH) : loai === 'cong' ? theCong(S, +id) : loai === 'kqvt' ? theKQVT(S) : loai === 'sotay' ? theSoTay(S, +id) : loai === 'troi' ? theTroi(S) : loai === 'boc' ? theBoc(S, U.kqR) : NOI_DUNG[loai]();
+const conDo = (loai, id) => loai === 'mon' ? !!timMon(S, id) : loai === 'sam' ? tim(S, id.split('/')[0])?.o === 'tran' : loai === 'uong' ? coVP(S, id) > 0 : loai === 'noith' ? moTH(S) && !S.th.di : loai === 'thuth' ? moTH(S) : loai === 'ruongth' ? !!U.kqTH : loai === 'boc' ? !!U.kqR : loai === 'cong' ? hienCong(S) : loai === 'kqvt' ? !!S.vt.kq : loai === 'sukien' ? !!(kMua(S) || kTuan(S)) : true;
 let vm = null;   // tóm tắt lần vắng mặt vừa rồi
 function xetVangMat() { sangMua(S); sangTuan(S); if (!S.lucLuu) return; const k = nhanVangMat(S, (Date.now() - S.lucLuu) / 1000, Date.now()); luu(); if (!k || !(k.vang || k.ha)) return; vm = k; if (k.giay >= 300) moBang('vangmat'); else bao('Khi bạn vắng mặt: +' + soGon(k.vang) + ' vàng'); }
 let muc = 'tran', anhCT; // ảnh công trình cho các ô trong tab Xây dựng
@@ -143,7 +146,7 @@ function veO() {
 function veBang(giuCuon) {
   const b = $('bang'), n = $('noidung'), y = n.scrollTop, [loai, id] = (mo || '').split(':');
   document.body.classList.toggle('cobang', !!mo); b.inert = !mo;
-  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', noith: 'xaydung', thuth: 'xaydung', ruongth: 'xaydung', cong: 'xaydung', kqvt: 'xaydung', sotay: 'xaydung', troi: 'thitran', ts: 'thosan', che: 'xaydung', sam: 'thosan', doi: 'kho', uong: lui[0] === 'kho' ? 'kho' : 'xaydung', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
+  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', noith: 'xaydung', thuth: 'xaydung', ruongth: 'xaydung', boc: 'xaydung', cong: 'xaydung', kqvt: 'xaydung', sotay: 'xaydung', troi: 'thitran', ts: 'thosan', che: 'xaydung', sam: 'thosan', doi: 'kho', uong: lui[0] === 'kho' ? 'kho' : 'xaydung', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
   if (!mo) return;   // giữ nguyên cỡ và nội dung trong lúc thẻ mờ đi
   document.body.classList.toggle('thets', laThe(loai)); document.body.classList.toggle('thenguoi', loai === 'ts'); b.dataset.co = CO_THE[mo] || '';
   if (loai === 'ts' && !tim(S, id)) return moBang('thosan');
@@ -282,12 +285,14 @@ const LENH = {
   ts: id => moBang('ts:' + id, tim(S, id)?.o === 'tran'),
   trieuhoi: n => { const k = trieuHoi(S, +n); if (k.loi) return bao(k.loi); daGoi(k); },
   // Cửa hàng đá quý
-  quay: k => { U.quay = k; veBang(); }, cuahang: () => { if (mo === 'ct:eq' && U.quay === 'da') return moBang(null); U.quay = 'da'; moBang('ct:eq'); veBang(); },
-  muada: v => { const [id, n] = v.split('/'); if (muaDa(S, id, +n)) { luu(); thanhTren(); bao(`Đã mua ${n} ${tenVP(id)}`); } veBang(true); },
+  quay: k => { U.quay = k; veBang(); }, quayruong: () => { U.quay = 'ruong'; moBang('ct:eq'); veBang(); },
+  boc: v => { const [k, n, free] = v.split('/'), ds = moRuongS(S, k, +n, !!free); if (!ds) return veBang(true); U.kqR = { k, ds, i: Math.floor(Math.random() * 99) }; AM.phat('ruong'); luu(); thanhTren(); if (mo === 'boc') veBang(); else moThe('boc'); }, hienhet: () => $('noidung').querySelector('.bocra').classList.add('het'),
+  cuahang: () => { if (mo === 'ct:eq' && U.quay === 'da') return moBang(null); U.quay = 'da'; moBang('ct:eq'); veBang(); },
+  muada: v => { const [id, n] = v.split('/'); if (muaDa(S, id, +n)) { luu(); thanhTren(); bao(`Đã mua ${n} ${tenQua(id)}`); } veBang(true); },
   dung: k => { if (!SACH[k]) return moThe('uong:' + k); const q = docSach(S, k); if (q.loi) return bao(q.loi); U.hall = 'ttc'; moBang('ct:hall'); daGoi(q); },
   uong: v => { const [k, id] = v.split('/'), h = tim(S, id), cu = h && TINH_CACH[h.tc][0], t = doiTC(S, h, k); if (t) { luu(); bao(`${h.ten}: ${cu} → ${t[0]} (${t[3]})`); } veBang(true); },
-  thets: k => { tam = { the: k }; veBang(true); },
-  odo: k => bao(k === 'pet2' ? 'Mỗi thợ săn dắt theo 1 thú cưng.' : O_DO[k] ? O_DO[k] + ' chưa có.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
+  thets: k => { tam = { the: k }; veBang(true); }, othu: o => { tam = { the: 'thucung', oThu: +o }; veBang(true); },
+  odo: k => bao(O_DO[k] ? O_DO[k] + ' chưa có.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
   khoa: () => { if (mo.startsWith('mon:')) { const { it } = timMon(S, mo.split(':')[1]); if (TB.nguoiMua(S, it)) return bao('Món này đã có người mua'); if (it.khoa) delete it.khoa; else it.khoa = true; luu(); veBang(true); return bao(it.khoa ? 'Đã khóa: không bán, không phân rã' : 'Đã mở khóa'); }
     const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
   nl: id => { tam = { nl: id }; veBang(true); },
@@ -326,7 +331,7 @@ const LENH = {
   diemth: v => { const [i, k] = v.split('/'); if (chiaDiem(S, +i, k)) luu(); veBang(true); }, datlaith: v => { const [i, t] = v.split('/'); tam = { hoi: t === 'hoi' }; const n = t === 'co' && datLaiTH(S, +i); if (n) { luu(); thanhTren(); bao(`${CON_TH[i].ten} lấy lại ${n} điểm kỹ năng`); } veBang(true); },
   xpth: i => { const k = nangXP(S, +i); if (k) { luu(); thanhTren(); bao(k.len ? `${CON_TH[i].ten} lên cấp ${S.th.con[i].cap}. Linh: “${loiLen(+i)}”` : `${CON_TH[i].ten} +${k.xp} EXP`); } veBang(true); },
   // thú cưng
-  thugiao: v => { const [id, l, b] = v.split('/'), h = tim(S, id); if (giaoThu(S, h, l, +b)) { luu(); bao(`${tenThu(h.thu)} từ nay đi cùng ${h.ten}`); } veBang(true); }, thucat: id => { if (catThu(S, tim(S, id))) luu(); veBang(true); },
+  thugiao: v => { const [id, l, b, o = 0] = v.split('/'), h = tim(S, id); if (giaoThu(S, h, l, +b, Math.random, +o)) { luu(); bao(`${tenThu({ l, b: +b })} từ nay đi cùng ${h.ten}`); } veBang(true); }, thucat: v => { const [id, o = 0] = v.split('/'); if (catThu(S, tim(S, id), +o)) luu(); veBang(true); },
   thughep: v => { const [l, b] = v.split('/'), t = ghepThu(S, l, +b); if (t) { luu(); bao(`Ghép được ${tenThu(t)}`); } veBang(true); }, khothu: () => { U.kho = 'thu'; moBang('kho'); }, xemthu: id => { moThe('ts:' + id); tam = { the: 'thucung' }; veBang(); },
   // bốn công trình mới, Tiệm thuốc
   nangcs: v => { const [id, i, n] = v.split('/'); if (nangCS(S, id, +i, +n)) { luu(); thanhTren(); } veBang(true); }, nangth: n => { if (nangThuoc(S, +n)) { luu(); thanhTren(); } veBang(true); },

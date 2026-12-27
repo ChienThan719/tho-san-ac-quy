@@ -141,7 +141,7 @@ export const VAT_PHAM = { cuong: { ten: 'Đá cường hóa', gia: 50, ta: 'Dùn
   nhua: { ten: 'Nhựa Diệt Thế', gia: 0, ta: 'Rèn vũ khí bậc 8. Rơi từ boss thế giới Cổ Thụ Diệt Thế.' },
   // sự kiện theo mùa (data/mua.js)
   tuyetbac: { ten: 'Bông Tuyết Bạc', gia: 0, ta: 'Đổi quà ở Quầy quà mùa Giáng sinh. Rơi từ Người Tuyết Lạc.' }, lixi: { ten: 'Bao Lì Xì', gia: 0, ta: 'Đổi quà ở Quầy quà mùa Tết. Rơi từ Lân Con Nghịch Ngợm.' }, banhtt: { ten: 'Bánh Trung Thu', gia: 0, ta: 'Đổi quà ở Quầy quà mùa Trung thu. Rơi từ Thỏ Đèn Lồng.' },
-  trung: { ten: 'Trứng thú cưng', gia: 0, thu: true, ta: 'Tự ấp ở Kho, ngăn Thú cưng. Rơi ở Ngục Sâu.' },
+  trung: { ten: 'Trứng thú cưng', gia: 0, thu: true, ta: 'Tự ấp ở Kho, ngăn Thú cưng. Rơi ở Ngục Sâu, có bán ở Cửa hàng.' },
   chia: { ten: 'Chìa khóa Ngục', gia: 0, ta: 'Mỗi lượt xuống Ngục Sâu tốn 1 chìa. Rơi từ Thủ lĩnh.' },
   // chỉ mua ở Cửa hàng (data/cuahang.js); dung: có nút Dùng ở Cửa hàng và Kho
   thuoctc: { ten: 'Thuốc tính cách', gia: 0, dung: true, ta: 'Đổi tính cách của một thợ săn sang tính cách khác, ngẫu nhiên.' }, thuoctot: { ten: 'Thuốc tính cách cao cấp', gia: 0, dung: true, ta: 'Đổi tính cách của một thợ săn sang một tính cách tốt.' },

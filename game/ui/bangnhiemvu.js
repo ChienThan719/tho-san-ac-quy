@@ -6,6 +6,8 @@ import { coQuaNV, tenViec, xongNV, moDuoc, quaRuong, doiDuocNV, conGiay, chuQuaN
 import { so, soGon } from '../logic/dinhdang.js';
 import { icon, hinhNL, hinhDD } from './icon.js';
 import { dongTuan } from './bangtuan.js';
+import { hinhRuong } from './bangruong.js';
+import { conFree } from '../logic/ruong.js';
 import { coQuaTT } from '../logic/thanhtuu.js';
 import { nganThanhTuu, dauTT, capNhatTT } from './bangthanhtuu.js';
 
@@ -25,7 +27,7 @@ function nganNhiemVu(S, tam) {
     <div class="ruongnv ${moDuoc(S) ? 'san' : ''}">${hinhNV(N.ruong ? 2 : 1)}<div><b>Rương ngày</b>${N.ruong || moDuoc(S) ? '' : `<small>nhận đủ ${N.ds.length} việc để mở</small>`}<div class="nacnv" role="img" aria-label="Đã nhận ${n} trên ${N.ds.length} nhiệm vụ">${N.ds.map((q, i) => `<i class="${i < n ? 'co' : ''}"></i>`).join('')}</div><p class="quanv"><span>${icon('da')} ${B.da}</span><span>${hinhDD(0)} ${B.tinhThe} Tinh thể cộng điểm</span>${N.ruong ? '' : `<span>${icon('vang')} <span data-nvv>${soGon(quaRuong(S).vang)}</span></span>`}</p></div>
       ${N.ruong ? '<b class="hop">Đã mở hôm nay</b>' : moDuoc(S) ? '<button class="nut chinh" data-act="moruong">Mở rương</button>' : ''}</div>
     ${cho > 1 ? `<button class="nut chinh" data-act="nhannv">Nhận hết ${cho} phần quà</button>` : ''}${N.ds.map(viec).join('')}
-    <p class="phu">Nhiệm vụ mới sau <span data-nvg>${gio()}</span>. Chỉ đếm khi bạn đang mở game.${N.doi < NV.doi ? ` Hôm nay còn đổi được ${NV.doi - N.doi} việc.` : ''}</p>${dongTuan()}`;
+    <p class="phu">Nhiệm vụ mới sau <span data-nvg>${gio()}</span>. Chỉ đếm khi bạn đang mở game.${N.doi < NV.doi ? ` Hôm nay còn đổi được ${NV.doi - N.doi} việc.` : ''}</p>${conFree(S) ? `<div class="nhactuan">${hinhRuong('tiepte')}<p><b>Rương Tiếp tế miễn phí</b><small>Hôm nay chưa mở, ở Shop trang bị.</small></p><button class="nut ngan" data-act="quayruong">Tới</button></div>` : ''}${dongTuan()}`;
 }
 const hinhQua = k => k === 'da' ? `<span class="daqua">${icon('da')}</span>` : k === 'tinhThe' ? hinhDD(0) : hinhNL(k);
 function nganDiemDanh(S, tam) {

@@ -20,7 +20,7 @@ export const soMon = (S, bac) => cao(S.thoSan, h => SAU_O.filter(o => h.tb[o]?.b
 const NAY = {
   dg: S => S.ng.cao.reduce((a, n) => a + (n || 0), 0), wd: S => S.tg, hn: S => trongTran(S).length, lv: S => cao(S.thoSan, h => h.cap), tr: S => cao(S.thoSan, bacCua),
   j3: S => S.thoSan.filter(h => h.n3).length, j4: S => S.thoSan.filter(h => h.n4).length, bl: S => NANG_DUOC.reduce((a, id) => a + S.ct[id], 0), st: S => cao(mon(S), it => it.b), en: S => cao(mon(S), it => it.en),
-  set: S => THANH_TUU.set.bac.findLastIndex((b, i) => !i || soMon(S, b) === SAU_O.length), pet: S => { const T = S.tt; for (const l of DS_THU) if (!T.thu.includes(l) && (S.thu.co[l].some(n => n > 0) || S.thoSan.some(h => h.thu?.l === l))) T.thu.push(l); return T.thu.length; },
+  set: S => THANH_TUU.set.bac.findLastIndex((b, i) => !i || soMon(S, b) === SAU_O.length), pet: S => { const T = S.tt; for (const l of DS_THU) if (!T.thu.includes(l) && (S.thu.co[l].some(n => n > 0) || S.thoSan.some(h => h.thu?.l === l || h.thu2?.l === l))) T.thu.push(l); return T.thu.length; },
 };
 export const soTT = (S, k) => k === 'kill' ? S.haQuai : k === 'dd' ? S.dd.tong : S.tt.so[k] || 0;
 export const daNhan = (S, k) => k === 'dd' ? S.dd.moc : S.tt.nhan[k] || 0;
