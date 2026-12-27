@@ -463,7 +463,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
   - Đợt 3: trang chi tiết thợ săn.
 - ✅ **Vỏ pixel** (đợt 15): khung đồng, ván gỗ, nền da, giấy da; hình do `tools/art/ve-khung.mjs` tự vẽ.
 - **Dễ nhìn:** 3 cỡ chữ, tương phản cao, giảm hiệu ứng.
-- **PWA:** chơi offline, sao lưu và khôi phục, báo khi có bản mới.
+- ✅ **PWA** (người dùng duyệt 27/12/2026): chơi không mạng ở https://chienthan719.github.io/tho-san-ac-quy/. Thêm vào Màn hình chính rồi mở từ icon thì game tự tải hết vào máy (khoảng 23 MB), có bản mới thì hiện nút cập nhật và chỉ tải file đã đổi. Mở trong trình duyệt thì không tự tải, có nút ở Cài đặt. Sao lưu và khôi phục bằng mã.
 
 ## 9. Tài nguyên dùng lại được
 

@@ -4,3 +4,4 @@ test/anh/
 thietke/lpc/
 # nhạc, tiếng động gốc do tools/am/cat-am.mjs tự tải về
 thietke/am/
+_site/
