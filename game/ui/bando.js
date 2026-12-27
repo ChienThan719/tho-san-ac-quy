@@ -1,5 +1,6 @@
 // Bản đồ trên canvas: thị trấn và ba khu săn là bốn mảnh hình thoi ghép liền (VI_TRI trong data/quai.js). Camera dùng tọa độ bản đồ lớn,
 // người và quái dùng tọa độ của mảnh mình đứng. 'canh' là mảnh đang nằm giữa màn hình. Kéo, chụm để phóng, bấm vào công trình hoặc thợ săn.
+import { dsHen } from '../logic/hen.js';
 import { BAN_DO, CONG_TRINH } from '../data/congtrinh.js';
 import { HINH, HIEU_UNG } from '../art/hinh.js';
 import { VAT } from '../art/nen-vat.js';
@@ -43,6 +44,7 @@ const VE = [...TT, ...VAT.map(([id, x, y, lat]) => ({ id, x, y, lat, vat: true }
 
 const taiAnh = src => new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => loi(new Error('Không tải được hình ' + src)); i.src = src; });
 
+const anhHen = new Image(); anhHen.src = 'art/linh-nhom.webp';   // 5 ô 64: túi đồ là 0, sách là 2
 const anhThu = new Image(); anhThu.src = 'art/thucung.webp';   // 3 × 8 ô 96, hàng theo DS_THU
 
 export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, bamNguoi, bamCon, vungChe, doiCanh }) {
@@ -328,7 +330,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     if (ro) { g.font = `700 ${co}px Nunito, sans-serif`; g.strokeStyle = '#17110d'; g.lineWidth = 3.5; g.strokeText(h.ten, px, py - 6 - co / 2); g.fillStyle = h.id === theo ? '#ffd888' : '#f6ead3'; g.fillText(h.ten, px, py - 6 - co / 2); }
     // mũi tên chỉ vào người đang theo; có bong bóng nói thì nằm trên bong bóng
-    if (h.id === theo) { const y = py - co - 14 - (h.r.noi ? co + 16 : 0) - (ro && h.dh ? co : 0) - (S.caiDat.giamHieuUng ? 0 : Math.abs(Math.sin(truoc * 4)) * 6); g.fillStyle = '#e9b44c'; g.strokeStyle = '#17110d'; g.lineWidth = 3; g.beginPath(); g.moveTo(px - 10, y - 13); g.lineTo(px + 10, y - 13); g.lineTo(px, y); g.closePath(); g.stroke(); g.fill(); }
+    if (h.id === theo && !(h.r.st === 'hen' && !h.r.xong)) { const y = py - co - 14 - (h.r.noi ? co + 16 : 0) - (ro && h.dh ? co : 0) - (S.caiDat.giamHieuUng ? 0 : Math.abs(Math.sin(truoc * 4)) * 6); g.fillStyle = '#e9b44c'; g.strokeStyle = '#17110d'; g.lineWidth = 3; g.beginPath(); g.moveTo(px - 10, y - 13); g.lineTo(px + 10, y - 13); g.lineTo(px, y); g.closePath(); g.stroke(); g.fill(); }
     const dh = ro && danhHieu(h), cao2 = dh ? co : 0; if (dh) { g.font = `700 ${co - 2}px Nunito, sans-serif`; g.strokeStyle = '#17110d'; g.lineWidth = 3; g.strokeText(dh, px, py - 5 - co * 1.5); g.fillStyle = MUA[h.dh].mau; g.fillText(dh, px, py - 5 - co * 1.5); }
     if (h.r.noi && px > 0 && px < W && py > 30) {
       g.font = `700 ${co}px Nunito, sans-serif`; const w = g.measureText(h.r.noi.chu).width + 16, y = py - (ro ? co + 12 : 8) - cao2, x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, px));
@@ -345,6 +347,15 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
   }
 
   // dấu chấm than trên Bảng tin làng khi có yêu cầu đã xong, trên cây ở quảng trường khi còn hộp quà của mùa lễ
+  // biểu tượng nảy trên đầu người đang đứng chờ hội trưởng bấm; oHen là chỗ của nó trên màn, tính từ chỗ đứng
+  const oHen = h => { const [x, y] = raMan(h.r.x, h.r.y - 44); return [x, y - (cam.z >= 1 || h.id === theo ? 50 : 34)]; };
+  function dauHen(S, T, tinh) {
+    for (const h of dsHen(S)) {
+      const [x, y0] = oHen(h), y = y0 - (tinh ? 0 : 5 * Math.abs(Math.sin(T * 3 + h.id))); if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue;
+      g.fillStyle = '#f6ead3'; g.strokeStyle = '#e9b44c'; g.lineWidth = 3; g.beginPath(); g.roundRect(x - 22, y - 22, 44, 44, 9); g.moveTo(x - 7, y + 22); g.lineTo(x, y + 31); g.lineTo(x + 7, y + 22); g.stroke(); g.fill();
+      if (anhHen.complete && anhHen.naturalWidth) g.drawImage(anhHen, h.r.hen === 'mua' ? 0 : 128, 0, 64, 64, x - 18, y - 18, 36, 36);
+    }
+  }
   function dauTin(S, T, tinh) { if (coXong(S)) { const c = TT.find(c => c.id === 'board'); dau1(c.x, hop(c).y, T, tinh); } if (coHop(S) && cam.z > .3) { const t = dsTrang(kMua(S))[0]; if (t) dau1(t.x, t.y - 158, T, tinh); } }
   function dau1(x, y0, T, tinh) {
     const [px, py] = raMan(x, y0), y = py - 12 - (tinh ? 0 : 3 * Math.abs(Math.sin(T * 3)));
@@ -473,7 +484,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
     const dsManh = gomManh(S, thay, moi, boss, luot); nghe(S, dsManh, boss, luot);
     if (lopMoi) { if (AS) chieuSang(S, T, thay, dsManh, moi, ox, oy); dpr = dc; g = gChu; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); } else { datGoc('tran'); dem(S, T, tinh); troiCu(S, T, tinh); } g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (cam.z > .45) { for (const c of TT) nhan(S, c); } else { if (chon) nhan(S, TT.find(c => c.id === chon)); else tenManh(S); }
-    if (thay.includes('tran')) { dauTin(S, T, tinh); if (hienCong(S)) { if (S.r?.vt) mauCong(g, S, raMan, bien); else if (cam.z > .45) bienCong(g, S, raMan, bien); } }
+    if (thay.includes('tran')) { dauTin(S, T, tinh); dauHen(S, T, tinh); if (hienCong(S)) { if (S.r?.vt) mauCong(g, S, raMan, bien); else if (cam.z > .45) bienCong(g, S, raMan, bien); } }
     for (const c of TT) if (c.nhom === 'dichvu' && ro) vongCho(S, c);
     if (ro) for (const c of thay) for (const m of [...taiKhu(S, c).quai, ...(c === 'nui' && boss ? S.r.boss.de : [])]) mauQuai(S, m);
     if (boss) mauBoss(S, boss); if (luot?.m) mauBoss(S, luot.m); oNoi = []; if (ht && hien(ht)) tenTS(S, ht); if (ro) { for (const h of moi) if (h.id !== theo) tenTS(S, h); for (const c of thay) chuBay(S, c, tinh); }
@@ -522,7 +533,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
   });
   const tha = e => {
     const p = ngon.get(e.pointerId); if (!p) return; ngon.delete(e.pointerId);
-    if (e.type === 'pointerup' && keo && !keo.di) { const [x, y] = raDat(p.x, p.y), id = trungNguoi(x, y); if (id) bamNguoi(id); else { const i = cam.z < .3 || bi ? null : trungCon(x - VI_TRI.tran.x, y - VI_TRI.tran.y, cam.z); if (i != null) bamCon(i); else if (!bi && cam.z >= .3 && trungCay(kMua(layS()), x - VI_TRI.tran.x, y - VI_TRI.tran.y)) bamCay(); else { const ct = trung(x, y), cg = ct || bi || cam.z < .3 ? null : trungCong(layS(), x - VI_TRI.tran.x, y - VI_TRI.tran.y); if (cg != null) bamCong(cg); else bamCongTrinh(ct); } } }
+    if (e.type === 'pointerup' && keo && !keo.di) { const [x, y] = raDat(p.x, p.y), id = trungHen(p) || trungNguoi(x, y); if (id) bamNguoi(id); else { const i = cam.z < .3 || bi ? null : trungCon(x - VI_TRI.tran.x, y - VI_TRI.tran.y, cam.z); if (i != null) bamCon(i); else if (!bi && cam.z >= .3 && trungCay(kMua(layS()), x - VI_TRI.tran.x, y - VI_TRI.tran.y)) bamCay(); else { const ct = trung(x, y), cg = ct || bi || cam.z < .3 ? null : trungCong(layS(), x - VI_TRI.tran.x, y - VI_TRI.tran.y); if (cg != null) bamCong(cg); else bamCongTrinh(ct); } } }
     if (keo && performance.now() - keo.luc > 80) quan = { x: 0, y: 0 };
     if (ngon.size) { keo = { di: true, luc: performance.now() }; quan = { x: 0, y: 0 }; }
   };
@@ -531,6 +542,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
   canvas.addEventListener('touchend', e => e.preventDefault(), { passive: false });
   canvas.addEventListener('wheel', e => { e.preventDefault(); bay = null; const p = vt(e); phongTai(p.x, p.y, cam.z * Math.exp(-e.deltaY * .0015)); }, { passive: false });
 
+  const trungHen = p => bi ? null : dsHen(layS()).find(h => { const [x, y] = oHen(h); return Math.abs(p.x - x) < 26 && Math.abs(p.y - y) < 30; })?.id;
   function trungNguoi(x, y) {
     let tot = null, m = Math.max(17, 20 / cam.z);
     for (const h of trongTran(layS()).filter(hien)) { const d = Math.hypot(x - h.r.x - VI_TRI[h.r.c].x, (y - h.r.y - VI_TRI[h.r.c].y + 20) * .75); if (d < m) { m = d; tot = h.id; } }

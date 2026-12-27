@@ -13,6 +13,7 @@ import { KHU, laKhu } from '../data/quai.js';
 import { khuCua } from './san.js';
 import { sanDuoc } from './thegioi.js';
 import { canThuoc, bacBan } from './thuoc.js';
+import { goiToi, taiCho, dangToi, noiHen } from './hen.js';
 import { theoVT } from './vaythanh.js';
 import { LOI_VT } from '../data/vaythanh.js';
 import { DS_THUOC } from '../data/thuoc.js';
@@ -21,7 +22,7 @@ import { so } from './dinhdang.js';
 const chon = (R, ds) => ds[Math.floor(R() * ds.length)];
 export const NHOM = { do: 'Đồ đạc', di: 'Đi đến', hoc: 'Học', song: 'Sinh hoạt', quan: 'Quản lý' };
 // Nút chưa có trong game mới: lý do hiện khi bấm.
-const CHUA = {}, KHOA_DEM = ['ban', 'thuoc', 'khu', 'nguc', 'boss', 've', 'song', 'vephong', 'chodi'];   // KHOA_DEM: đêm Quỷ Vây Thành thì phải giữ cổng, mua đồ và học thì sáng ra mới đi
+const CHUA = {}, KHOA_DEM = ['mua', 'kn', 'bp', 'ban', 'thuoc', 'khu', 'nguc', 'boss', 've', 'song', 'vephong', 'chodi'];   // KHOA_DEM: đêm Quỷ Vây Thành thì phải giữ cổng, ai cũng ở lại cổng tới sáng
 const SONG = [['sat', 'Ăn'], ['mood', 'Vui chơi'], ['sta', 'Nghỉ ngơi'], ['hp', 'Hồi máu']];
 
 // Người này đang mệt: tâm trạng dưới 30%, no đủ hoặc thể lực dưới 20% (như game cũ).
@@ -49,9 +50,7 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   if (CHUA[ten]) return { ok: false, tiec: true, linh: 'Ơ... mục này chưa mở ạ: ' + CHUA[ten] + '.' };
   if (theoVT(S, h) && KHOA_DEM.includes(ten)) return { ok: false, tiec: true, linh: chon(R, LOI_VT.khoa) };
   if (ten === 'tc') return { ok: true, mo: 'the', muc: 'tinhcach', linh: 'Dạ, em mở thẻ của ' + n + ' nhé.' };
-  if (ten === 'bp') return { ok: true, mo: 'the', muc: 'biphap', linh: 'Dạ, em mở Bí Pháp của ' + n + ' nhé.' };
   if (ten === 'nguc') return { ok: true, mo: 'nguc', linh: 'Dạ, em mở bảng Ngục Sâu.' };
-  if (ten === 'kn') return { ok: true, mo: 'hoc', linh: 'Dạ, em mời hội trưởng xem kỹ năng của ' + n + '.' };
   if (ten === 'gop') {
     const v = +p; if (!QUYEN_GOP.includes(v)) return { ok: false, linh: 'Mức góp không đúng ạ.' };
     if (S.vang < v) return { ok: false, linh: 'Kho vàng thị trấn không đủ rồi ạ.' };
@@ -67,7 +66,13 @@ export function lamLenh(S, h, lenh, R = Math.random) {
   }
   if (h.o !== 'tran') return { ok: false, mo: 'dong', linh: n + ' không ở trong thị trấn ạ.' };
   if (ten === 'vephong') return h.veCho ? { ok: false, linh: n + ' đang về Phòng chờ rồi ạ.' } : vePhong(S, h, R) ? { ok: true, linh: 'Dạ, ' + n + ' về Phòng chờ nghỉ ngơi ngay.' } : { ok: false, linh: `Phòng chờ đã đủ ${phongMax(S)} người rồi ạ.` };
-  if (ten === 'mua') return h.chet ? { ok: false, linh: n + ' đang chờ hồi sinh, chưa mua đồ được ạ.' } : h.mua != null ? { ok: false, linh: n + ' đang đi mua đồ rồi ạ.' } : dangBay(S, h).length ? { ok: true, mo: 'sam', linh: 'Dạ, em mời hội trưởng chọn đồ cho ' + n + '.' } : { ok: false, linh: `Kho chưa có món nào hợp với ${n} ạ. Mình rèn trước nhé.` };
+  if (['mua', 'kn', 'bp'].includes(ten)) {   // đi tới Shop, Học viện trước; đang đứng ở đó thì mở luôn
+    const k = ten === 'kn' ? 'hoc' : ten;
+    if (k === 'mua' && !dangBay(S, h).length) return { ok: false, linh: `Kho chưa có món nào hợp với ${n} ạ. Mình rèn trước nhé.` };
+    if (taiCho(h, k)) return { ok: true, linh: 'Dạ, em mời hội trưởng chọn cho ' + n + '.', ...(k === 'mua' ? { mo: 'sam' } : k === 'hoc' ? { mo: 'hoc' } : { mo: 'the', muc: 'biphap' }) };
+    if (dangToi(h, k)) return { ok: false, linh: `${n} đang trên đường tới ${noiHen(k)} rồi ạ.` };
+    const loi = goiToi(S, h, k, R); return loi ? { ok: false, linh: loi + ' ạ.' } : { ok: true, linh: `Dạ, ${n} đang tới ${noiHen(k)}. Tới nơi trên đầu sẽ hiện biểu tượng, hội trưởng bấm vào nhé.` };
+  }
   if (ten === 'ren') return { ok: true, mo: 'ren', linh: 'Dạ, em mở Lò rèn.' };
   const r = h.r, luc = h.chet ? ' ngay khi sống lại' : ' ngay', diNgay = () => { if (r && !h.chet) quyetDinh(S, h, R); };
   if (ten === 'song') {

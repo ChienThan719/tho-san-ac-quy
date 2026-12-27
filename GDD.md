@@ -496,5 +496,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 18. **Ánh sáng mới** ✅ (người dùng duyệt 26/12/2026 sau bản thử Rừng Sương): cả game có ánh sáng theo giờ, đèn và đuốc ban đêm, bóng đổ, sương ở rìa bản đồ, hạt bay riêng từng khu, tia lửa và chớp sáng khi đánh. Chỉ là phần nhìn, không đổi luật chơi. Bật Giảm hiệu ứng thì vẽ như cũ. Thời tiết ở 17b dùng lớp này.
 19. **Sự kiện theo mùa** (duyệt 27/12/2026): **18a** ✅ khung chung và Giáng sinh; **18b** ✅ Tết; **18c** Trung thu.
 20. **Âm thanh và nhạc, sự kiện cuối tuần, Mũ và Đai bậc 6** (duyệt 27/12/2026, mô tả `mota/dot-19.md`): **19a** ✅ âm thanh và nhạc; **19b** ✅ sự kiện cuối tuần (số ở `game/data/tuan.js`); **19c** ✅ Mũ và Đai bậc 6.
-21. **Đi tới nơi rồi mới tương tác** (người dùng yêu cầu 27/12/2026): mô tả ở `mota/dot-20.md`, chờ duyệt.
+21. **Đi tới nơi rồi mới tương tác** (người dùng yêu cầu 27/12/2026): ✅ mô tả ở `mota/dot-20.md`, duyệt và xong 27/12/2026. Mua đồ, học kỹ năng, nghề, Bí Pháp: gọi tới Shop hoặc Học viện, tới nơi hiện biểu tượng, chờ 60 giây, bấm mới chọn và trả.
 22. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

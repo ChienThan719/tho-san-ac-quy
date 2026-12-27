@@ -95,6 +95,7 @@ export const NHU_CAU = {
   sta: { ten: 'Thể lực', o: 'inn', mau: '#6ea8f5', goi: 'Đi nghỉ', viec: 'Đang nghỉ', du: 'còn khỏe lắm' },
 };
 export const NC = Object.keys(NHU_CAU);
+export const HEN = { tg: 60, xong: 3, o: { mua: 'eq', hoc: 'aca', bp: 'aca' } };   // gọi tới Shop, Học viện: đứng chờ người chơi bấm chừng này giây; mua, học xong mà thẻ đóng thì xong giây sau đi
 export const NGUONG = .35;                        // dưới mức này thì tự đi
 export const KIET = .1;                           // đang đi săn theo lệnh: No đủ, Tâm trạng, Thể lực xuống dưới mức này mới bỏ về
 export const TOC_DI = 60, DI_THI_TRAN = 1.55;     // đơn vị bản đồ mỗi giây; trong thị trấn đi nhanh hơn
