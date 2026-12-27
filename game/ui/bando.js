@@ -20,7 +20,7 @@ import { HIEU_LUC } from '../data/trangbi.js';
 import { MAU_CHIEU } from '../data/kynang.js';
 import { trongNha } from '../logic/duong.js';
 import { coXong } from '../logic/bangtin.js';
-import { DS_THU } from '../data/thucung.js';
+import { DS_THU, THU, O_THU } from '../data/thucung.js';
 import { hinhNguoi, khung, nhich } from './nguoi.js';
 import { DANG, veDang, buocVe, songVaXac } from './quai.js';
 import { choMo } from '../logic/thamhiem.js';
@@ -45,7 +45,7 @@ const VE = [...TT, ...VAT.map(([id, x, y, lat]) => ({ id, x, y, lat, vat: true }
 const taiAnh = src => new Promise((ok, loi) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => loi(new Error('Không tải được hình ' + src)); i.src = src; });
 
 const anhHen = new Image(); anhHen.src = 'art/linh-nhom.webp';   // 5 ô 64: túi đồ là 0, sách là 2
-const anhThu = new Image(); anhThu.src = 'art/thucung.webp';   // 3 × 8 ô 96, hàng theo DS_THU
+const anhThu = new Image(); anhThu.src = 'art/thucung.webp';   // 3 × 11 ô 96, hàng theo DS_THU
 
 export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, bamNguoi, bamCon, vungChe, doiCanh }) {
   const [hinh, hinhQuai, hinhMoi, hinhBoss, hinhHu, hinhN3, hinhN4, ...nen] = await Promise.all(['art/congtrinh.webp', 'art/quai.webp', 'art/quai-moi.webp', 'art/boss.webp', 'art/boss-hu.webp', 'art/icon-nghe3.webp', 'art/icon-nghe4.webp', ...MANH.map(k => `art/nen-${k === 'tran' ? 'thitran' : k}.webp`)].map(taiAnh));
@@ -109,18 +109,18 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
     g.beginPath(); g.arc(x, y, R, .75, 4.7); g.arc(x + R * .3, y - R * .16, R * .86, 4.45, .98, true); g.closePath(); g.fill();
     if (sang) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke(); } g.globalAlpha = 1;
   }
-  // Thú cưng chạy theo chủ: xa quá thì đuổi theo, tới gần thì đứng lại. h.r.thu là chỗ đang đứng, không lưu.
-  function theoChu(h, T) {
-    const r = h.r; let p = r.thu; if (!p || p.c !== r.c || Math.hypot(p.x - r.x, p.y - r.y) > 170) p = r.thu = { x: r.x - r.mat * 30, y: r.y + 3, c: r.c, mat: r.mat, T, chay: false };
-    const dt = Math.min(.1, Math.max(0, T - p.T)), dx = r.x - p.x, dy = r.y - p.y, d = Math.hypot(dx, dy); p.T = T; if (d > 42) p.chay = true; else if (d < 30) p.chay = false;
-    if (p.chay && dt) { const s = Math.min(d - 26, dt * Math.max(60, d * 2.4)); p.x += dx / d * s; p.y += dy / d * s; if (Math.abs(dx) > 4) p.mat = dx > 0 ? 1 : -1; } return p;
+  // Thú cưng chạy theo chủ: xa quá thì đuổi theo, tới gần thì đứng lại. h.r.thu, h.r.thu2 là chỗ đang đứng, không lưu. Con thứ hai chạy sau con thứ nhất một quãng.
+  function theoChu(h, T, o) {
+    const r = h.r, k = O_THU[o], xa = o * 26; let p = r[k]; if (!p || p.c !== r.c || Math.hypot(p.x - r.x, p.y - r.y) > 190) p = r[k] = { x: r.x - r.mat * (30 + xa), y: r.y + 3 + o * 7, c: r.c, mat: r.mat, T, chay: false };
+    const dt = Math.min(.1, Math.max(0, T - p.T)), dx = r.x - p.x, dy = r.y + o * 7 - p.y, d = Math.hypot(dx, dy); p.T = T; if (d > 42 + xa) p.chay = true; else if (d < 30 + xa) p.chay = false;
+    if (p.chay && dt) { const s = Math.min(d - 26 - xa, dt * Math.max(60, d * 2.4)); p.x += dx / d * s; p.y += dy / d * s; if (Math.abs(dx) > 4) p.mat = dx > 0 ? 1 : -1; } return p;
   }
-  function veThu(h, p, T, tinh) {
-    if (!anhThu.complete || !anhThu.naturalWidth) return; const cot = p.chay ? tinh ? 1 : 1 + Math.floor(T / .14 + h.id) % 2 : 0;
-    g.fillStyle = '#0005'; g.beginPath(); g.ellipse(p.x, p.y, 11, 3.5, 0, 0, 7); g.fill(); g.save(); g.translate(p.x, p.y + 2); g.scale(p.mat, 1); g.imageSmoothingEnabled = true; g.drawImage(anhThu, cot * 96, DS_THU.indexOf(h.thu.l) * 96, 96, 96, -CT / 2, -CT, CT, CT); g.restore();
+  function veThu(h, t, p, T, tinh) {
+    if (!anhThu.complete || !anhThu.naturalWidth) return; const bay = THU[t.l].bay, cot = p.chay || bay && !tinh ? tinh ? 1 : 1 + Math.floor(T / .14 + h.id) % 2 : 0;
+    g.fillStyle = '#0005'; g.beginPath(); g.ellipse(p.x, p.y, 11, 3.5, 0, 0, 7); g.fill(); g.save(); g.translate(p.x, p.y + 2 - (bay ? 12 + (tinh ? 0 : 2 * Math.sin(T * 5 + h.id)) : 0)); g.scale(p.mat, 1); g.imageSmoothingEnabled = true; g.drawImage(anhThu, cot * 96, DS_THU.indexOf(t.l) * 96, 96, 96, -CT / 2, -CT, CT, CT); g.restore();
   }
   function veTS(h, T, tinh) {
-    const p = h.thu && theoChu(h, T); if (p && p.y <= h.r.y) veThu(h, p, T, tinh); veNguoiSan(h, T, tinh); if (p && p.y > h.r.y) veThu(h, p, T, tinh);
+    const ds = O_THU.map((k, o) => h[k] && [h[k], theoChu(h, T, o)]).filter(Boolean).sort((a, b) => a[1].y - b[1].y); for (const [t, p] of ds) if (p.y <= h.r.y) veThu(h, t, p, T, tinh); veNguoiSan(h, T, tinh); for (const [t, p] of ds) if (p.y > h.r.y) veThu(h, t, p, T, tinh);
   }
   function veNguoiSan(h, T, tinh) {
     const r = h.r, o = hinhNguoi(h), [i, j] = khung(h);

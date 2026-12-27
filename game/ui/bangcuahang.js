@@ -2,17 +2,19 @@
 import { CUA_HANG, SACH } from '../data/cuahang.js';
 import { VAT_PHAM, tenVP, SHOP_SANG } from '../data/trangbi.js';
 import { BAC, TINH_CACH } from '../data/thosan.js';
-import { coVP } from '../logic/cuahang.js';
+import { coVP, conMuaDa, giaMua } from '../logic/cuahang.js';
+import { tenQua } from '../logic/diemdanh.js';
 import { bacCua } from '../logic/thosan.js';
 import { tenNghe } from '../logic/kynang.js';
 import { so } from '../logic/dinhdang.js';
 import { icon, hinhNL } from './icon.js';
+import { hinhQua } from './bangruong.js';
 
-const hang = (id, ta, nut, co) => `<div class="hang"><span class="ohang">${hinhNL(id)}</span><div><b>${tenVP(id)}</b><small>${ta}</small></div><div class="hangnut"><small>Đang có ${so(co)}</small>${nut}</div></div>`;
-const nutDung = (S, id) => { const k = id.split('.')[0]; return VAT_PHAM[k].dung && coVP(S, k) ? `<button class="nut" data-act="dung:${k}">Dùng</button>` : ''; };
+const hang = (id, ta, nut, co) => `<div class="hang"><span class="ohang">${hinhQua(id)}</span><div><b>${tenQua(id)}</b><small>${ta}</small></div><div class="hangnut"><small>Đang có ${so(co)}</small>${nut}</div></div>`;
+const nutDung = (S, id) => { const k = id.split('.')[0]; return VAT_PHAM[k]?.dung && coVP(S, k) ? `<button class="nut" data-act="dung:${k}">Dùng</button>` : ''; };
 export function quayDa(S, ngay) {
   const con = SHOP_SANG.moiNgay - (S.sang.ngay === ngay ? S.sang.n : 0);
-  return `<div class="dong vidq"><span>Đá quý đang có</span><b>${icon('da')} ${so(S.da)}</b></div><div class="quay">${CUA_HANG.map(([id, gia, sl]) => hang(id, VAT_PHAM[id.split('.')[0]].ta, sl.map(n => `<button class="nut chinh" data-act="muada:${id}/${n}" ${S.da < gia * n ? 'disabled' : ''} aria-label="Mua ${n} ${tenVP(id)}, ${so(gia * n)} đá quý">${sl.length > 1 ? `×${n} · ` : ''}${icon('da')} ${so(gia * n)}</button>`).join('') + nutDung(S, id), S.kho[id] || 0)).join('')}${hang('sang.0', `${VAT_PHAM.sang.ta} Hôm nay còn ${con} viên.`, `<button class="nut chinh" data-act="muasang" ${con > 0 && S.vang >= SHOP_SANG.gia ? '' : 'disabled'} aria-label="Mua 1 Đá Ánh Sáng, ${so(SHOP_SANG.gia)} vàng">${icon('vang')} ${so(SHOP_SANG.gia)}</button>`, S.kho['sang.0'] || 0)}</div>`;
+  return `<div class="dong vidq"><span>Đá quý đang có</span><b>${icon('da')} ${so(S.da)}</b></div><div class="quay">${CUA_HANG.map(([id, , sl, max]) => hang(id, (VAT_PHAM[id.split('.')[0]]?.ta || 'Cộng 1 điểm chỉ số cho một thợ săn, dùng ở thẻ thợ săn.') + (max ? ` Hôm nay còn ${conMuaDa(S, id)}.` : ''), sl.map(n => `<button class="nut chinh" data-act="muada:${id}/${n}" ${S.da < giaMua(id, n) || conMuaDa(S, id) < n ? 'disabled' : ''} aria-label="Mua ${n} ${tenQua(id)}, ${so(giaMua(id, n))} đá quý">${n > 1 || sl.length > 1 ? `×${n} · ` : ''}${icon('da')} ${so(giaMua(id, n))}</button>`).join('') + nutDung(S, id), (id === 'tinhThe' ? S.tinhThe : S.kho[id]) || 0)).join('')}${hang('sang.0', `${VAT_PHAM.sang.ta} Hôm nay còn ${con} viên.`, `<button class="nut chinh" data-act="muasang" ${con > 0 && S.vang >= SHOP_SANG.gia ? '' : 'disabled'} aria-label="Mua 1 Đá Ánh Sáng, ${so(SHOP_SANG.gia)} vàng">${icon('vang')} ${so(SHOP_SANG.gia)}</button>`, S.kho['sang.0'] || 0)}</div>`;
 }
 // Sách đang có, để dùng ngay ở Tòa thị chính
 export const nutSach = S => { const ds = Object.keys(SACH).filter(k => coVP(S, k)); return ds.length ? `<div class="doi">${ds.map(k => `<button class="nut" data-act="dung:${k}">Dùng ${VAT_PHAM[k].ten} · có ${so(coVP(S, k))}</button>`).join('')}</div>` : ''; };

@@ -34,7 +34,7 @@ export const CONG_TRINH = {
     ta: 'Bán thuốc hồi máu, tốc độ, sức mạnh, phòng ngự và may mắn. Mỗi thợ săn mang tối đa 5 chai mỗi loại.' },
 
   eq: { ten: 'Shop trang bị', x: 1085, y: 815, nhom: 'trangbi', coCap: false,
-    ta: 'Thợ săn dùng vàng riêng để mua trang bị bạn bày bán. Quầy Cửa hàng đổi đá quý lấy đồ hiếm.' },
+    ta: 'Thợ săn dùng vàng riêng để mua trang bị bạn bày bán. Quầy Cửa hàng và Rương đổi đá quý lấy đồ hiếm.' },
   smith: { ten: 'Lò rèn', x: 1915, y: 975, nhom: 'trangbi', coCap: false,
     ta: 'Chế tạo và cường hóa trang bị.' },
   market: { ten: 'Chợ', x: 2320, y: 850, nhom: 'trangbi', coCap: false,
