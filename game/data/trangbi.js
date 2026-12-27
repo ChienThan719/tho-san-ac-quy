@@ -4,15 +4,15 @@ import { CHIEU8 } from './vukhi8.js';
 // Số liệu trang bị. Lấy từ solieu-moi.js (TBLOAI, CH) và solieu-cu.js (QL, RC, ENS, giá trong MAIN); test/trangbi.test.js kiểm tra.
 export const VU_KHI = { war: 'Kiếm', arc: 'Cung', mag: 'Trượng', kni: 'Khiên', ass: 'Thương' };
 export const O_TB = { wpn: 'Vũ khí', helm: 'Mũ', arm: 'Áo giáp', pant: 'Quần', glv: 'Găng tay', nek: 'Dây chuyền', ring: 'Nhẫn', belt: 'Đai' };
-export const KHONG_REN = { helm: 'Mũ rơi khi hạ boss Hư Không.', belt: 'Đai rơi ở Ngục Sâu.' };   // không rèn được, chỉ nhặt; chưa có bậc 6. Số Mũ như Áo giáp, Đai như Dây chuyền
-export const MU_HU = { tiLe: .15, k: 'nui', b: 5 };   // boss Hư Không rơi Mũ
+export const KHONG_REN = { helm: 'Mũ rơi khi hạ boss Hư Không.', belt: 'Đai rơi ở Ngục Sâu.' };   // không rèn được, chỉ nhặt. Số Mũ như Áo giáp, Đai như Dây chuyền
+export const MU_HU = { tiLe: .15, k: 'nui', b: 5, tu6: 6 }, DAI_CHUA = 6;   // boss Hư Không rơi Mũ, từ thế giới tu6 là Mũ Cự Thú bậc 6; Chúa Ngục từ bậc DAI_CHUA rơi Đai Cự Thú bậc 6
 export const NHOM_TB = { wpn: ['Vũ khí', ['wpn']], giap: ['Giáp', ['helm', 'arm', 'pant', 'glv']], suc: ['Trang sức', ['nek', 'ring', 'belt']] };
 export const nhomCua = o => Object.keys(NHOM_TB).find(k => NHOM_TB[k][1].includes(o));
 export const TEN_CS = { atk: 'ATK', def: 'DEF', hp: 'HP' };
 // Ba khu đồ, đồ Cự Thú bậc 6, đồ Nguyệt Thực bậc 7 và vũ khí Diệt Thế bậc 8 (giá cả ba loại người dùng chốt 24/12/2026). tu: hiện ở Lò rèn từ thế giới này, không ghi là từ TG_QUAI_MOI. mau: màu khung, gia: hệ số giá so với Rừng Sương, them: nguyên liệu thêm cho vũ khí, bac: đồ chỉ có đúng một bậc.
 export const KHU_TB = { rung: { ten: 'Rừng Sương', mau: '#4fae5a', gia: 1 }, dam: { ten: 'Đầm Lầy', mau: '#a56ae0', gia: 1.5 }, nui: { ten: 'Núi Lửa', mau: '#e6b93c', gia: 3, themVK: ['tinh', 1] }, thu: { ten: 'Cự Thú', mau: '#e2553f', gia: 30, bac: 6 }, nguyet: { ten: 'Nguyệt Thực', mau: '#8a86ff', gia: 30, bac: 7 }, diet: { ten: 'Diệt Thế', mau: '#ff8a3c', gia: 30, bac: 8, tu: 10 } };
-// Kho dòng của giáp và trang sức bậc 6 (người dùng chốt 22/12/2026): mỗi món SO_DONG6 dòng khác nhau, nhiều món cùng dòng thì cộng dồn. nhom0 → nhom2: thứ tự NHOM_QUAI.
-export const SO_DONG6 = 5, KHO_DONG = { atk: [17, 30], def: [17, 30], hp: [17, 30], aspd: [10, 20], crit: [10, 15], cdmg: [30, 35], hutMau: [10, 20], eva: [10, 15], giamST: [15, 20], spd: [10, 20], moodD: [10, 20], satD: [10, 20], staD: [10, 20], stBoss: [30, 45], nhom0: [30, 45], nhom1: [30, 45], nhom2: [30, 45], gold: [10, 20] };
+// Kho dòng của giáp và trang sức bậc 6 (người dùng chốt 22/12/2026): mỗi món SO_DONG6 dòng khác nhau (Mũ, Đai SO_DONG_NHAT dòng, chốt 27/12/2026), nhiều món cùng dòng thì cộng dồn. nhom0 → nhom2: thứ tự NHOM_QUAI.
+export const SO_DONG6 = 5, SO_DONG_NHAT = 3, soDong = o => KHONG_REN[o] ? SO_DONG_NHAT : SO_DONG6, KHO_DONG = { atk: [17, 30], def: [17, 30], hp: [17, 30], aspd: [10, 20], crit: [10, 15], cdmg: [30, 35], hutMau: [10, 20], eva: [10, 15], giamST: [15, 20], spd: [10, 20], moodD: [10, 20], satD: [10, 20], staD: [10, 20], stBoss: [30, 45], nhom0: [30, 45], nhom1: [30, 45], nhom2: [30, 45], gold: [10, 20] };
 // Bậc 7 (chốt 23/12/2026): đầu dưới +5, đầu trên +10 điểm %; nhẫn và dây chuyền có thêm dòng giảm hồi chiêu
 export const KHO_DONG7 = Object.fromEntries(Object.entries(KHO_DONG).map(([d, [a, b]]) => [d, [a + 5, b + 10]])), KHO_SUC7 = { ...KHO_DONG7, cdr: [5, 10] };
 // Loại đồ theo khu và nhóm. cs: chỉ số chính; so: giá trị bậc 0 món Thường (mỗi bậc ×3) hoặc bac: giá trị bậc 0 → 4 (bậc 5 = bậc 4 × 3);
@@ -112,7 +112,10 @@ export const TEN_MON = { rung: {
   belt: { cong: ['Đai Lửa Quỷ', 'Khóa đai cháy âm ỉ, đừng ngồi gần rơm.'], thu: ['Đai Vảy Rồng Đá', 'Nặng tới mức phải tập đi lại từ đầu.'] },
 }, thu: { wpn: { cong: ['Cự Thú', 'Tôi trong máu Cự Thú. Đêm trăng đỏ, nó khẽ rung lên.'] },
   arm: { tuy: ['Áo Cự Thú', 'Mỗi chiếc vảy to bằng bàn tay, còn hằn vết trăng.'] }, pant: { tuy: ['Quần Cự Thú', 'Da dày đến mức kim khâu gãy ba lần.'] }, glv: { tuy: ['Găng Cự Thú', 'Nắm tay lại nghe như đá nghiến vào nhau.'] },
-  nek: { tuy: ['Chuỗi Răng Cự Thú', 'Chỉ một chiếc răng thôi, mà đã nặng trĩu cổ.'] }, ring: { tuy: ['Nhẫn Mắt Cự Thú', 'Trăng tròn thì con ngươi trong nhẫn mở ra.'] } },
+  nek: { tuy: ['Chuỗi Răng Cự Thú', 'Chỉ một chiếc răng thôi, mà đã nặng trĩu cổ.'] }, ring: { tuy: ['Nhẫn Mắt Cự Thú', 'Trăng tròn thì con ngươi trong nhẫn mở ra.'] },
+  // nhiều câu thì mỗi món một câu, theo số thứ tự món
+  helm: { tuy: ['Mũ Cự Thú', ['Sọ thú bị trăng đỏ nguyền rủa, đội vào thấy mình hơi đáng sợ.', 'Chiếc mũ mang lời nguyền cổ xưa, tóc tai vẫn được bảo vệ.', 'Sức mạnh trăng đỏ nằm trong sọ thú, đội lâu dễ nổi nóng.']] },
+  belt: { tuy: ['Đai Cự Thú', ['Da thú bị trăng đỏ nguyền rủa, thắt vào thấy bụng cứng cáp.', 'Chiếc đai dai chắc đến mức lời nguyền cũng khó làm đứt.', 'Da thú khổng lồ giữ sức mạnh trăng đỏ, hơi khó giặt sạch.']] } },
   nguyet: { wpn: { cong: ['Nguyệt Thực', { war: 'Tinh thể nuốt ánh trăng, chém một nhát trời tối thêm chút.', arc: 'Dây cung làm từ gân thú, bắn xa đến tận ngày mai.', mag: 'Lõi tinh thể vẫn phát sáng, dù chủ nhân đã hết phép.', kni: 'Hứng trọn ánh trăng lẫn đòn đánh, đều không kêu ca.', ass: 'Mũi thương lạnh như đêm cuối, đâm đâu tối đó.' }] },
     arm: { tuy: ['Giáp Nguyệt Thực', 'Áo giáp phủ tinh thể, mặc vào trông như đêm có gai.'] }, pant: { tuy: ['Quần Nguyệt Thực', 'Vải dệt từ bóng tối, chạy nhanh mà chẳng thấy đường.'] }, glv: { tuy: ['Găng Nguyệt Thực', 'Đầu ngón phủ tinh thể, bắt tay cũng cần cẩn thận.'] },
     nek: { tuy: ['Dây Chuyền Nguyệt Thực', 'Mảnh trăng hóa đá, đeo lâu vẫn chẳng thấy trăng về.'] }, ring: { tuy: ['Nhẫn Nguyệt Thực', 'Viên tinh thể nhỏ xíu, giá trị thì không nhỏ chút nào.'] } },

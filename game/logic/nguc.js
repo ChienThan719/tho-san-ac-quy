@@ -7,6 +7,7 @@ import { TRUNG } from '../data/thucung.js';
 import { N4 } from '../data/kynang.js';
 import { LOI, TINH_CACH } from '../data/thosan.js';
 import { NGUC, QUAI_NG, MAU_CHUA, TANG_NG, HANG_NG, SO_NG, DOC_NG, NE_NG, DO_NG, THUONG_NG, THU_THACH, DS_NHANH3 } from '../data/nguc.js';
+import { DAI_CHUA } from '../data/trangbi.js';
 import { QUAI, NHIP_QUAI, CHAY_QUAI, CHAM, HANG } from '../data/quai.js';
 import { heCong, heVang, TG_MAX } from '../data/thegioi.js';
 import { ghiSK, SK } from './sotay.js';
@@ -74,14 +75,14 @@ export function chanVao(S, thu = false, nay = Date.now(), tu = false) {
 export function vaoNguc(S, R = Math.random, thu = false, nay = Date.now(), tu = false) {
   if (chanVao(S, thu, nay, tu)) return false; const N = S.ng, ds = doiDang(S), b = thu ? bacCao(S) : N.bac;
   if (thu) { N.ngay = ngayCua(nay); N.dang = 2; } else { if (!--S.kho['chia.0']) delete S.kho['chia.0']; N.dang = 1; }
-  luc(S).ng.luot = { ids: ds.map(h => h.id), b, tang: thu ? 1 : tangDau(S), qua: 0, st: 'cho', vao: false, w: NGUC.gom, t: 0, luat: thu ? luatTuan(nay) : null, giu: {}, guc: [], nhat: {}, dai: 0, da: 0, vang: 0, xp: 0, moi: 0 };
+  luc(S).ng.luot = { ids: ds.map(h => h.id), b, tang: thu ? 1 : tangDau(S), qua: 0, st: 'cho', vao: false, w: NGUC.gom, t: 0, luat: thu ? luatTuan(nay) : null, giu: {}, guc: [], nhat: {}, dai: 0, dai6: 0, da: 0, vang: 0, xp: 0, moi: 0 };
   for (const h of ds) if (h.r) { const hoi = dangHoi(h); boViec(S, h, R); h.r.bc = 'ng'; if (!hoi) quyetDinh(S, h, R); if (!h.r.noi && R() < .4) noiNg(h, 'ngDi', R, ds.length === NGUC.doi ? ['ngDu'] : []); } return true;
 }
 export const choNg = h => ({ x: B.x - 130 + (h.id * 37 % 5 - 2) * 22, y: B.y + (h.id * 53 % 7 - 3) * 26 });
 const traChia = S => { if (S.ng.dang === 1) S.kho['chia.0'] = (S.kho['chia.0'] || 0) + 1; else if (S.ng.dang === 2) S.ng.ngay = ''; };
 export function ketNguc(S, vi, R = Math.random) {
   const V = S.r.ng, L = V.luot; if (!L) return; const ds = thanhVien(S, 'ng'); if (!L.vao) traChia(S); S.ng.dang = 0; V.luot = null; V.quai = [];
-  if (L.vao) V.kq = { b: L.b, vi, qua: L.qua, luat: L.luat, guc: L.guc.length, nhat: L.nhat, dai: L.dai, da: L.da, vang: L.vang, xp: L.xp, moi: L.moi, id: S.r.id++ };
+  if (L.vao) V.kq = { b: L.b, vi, qua: L.qua, luat: L.luat, guc: L.guc.length, nhat: L.nhat, dai: L.dai, dai6: L.dai6, da: L.da, vang: L.vang, xp: L.xp, moi: L.moi, id: S.r.id++ };
   S.r.tin.push(L.vao ? `${vi}. ${L.qua ? `Đội đã qua tầng ${L.qua}` : 'Đội chưa qua được tầng nào'} ở Ngục bậc ${L.b}` : 'Đội không tới được Ngục, đã trả lại lượt');
   for (const h of ds) { h.r.bc = false; if (h.r.st === 'bc' || h.r.st === 'di' && h.r.dich === 'bicanh') quyetDinh(S, h, R); }
 }
@@ -123,7 +124,7 @@ function buocQuaiNg(S, L, m, ds, dt, R) {
   if (m.hang === 'thuong' && L.tang >= DOC_NG.tu && !h.chet && h.hp < cu && !(h.r.kien?.t > 0)) h.r.doc = { t: DOC_NG.tg, n: h.r.doc?.n ?? 1 };
 }
 const tay = (S, L, id, n) => { if (n) { S.kho[id] = (S.kho[id] || 0) + n; L.nhat[id] = (L.nhat[id] || 0) + n; } };
-// Đai rơi ở Ngục: bậc món theo bậc Ngục, tối đa bậc 5
+// Đai rơi ở Ngục: bậc món theo bậc Ngục, tối đa bậc 5; riêng Chúa Ngục từ bậc DAI_CHUA ra Đai Cự Thú bậc 6
 export const taoDai = (S, b, R, tu = 0) => taoMon(S, { k: b <= 1 ? 'rung' : b <= 3 ? 'dam' : 'nui', o: 'belt', l: R() < .5 ? 'cong' : 'thu', b: Math.min(5, b) }, R, tu);
 export const sachNg = (b, hang) => { const T = THUONG_NG[hang], n = Math.min(THUONG_NG.bacSach, b); return { sach: b >= NGUC.tuSach ? T.sach * n : 0, toanNang: b >= NGUC.tuSach ? (T.toanNang || 0) * n : 0 }; };
 function thuong(S, L, m, R) {
@@ -134,7 +135,7 @@ function thuong(S, L, m, R) {
   }
   const T = THUONG_NG[m.hang]; if (!T) return; const s = sachNg(L.b, m.hang); for (const id in T.do) tay(S, L, id, T.do[id]);
   tay(S, L, 'cothu.' + S.ng.nhanh, themSach(s.sach, R)); tay(S, L, 'toanthu.0', s.toanNang); if (m.hang === 'chua' && L.b >= N4.roi.tuBac) tay(S, L, 'ngoctk.0', N4.roi.chua); if (L.b >= NGUC.tuSach && R() < T.thucTinh) tay(S, L, 'thuctinh.' + S.ng.nhanh, 1);
-  if (R() < T.dai) { taoDai(S, L.b, R); L.dai++; } bay(S, 'ng', m, 150, `Hạ ${m.ten}!`, '#ffd45a', true);
+  if (R() < T.dai) { if (m.hang === 'chua' && L.b >= DAI_CHUA) { taoMon(S, { k: 'thu', o: 'belt', l: 'tuy', b: 6 }, R); L.dai6++; } else { taoDai(S, L.b, R); L.dai++; } } bay(S, 'ng', m, 150, `Hạ ${m.ten}!`, '#ffd45a', true);
 }
 function quaTang(S, L, R) {
   const t = L.tang, N = S.ng, trong = trongNg(S); if (!L.qua) demNV(S, 'dg'); L.qua = t; if (R() < TRUNG.roi) { tay(S, L, 'trung.0', 1); luc(S).tin.push('Nhặt được Trứng thú cưng trong Ngục Sâu!'); }

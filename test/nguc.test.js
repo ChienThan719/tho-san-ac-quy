@@ -6,7 +6,11 @@ import * as D from '../game/data/nguc.js';
 import * as G from '../game/logic/nguc.js';
 import * as T from '../game/logic/thosan.js';
 import * as B from '../game/logic/trangbi.js';
-import { haQuai, sinhQuai, matMau } from '../game/logic/san.js';
+import * as Bo from '../game/logic/boss.js';
+import * as D6 from '../game/data/trangbi.js';
+import { viecDuoc } from '../game/logic/nangdo.js';
+import { doiDong, chonDong } from '../game/logic/doidong.js';
+import { haQuai, sinhQuai, matMau, luc } from '../game/logic/san.js';
 import { KHONG_REN, LOAI, tenVP } from '../game/data/trangbi.js';
 import { banMoi, docLuu, chuoiLuu } from '../game/logic/luu.js';
 const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, NC = ['hp', 'sat', 'mood', 'sta'];
@@ -72,6 +76,16 @@ test('Mũ như Áo giáp, Đai như Dây chuyền, không rèn được; bản l
   const m = docLuu(JSON.stringify(cu)); delete m.kho['biphap.0']; assert.deepEqual(m.kho, { 'cothu.14': 5, 'chia.0': 2 }); assert.deepEqual(m.ng, { ...G.ngucMoi(), cao: [0, 7, 0], doi: [[1, 2, 3, 4], [], []], auto: false });
 });
 
-test('hạ Chúa Ngục từ bậc 6 được 1 Ngọc Truyền Kỳ', () => {
-  for (const [b, n] of [[5, undefined], [6, 1]]) { const [S, R] = doi(['kni', 'arc', 'mag', 'ass']); S.tg = b; for (const h of S.thoSan) h.sao = b; S.ng.cao = [...Array(b).fill(50), 49]; S.ng.bac = b; S.kho = { 'chia.0': 1 }; assert.ok(G.vaoNguc(S, R), G.chanVao(S)); toiCua(S, R); assert.equal(S.r.ng.luot.tang, 50); giet(S, R); assert.equal(S.kho['ngoctk.0'], n, 'bậc ' + b); }
+test('Mũ, Đai Cự Thú bậc 6: 3 dòng, số như áo và dây chuyền, rơi đúng chỗ, đổi dòng, phân rã, bản lưu', () => {
+  const { TB6: M } = new Function(readFileSync(new URL('../solieu-moi.js', import.meta.url), 'utf8') + ';return { TB6 }')(); assert.deepEqual([D6.SO_DONG_NHAT, D6.MU_HU.tu6, D6.DAI_CHUA], [M.soDongNhat, M.muTuTG, M.daiTuBac]);
+  const [S, R] = doi(['kni', 'arc']), h = S.thoSan[0], ra = (tg, x) => { S.tg = tg; S.tb = []; luc(S).boss = { k: 'hu', m: { st: { [h.id]: 1 }, x: 0, y: 0 }, de: [] }; Bo.thangBoss(S, S.r.boss.m, h, x); return S.tb; };
+  { let mu = 0; for (let i = 0; i < 400; i++) { const t = ra(6, R); if (t.length) { mu++; assert.deepEqual([t[0].k, t[0].o, t[0].b, t[0].d.length, new Set(t[0].d).size], ['thu', 'helm', 6, 3, 3]); } } assert.ok(mu > 40 && mu < 80, mu); } assert.deepEqual([ra(5, () => .01)[0].k, S.tb[0].b], ['nui', 5]);
+  const mon = o => B.taoMon(S, { k: 'thu', o, l: 'tuy', b: 6 }, R), mu = mon('helm'), dai = mon('belt'); for (const it of [mu, dai]) it.q = 2; assert.deepEqual([B.chinh(mu), B.chinh(dai), B.giaTB(mu), B.giaTB(dai)], [M.giap.arm, M.trangSuc.so, M.gia.giap, M.gia.trangSuc]);
+  assert.match(B.tenMon(mu) + B.moTaMon(mu), /Mũ Cự Thú.*\.$/); assert.equal(B.ren(S, 'thu', 'helm', 'tuy', '', 1, R).length, 0); B.mac(S, h, mu, T.chiSo); B.mac(S, h, dai, T.chiSo); assert.deepEqual(docLuu(chuoiLuu(S)).thoSan[0].tb.helm, JSON.parse(JSON.stringify(mu)));
+  S.da = 100; const cu = [...mu.d]; assert.ok(!cu.includes(doiDong(S, h, mu, 1, R).d)); chonDong(h, mu, true, T.chiSo); assert.deepEqual([mu.d.length, mu.d[0], mu.d[2], S.da], [3, cu[0], cu[2], 60]); assert.deepEqual(viecDuoc(mu), ['than', 'pt', 'ta', 'doi']);
+  S.tb = [{ ...dai, d: ['atk', 'atk'], p: [99] }]; const hong = docLuu(chuoiLuu({ ...S, thoSan: [] })).tb[0]; assert.deepEqual([hong.d.length, new Set(hong.d).size, hong.p.length], [3, 3, 3]); S.kho = {}; const it = mon('helm'); assert.deepEqual(B.phanRa(S, [it.id]).nl, { 'thachtinh.0': 2, 'thietbi.0': 150, 'tukhi.0': 150, 'magiap.0': 150 });
+});
+
+test('hạ Chúa Ngục từ bậc 6 được 1 Ngọc Truyền Kỳ và Đai Cự Thú', () => {
+  for (const [b, n] of [[5, undefined], [6, 1]]) { const [S, R] = doi(['kni', 'arc', 'mag', 'ass']); S.tg = b; for (const h of S.thoSan) h.sao = b; S.ng.cao = [...Array(b).fill(50), 49]; S.ng.bac = b; S.kho = { 'chia.0': 1 }; assert.ok(G.vaoNguc(S, R), G.chanVao(S)); toiCua(S, R); assert.equal(S.r.ng.luot.tang, 50); giet(S, R); assert.equal(S.kho['ngoctk.0'], n, 'bậc ' + b); assert.deepEqual(S.tb.map(it => [it.o, it.k, it.b]), [['belt', b > 5 ? 'thu' : 'nui', b]]); }
 });

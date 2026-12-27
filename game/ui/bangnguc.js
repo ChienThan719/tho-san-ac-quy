@@ -1,7 +1,7 @@
 // Bảng Ngục Sâu và ô Ngục trên bản đồ. Số chạy liên tục có data-ng, ghi bởi capNhatNg để không phải dựng lại.
 import { N4 } from '../data/kynang.js';
 import { NGUC, CANH_NG, canhTang, HANG_NG, THUONG_NG, THU_THACH, NHANH3, DS_NHANH3 } from '../data/nguc.js';
-import { tenVP } from '../data/trangbi.js';
+import { tenVP, DAI_CHUA } from '../data/trangbi.js';
 import { NGHE } from '../data/thosan.js';
 import { bacCao, daQua, tangKe, tangDau, mocCua, congTran, soQuai, sachNg, doiDang, coTheChon, chanNguoi, chanVao, luatTuan, trongNg } from '../logic/nguc.js';
 import { chiSo, dpsThe } from '../logic/thosan.js';
@@ -11,7 +11,7 @@ import { hinhNL } from './icon.js';
 const dong = (a, b) => `<div class="dong"><span>${a}</span><b>${b}</b></div>`, phut = t => `${Math.floor(Math.ceil(t) / 60)}:${String(Math.ceil(t) % 60).padStart(2, '0')}`;
 const nhom = (ten, act, ds, dang) => `<div class="chon rong" role="group" aria-label="${ten}">${ds.map(([k, t]) => `<button data-act="${act}:${k}" aria-pressed="${dang === k}">${t}</button>`).join('')}</div>`;
 const gat = (act, bat, ten, phu) => `<div class="dong"><span>${ten}<small>${phu}</small></span><button class="gat" role="switch" data-act="${act}" aria-checked="${!!bat}" aria-label="${ten}"><i></i></button></div>`;
-const doNhat = K => [...Object.entries(K.nhat).map(([id, n]) => dong(`${hinhNL(id)} ${tenVP(id)}`, '+' + so(n))), ...(K.dai ? [dong('Đai', `+${K.dai}`)] : []), ...(K.da ? [dong('Đá quý', '+' + so(K.da))] : []), dong('Vàng cho thợ săn', '+' + soGon(Math.round(K.vang)))].join('');
+const doNhat = K => [...Object.entries(K.nhat).map(([id, n]) => dong(`${hinhNL(id)} ${tenVP(id)}`, '+' + so(n))), ...(K.dai6 ? [dong('Đai Cự Thú bậc 6', `+${K.dai6}`)] : []), ...(K.dai ? [dong('Đai', `+${K.dai}`)] : []), ...(K.da ? [dong('Đá quý', '+' + so(K.da))] : []), dong('Vàng cho thợ săn', '+' + soGon(Math.round(K.vang)))].join('');
 
 // Tổng kết một lượt
 export function bangKetNguc(S) {
@@ -20,7 +20,7 @@ export function bangKetNguc(S) {
 }
 export function bangNguc(S, { lui } = {}) {
   const N = S.ng, L = S.r?.ng?.luot, cao = bacCao(S), b = Math.min(N.bac, cao), qua = daQua(S, b), doi = doiDang(S), nguoi = coTheChon(S), luat = THU_THACH.luat[luatTuan(Date.now())], chan = chanVao(S), chanT = chanVao(S, true), T = THUONG_NG;
-  const sach = h => { const s = sachNg(b, h), t = T[h]; return [...Object.entries(t.do), ...(s.sach ? [['cothu.' + N.nhanh, s.sach]] : []), ...(s.toanNang ? [['toanthu.0', s.toanNang]] : [])].map(([id, n]) => dong(`${hinhNL(id)} ${tenVP(id)}`, so(n))).join('') + (b >= NGUC.tuSach ? dong(`${hinhNL('thuctinh.0')} ${tenVP('thuctinh.' + N.nhanh)}`, t.thucTinh < 1 ? `${t.thucTinh * 100}% ra 1` : '1') : '') + (h === 'chua' && b >= N4.roi.tuBac ? dong(`${hinhNL('ngoctk.0')} ${tenVP('ngoctk.0')}`, N4.roi.chua) : '') + dong('Đai bậc ' + Math.min(5, b), t.dai < 1 ? `${t.dai * 100}% ra 1` : '1') + dong('Đá quý, lần đầu qua', t.da); };
+  const sach = h => { const s = sachNg(b, h), t = T[h]; return [...Object.entries(t.do), ...(s.sach ? [['cothu.' + N.nhanh, s.sach]] : []), ...(s.toanNang ? [['toanthu.0', s.toanNang]] : [])].map(([id, n]) => dong(`${hinhNL(id)} ${tenVP(id)}`, so(n))).join('') + (b >= NGUC.tuSach ? dong(`${hinhNL('thuctinh.0')} ${tenVP('thuctinh.' + N.nhanh)}`, t.thucTinh < 1 ? `${t.thucTinh * 100}% ra 1` : '1') : '') + (h === 'chua' && b >= N4.roi.tuBac ? dong(`${hinhNL('ngoctk.0')} ${tenVP('ngoctk.0')}`, N4.roi.chua) : '') + dong(h === 'chua' && b >= DAI_CHUA ? 'Đai Cự Thú bậc 6' : 'Đai bậc ' + Math.min(5, b), t.dai < 1 ? `${t.dai * 100}% ra 1` : '1') + dong('Đá quý, lần đầu qua', t.da); };
   return { ten: 'Ngục Sâu', html: `
     ${L ? `<h3>${L.luat != null ? 'Thử thách tuần' : 'Ngục'} bậc ${L.b}</h3><p data-ng="luot"></p>${gat('ngauto', N.auto, 'Tự động đột kích tầng tiếp', 'Tắt thì qua mỗi tầng đội đứng chờ bạn.')}
       ${L.st === 'doi' ? '<button class="nut chinh" data-act="ngtiep">Đánh tiếp</button>' : ''}<button class="nut" data-act="canh:ng">Xem đội trong Ngục</button>${lui ? '<p>Rút lui thì giữ đồ đã nhặt, chìa không trả lại.</p><div class="doi"><button class="nut" data-act="nghoi">Ở lại</button><button class="nut nguy" data-act="nglui">Rút lui</button></div>' : '<button class="nut" data-act="nghoi:co">Rút lui</button>'}`
@@ -53,7 +53,7 @@ export const dauONguc = (S, lui) => { const L = S.r?.ng?.luot; return 'ng' + (L 
 export function oNguc(S, lui) {
   const L = S.r?.ng?.luot, chiTiet = '<button data-act="nguc">Chi tiết</button>'; if (!L) return `<div class="b-ng"><span class="chu"><b>Ngục Sâu</b><small></small></span>${chiTiet}</div>`;
   const nhat = Object.entries(L.nhat); return `<div class="b-ng co"><span class="chu"><b>${L.luat != null ? 'Thử thách' : 'Ngục'} bậc ${L.b} · ${CANH_NG[Math.min(4, Math.floor((L.tang - 1) / 10))][0]} · Tầng ${L.tang}/${L.luat != null ? THU_THACH.tang : NGUC.tang}</b><small></small></span>${chiTiet}
-    <span class="ngmau">${doiO(S).map(h => `<span><small>${h.ten}</small><span class="mau"><i></i></span></span>`).join('')}</span>${nhat.length || L.dai ? `<span class="ngnhat">${nhat.map(([id, n]) => `<span>${hinhNL(id)}${soGon(n)}</span>`).join('')}${L.dai ? `<span>Đai ${L.dai}</span>` : ''}</span>` : ''}
+    <span class="ngmau">${doiO(S).map(h => `<span><small>${h.ten}</small><span class="mau"><i></i></span></span>`).join('')}</span>${nhat.length || L.dai || L.dai6 ? `<span class="ngnhat">${nhat.map(([id, n]) => `<span>${hinhNL(id)}${soGon(n)}</span>`).join('')}${L.dai || L.dai6 ? `<span>Đai ${L.dai + L.dai6}</span>` : ''}</span>` : ''}
     <span class="ngnut">${lui ? '<button data-act="nghoi">Ở lại</button><button data-act="nglui">Rút lui thật</button>' : `<button data-act="ngauto" aria-pressed="${S.ng.auto}">Tự động: ${S.ng.auto ? 'bật' : 'tắt'}</button>${L.st === 'doi' ? '<button data-act="ngtiep">Đánh tiếp</button>' : ''}<button data-act="nghoi:co">Rút lui</button>`}</span></div>`;
 }
 export function capNhatONguc(S, e) {

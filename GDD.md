@@ -342,7 +342,7 @@ Bản này mô tả lại game cũ **Thị trấn Thợ Săn** (repo `ChienThan7
 
 ## 5. Trang bị và Lò rèn ⭐
 
-- **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`. Mũ và Đai không rèn được: Đai rơi ở Ngục Sâu, Mũ rơi từ boss Hư Không 15% (đồ Núi Lửa bậc 5).
+- **Ô trang bị** (`SLOTS`): Vũ khí, Mũ, Giáp, Quần, Găng tay, Dây chuyền, Nhẫn, Đai. Nhóm theo `CAT`. Mũ và Đai không rèn được: Đai rơi ở Ngục Sâu, Mũ rơi từ boss Hư Không 15% (đồ Núi Lửa bậc 5). Từ thế giới 6 Mũ ra bậc 6, Chúa Ngục từ bậc 6 ra Đai bậc 6: khu đồ Cự Thú, số chính như áo giáp và dây chuyền bậc 6 (75.925 DEF, 768.711 HP), **3 dòng** quay từ kho 18 dòng (chốt 27/12/2026).
 - **Chế tạo:** theo bậc, công thức tăng theo bậc (`RC`, `RCT`). Mỗi bậc chế được 2 loại thường và 1 loại hiếm.
 - **Chất lượng và dòng phụ** (`QL`, `SUBW/SUBR/SUBK`, `NSUB`): dòng phụ theo từng ô. Có khóa dòng và roll giá trị bằng đá quý. Có "Đổi 1 dòng".
   - **Trang bị chia theo loại (chốt 22/12/2026):** bảng đủ ở `mota/dot-5.md` mục 2, số ở `solieu-moi.js` (`TBLOAI`). Mỗi bậc ×3, bậc 0 → 5. Đồ Rừng Sương màu xanh lá, 1 dòng phụ cố định +1–5% ở mọi bậc. Vẫn quay chất lượng.
@@ -495,5 +495,5 @@ Mỗi đợt làm trong 1 buổi. Người dùng duyệt trang mô tả của đ
 17. **Quỷ Vây Thành, thời tiết, Sổ tay quái vật:** mô tả ở `mota/dot-17.md`, duyệt 24/12/2026. **17a** ✅ Quỷ Vây Thành (gồm cả Tái thiết tường cũ), **17b** ✅ thời tiết và Sổ tay quái vật (26/12/2026).
 18. **Ánh sáng mới** ✅ (người dùng duyệt 26/12/2026 sau bản thử Rừng Sương): cả game có ánh sáng theo giờ, đèn và đuốc ban đêm, bóng đổ, sương ở rìa bản đồ, hạt bay riêng từng khu, tia lửa và chớp sáng khi đánh. Chỉ là phần nhìn, không đổi luật chơi. Bật Giảm hiệu ứng thì vẽ như cũ. Thời tiết ở 17b dùng lớp này.
 19. **Sự kiện theo mùa** (duyệt 27/12/2026): **18a** ✅ khung chung và Giáng sinh; **18b** ✅ Tết; **18c** Trung thu.
-20. **Âm thanh và nhạc, sự kiện cuối tuần, Mũ và Đai bậc 6** (duyệt 27/12/2026, mô tả `mota/dot-19.md`): **19a** ✅ âm thanh và nhạc; **19b** ✅ sự kiện cuối tuần (số ở `game/data/tuan.js`); **19c** Mũ và Đai bậc 6.
+20. **Âm thanh và nhạc, sự kiện cuối tuần, Mũ và Đai bậc 6** (duyệt 27/12/2026, mô tả `mota/dot-19.md`): **19a** ✅ âm thanh và nhạc; **19b** ✅ sự kiện cuối tuần (số ở `game/data/tuan.js`); **19c** ✅ Mũ và Đai bậc 6.
 21. **Các hệ thống ◻ còn lại:** làm dần, cái nào người chơi thật sự thích thì làm trước.

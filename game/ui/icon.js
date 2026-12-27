@@ -8,9 +8,10 @@ const NL = Object.keys(NGUYEN_LIEU);
 const O_ICON = ['war', 'arc', 'mag', 'kni', 'ass', 'helm', 'arm', 'pant', 'glv', 'nek', 'ring', 'belt'];   // thứ tự trong art/icon-trangbi.webp
 // đồ bậc 6 (khu đồ Cự Thú) có hình riêng, mỗi ảnh 5 ô: art/icon-vukhi6.webp theo thứ tự trên, art/icon-giap6.webp theo O_GIAP6
 // đồ bậc 7 (Nguyệt Thực): art/icon-trangbi78.webp 5 × 3, hàng 1 vũ khí, hàng 3 giáp và trang sức; hàng 2 là vũ khí Diệt Thế bậc 8
-const O_GIAP6 = ['arm', 'pant', 'glv', 'nek', 'ring'];
+const O_GIAP6 = ['arm', 'pant', 'glv', 'nek', 'ring'], O_MU_DAI = ['helm', 'belt'];   // Mũ, Đai Cự Thú: hai ô đầu art/icon-dot19.webp 3 × 2
 export const hinhMon = it => {
   const vk = it.o === 'wpn', i = O_ICON.indexOf(vk ? it.n : it.o), j = vk ? i : O_GIAP6.indexOf(it.o), hinh = (lop, x, y) => `<span class="htb${lop}" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
+  if (it.k === 'thu' && O_MU_DAI.includes(it.o)) return hinh(' d19', O_MU_DAI.indexOf(it.o) * 50, 0);
   return j >= 0 && it.k === 'nguyet' ? hinh(' b7', j * 25, vk ? 0 : 100) : vk && it.k === 'diet' ? hinh(' b7', j * 25, 50) : j >= 0 && it.k === 'thu' ? hinh(vk ? ' vk6' : ' vk6 g6', j * 25, 0) : hinh('', i % 4 / 3 * 100, Math.floor(i / 4) * 50);
 };
 // kỹ năng thứ i của nghề, thứ tự trong art/icon-kynang.webp như KY_NANG

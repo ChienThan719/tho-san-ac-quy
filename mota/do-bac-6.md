@@ -68,6 +68,8 @@ Rèn ở Lò rèn, khu đồ **Cự Thú**, từ thế giới 6. Số chính là
 | Đổi chất lượng | 70 | Ra đều 1 trong 5 mức. Kém hơn thì được giữ mức cũ |
 | Quay lại % các dòng | 70, mỗi dòng khóa thêm 50% | Dòng khóa giữ nguyên số, dòng khác lấy luôn số mới |
 
+**Mũ và Đai** (đợt 19c, 27/12/2026): chỉ nhặt, 3 dòng, xem `mota/dot-19.md` mục 3.
+
 ## 4. Giáp và trang sức bậc 7: bộ Nguyệt Thực, đã làm
 
 Số chính, dòng và hiệu ứng bộ chốt 23/12/2026, xem `mota/dot-10.md`.

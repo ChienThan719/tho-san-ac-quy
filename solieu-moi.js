@@ -1295,7 +1295,8 @@ const VK6={atk:{war:163760,kni:186098,arc:148878,mag:171210,ass:171210},chung:{c
 // Giáp và trang sức bậc 6 (người dùng chốt số chính và kho dòng 22/12/2026; mỗi món 5 dòng khác nhau, nhiều món cùng dòng thì cộng dồn).
 // Số chính là món Thường ở +0. Dòng phụ quay ngẫu nhiên từ kho, đơn vị %, lấy từ SB game cũ, riêng atk, def, hp đổi thành 17–30.
 const TB6={giap:{cs:'def',arm:75925,glv:0.75,pant:0.75},trangSuc:{cs:'hp',so:768711},
- soDong:5,kho:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],hutMau:[10,20],eva:[10,15],giamST:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],stBoss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
+ soDong:5,soDongNhat:3,muTuTG:6,daiTuBac:6, // Mũ (số như áo, boss Hư Không) và Đai (số như dây chuyền, Chúa Ngục) chỉ nhặt, 3 dòng, chốt 27/12/2026
+ kho:{atk:[17,30],def:[17,30],hp:[17,30],aspd:[10,20],crit:[10,15],cdmg:[30,35],hutMau:[10,20],eva:[10,15],giamST:[15,20],spd:[10,20],moodD:[10,20],satD:[10,20],staD:[10,20],stBoss:[30,45],nhom0:[30,45],nhom1:[30,45],nhom2:[30,45],gold:[10,20]},
  choQuyet:{cdr:[5,10],skd:[20,35]}, // chưa có trong game. cdr giảm hồi chiêu: chốt 23/12/2026 cho nhẫn và dây chuyền bậc 7 (TB7), đồ bậc 6 không có. skd sát thương kỹ năng: người dùng tạm bỏ 23/12/2026
  nlGiap:{thachtinh:5,thietbi:300,tukhi:300,magiap:300},nlTrangSuc:{doctinh:5,cuongthu:150,thietbi:150,oanhon:150,tukhi:150,mahoa:150,magiap:150},gia:{giap:16402500,trangSuc:13122000}};
 // Đổi dòng đồ bậc 6, trả bằng đá quý, giá như game cũ (swC, qrC, idCost): đổi 1 dòng, đổi chất lượng, quay lại % (mỗi dòng khóa thêm 50%).
