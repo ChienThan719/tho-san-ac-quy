@@ -2,7 +2,7 @@
 
 Người dùng chọn ba việc này và duyệt mọi đề xuất ngày 27/12/2026.
 
-**Tiến độ:** 19a ✅ xong 27/12/2026, người dùng nghe và giữ bài 1 mọi chỗ; 19b ✅ xong 27/12/2026; 19c chưa làm (ảnh và lời đã có).
+**Tiến độ:** 19a ✅ xong 27/12/2026, người dùng nghe và giữ bài 1 mọi chỗ; 19b ✅ xong 27/12/2026; 19c ✅ xong 27/12/2026.
 
 Ký hiệu: **[cũ]** lấy từ game cũ, **[đề xuất]** Claude đề xuất, chờ duyệt.
 
