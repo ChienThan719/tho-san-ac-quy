@@ -22,7 +22,7 @@ export function muaCua(ngay) {
 }
 export const kMua = S => S.mua?.ma ? S.mua.ma.split('-')[0] : '';   // mã mùa đang diễn ra, '' là không có
 export const vpMua = k => MUA[k].vp + '.0';
-export const coVPMua = S => S.kho[vpMua(kMua(S))] || 0;
+export const coVPMua = S => kMua(S) && S.kho[vpMua(kMua(S))] || 0;   // không có mùa thì là 0
 export const conMua = S => lichMua(...S.mua.ma.split('-').map((x, i) => i ? +x : x))[1] - S.mua.ngay + 1;   // còn mấy ngày, tính cả hôm nay
 export const ngayTet = S => kMua(S) === 'tet' ? S.mua.ngay - soNgay(...MUNG_1[S.mua.ma.split('-')[1]].split('-').map(Number)) + 1 : -99;   // hôm nay mùng mấy: 1 là mùng 1, 0 là giao thừa, -99 là không phải mùa Tết
 export const coLiXi = S => ngayTet(S) >= 1 && ngayTet(S) <= LE.lixi.den;

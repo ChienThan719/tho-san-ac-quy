@@ -1,6 +1,8 @@
 // Bảng Học viện: chọn thợ săn, xem và nâng 3 kỹ năng, chọn và nâng nghề 2, nghề 3 (nghề 4 ở bangnghe4.js). Người đang chọn là U.hid, dùng chung với Lò rèn.
 import { KY_NANG, NGHE2, NGHE3 } from '../data/thosan.js';
 import { trongTran } from '../logic/thosan.js';
+import { kTuan } from '../logic/tuan.js';
+import { LOAI_TUAN } from '../data/tuan.js';
 import { moTaKN, tenNghe, tenHoc, nhanhCua } from '../logic/kynang.js';
 import { chanHoc, giaHoc, chanN2, giaN2, akDaDung, chanHoan, duAnKy, chanN3, giaN3, sachDaDung, chanHoan3, daCo } from '../logic/hocvien.js';
 import { N2, N3, AN_KY } from '../data/kynang.js';
@@ -43,7 +45,7 @@ function khoiNghe3(S, h, hoi) {
 }
 export function bangHocVien(S, U, hoi) {
   const ds = trongTran(S); if (!ds.length) return '<p class="phu">Chưa có thợ săn trong thị trấn.</p>'; const h = ds.find(x => x.id === U.hid) || ds[0];
-  const nang = i => { const g = giaHoc(h, i), chan = chanHoc(S, h, i); return `${g ? `<p class="phu gia">Lên cấp ${h.kn[i] + 1}: ${icon('vang')} ${so(g)}</p>` : ''}${nutTra(S, h, g, `hoc:${h.id}/${i}`, 'Nâng', chan)}`; };
+  const nang = i => { const g = giaHoc(h, i), chan = chanHoc(S, h, i); return `${g ? `<p class="phu gia">Lên cấp ${h.kn[i] + 1}: ${icon('vang')} ${so(g)}${kTuan(S) === 'hoc' ? `<small class="giamgia">${LOAI_TUAN.hoc.ten} −50%</small>` : ''}</p>` : ''}${nutTra(S, h, g, `hoc:${h.id}/${i}`, 'Nâng', chan)}`; };
   return `<div class="dong"><span>Tự học<small>Thợ săn ở thị trấn có đủ vàng thì tự đi học kỹ năng thấp cấp nhất, đủ Ấn Ký thì tự nâng nghề 2, đủ Cổ Thư đúng nhánh thì tự nâng nghề 3. Nghề 2 đủ cấp thì Ấn Ký dùng nâng các nút nghề 4 đã chọn, dòng trên trước</small></span><button class="gat" role="switch" data-act="tuhoc" aria-checked="${S.tuHoc}" aria-label="Tự học"><i></i></button></div>
     <h3>Kỹ năng</h3><div class="nguoi" role="group" aria-label="Chọn thợ săn">${ds.map(x => `<button data-act="chhid:${x.id}" aria-pressed="${x === h}">${x.ten}<small>${tenNghe(x)}</small></button>`).join('')}</div>
     <div class="hocvien" data-h="${h.id}"><p>${tuiTien(h)}</p>${[0, 1, 2].map(i => oKyNang(h, i, nang(i))).join('')}${khoiNghe2(S, h, hoi)}${khoiNghe3(S, h, hoi)}${khoiNghe4(S, U, h, hoi)}</div>`;

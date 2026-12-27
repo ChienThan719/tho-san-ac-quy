@@ -2,7 +2,7 @@
 
 Người dùng chọn ba việc này và duyệt mọi đề xuất ngày 27/12/2026.
 
-**Tiến độ:** 19a ✅ xong 27/12/2026, đang dùng bài tạm chọn, chờ người dùng nghe và chọn; 19b, 19c chưa làm (ảnh và lời đã có).
+**Tiến độ:** 19a ✅ xong 27/12/2026, người dùng nghe và giữ bài 1 mọi chỗ; 19b ✅ xong 27/12/2026; 19c chưa làm (ảnh và lời đã có).
 
 Ký hiệu: **[cũ]** lấy từ game cũ, **[đề xuất]** Claude đề xuất, chờ duyệt.
 
@@ -66,7 +66,7 @@ Từ 0 giờ thứ Bảy tới hết Chủ nhật theo giờ của máy, mỗi t
 | Tuần | Tên [cũ] | Tác dụng [cũ] | Cách tính [đề xuất] |
 |---|---|---|---|
 | 1 | Tuần Vàng | Vàng từ quái ×2 | +100% vàng của thợ săn khi hạ quái, cộng chung với các % vàng khác rồi nhân một lần |
-| 2 | Tuần Săn Báu | Tỉ lệ rơi đồ ×2 | Nguyên liệu, tinh chất, trang bị và các loại đá rơi từ quái ở ba khu săn |
+| 2 | Tuần Săn Báu | Tỉ lệ rơi đồ ×2 | Nguyên liệu, tinh chất, Cổ Thư và các loại đá rơi từ quái ở ba khu săn (quái thường không rơi trang bị) |
 | 3 | Tuần Học Giả | Phí học kỹ năng −50% | Vàng học 3 kỹ năng đầu. Không giảm Ấn Ký, Cổ Thư |
 | 4 | Tuần Rèn | Cường hóa +10% tỉ lệ thành công | Cộng thẳng vào tỉ lệ cường hóa +1 tới +20, dùng thêm Đá Ánh Sáng được. Không tính cường hóa Thần |
 
@@ -75,6 +75,7 @@ Từ 0 giờ thứ Bảy tới hết Chủ nhật theo giờ của máy, mỗi t
 - Lúc vắng mặt vẫn được Tuần Vàng và Tuần Săn Báu, nhưng chỉ tính phần giờ nằm trong cuối tuần.
 - **Giao diện:** dùng chung nút Sự kiện ở thanh trên. Ngoài mùa lễ, nút chỉ hiện vào cuối tuần. Trùng mùa lễ thì bảng có hai ngăn. Từ thứ Hai tới thứ Sáu, bảng Hằng ngày ghi một dòng cuối tuần này có gì.
 - Linh báo khi sự kiện bắt đầu.
+- **Tự chọn lúc làm:** % vàng áp dụng mọi chỗ thợ săn được chia vàng khi hạ quái, kể cả boss và Ngục Sâu, vì dùng chung công thức với các % vàng khác. Thu nhập ghi lúc đang có sự kiện được quy về mức thường trước khi tính phần vắng mặt, để ngày thường không ăn theo.
 
 ## 3. Mũ và Đai bậc 6 (19c)
 

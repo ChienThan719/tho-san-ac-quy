@@ -6,12 +6,13 @@ import { KY_NANG, NGHE2, NGHE3, NGHE4 } from '../data/thosan.js';
 import { capCT } from './thitran.js';
 import { tra } from './kinhte.js';
 import { viecTG } from './thegioi.js';
-import { chiSo, noi } from './thosan.js';
+import { TUAN } from '../data/tuan.js';
+import { chiSo, noi, CONG_TRAN } from './thosan.js';
 import { luc } from './san.js';
 import { nhanhCua, nutDong4, nutCuaMa, maNut4 } from './kynang.js';
 
 export const capToiDa = (S, h, i) => Math.min(SK[h.nghe][i].lv, HOC.capGoc + HOC.moiCap * capCT(S, 'aca'));
-export const giaHoc = (h, i) => h.kn[i] < SK[h.nghe][i].lv ? giaKN(h.kn[i] + 1) : 0;
+export const giaHoc = (h, i) => h.kn[i] < SK[h.nghe][i].lv ? Math.ceil(giaKN(h.kn[i] + 1) * (CONG_TRAN.tuan === 'hoc' ? 1 - TUAN.hoc : 1)) : 0;
 const ban = (h, i) => h.o !== 'tran' ? 'Đang ở Phòng chờ' : h.veCho ? 'Đang về Phòng chờ' : h.chet ? 'Đang chờ hồi sinh' : h.hoc === i ? 'Đang đi học' : h.hoc != null ? 'Đang học thứ khác' : '';
 // Lý do chưa cho đi học được, '' là được. Không xét tiền.
 export function chanHoc(S, h, i) {

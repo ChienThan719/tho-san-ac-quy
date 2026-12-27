@@ -21,6 +21,8 @@ import { duAnKy } from './hocvien.js';
 import { CONG_TRAN, troiCua } from './thosan.js';
 import { ghiSK } from './sotay.js';
 import { kMua, haLe } from './mua.js';
+import { TUAN } from '../data/tuan.js';
+import { kTuan } from './tuan.js';
 import { LE, MUA } from '../data/mua.js';
 import { themVien, themSach } from './nangct.js';
 import { heNhat } from './thuoc.js';
@@ -192,13 +194,13 @@ export function nhanEXP(S, h, x, them = 0) {
 // Đúng khu của cấp mình thì nhiều EXP hơn, săn ở khu thấp hơn cấp thì ít đi.
 export const heSoEXP = (cap, khu) => { const d = DS_KHU.indexOf(khuTheoCap(cap)) - DS_KHU.indexOf(khu); return d > 0 ? EXP_QUA_CAP : d < 0 ? 1 : EXP_DUNG_KHU; };
 // Người ra đòn cuối nhặt nguyên liệu; ban đêm rơi nhiều hơn. Loài mới rơi cả 6 loại của khu cùng nhóm, mỗi loại một nửa.
-// q: hệ số rơi của thế giới. Thứ chắc chắn rơi thì q nhân vào số lượng, còn lại nhân vào tỉ lệ.
+// q: hệ số rơi của thế giới, Tuần Săn Báu thì nhân thêm; tỉ lệ vượt 100% thì phần dư là cơ hội rơi thêm lần nữa. Thứ chắc chắn rơi thì q nhân vào số lượng, còn lại nhân vào tỉ lệ.
 export function roiDo(S, m, h, R) {
-  const q = heRoi(S), soLg = (p, n) => p >= 1 ? Math.floor(n * q + R()) : R() < p * q ? n : 0, them = (laDem(S.gio) ? ROI.dem : 1) * (1 + (CONG_TRAN.troi?.nl || 0)) * q, T = ROI[m.hang], moi = m.loai >= QUAI_MOI, nua = moi ? .5 : 1, nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
+  const q = heRoi(S) * (kTuan(S) === 'bau' ? TUAN.bau : 1), lan = x => Math.floor(x) + (R() < x % 1), soLg = (p, n) => p >= 1 ? Math.floor(n * q + R()) : n * lan(p * q), them = (laDem(S.gio) ? ROI.dem : 1) * (1 + (CONG_TRAN.troi?.nl || 0)) * q, T = ROI[m.hang], moi = m.loai >= QUAI_MOI, nua = moi ? .5 : 1, nhieu = !!T?.thuong; h.tui ||= {};   // Tinh anh, Thủ lĩnh rơi chắc chắn
   for (const [k, v] of Object.entries(NGUYEN_LIEU)) {
     if (moi ? nhomQuai(v.quai) !== nhomQuai(m.loai) : v.quai !== m.loai) continue; let n = 0;
     if (nhieu) { const [a, b] = v.hiem ? T.hiem : T.thuong; n = Math.floor((a + Math.floor(R() * (b - a + 1))) * them * nua + (them * nua !== 1 ? R() : 0)); }
-    else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) if (R() < (v.hiem ? ROI.hiem : ROI.thuong) * them * nua) n++;
+    else for (let i = 0; i < (m.hang === 'xanh' ? ROI.xanh : 1); i++) n += lan((v.hiem ? ROI.hiem : ROI.thuong) * them * nua);
     if (n) { const id = k + '.' + bacTG(S); h.tui[id] = (h.tui[id] || 0) + n * heNhat(h); }
   }
   if (moi) for (const t of TINH_CHAT[nhomQuai(m.loai)]) { const n = soLg(...ROI_TC[m.hang]); if (n) h.tui[t + '.0'] = (h.tui[t + '.0'] || 0) + n; }
@@ -211,7 +213,7 @@ export function roiDo(S, m, h, R) {
   if (R() < ps * q) { S.kho['sang.0'] = (S.kho['sang.0'] || 0) + 1; S.nhip.nl['sang.0'] = (S.nhip.nl['sang.0'] || 0) + 1; luc(S).tin.push(`${h.ten} nhặt được Đá Ánh Sáng`); }
   for (const [id, p] of ROI_NANG[m.hang]) { let n = soLg(p, 1); if (!n) continue; n += themVien(id, R); S.kho[id] = (S.kho[id] || 0) + n; S.nhip.nl[id] = (S.nhip.nl[id] || 0) + n; if (id.startsWith('dathan')) luc(S).tin.push(`${h.ten} nhặt được ${tenVP(id)}`); else bay(S, khu, m, 58, `+${n} ${tenVP(id)}`, '#d9b8ff'); }   // vật phẩm nâng đồ vào thẳng Kho
 }
-export const heVangRieng = h => 1 + (TINH_CACH[h.tc][2].gold || 0) + (chiSo(h).db.gold || 0) + (CONG_TRAN.p.gold || 0);   // tính cách, dòng vàng, Ngân hàng
+export const heVangRieng = h => 1 + (TINH_CACH[h.tc][2].gold || 0) + (chiSo(h).db.gold || 0) + (CONG_TRAN.p.gold || 0) + (CONG_TRAN.tuan === 'vang' ? TUAN.vang : 0);   // tính cách, dòng vàng, Ngân hàng, Tuần Vàng
 // Chia vàng và EXP theo sát thương; thuế về thị trấn.
 export function haQuai(S, m, ke, R = Math.random) {
   const H = HANG[m.hang], K = KHU[m.khu], g = heVang(S), tong = Object.values(m.st).reduce((a, b) => a + b, 0); if (!m.mua) { S.dem[m.loai]++; S.demTL[m.loai]++; } S.haQuai++; ke.ha++; S.thue += K.thue * H.thue * g * (1 + (CONG_TRAN.p.thue || 0)); demYC(S, m); demNV(S, 'kill'); if (m.hang === 'tinhanh') demNV(S, 'el'); else if (m.hang === 'thulinh') demNV(S, 'ld');
@@ -222,7 +224,7 @@ export function haQuai(S, m, ke, R = Math.random) {
   }
   if (m.mua) return haLe(S, m, ke);   // chỉ rơi vật phẩm mùa, không vào Sổ tay
   ghiSK(S, m.loai, QUAI[m.loai]); if (m.hang === 'thulinh') luc(S).tin.push(`${ke.ten} hạ gục ${tenQuai(m)}!`);
-  roiDo(S, m, ke, R); if (ke.r && !ke.chet && R() < .08) noi(ke, 'ha', R);
+  roiDo(S, m, ke, R); if (ke.r && !ke.chet && R() < .08) noi(ke, ['vang', 'bau'].includes(kTuan(S)) && R() < .5 ? 'tuan_' + kTuan(S) : 'ha', R);
   const [p, n] = DA_ROI[m.hang]; if (R() < p) { S.da += n; luc(S).tin.push(`${ke.ten} nhặt được ${n} đá quý`); }
   if (m.hang === 'thulinh' && R() < NGUC.chia) { S.kho['chia.0'] = (S.kho['chia.0'] || 0) + 1; luc(S).tin.push(`${ke.ten} nhặt được Chìa khóa Ngục`); }   // không nhân tỉ lệ rơi của thế giới
 }

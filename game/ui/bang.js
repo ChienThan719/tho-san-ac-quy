@@ -23,6 +23,7 @@ import { bangBangTin, khoiDanhVong } from './bangbangtin.js';
 import { nganThamHiem } from './bangthamhiem.js';
 import { nganPhongThu } from './bangvaythanh.js';
 import { choMo } from '../logic/thamhiem.js';
+import { LOAI_TUAN } from '../data/tuan.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`;
 const vang = n => `${icon('vang')} ${typeof n === 'number' ? so(n) : n}`;
@@ -64,7 +65,7 @@ function bangCho(S) {
 }
 export function bangVangMat(S, kq) {
   const g = Math.floor(kq.giay / 3600), p = Math.floor(kq.giay % 3600 / 60), nl = Object.entries(kq.nl);
-  return { ten: 'Chào mừng trở lại', html: `<p>Bạn vắng ${g ? g + ' giờ ' : ''}${p} phút. Thợ săn vẫn làm việc.${kq.giay > 8 * 3600 ? ' Chỉ tính tối đa 8 giờ.' : ''}</p>${dong('Vàng thị trấn', '+' + vang(kq.vang))}${dong('Quái đã hạ', so(kq.ha))}${kq.ak >= 1 ? dong('Ấn Ký của cả thị trấn', '+' + so(Math.floor(kq.ak))) : ''}
+  return { ten: 'Chào mừng trở lại', html: `<p>Bạn vắng ${g ? g + ' giờ ' : ''}${p} phút. Thợ săn vẫn làm việc.${kq.giay > 8 * 3600 ? ' Chỉ tính tối đa 8 giờ.' : ''}</p>${kq.tuan ? `<p class="phu">Có ${kq.tuan[1] >= 3600 ? Math.floor(kq.tuan[1] / 3600) + ' giờ' : Math.max(1, Math.floor(kq.tuan[1] / 60)) + ' phút'} nằm trong ${LOAI_TUAN[kq.tuan[0]].ten}: ${LOAI_TUAN[kq.tuan[0]].ta}.</p>` : ''}${dong('Vàng thị trấn', '+' + vang(kq.vang))}${dong('Quái đã hạ', so(kq.ha))}${kq.ak >= 1 ? dong('Ấn Ký của cả thị trấn', '+' + so(Math.floor(kq.ak))) : ''}
     ${nl.length ? `<h3>Nguyên liệu</h3><div class="tui">${nl.map(([id, n]) => `<span>${hinhNL(id)} ${NGUYEN_LIEU[id.split('.')[0]]?.ten || tenVP(id)} <b>&nbsp;+${so(n)}</b></span>`).join('')}</div>` : ''}${kq.cap.length ? '<h3>Lên cấp</h3>' + kq.cap.map(([t, a, b]) => dong(t, `${a} → ${b}`)).join('') : ''}
     <button class="nut chinh" data-act="dong">Tiếp tục</button>` };
 }
