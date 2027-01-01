@@ -99,6 +99,7 @@ export function bangCaiDat(S, { ma, loi, hoiXoa, loiQua, qua } = {}) {
   <h3>Hiển thị</h3>
   <div class="dong"><span>Cỡ chữ</span><div class="chon" role="group" aria-label="Cỡ chữ">${CHU.map((t, i) => `<button data-act="chu:${i}" aria-pressed="${d.chu === i}">${t}</button>`).join('')}</div></div>
   <div class="dong"><span>Giảm hiệu ứng<small>Tắt ánh sáng, bóng đổ, khói, lửa và chuyển động; máy mát hơn</small></span><button class="gat" role="switch" data-act="hieuung" aria-checked="${d.giamHieuUng}" aria-label="Giảm hiệu ứng"><i></i></button></div>
+  <div class="dong"><span>Hiện số khung hình<small>Đo độ mượt của máy, ở góc dưới bên trái bản đồ</small></span><button class="gat" role="switch" data-act="sokhung" aria-checked="${d.soKhung}" aria-label="Hiện số khung hình"><i></i></button></div>
   <h3>Âm thanh</h3>
   ${[['nhac', 'Nhạc'], ['tieng', 'Tiếng động']].map(([k, ten]) => `<div class="dong"><span>${ten}</span><div class="chon" role="group" aria-label="${ten}">${MUC_AM.map((t, i) => `<button data-act="${k}:${i}" aria-pressed="${d[k] === i}">${t}</button>`).join('')}</div></div>`).join('')}
   ${htmlOF()}

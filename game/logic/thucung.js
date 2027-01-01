@@ -17,6 +17,11 @@ export function giaoThu(S, h, l, b, R = Math.random, o = 0) { if (!dung({ l, b }
 export function catThu(S, h, o = 0) { const k = O_THU[o], t = h[k]; if (!t) return false; S.thu.co[t.l][t.b]++; delete h[k]; return true; }
 export const ghepDuoc = (S, l, b) => b < 2 && S.thu.co[l][b] >= TRUNG.ghep;
 export function ghepThu(S, l, b) { if (!dung({ l, b }) || !ghepDuoc(S, l, b)) return null; S.thu.co[l][b] -= TRUNG.ghep; S.thu.co[l][b + 1]++; return { l, b: b + 1 }; }
+// Ghép hết thú đang rảnh, từ bậc thấp lên. Trả về các con mới còn lại: [{ l, b, n }]
+export function ghepHet(S) {
+  const ra = []; for (const l of DS_THU) { const co = S.thu.co[l]; let len = 0; for (const b of [0, 1]) { const n = Math.floor(co[b] / TRUNG.ghep); if (b && len) ra.push({ l, b, n: len - Math.min(len, n * TRUNG.ghep) }); co[b] -= n * TRUNG.ghep; co[b + 1] += n; len = n; } if (len) ra.push({ l, b: 2, n: len }); }
+  return ra.filter(x => x.n > 0);
+}
 export function noTrung(S, R) { let x = R(), b = 0; while (b < 2 && x >= TRUNG.tiLe[b]) x -= TRUNG.tiLe[b++]; const l = DS_TRUNG[Math.floor(R() * DS_TRUNG.length)]; S.thu.co[l][b]++; return { l, b }; }
 // Ấp lần lượt từng quả, xong quả này tự sang quả kế; lúc vắng mặt cũng gọi hàm này với số giây đã vắng
 export function apTrung(S, giay, R = Math.random) {
