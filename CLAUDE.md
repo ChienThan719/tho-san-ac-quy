@@ -4,6 +4,7 @@
 
 ## Đọc trước khi làm
 
+- `BANGIAO.md`: việc đang dở và cách chuyển bản qua máy người dùng. **Đọc đầu tiên**, cập nhật cuối mỗi đợt.
 - `GDD.md`: bản thiết kế, gồm mọi hệ thống của game cũ và thứ tự làm lại đề xuất.
 - `solieu-moi.js`: số liệu mới đã chốt khi làm lại (quái Biến dị, kỹ năng). **Ưu tiên hơn số cũ.** Người dùng chốt số mới nào thì ghi cả vào `GDD.md` lẫn file này.
 - `solieu-cu.js`: 311 bảng số liệu trích nguyên từ game cũ (giá, tỉ lệ, chỉ số, tên, lời thoại). Số liệu cân bằng **lấy từ đây**; không tự đổi.
@@ -15,7 +16,7 @@
 - **Không tự ý đổi cân bằng**: tỉ lệ, chỉ số, giá, phần thưởng. Muốn đổi thì đề xuất con số và chờ xác nhận.
 - Chi tiết người dùng chưa nói mà mình phải tự chọn → ghi vào báo cáo dưới mục **"Những chỗ mình tự quyết; bạn muốn đổi thì cứ bảo"**.
 - **Làm theo đợt**, mỗi đợt kiểm tra xong mới sang đợt sau. Cuối đợt: kiểm tra, chạy test, commit, đẩy lên, báo cáo (skill `/xong-dot` ở repo cũ, chép sang khi có quy trình đăng).
-- **Xong mỗi đợt lớn thì nhắc nén phiên.** Đẩy git, cập nhật bản chơi và báo cáo xong thì nhắc người dùng gõ `/compact` (Claude không tự chạy được lệnh này), không nén khi đang làm dở. Người dùng chốt 24/12/2026.
+- **Mỗi đợt một phiên mới, trả lời ngắn gọn.** Xong đợt thì đưa câu lệnh ngắn để người dùng dán vào phiên mới. Thấy mình bắt đầu quên hoặc nhầm thì dừng ở chỗ an toàn, ghi việc dở vào `BANGIAO.md`, rồi báo người dùng sang phiên mới. Người dùng chốt 2/1/2027 (thay cho nhắc `/compact`).
 - Tài nguyên hình/âm/font (game làm để chơi riêng, không thương mại): dùng được CC0, CC-BY, CC-BY-SA, CC-BY-NC(-SA), OGA-BY, GPL, MIT, OFL và hình "free for non-commercial / personal use" nếu tác giả cho phép chia sẻ. Luôn ghi nguồn **kèm giấy phép từng bộ** trong `CREDITS.md`. Không dùng hình không ghi giấy phép hoặc lấy từ game/phim khác.
 - **Việc nhẹ giao cho ChatGPT / Gemini.** Khi nhận việc, tách phần nhẹ ra và viết sẵn câu lệnh (prompt) để người dùng chép đưa cho chatbot. Phần chữ (lời thoại, tên, mô tả, ý tưởng) giao **ChatGPT**; phần hình (chân dung, icon) giao **Gemini**. Mỗi câu lệnh phải ghi đủ: bối cảnh game (idle game pixel, tự sáng tác, không giống game nào), số lượng, độ dài hoặc kích thước, phong cách, định dạng trả về (danh sách đánh số; hình nền trơn một màu để dễ tách nền) và tên file cần lưu vào `thietke/`. Phần nặng (code, cân bằng, test) Claude tự làm.
 - **% cộng thêm không bao giờ tính như chỉ số gốc.** Mọi % ATK, HP, DEF (dòng phụ, Bí Pháp, thưởng Ngục, kỹ năng, chiêu vài giây, nghề 2, 3, 4) cộng hết với nhau rồi nhân **một lần** lên ATK gốc; không % nào nhân lên % nào. Chỉ số gốc **chỉ gồm**: điểm nâng, cấp, thức tỉnh, chỉ số theo nghề, tính cách, dòng chính của trang bị (người dùng chốt); còn lại đều là % cộng thêm. Nói gọn: hiệu ứng ghi số cụ thể (+500 ATK) là gốc, ghi % là cộng thêm. Thêm hiệu ứng mới thì cộng vào `atkThem` trong `chiSo` (`logic/thosan.js`); một đòn riêng được thêm % ATK thì dùng `c.atkGoc`. Người dùng chốt 23/12/2026.
