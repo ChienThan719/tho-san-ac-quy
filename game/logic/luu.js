@@ -107,7 +107,7 @@ export const banMoi = () => ({
   tuHoc: true,     // đủ vàng thì thợ săn tự đi học kỹ năng
   tb: [], idTb: 1, sang: { ngay: '', n: 0 },   // trang bị trong kho, số thứ tự món, số Đá Ánh Sáng đã mua hôm nay
   thoSan: [], idMoi: 1, den: TU_DEN,   // thợ săn, số thứ tự kế tiếp, giây tới khi có người tự đến
-  caiDat: { chu: 1, giamHieuUng: false, nhac: 1, tieng: 2 },
+  caiDat: { chu: 1, giamHieuUng: false, soKhung: false, nhac: 1, tieng: 2 },
   lucLuu: 0,
 });
 
@@ -140,7 +140,7 @@ export function docLuu(chuoi) {
   const nhip = { t: soDuong(n.t, 0), vang: Number.isFinite(n.vang) ? n.vang : 0, ha: soDuong(n.ha, 0), xp: so(n.xp), nl: so(n.nl), tv: soDuong(n.tv, 0), tn: soDuong(n.tn, 0) };
   const kho = docKho(S.kho); if (chiaBu(S.ng)) kho['chia.0'] = (kho['chia.0'] || 0) + 1;
   return { ...M, ...S, tg: Math.min(TG_MAX, Math.floor(soDuong(S.tg, 0))), loi: S.loi === S.tg && S.tg >= 5 ? S.tg : 0, tb, idTb, sang, thoSan, idMoi, den, kho, ng, cs, cay, dv: Math.floor(soDuong(S.dv, 0)), bt: docBT(S.bt), thu: docThu(S.thu), nv: docNV(S.nv), dd: docDD(S.dd), tt: docTT(S.tt), th: docTH(S.th), vt: docVT(S.vt), troi: docTroi(S.troi), sk, mua: docMua(S.mua), tuan: docTuan(S.tuan), ruong: docRuong(S.ruong), maQua: docMaQua(S.maQua), thuoc: docThuoc(S.thuoc), bep: docBep(S.bep), tuHoc: S.tuHoc !== false, bc: docBC(S.bc), dt: docDT(S.dt), nhip, tinhThe: Math.floor(soDuong(S.tinhThe, 0)), lucLuu: soDuong(S.lucLuu, 0), thue: soDuong(S.thue, 0), thueT: Math.min(THU_THUE, soDuong(S.thueT, THU_THUE)), haQuai: Math.floor(soDuong(S.haQuai, 0)), bossCho: Math.min(BOSS.nghi, soDuong(S.bossCho, 0)), huCho: Math.min(HU.nghi, soDuong(S.huCho, 0)), huHa: Math.floor(soDuong(S.huHa, 0)), dem: demMoi(S.dem), demTL: demMoi(S.demTL), vang: soDuong(S.vang, M.vang), da: soDuong(S.da, M.da), gio: soDuong(S.gio, 0) % NGAY, ct,
-    caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng, nhac: [0, 1, 2, 3].includes(cd.nhac) ? cd.nhac : 1, tieng: [0, 1, 2, 3].includes(cd.tieng) ? cd.tieng : 2 } };
+    caiDat: { chu: [0, 1, 2].includes(cd.chu) ? cd.chu : 1, giamHieuUng: !!cd.giamHieuUng, soKhung: !!cd.soKhung, nhac: [0, 1, 2, 3].includes(cd.nhac) ? cd.nhac : 1, tieng: [0, 1, 2, 3].includes(cd.tieng) ? cd.tieng : 2 } };
 }
 
 // Trạng thái lúc chạy của thợ săn (h.r) không ghi vào bản lưu.

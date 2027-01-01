@@ -556,7 +556,7 @@ export async function taoBanDo(canvas, { layS, bamCongTrinh, bamCay, bamCong, ba
   }
 
   return {
-    ve, raMan, sangCanh, bayToi, get canh() { return canh; }, get anhSang() { return !!AS && !cGL.hidden; },
+    ve, raMan, sangCanh, bayToi, get canh() { return canh; }, get anhSang() { return !!AS && !cGL.hidden; }, get net() { return AS && !cGL.hidden ? Math.min(devicePixelRatio || 1, net) : devicePixelRatio || 1; },
     theo(id, bam) { theo = id; dangTheo = !!(id && bam); if (dangTheo) { quan = { x: 0, y: 0 }; cam.z = Math.max(cam.z, 1); } },
     chon(id, tuiDen) { chon = id; if (id && tuiDen) { const c = CONG_TRINH[id]; cam.z = Math.max(cam.z, .6); bayToi({ x: c.x, y: Math.max(120, c.y - 70) }, 'tran'); } },
   };

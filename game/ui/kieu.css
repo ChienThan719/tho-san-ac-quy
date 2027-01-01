@@ -272,3 +272,4 @@ input[type=range] { display: block; width: 100%; height: 34px; margin: 0 0 6px; 
 @keyframes monra { from { opacity: 0; transform: translateY(-14px) scale(.6) } }
 @media (max-width: 480px) { .nhieu .monra { grid-template-columns: repeat(3, 1fr) } }
 .chon.hai button { line-height: 1.25 } .chon.hai small { display: block; font-weight: 600 }
+#sokhung { position: fixed; z-index: 3; left: 8px; bottom: calc(var(--duoi) + 8px); padding: 3px 8px; font-size: 13px; font-weight: 700; background: #17110dcc; color: var(--chu); pointer-events: none } #sokhung[hidden] { display: none }
