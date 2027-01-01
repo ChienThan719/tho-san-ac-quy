@@ -10,3 +10,4 @@ Game idle quản lý thị trấn thợ săn, chạy trên trình duyệt. Đây
 - `CREDITS.md`: nguồn hình và chữ đang dùng.
 - `CREDITS-cu.md`: nguồn hình/âm/font game cũ đã dùng.
 - `CLAUDE.md`: quy tắc làm việc với Claude.
+- `CAUTRUC.md`: cấu trúc code theo từng phần.
