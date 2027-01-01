@@ -1392,5 +1392,8 @@ const CUOI_TUAN={tu:'2027-01-02',vang:1,bau:2,hoc:.5,ren:.1};
 // Đi tới nơi rồi mới tương tác (đợt 20, duyệt 27/12/2026): giây đứng chờ người chơi bấm; mua, học xong mà thẻ đóng thì chừng này giây sau đi. Ở game/data/thosan.js
 const HEN={tg:60,xong:3};
 
-// Rương (đợt 21, duyệt 27/12/2026). gia: đá quý; tiepte.ra: [mã, số lượng, tỉ lệ]; thu.tiLe: Thường, Hiếm, Huyền thoại, chac: từng này rương chắc chắn có Huyền thoại. Ở game/data/ruong.js
-const RUONG={tiepte:{gia:40,free:1,ra:[['cuong.0',100,0.4],['nangcap.0',4,0.25],['sang.0',5,0.15],['chia.0',2,0.12],['tinhThe',1,0.05],['sachah.0',1,0.03]]},thu:{gia:150,tiLe:[0.7,0.25,0.05],chac:20}};
+// Rương (đợt 21, duyệt 27/12/2026). gia: đá quý; tiepte.ra: [mã, số lượng, tỉ lệ]; thu.tiLe: Thường, Hiếm, Huyền thoại, chac: từng này rương chắc chắn có Huyền thoại; ngoai: 10 rương giá 540, chacTim, chacVang: từng này rương chắc chắn có Sử thi trở lên, Huyền thoại. Ở game/data/ruong.js
+const RUONG={tiepte:{gia:40,free:1,ra:[['cuong.0',100,0.4],['nangcap.0',4,0.25],['sang.0',5,0.15],['chia.0',2,0.12],['tinhThe',1,0.05],['sachah.0',1,0.03]]},thu:{gia:150,tiLe:[0.7,0.25,0.05],chac:20},ngoai:{gia:60,giaN:{10:540},tiLe:[0.6,0.28,0.1,0.02],chacTim:10,chacVang:60}};
+
+// Ngoại trang (đợt 21b, duyệt 27/12/2026). so: % cộng cho người mặc theo bậc Thường, Hiếm, Sử thi, Huyền thoại; o: ô nào cộng gì; bo: [tên, bậc, cả thị trấn được khi đủ 4 món]; ra, doi: Vải Lụa khi phân rã, khi đổi; mua: đá quý ở quầy; quay: tỉ lệ bậc của 4 chỗ bày mỗi ngày. Ở game/data/ngoaitrang.js
+const NGOAI_TRANG={so:[0.01,0.02,0.04,0.06],o:{vkdep:'atk',trangphuc:'hp',phukien:'cdmg',khiendep:'def'},bo:[['Lính Gác',0,{def:0.01}],['Thợ Rừng',0,{hp:0.01}],['Du Mục',0,{atk:0.01}],['Băng Giá',1,{def:0.02}],['Hoa Anh Đào',1,{hp:0.02}],['Dạ Dơi',2,{cdmg:0.04}],['Thiên Sứ',2,{atk:0.03}],['Rồng Lửa',3,{atk:0.05,hp:0.05,def:0.05}]],ra:[1,3,10,40],doi:[5,15,50,200],mua:[40,120,400,1500],quay:[0.4,0.35,0.2,0.05]};

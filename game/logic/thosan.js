@@ -35,6 +35,7 @@ import { congDV } from './danhvong.js';
 import { buocBT } from './bangtin.js';
 import { congThu, catThu, buocThu, docThuCua, moO2 } from './thucung.js';
 import { catMu, buocMua, docMuCua } from './mua.js';
+import { congNT, congBo, docNTCua, coiHetNT } from './ngoaitrang.js';
 import { buocTH } from './thamhiem.js';
 import { buocVT, buocGiu, theoVT, khoaVT } from './vaythanh.js';
 import { CONG_VT } from '../data/vaythanh.js';
@@ -64,23 +65,24 @@ function chiaDiem(R, kh) {
 // diem: hp, no đủ, tâm trạng, thể lực, atk, def, crit, st chí mạng, tốc đánh, né
 // bp: phần cộng của Bí Pháp; HP, no đủ, tâm trạng, thể lực, ATK, DEF cộng chung với % dòng phụ trang bị, thưởng Ngục Sâu, CRIT và né cộng trước giới hạn
 // tt: phần chung của nghề khi đang trong trạng thái của vũ khí bậc 7 (h.r.tt giây); bo: số món của bộ Nguyệt Thực; cdr: giảm hồi chiêu
+// B gồm cả thú cưng (congThu) và ngoại trang đang mặc (congNT, có cả st chí mạng); bộ ngoại trang đủ món nằm ở CONG_TRAN.p (congBo)
 // n4: số của cây nghề 4 (kn4); atk, hp của dòng 3 và Thiết Kỵ Xung Phong
 // CONG_TRAN: phần cộng cho cả thị trấn, đặt lại mỗi bước vì chiSo không nhận S. v: ATK, DEF từ Ngục Sâu (congTran của logic/nguc.js); p: bốn công trình (congCT của logic/nangct.js), khóa như KHOA_CS; troi: thời tiết đang diễn ra hoặc null (data/troi.js); n: Sổ tay quái vật cộng sát thương lên từng nhóm quái.
 // Thuốc sức mạnh, phòng ngự cộng chung với các % khác; thuốc tốc độ nhân tốc đánh, tốc chạy, không vào aspdGoc.
 export const CONG_TRAN = { v: 0, p: {}, troi: null, n: [0, 0, 0], tuan: '' };
 export const troiCua = h => h.r?.st === 'san' ? CONG_TRAN.troi : null;   // thời tiết chỉ ảnh hưởng người đang săn
-export const datCong = S => { CONG_TRAN.v = congTran(S); CONG_TRAN.p = congDV(S, congCT(S)); CONG_TRAN.troi = TROI[dangTroi(S)] || null; CONG_TRAN.n = congSK(S); CONG_TRAN.tuan = kTuan(S); };
+export const datCong = S => { CONG_TRAN.v = congTran(S); CONG_TRAN.p = congBo(S, congDV(S, congCT(S))); CONG_TRAN.troi = TROI[dangTroi(S)] || null; CONG_TRAN.n = congSK(S); CONG_TRAN.tuan = kTuan(S); };
 const KHONG_TT = Object.freeze({}), CHE = BO7[5].chuKy - BO7[5].tg;
 export const dangChe = r => r?.pha > CHE;   // đang trong 5 giây Trăng che của bộ 5 món; r.pha: giây trong chu kỳ, 0 khi không đánh
 export function chiSo(h) {
   const b = NGHE[h.nghe].b, t = TINH_CACH[h.tc][2], P = i => h.diem[i], cong = k => (b[k] || 0) + (t[k] || 0);
-  const A = h.sao || 0, E = tongTB(h), B = congThu(h, congBP(h)), u = kn4(h), goc = (k, i) => GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0), f = (k, i, them = 0) => Math.round(goc(k, i) * (1 + (E.p[k] || 0) + (B[k] || 0) + (u[k] || 0) + (k === 'atk' || k === 'def' ? CONG_TRAN.v : 0) + (CONG_TRAN.p[k] || 0) + them));
+  const A = h.sao || 0, E = tongTB(h), B = congNT(h, congThu(h, congBP(h))), u = kn4(h), goc = (k, i) => GOC[k] * (1 + A) * (1 + .1 * P(i)) * (1 + .01 * (h.cap - 1)) * (1 + cong(k)) + (E.c[k] || 0), f = (k, i, them = 0) => Math.round(goc(k, i) * (1 + (E.p[k] || 0) + (B[k] || 0) + (u[k] || 0) + (k === 'atk' || k === 'def' ? CONG_TRAN.v : 0) + (CONG_TRAN.p[k] || 0) + them));
   const r = h.r, U = heThuoc(r), tt = r?.tt > 0 ? TT7.nghe[h.nghe] : KHONG_TT, che = E.bo >= 5 && dangChe(r); if (tt.hutMau) E.p.hutMau = (E.p.hutMau || 0) + tt.hutMau;
   const an = u.k?.atkMoiAn && r?.an4?.n || 0, K = [kn(h, 0), kn(h, 1), kn(h, 2)], hl = r?.hl, x = hl && hl[0] > 0 ? K[0] : {}, y = hl && hl[1] > 0 ? K[1] : {}, z = K[2], w = kn2(h), v = kn3(h), atk3 = v.tiLeBoQuaNeVaDEF || v.tiLeMoiGiay && r?.n3 > 0 ? v.atk : 0, nhip = (nhanh, cham = 0) => Math.max(.25, 2.5 / nhanh / (1 - cham + .1 * P(8) + cong('aspd') + (E.p.aspd || 0) + (B.aspd || 0) + (r?.cuong > 0 ? HIEU_LUC.cuongNo.aspd : 0) + (r?.satY ? r.satY.n * z.tocDanhMoiLan : 0))), hp = f('hp', 0, z.hp);
   const qua = u.p.camKiem && x.tg ? Math.min(Math.ceil(x.tg), Math.floor(x.tg - hl[0] + 1e-6) + 1) : 0;   // Cấm Kiếm: số giây đã qua của Cuồng nộ
   const atkThem = qua * (u.p.camKiem || 0) + (r?.mong?.he || 0) + (z.nguongHP && h.hp < hp * z.nguongHP ? z.atkKhiThapMau : 0) + (w.atk || 0) + atk3 + (r?.lenh?.he || 0) + (an && an * (u.k.atkMoiAn + (u.b?.atkThem || 0))) + (r?.thanh?.he || 0) + (r?.hap?.he || 0) + U.atk;
   return { hp, sat: f('sat', 1), mood: f('mood', 2), sta: f('sta', 3), atk: f('atk', 4, atkThem), atkGoc: goc('atk', 4), def: f('def', 5, (r?.aura ? HIEU_LUC.auraDoc.def : 0) + (y.def || 0) + (tt.def || 0) + U.def),
-    crit: E.p.luonCrit || che ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100 + (B.crit || 0), 0, 100) + ((y.crit || 0) + (r?.set?.he || 0) + (tt.crit || 0)) * 100, cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100 + (z.stChiMang || 0) * 100 + (CONG_TRAN.p.cdmg || 0) * 100 + (che ? BO7[5].cdmg * 100 : 0) + ((u.cdmg || 0) + (r?.trieu?.he || 0) + (an >= u.k?.toiDa && u.b?.cdmg || 0)) * 100),
+    crit: E.p.luonCrit || che ? 100 : kep(5 + P(6) + THUC_TINH.crit * A + cong('crit') + (E.p.crit || 0) * 100 + (B.crit || 0), 0, 100) + ((y.crit || 0) + (r?.set?.he || 0) + (tt.crit || 0)) * 100, cdmg: Math.min(E.p.luonCrit ? HIEU_LUC.tranSTCrit : Infinity, 50 + 5 * P(7) + THUC_TINH.cdmg * A + (E.p.cdmg || 0) * 100 + (z.stChiMang || 0) * 100 + (CONG_TRAN.p.cdmg || 0) * 100 + (B.cdmg || 0) + (che ? BO7[5].cdmg * 100 : 0) + ((u.cdmg || 0) + (r?.trieu?.he || 0) + (an >= u.k?.toiDa && u.b?.cdmg || 0)) * 100),
     aspd: nhip((x.tocDanhX || 1) * (tt.tocDanhX || 1) * U.toc, troiCua(h)?.cham), aspdGoc: nhip(1), eva: kep(5 + P(9) + THUC_TINH.eva * A + cong('eva') + (E.p.eva || 0) * 100 + (B.eva || 0), 0, 50) + (y.ne || 0) * 100, spd: TOC_DI * (1 + cong('spd') + (E.p.spd || 0) + (B.spd || 0) + (CONG_TRAN.p.spd || 0)) * U.toc, bp: B, db: E.p, nhom: E.n.map((v, i) => v + CONG_TRAN.n[i]), tt, bo: E.bo, cdr: Math.min(CDR_MAX, E.p.cdr || 0),
     kn: K, n2: w, n3: v, n4: u, xuyen3: v.dpsX ? 0 : v.tiLeBoQuaDEFvaNe || v.tiLeBoQuaNeVaDEF || 0, skd: z.stKyNang || 0, stThuong: x.stDonThuong && !u.p.camKiem ? x.stDonThuong + (u.p.stThuong || 0) : 0, choang: y.tiLeChoang || 0, giap: y.giamTocDanhKeDanh || 0 };
 }
@@ -121,7 +123,7 @@ export function vePhong(S, h, R = Math.random) { if (h.o !== 'tran' || theoVT(S,
 export const nhanTinhThe = h => tongDiem(h) >= TINH_THE.tu;   // người này rời đi thì được 1 Tinh thể cộng điểm
 export function congDiem(S, h, i) { if (!(S.tinhThe > 0) || !(h.diem[i] < TINH_THE.max)) return false; S.tinhThe--; h.diem[i]++; return true; }
 // người đã khóa (h.khoa) thì không cho rời đi được
-export const choDi = (S, h) => { if (h.khoa || theoVT(S, h)) return false; datLaiBP(S, h); catThu(S, h); catThu(S, h, 1); catMu(S, h); S.tb.push(...Object.values(h.tb)); if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
+export const choDi = (S, h) => { if (h.khoa || theoVT(S, h)) return false; datLaiBP(S, h); catThu(S, h); catThu(S, h, 1); catMu(S, h); coiHetNT(S, h); S.tb.push(...Object.values(h.tb)); if (nhanTinhThe(h)) S.tinhThe++; S.thoSan = S.thoSan.filter(x => x !== h); return true; };
 
 // Gọi đi làm việc k (hp, sat, mood, sta). Trả về câu trả lời, hoặc null nếu người này không gọi được.
 export function goi(S, h, k, R = Math.random) {
@@ -316,7 +318,7 @@ export function docThoSan(h, co = new Set()) {
     const so = (v, a, b) => Number.isInteger(v) ? kep(v, a, b) : a; o.n4 = { i: h.n4.i, cap: Array.from({ length: 7 }, (_, r) => so(h.n4.cap[r], r ? 0 : 1, N4.cap)), chon: Array(7).fill(0) }; for (let r = 0; r < 7; r++) o.n4.chon[r] = so(h.n4.chon[r], 0, Math.max(0, nutDong4(o, r).length - 1));
   }
   if (o.o === 'tran' && Number.isInteger(h.hoc) && h.hoc > 10) { const [r, c] = nutCuaMa(h.hoc); if (h.hoc < 13 ? !o.n4 : o.n4 && nutDong4(o, r)[c] && o.n4.cap[r] < N4.cap && (!o.n4.cap[r] || o.n4.chon[r] === c)) o.hoc = h.hoc; }
-  docBP(o, h); const thu = docThuCua(h.thu); if (thu) o.thu = thu; const thu2 = moO2(o) && docThuCua(h.thu2); if (thu2 && thu2.l !== o.thu?.l) o.thu2 = thu2; docMuCua(h, o);
+  docBP(o, h); const thu = docThuCua(h.thu); if (thu) o.thu = thu; const thu2 = moO2(o) && docThuCua(h.thu2); if (thu2 && thu2.l !== o.thu?.l) o.thu2 = thu2; docMuCua(h, o); docNTCua(h, o);
   if (h.khoa === true) o.khoa = true; if (typeof h.khu === 'string' && laKhu(h.khu)) o.khu = h.khu; if (CONG_VT[h.cong]) o.cong = h.cong; if (h.veCho === true) o.veCho = true; if (NC.includes(h.goi)) o.goi = h.goi;
   o.tb = {}; for (const k of Object.keys(h.tb && typeof h.tb === 'object' ? h.tb : {})) { const it = docMon(h.tb[k], co); if (it && it.o === k && (k !== 'wpn' || it.n === o.nghe)) o.tb[k] = it; }
   if (Number.isInteger(h.mua) && o.o === 'tran') o.mua = h.mua;

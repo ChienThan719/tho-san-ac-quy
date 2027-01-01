@@ -8,7 +8,7 @@ import { taoBanDo } from './bando.js';
 import { icon } from './icon.js';
 import { veNguoi } from './nguoi.js';
 import { hinhO } from './odo.js';
-import { O_DO, O_PHU, O_DIEM, TINH_CACH } from '../data/thosan.js';
+import { O_DO, O_DIEM, TINH_CACH } from '../data/thosan.js';
 import { bangKho, theChe, theMon, theSam, timMon, capNhatTB } from './bangtrangbi.js';
 import * as TB from '../logic/trangbi.js';
 import * as DD from '../logic/doidong.js';
@@ -26,6 +26,9 @@ import { nhanQua } from '../logic/maqua.js';
 import { nhanYC, doiYC } from '../logic/bangtin.js';
 import { nangDV } from '../logic/danhvong.js';
 import { giaoThu, catThu, ghepThu, ghepHet } from '../logic/thucung.js';
+import { macNT, coiNT, anNT, raNT, raDu, doiNT, muaNT } from '../logic/ngoaitrang.js';
+import { theNT, loiBo } from './bangngoaitrang.js';
+import { tenNT } from '../data/ngoaitrang.js';
 import { tenThu } from '../data/thucung.js';
 import { sangNgay, xongNV, coQuaNV, nhanNV, moRuong, doiNV, chuQuaNV } from '../logic/nhiemvu.js';
 import { LOI_NV } from '../data/nhiemvu.js';
@@ -129,8 +132,9 @@ let dauS = null, dauN = '', dauM = '', luiNg = false, ketXem = 0;   // đang h�
 // trạng thái giao diện trang bị, xem đầu bangtrangbi.js; lui: các bảng để nút Đóng của thẻ con quay về
 const U = { hall: 'ttc', lib: 'cs', kqTH: null, kqR: null, quay: 'tb', lr: 'che', viec: 'cuong', them: false, khu: 'rung', locKhu: '', nhom: 'wpn', hid: null, o: null, sang: false, sl: 1, kho: 'tb', loc: '', xep: 'moi', chon: null, hoi: false, bac: 0, ra: [], khoaD: [], doi: null }; let lui = [], dauHtml = '';
 const CO_THE = { xaydung: 'lon cao', thosan: 'lon cao', kho: 'lon cao', 'ct:eq': 'lon cao', 'ct:smith': 'lon cao', nhiemvu: 'cao', 'ct:hall': 'cao', 'ct:library': 'cao' };   // cỡ thẻ: lon là rộng, cao là cao cố định để đổi ngăn không nhảy; không khai thì cỡ vừa, cao theo nội dung
-const THE_CON = ['che', 'mon', 'sam', 'doi', 'uong', 'noith', 'thuth', 'ruongth', 'cong', 'kqvt', 'sotay', 'troi', 'boc'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
-const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : loai === 'doi' ? theDoi(S, U) : loai === 'uong' ? theUong(S, id) : loai === 'noith' ? theNoi(S, tam.noi) : loai === 'thuth' ? theThuTH(S, +id, tam.hoi) : loai === 'ruongth' ? theRuongTH(S, U.kqTH) : loai === 'cong' ? theCong(S, +id) : loai === 'kqvt' ? theKQVT(S) : loai === 'sotay' ? theSoTay(S, +id) : loai === 'troi' ? theTroi(S) : loai === 'boc' ? theBoc(S, U.kqR) : NOI_DUNG[loai]();
+const THE_CON = ['che', 'mon', 'sam', 'doi', 'uong', 'noith', 'thuth', 'ruongth', 'cong', 'kqvt', 'sotay', 'troi', 'boc', 'nt'], laThe = m => ['ts', ...THE_CON].includes(m), homNay = () => new Date().toLocaleDateString('sv');
+const dungBang = (loai, id) => loai === 'ct' ? bangCongTrinh(S, id, { ...tam, U, ngay: homNay() }) : loai === 'ts' ? bangMotNguoi(S, tim(S, id), tam) : loai === 'che' ? theChe(S, U, id) : loai === 'mon' ? theMon(S, U, id) : loai === 'sam' ? theSam(S, id) : loai === 'doi' ? theDoi(S, U) : loai === 'uong' ? theUong(S, id) : loai === 'noith' ? theNoi(S, tam.noi) : loai === 'thuth' ? theThuTH(S, +id, tam.hoi) : loai === 'ruongth' ? theRuongTH(S, U.kqTH) : loai === 'cong' ? theCong(S, +id) : loai === 'kqvt' ? theKQVT(S) : loai === 'sotay' ? theSoTay(S, +id) : loai === 'troi' ? theTroi(S) : loai === 'boc' ? theBoc(S, U.kqR) : loai === 'nt' ? theNT(S, +id, tam.hoi) : NOI_DUNG[loai]();
+const xongNT = (k, i) => { if (k) { luu(); thanhTren(); AM.phat('ruong'); bao(k.bo != null ? loiBo(k.bo, Math.floor(Math.random() * 99)) : `Đã có thêm ${tenNT(i)}`); } veBang(true); };   // vừa mua hoặc đổi ngoại trang
 const conDo = (loai, id) => loai === 'mon' ? !!timMon(S, id) : loai === 'sam' ? tim(S, id.split('/')[0])?.o === 'tran' : loai === 'uong' ? coVP(S, id) > 0 : loai === 'noith' ? moTH(S) && !S.th.di : loai === 'thuth' ? moTH(S) : loai === 'ruongth' ? !!U.kqTH : loai === 'boc' ? !!U.kqR : loai === 'cong' ? hienCong(S) : loai === 'kqvt' ? !!S.vt.kq : loai === 'sukien' ? !!(kMua(S) || kTuan(S)) : true;
 let vm = null;   // tóm tắt lần vắng mặt vừa rồi
 function xetVangMat() { sangMua(S); sangTuan(S); if (!S.lucLuu) return; const k = nhanVangMat(S, (Date.now() - S.lucLuu) / 1000, Date.now()); luu(); if (!k || !(k.vang || k.ha)) return; vm = k; if (k.giay >= 300) moBang('vangmat'); else bao('Khi bạn vắng mặt: +' + soGon(k.vang) + ' vàng'); }
@@ -146,7 +150,7 @@ function veO() {
 function veBang(giuCuon) {
   const b = $('bang'), n = $('noidung'), y = n.scrollTop, [loai, id] = (mo || '').split(':');
   document.body.classList.toggle('cobang', !!mo); b.inert = !mo;
-  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', noith: 'xaydung', thuth: 'xaydung', ruongth: 'xaydung', boc: 'xaydung', cong: 'xaydung', kqvt: 'xaydung', sotay: 'xaydung', troi: 'thitran', ts: 'thosan', che: 'xaydung', sam: 'thosan', doi: 'kho', uong: lui[0] === 'kho' ? 'kho' : 'xaydung', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
+  for (const t of document.querySelectorAll('#duoi button')) t.setAttribute('aria-current', String(t.dataset.act === 'tab:' + (mo ? ({ ct: 'xaydung', noith: 'xaydung', thuth: 'xaydung', ruongth: 'xaydung', boc: 'xaydung', nt: lui[0] === 'kho' ? 'kho' : 'xaydung', cong: 'xaydung', kqvt: 'xaydung', sotay: 'xaydung', troi: 'thitran', ts: 'thosan', che: 'xaydung', sam: 'thosan', doi: 'kho', uong: lui[0] === 'kho' ? 'kho' : 'xaydung', mon: lui[0]?.startsWith('ts') || lui[0] === 'thosan' ? 'thosan' : lui[0] === 'kho' ? 'kho' : 'xaydung' }[loai] || loai) : 'thitran')));
   if (!mo) return;   // giữ nguyên cỡ và nội dung trong lúc thẻ mờ đi
   document.body.classList.toggle('thets', laThe(loai)); document.body.classList.toggle('thenguoi', loai === 'ts'); b.dataset.co = CO_THE[mo] || '';
   if (loai === 'ts' && !tim(S, id)) return moBang('thosan');
@@ -292,7 +296,7 @@ const LENH = {
   dung: k => { if (!SACH[k]) return moThe('uong:' + k); const q = docSach(S, k); if (q.loi) return bao(q.loi); U.hall = 'ttc'; moBang('ct:hall'); daGoi(q); },
   uong: v => { const [k, id] = v.split('/'), h = tim(S, id), cu = h && TINH_CACH[h.tc][0], t = doiTC(S, h, k); if (t) { luu(); bao(`${h.ten}: ${cu} → ${t[0]} (${t[3]})`); } veBang(true); },
   thets: k => { tam = { the: k }; veBang(true); }, othu: o => { tam = { the: 'thucung', oThu: +o }; veBang(true); },
-  odo: k => bao(O_DO[k] ? O_DO[k] + ' chưa có.' : O_PHU[k] + ' sẽ thêm ở đợt sau.'),
+  odo: k => bao(O_DO[k] + ' chưa có.'),
   khoa: () => { if (mo.startsWith('mon:')) { const { it } = timMon(S, mo.split(':')[1]); if (TB.nguoiMua(S, it)) return bao('Món này đã có người mua'); if (it.khoa) delete it.khoa; else it.khoa = true; luu(); veBang(true); return bao(it.khoa ? 'Đã khóa: không bán, không phân rã' : 'Đã mở khóa'); }
     const h = tim(S, mo.split(':')[1]); h.khoa = !h.khoa; tam = { the: tam.the }; luu(); veBang(true); bao(h.khoa ? h.ten + ' đã khóa, không thể cho rời thị trấn' : 'Đã mở khóa cho ' + h.ten); },
   nl: id => { tam = { nl: id }; veBang(true); },
@@ -333,6 +337,11 @@ const LENH = {
   // thú cưng
   thugiao: v => { const [id, l, b, o = 0] = v.split('/'), h = tim(S, id); if (giaoThu(S, h, l, +b, Math.random, +o)) { luu(); bao(`${tenThu({ l, b: +b })} từ nay đi cùng ${h.ten}`); } veBang(true); }, thucat: v => { const [id, o = 0] = v.split('/'); if (catThu(S, tim(S, id), +o)) luu(); veBang(true); },
   ghephet: () => { const ds = ghepHet(S); if (ds.length) { luu(); bao('Ghép được ' + (ds.length > 4 ? ds.reduce((a, x) => a + x.n, 0) + ' con mới' : ds.map(x => `${x.n} ${tenThu(x)}`).join(', '))); } veBang(true); }, thughep: v => { const [l, b] = v.split('/'), t = ghepThu(S, l, +b); if (t) { luu(); bao(`Ghép được ${tenThu(t)}`); } veBang(true); }, khothu: () => { U.kho = 'thu'; moBang('kho'); }, xemthu: id => { moThe('ts:' + id); tam = { the: 'thucung' }; veBang(); },
+  // ngoại trang
+  nt: i => moThe('nt:' + i), khont: () => { U.kho = 'nt'; moBang('kho'); veBang(); }, ont: o => { tam = { the: 'ngoaitrang', oNT: o }; veBang(true); },
+  ntmac: v => { const [id, i] = v.split('/'), h = tim(S, id); if (macNT(S, h, +i)) { luu(); bao(`${h.ten} đã mặc ${tenNT(+i)}`); } veBang(true); }, ntcoi: v => { const [id, o] = v.split('/'); if (coiNT(S, tim(S, id), o)) luu(); veBang(true); }, ntan: v => { const [id, o] = v.split('/'); if (anNT(tim(S, id), o)) luu(); veBang(true); },
+  ntra: v => { const [i, t] = v.split('/'), n = t === 'co' && raNT(S, +i); if (n) { luu(); bao(`Được ${n} Vải Lụa`); } tam = { hoi: t === 'hoi' }; veBang(true); }, ntdu: t => { const n = t === 'co' && raDu(S); if (n) { luu(); bao(`Được ${n} Vải Lụa`); } U.hoiDu = t === 'hoi'; veBang(true); },
+  ntdoi: i => xongNT(doiNT(S, +i), +i), ntmua: j => { const k = muaNT(S, +j); xongNT(k, k?.i); },
   // bốn công trình mới, Tiệm thuốc
   nangcs: v => { const [id, i, n] = v.split('/'); if (nangCS(S, id, +i, +n)) { luu(); thanhTren(); } veBang(true); }, nangth: n => { if (nangThuoc(S, +n)) { luu(); thanhTren(); } veBang(true); },
   bacth: b => { U.bacT = +b; veBang(true); }, pha: v => { const [k, b, me] = v.split('/'); if (pha(S, k, +b, +me)) luu(); veBang(true); }, tupha: () => { S.thuoc.tu = !S.thuoc.tu; luu(); veBang(true); }, muath: k => { S.thuoc.bat[k] = !S.thuoc.bat[k]; luu(); veBang(true); },

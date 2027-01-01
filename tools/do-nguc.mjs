@@ -1,5 +1,5 @@
 // Đo Ngục Sâu: đội trung bình của từng thế giới đi từ tầng 1 thì tới đâu, và máu Chúa Ngục nên là bao nhiêu (1% đội mạnh nhất đánh 5 phút).
-// Chạy: node tools/do-nguc.mjs [doi | manh | nghe3 | nghe4 | cay] [số lần]. cay [nghề]: đủ cây nghề 4 cấp 10 (dòng 3 ATK, dòng 5 sát thương chí mạng), từng nút công của dòng 2 và từng nút dòng 7. nghe4: 10 hướng nghề 4 (dòng 1 và 7 cấp 10) so với cùng người có nghề 2, 3 cấp 30. nghe3: sát thương 15 nhánh nghề 3 cấp 30 trên 1 con và trên đám 4 con, so với cùng người chưa có nghề 3. Chỉ để tham khảo: số trong data/nguc.js đã chốt theo DPS nghề 2.
+// Chạy: node tools/do-nguc.mjs [doi | manh | nghe3 | nghe4 | cay] [số lần]. cay [nghề]: đủ cây nghề 4 cấp 10 (dòng 3 ATK, dòng 5 sát thương chí mạng), từng nút công của dòng 2 và từng nút dòng 7. nghe4: 10 hướng nghề 4 (dòng 1 và 7 cấp 10) so với cùng người có nghề 2, 3 cấp 30. nghe3: sát thương 15 nhánh nghề 3 cấp 30 trên 1 con và trên đám 4 con, so với cùng người chưa có nghề 3. Biến NT=1: đủ 8 bộ ngoại trang, NT=2: thêm mỗi người 4 món Huyền thoại. Chỉ để tham khảo: số trong data/nguc.js đã chốt theo DPS nghề 2.
 import * as D from '../game/data/trangbi.js';
 import * as W from '../game/data/thegioi.js';
 import { NGUC } from '../game/data/nguc.js';
@@ -9,7 +9,7 @@ import * as TB from '../game/logic/trangbi.js';
 import * as G from '../game/logic/nguc.js';
 import * as C from '../game/logic/chieu.js';
 import { banMoi } from '../game/logic/luu.js';
-const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, NC = ['hp', 'sat', 'mood', 'sta'], NG = ['war', 'arc', 'mag', 'kni', 'ass'], KHO = Object.keys(D.KHO_DONG);
+const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, NC = ['hp', 'sat', 'mood', 'sta'], NG = ['war', 'arc', 'mag', 'kni', 'ass'], KHO = Object.keys(D.KHO_DONG), NT = +(process.env.NT || 0);
 // đội trung bình: đồ chất lượng Thường, dòng phụ ở giữa, không Mũ và Đai
 const TB_ = [{ tg: 0, k: 'rung', b: 0, en: 10, kn: [2, 2, 2] }, { tg: 1, k: 'dam', b: 1, en: 10, kn: [4, 3, 4] }, { tg: 2, k: 'dam', b: 2, en: 10, kn: [6, 5, 6] }, { tg: 3, k: 'dam', b: 3, en: 15, kn: [8, 5, 8] }, { tg: 4, k: 'nui', b: 4, en: 15, kn: [10, 5, 10] }, { tg: 5, k: 'nui', b: 5, en: 15, kn: [10, 5, 10], n2: 1 }, { tg: 6, k: 'nui', b: 6, en: 20, th: 3, pt: 2, kn: [10, 5, 10], n2: 30 }];
 function mac(h, o, nghe, i2, R) {
@@ -19,9 +19,9 @@ function mac(h, o, nghe, i2, R) {
     if (o.th) it.th = o.th; if (o.pt) it.pt = o.pt; if (o.max) it.ta = 'congLy'; if (b6 && !w) { const k = [...KHO]; it.d = o.max ? ['atk', 'aspd', 'cdmg', 'stBoss', 'crit'] : Array.from({ length: 5 }, () => k.splice(Math.floor(R() * k.length), 1)[0]); it.nh = 0; }
     it.p = TB.dongCua(it).map(d => o.max ? d[2] : Math.round((d[1] + d[2]) / 2)); h.tb[s] = it;
   }
-  for (const k of NC) h[k] = T.chiSo(h)[k];
+  if (NT > 1) h.nt = { vkdep: 7, trangphuc: 7, phukien: 7, khiendep: 7 }; for (const k of NC) h[k] = T.chiSo(h)[k];
 }
-function taoDoi(o, nghe, R) { const S = banMoi(); S.da = 1e5; S.ct.hall = 5; T.trieuHoi(S, 10, R); S.den = 1e12; S.gio = 100; S.tuHoc = false; S.tg = o.tg; S.thoSan = S.thoSan.filter(h => h.o === 'tran').slice(0, nghe.length); S.thoSan.forEach((h, i) => mac(h, o, nghe[i], i % 3, R)); return S; }
+function taoDoi(o, nghe, R) { const S = banMoi(); S.da = 1e5; S.ct.hall = 5; T.trieuHoi(S, 10, R); S.den = 1e12; S.gio = 100; S.tuHoc = false; S.tg = o.tg; if (NT) S.nt.bo = [0, 1, 2, 3, 4, 5, 6, 7]; T.datCong(S); S.thoSan = S.thoSan.filter(h => h.o === 'tran').slice(0, nghe.length); S.thoSan.forEach((h, i) => mac(h, o, nghe[i], i % 3, R)); return S; }
 const [viec = 'doi', lan = 5] = process.argv.slice(2);
 if (viec === 'doi') for (const o of TB_) for (const nghe of [['kni', 'arc', 'mag', 'ass'], ['war', 'arc', 'mag', 'ass'], ['arc', 'arc', 'mag', 'ass']]) {
   const kq = []; for (let l = 0; l < +lan; l++) {

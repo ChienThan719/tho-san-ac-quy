@@ -1,4 +1,4 @@
-# Đợt 21: Shop mới, rương và 6 ô tím (duyệt 27/12/2026; 21a xong, 21b chưa làm)
+# Đợt 21: Shop mới, rương và 6 ô tím (duyệt 27/12/2026; 21a xong, 21b xong 2/1/2027)
 
 Người dùng yêu cầu 27/12/2026: "mở rộng shop, cho thêm đồ, cho thêm rương mở ra các món ngẫu nhiên, có cả ngoại trang nv, ngoại trang vk, pet, là 6 ô tím tím quanh hunter"; rồi "ngoại trang cộng, ít thôi như kiểu atk 6%", "thêm kiểu set ngoại trang khi đủ thì thêm chỉ số cho toàn bộ hunter".
 

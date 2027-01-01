@@ -2,11 +2,12 @@
 
 ## Đang ở đâu (2/1/2027)
 
-- Xong: Đợt 21a (quầy Rương) và gói tối ưu (Ghép hết, số khung hình, nhạc 56 kbps, tách `CAUTRUC.md`).
-- **Việc kế tiếp: Đợt 21b, đã được duyệt, chưa viết dòng code nào.**
-  - Mô tả và số liệu: `mota/dot-21.md` mục 4 đến 6. Đọc thêm mục Rương, Cửa hàng đá quý, Skin nghề trong `CAUTRUC.md`.
-  - Hình đã có: `thietke/icon-ngoaitrang1.jpeg` (nền hồng), `thietke/icon-ngoaitrang2.jpeg` (nền xanh lá). Lời thoại: nhóm 4 đến 6 trong `thietke/loi-ruong.txt`.
-  - Làm xong thì đo lại sức mạnh với boss và Ngục, báo số cho người dùng; không tự đổi máu boss.
+- Xong: Đợt 21 (21a quầy Rương, 21b ngoại trang) và gói tối ưu.
+- Đo lại sau 21b, chưa đổi máu boss; A là đủ 8 bộ, B là thêm 4 món Huyền thoại mỗi người:
+  - Boss Hư Không, đội đồ trung bình ở thế giới 8: hạ trong khoảng 460 giây → A 355 → B 290 (trung bình 4 lượt, lượt thua tính 600 giây).
+  - Boss tuần, boss thế giới, đội mạnh nhất: sát thương A +2%, B +3 đến 4%. Đội đồ trung bình đánh boss tuần: B +7%.
+  - Ngục, đội trung bình: bậc 3 sâu hơn vài tầng; bậc 4, 5 đội không có Hiệp sĩ trước dừng ở tầng 49, nay hạ được Chúa Ngục; bậc 6 vẫn dừng ở tầng 50.
+- Việc kế tiếp: chưa chốt, hỏi người dùng.
 - Chờ người dùng báo từ iPad thật: số khung hình, chơi không mạng, sự kiện cuối tuần đầu tiên.
 - Để sau: 18c Trung thu, xong trước 8/9/2027. Người dùng chưa muốn Nhiệm vụ người mới và Đấu Trường.
 

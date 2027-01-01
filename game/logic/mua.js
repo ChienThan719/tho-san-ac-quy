@@ -6,6 +6,7 @@ import { LE, MUA, MUNG_1, DS_MUA, QUAY, LOI_MUA, BAC_THU_MUA } from '../data/mua
 import { tenVP } from '../data/trangbi.js';
 import { luc, bay } from './san.js';
 import { noi, trongTran } from './thosan.js';
+import { coiNT } from './ngoaitrang.js';
 import { ngaySo } from './nhiemvu.js';
 
 export const muaMoi = () => ({ ma: '', ngay: 0, quai: 0, hop: false, dau: false, nhac: false, da: {}, mu: Object.fromEntries(DS_MUA.map(k => [k, 0])) });
@@ -62,7 +63,7 @@ export function muaQuay(S, i) {
 
 // --- mũ ---
 export function catMu(S, h) { if (!h?.mu) return false; S.mua.mu[h.mu]++; delete h.mu; return true; }
-export function doiMu(S, h, k, R = Math.random) { if (!h || !(S.mua.mu[k] > 0)) return false; S.mua.mu[k]--; catMu(S, h); h.mu = k; noi(h, 'mu_' + k, R); return true; }
+export function doiMu(S, h, k, R = Math.random) { if (!h || !(S.mua.mu[k] > 0)) return false; S.mua.mu[k]--; catMu(S, h); coiNT(S, h, 'phukien'); h.mu = k; noi(h, 'mu_' + k, R); return true; }
 
 const TIENG = 45;   // đi trong thị trấn vào mùa, trung bình ngần này giây nói một câu
 export function buocMua(S, dt, R = Math.random) { const k = kMua(S); if (k) for (const h of trongTran(S)) if (!h.chet && h.r?.c === 'tran' && h.r.st === 'di' && !h.r.noi && R() < dt / TIENG) noi(h, coLiXi(S) && R() < .5 ? 'chucTet' : 'dao_' + k, R); }

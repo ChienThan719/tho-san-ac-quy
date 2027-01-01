@@ -38,8 +38,8 @@ const SKIN = {
     { vk: gay('loop', 'gold', 'red'), sau: [do_.sau], giua: [...aoDai('#d23a24', '#5a1c16'), do_.truoc, ['shoulders/epaulets/{t}/{a}', '#ffc24a']], tren: [['hat/magic/wizard/base/adult/{a}', '#d23a24']] },
   ],
   kni: [
-    { vk: kiem('gold'), sau: [trang.sau], giua: [...sat('#f0ead8', '#e2c070'), trang.truoc, vai('#e8c04a')], truoc: [['shield/heater/original/paint/fg/{a}', '#f2f0ea'], ['shield/heater/original/trim/fg/{a}', '#e8b83a']] },
-    { vk: kiem('silver'), giua: [...sat('#c2ccd8', '#a8b4c4'), vai('#dce4ee')], tren: [['hat/helmet/armet/adult/{a}', '#ccd6e2']], truoc: [['shield/kite/{g}/{a}/kite_gray_gray']], trum: true },
+    { vk: kiem('gold'), sau: [trang.sau], giua: [...sat('#f0ead8', '#e2c070'), trang.truoc, vai('#e8c04a')], khien: [['shield/heater/original/paint/fg/{a}', '#f2f0ea'], ['shield/heater/original/trim/fg/{a}', '#e8b83a']] },
+    { vk: kiem('silver'), giua: [...sat('#c2ccd8', '#a8b4c4'), vai('#dce4ee')], tren: [['hat/helmet/armet/adult/{a}', '#ccd6e2']], khien: [['shield/kite/{g}/{a}/kite_gray_gray']], trum: true },
     { vk: dai('#5a5468'), sau: [tim.sau], giua: [...sat('#3c3a48', '#34323e'), tim.truoc, vai('#4a4658')], tren: [['hat/helmet/greathelm/{g}/{a}', '#4c4a5a']], trum: true },
   ],
   ass: [
@@ -48,10 +48,10 @@ const SKIN = {
     { vk: giao('dragonspear', 'silver'), giua: [...aoDai('#e8f4f0', '#3a9a94'), vai('#5ac4b8')], tren: [['hat/headband/tied/adult/{a}', '#3ab4a8']] },
   ],
 };
-const GOC = { kni: { vk: vk(['sword/longsword_alt/walk/behind/longsword_alt', 'sword/longsword_alt/walk/longsword_alt', 'sword/longsword_alt/slash/behind/longsword_alt', 'sword/longsword_alt/slash/longsword_alt']), truoc: [['shield/round/{a}/brown']] } };
+const GOC = { kni: { vk: vk(['sword/longsword_alt/walk/behind/longsword_alt', 'sword/longsword_alt/walk/longsword_alt', 'sword/longsword_alt/slash/behind/longsword_alt', 'sword/longsword_alt/slash/longsword_alt']), khien: [['shield/round/{a}/brown']] } };
 // Món thêm, đeo chồng lên bộ nghề 2. '@…' là hình tự vẽ (xem VE), kiemKhi nhuộm lại vũ khí của bộ, boMu là các bộ nghề 2 phải bỏ mũ, trum là mũ mới che tóc.
 const vaiTo = m => ['shoulders/mantal/{t}/{a}', m], sung = (k, m) => ['bg', 'fg'].map(x => [`hat/accessory/horns_${k}/${x}/adult/{a}`, m]), canh = (k, m) => ({ sau: [[`body/wings/${k}/adult/bg/{a}/${m[0]}`, m[1]]], giua: [[`body/wings/${k}/adult/fg/{a}/${m[0]}`, m[1]]] });
-const aoChoang = (m, o) => ({ sau: [['@choang', m, o]] }), vong = (a, b = a) => ({ sau: [['@vong', a, { b, nua: 0 }]], truoc: [['@vong', a, { b, nua: 1 }]] }), mien = m => [['hat/formal/crown/adult/{a}/gold', m]];
+const aoChoang = (m, o) => ({ sau: [['@choang', m, o]] }), vong = (a, b = a) => ({ vong: true, sau: [['@vong', a, { b, nua: 0 }]], truoc: [['@vong', a, { b, nua: 1 }]] }), mien = m => [['hat/formal/crown/adult/{a}/gold', m]];
 const MON3 = {
   war: [aoChoang('#c42234', { vien: '#f0c04a' }), { kiemKhi: '#a4e2ff' }, { sau: [['@khanBay', '#3fb89c']], giua: [['neck/scarf/{a}', '#3fb89c']] }],
   arc: [{ boMu: [0, 1, 2], tren: [['hat/cloth/leather_cap/adult/{a}/green'], ['hat/cloth/leather_cap/feather/adult/{a}/red']] }, { tren: [['@matNa', '#5cb838']], truoc: [['neck/scarf/{a}', '#5cb838']] }, { tren: [vaiTo('#4a4060')] }],
@@ -66,29 +66,55 @@ const MON4 = {
   kni: [canh('feathered', ['white']), { tren: [['@haoQuang', '#ffe27a']] }],
   ass: [{ boMu: [0], tren: mien('#6a4a9a') }, { ...canh('bat', ['black']), boMu: [0, 1, 2], trum: true, tren: [['hat/cloth/hood/adult/{a}', '#2a2632']] }],
 };
+// Ngoại trang (đợt 21b, data/ngoaitrang.js): tám bộ theo thứ tự BO_NT. Mỗi ảnh có đủ 5 động tác vì nghề nào cũng mặc được: ao trang phục, pk phụ kiện (dau: đội lên đầu nên thay mũ của nghề), kh khiên (nhóm 0 đeo lưng, nhóm 3 cầm tay cho Hiệp sĩ)
+const AO = [
+  { giua: [...sat('#a9b1bb', '#8a929c'), vai('#b8c0ca'), ['torso/waist/belt_leather/{g}/{a}', '#7a4a28']] },
+  { giua: [quan('#5a4630'), giay('#4a3324'), ao('#4f8f3c'), da('#7a5230'), vai('#3f6e30')] },
+  { giua: [quan('#b89a66'), giay('#7a5230'), ao('#e6cf9c'), da('#b08850'), ['torso/waist/sash/{g}/{a}', '#a8452e'], ['neck/scarf/{a}', '#e6cf9c']] },
+  { giua: [...aoDai('#a4daf6', '#5f8fc0'), vaiTo('#f2faff'), ['torso/waist/sash/{g}/{a}', '#4a86c0']] },
+  { giua: [...aoDai('#f7a8c6', '#b8567e'), ['torso/waist/sash/{g}/{a}', '#c23f74']] },
+  { sau: [['@choang', '#3a3468', { vien: '#8a72d8' }]], giua: [quan('#26233a'), giay('#1c1a28'), ao('#3a3654'), da('#26233a'), ['shoulders/epaulets/{t}/{a}', '#6a5aa8']] },
+  { giua: [...aoDai('#fbf6e6', '#d9b860'), ['torso/waist/sash/{g}/{a}', '#e0b23c'], ['shoulders/epaulets/{t}/{a}', '#f0c850']] },
+  { sau: [['@choang', '#7a1a14', { rach: true }]], giua: [...sat('#c2301e', '#4a2428'), vai('#e04a24')] },
+];
+const PK = [
+  { dau: true, trum: true, tren: [['hat/helmet/armet/adult/{a}', '#aab2bc'], ['hat/accessory/plumage/adult/{a}', '#d02c20']] },
+  { dau: true, trum: true, tren: [['hat/cloth/hood/adult/{a}', '#4a8a38']] },
+  { dau: true, tren: [['hat/cloth/bandana2/adult/{a}', '#a8452e']], truoc: [['neck/scarf/{a}', '#a8452e']] },
+  { dau: true, tren: [['hat/formal/crown/adult/{a}/gold', '#8fdcff']] },
+  { dau: true, tren: [['@hoa', '#f7a0c2']] },
+  canh('bat', ['black', '#4a4078']),
+  { ...canh('feathered', ['white']), tren: [['@haoQuang', '#ffe27a']] },
+  { dau: true, tren: sung('upward', '#d8402a') },
+];
+const KH = PK.map((_, i) => ({ sau: [['@khienLung', i]], truoc: [['@khienTay', i]] })), KHIEN_MAU = 'shield/round/{a}/brown';   // khiên cầm tay đặt đúng chỗ chiếc khiên tròn của bộ LPC
+const DT_NT = [['walk', 9, 'war'], ['slash', 6, 'war'], ['thrust', 8, 'ass'], ['shoot', 13, 'arc'], ['spellcast', 7, 'mag']];   // [động tác, số khung, lấy đầu của nghề nào]
 const DON = { war: ['slash', 6], kni: ['slash', 6], ass: ['thrust', 8], mag: ['thrust', 7], arc: ['shoot', 13] };   // Pháp sư nghề 2 chĩa gậy như Sát thủ đâm thương (bỏ khung cuối cho đủ 7), vì gậy LPC không có động tác vẫy
 const taiAnh = async p => { const f = new URL('thietke/lpc/' + p, goc); if (!existsSync(f)) { const r = await fetch(KHO + p); if (!r.ok) throw new Error(r.status + ' ' + p); mkdirSync(dirname(fileURLToPath(f)), { recursive: true }); writeFileSync(f, Buffer.from(await r.arrayBuffer())); } return readFileSync(f); };
 
 const dung = {}, viec = [];   // viec: mỗi ảnh gồm danh sách [nhóm 0–3, hàng, đường dẫn hoặc tên hình tự vẽ, màu, kiểu hoặc tùy chọn]
-const them = (V, nhom, lop, a, g) => { if (!lop) return; const l = Array.isArray(lop) ? lop : lop[g === 'male' ? 'nam' : 'nu']; if (!l) return; if (l[0][0] === '@') return V.ds.push([nhom, a === 'walk' ? 0 : 1, l[0], l[1], l[2]]); const p = 'spritesheets/' + l[0].replaceAll('{a}', a).replaceAll('{g}', g).replaceAll('{t}', g === 'male' ? 'male' : 'thin') + '.png'; V.ds.push([nhom, a === 'walk' ? 0 : 1, p, l[1] || null]); dung[p] = 1; return V.ds.at(-1); };
+const them = (V, nhom, lop, r, g) => { if (!lop) return; const a = V.hg[r][0], l = Array.isArray(lop) ? lop : lop[g === 'male' ? 'nam' : 'nu']; if (!l) return; if (l[0][0] === '@') { if (l[0] !== '@khienTay') return V.ds.push([nhom, r, l[0], l[1], l[2]]); if (r > 1) return; const k = 'spritesheets/' + KHIEN_MAU.replace('{a}', a) + '.png'; dung[k] = 1; return V.ds.push([nhom, r, l[0], l[1], k]); } const p = 'spritesheets/' + l[0].replaceAll('{a}', a).replaceAll('{g}', g).replaceAll('{t}', g === 'male' ? 'male' : 'thin') + '.png'; V.ds.push([nhom, r, p, l[1] || null]); dung[p] = 1; return V.ds.at(-1); };
 const moi = (B, t) => Object.entries(B).flatMap(([k, v]) => v.map((s, i) => [k, t + i, s])), mon3 = moi(MON3, 'b').flatMap(([k, t, s]) => s.kiemKhi ? SKIN[k].map((x, i) => [k, t + '-' + i, { vk: x.vk.map(y => y && [y[0], s.kiemKhi]), haiTay: x.haiTay, quang: true }]) : [[k, t, s]]);
-for (const [nghe, i, s] of [...moi(SKIN, ''), ...Object.entries(GOC).map(([k, s]) => [k, 'goc', s]), ...mon3, ...moi(MON4, 'c')]) for (const g of ['male', 'female']) {
-  const V = { ten: `${nghe}-${i}-${g}`, nghe, i, g, n: DON[nghe][1], trum: s.trum, boMu: s.boMu, quang: s.quang, ds: [] }, vk = s.vk || [];
-  for (const a of ['walk', DON[nghe][0]]) {
-    const o = a === 'walk' ? 0 : 2; for (const l of s.sau || []) them(V, 0, l, a, g);
-    if (s.haiTay) for (const l of [vk[o], vk[o + 1]]) them(V, 0, l, a, g)?.push('trai');
-    for (let q = o; q < vk.length; q += 4) them(V, 0, vk[q], a, g); for (const l of s.giua || []) them(V, 1, l, a, g); for (const l of s.tren || []) them(V, 2, l, a, g); for (const l of s.truoc || []) them(V, 3, l, a, g); for (let q = o + 1; q < vk.length; q += 4) them(V, 3, vk[q], a, g); them(V, 3, s.ten?.[o + 1], a, g);
-  }
-  viec.push(V);
+// vũ khí (v…) và khiên (k…) của bộ nghề 2 để ảnh riêng, vì ngoại trang đổi được từng thứ
+const tach = ([k, i, { vk, ten, haiTay, khien, ...s }]) => [[k, i, s], [k, 'v' + i, { vk, ten, haiTay, le: 3 }], [k, 'k' + i, { truoc: khien }]];
+for (const [nghe, i, s] of [...[...moi(SKIN, ''), ...Object.entries(GOC).map(([k, s]) => [k, 'goc', s])].flatMap(tach), ...mon3, ...moi(MON4, 'c'), ...moi({ nt: AO }, 'ao'), ...moi({ nt: PK }, 'pk'), ...moi({ nt: KH }, 'kh')]) for (const g of ['male', 'female']) {
+  const dau = nghe === 'mag' ? 'ass' : nghe, V = { ten: `${nghe}-${i}-${g}`, nghe, i, g, hg: nghe === 'nt' ? DT_NT : [['walk', 9, dau], [...DON[nghe], dau]], cot: nghe === 'nt' ? 13 : Math.max(9, DON[nghe][1]), le: s.le || 0, trum: s.trum, boMu: s.boMu, dau: s.dau, vong: s.vong, quang: s.quang, ds: [] }, vk = s.vk || [];
+  V.hg.forEach((_, r) => {
+    const o = r ? 2 : 0; for (const l of s.sau || []) them(V, 0, l, r, g);
+    if (s.haiTay) for (const l of [vk[o], vk[o + 1]]) them(V, 0, l, r, g)?.push('trai');
+    for (let q = o; q < vk.length; q += 4) them(V, 0, vk[q], r, g); for (const l of s.giua || []) them(V, 1, l, r, g); for (const l of s.tren || []) them(V, 2, l, r, g); for (const l of s.truoc || []) them(V, 3, l, r, g); for (let q = o + 1; q < vk.length; q += 4) them(V, 3, vk[q], r, g); them(V, 3, s.ten?.[o + 1], r, g);
+  });
+  if (V.ds.length) viec.push(V);
 }
 const P = Object.keys(dung), loi = []; for (let i = 0; i < P.length; i += 12) await Promise.all(P.slice(i, i + 12).map(async p => { try { dung[p] = 'data:image/png;base64,' + (await taiAnh(p)).toString('base64'); } catch (e) { loi.push(e.message); } }));
 if (loi.length) { console.error('Không tải được:\n' + loi.join('\n')); process.exit(1); }
 
 const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { console.error(e); process.exit(1); });
-const nguoi = Object.fromEntries(['war', 'arc', 'ass', 'kni'].flatMap(k => ['male', 'female'].map(g => [k + '_' + g, 'data:image/png;base64,' + readFileSync(new URL(`game/art/thosan/${k}_${g}.png`, goc)).toString('base64')])));
-const kq = await p.evaluate(async ({ viec, dung, nguoi, LOP }) => {
+const nguoi = Object.fromEntries(['war', 'arc', 'ass', 'kni', 'mag'].flatMap(k => ['male', 'female'].map(g => [k + '_' + g, 'data:image/png;base64,' + readFileSync(new URL(`game/art/thosan/${k}_${g}.png`, goc)).toString('base64')])));
+const icon = [1, 2].map(i => 'data:image/webp;base64,' + readFileSync(new URL(`game/art/icon-ngoaitrang${i}.webp`, goc)).toString('base64'));
+const kq = await p.evaluate(async ({ viec, dung, nguoi, LOP, icon }) => {
   const nap = async u => { const i = new Image(); i.src = u; await i.decode(); return i; }, vai = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, C = 256, nho = new Map(), anh = {}, ng = {};
-  for (const k in dung) anh[k] = await nap(dung[k]); for (const k in nguoi) ng[k] = await nap(nguoi[k]);
+  for (const k in dung) anh[k] = await nap(dung[k]); for (const k in nguoi) ng[k] = await nap(nguoi[k]); const IC = await Promise.all(icon.map(nap));
   // hàng quay phải, nhuộm theo độ sáng
   const hang = (p, mau) => {
     const k = p + mau; if (nho.has(k)) return nho.get(k); const im = anh[p], s = im.height / 4, c = vai(im.width, s), g = c.getContext('2d'); g.drawImage(im, 0, -3 * s);
@@ -101,7 +127,7 @@ const kq = await p.evaluate(async ({ viec, dung, nguoi, LOP }) => {
   };
   // khung bao và điểm ảnh của đầu trong từng khung hình, để hình tự vẽ bám theo người
   const dau = new Map(), layDau = (V, h, f) => {
-    const T = (V.nghe === 'mag' ? 'ass' : V.nghe) + '_' + V.g, k = T + h + f; if (dau.has(k)) return dau.get(k); const c = vai(64, 64), x = c.getContext('2d'); x.drawImage(ng[T], f * 64, LOP[T].head0[1] * 192 + h * 64, 64, 64, 0, 0, 64, 64);
+    const T = V.hg[h][2] + '_' + V.g; h = Math.min(h, 1); const k = T + h + f; if (dau.has(k)) return dau.get(k); const c = vai(64, 64), x = c.getContext('2d'); x.drawImage(ng[T], f * 64, LOP[T].head0[1] * 192 + h * 64, 64, 64, 0, 0, 64, 64);
     const a = x.getImageData(0, 0, 64, 64).data, m = { L: 64, T: 64, R: 0, B: 0, a }; for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (a[(y * 64 + x) * 4 + 3]) { m.L = Math.min(m.L, x); m.R = Math.max(m.R, x); m.T = Math.min(m.T, y); m.B = Math.max(m.B, y); }
     dau.set(k, m); return m;
   };
@@ -123,28 +149,33 @@ const kq = await p.evaluate(async ({ viec, dung, nguoi, LOP }) => {
       for (let i = 0; i < 8; i++) if (i % 2 === nua) { const x = Math.round(cx + 19 * Math.cos(i * 2.4)), len = (f * 5 + i * 9) % 30, y = cy - 1 - len, k = x < cx ? mau : b, o = 1 - len / 34; cham(x, y, mauK(k, 1.6), o); cham(x, y + 1, k, o); cham(x, y + 2, k, o * .5); if (i % 3 === 0) { cham(x - 1, y + 1, k, o * .6); cham(x + 1, y + 1, k, o * .6); } }
     },
   };
+  VE['@hoa'] = (cham, m, h, f, mau) => { const H = ['.aa.aa.', 'aabaaba', '.abcba.', 'aabaaba', '.aa.aa.'], ve = (x0, y0, S) => S.forEach((d, y) => [...d].forEach((c, x) => c !== '.' && cham(x0 + x, y0 + y, c === 'a' ? mau : c === 'b' ? mauK(mau, 1.55) : '#ffd45a'))), x = m.L + 2, y = m.T + 7; for (let i = 0; i < 11; i++) cham(x + 1 + i, y + 8 - Math.round(i * .8), '#6b4630'); for (const [i, j] of [[-1, 0], [7, 0], [3, -1], [3, 5]]) cham(x + i, y + j, mauK(mau, .5)); ve(x, y, H); ve(x + 7, y - 4, ['.a.a.', 'abcba', '.a.a.']); cham(x - 1, y + 8, mau); cham(x, y + 9, mauK(mau, 1.4)); };
+  // khiên của ngoại trang: thu nhỏ từ icon Gemini, mép cắt gọn cho hợp hình pixel
+  const khienNho = (i, w, h) => { const c = vai(w, h), g = c.getContext('2d'), im = IC[i >> 2], o = im.width / 4; g.imageSmoothingQuality = 'high'; g.drawImage(im, 3 * o + o * .06, (i % 4) * o + o * .06, o * .88, o * .88, 0, 0, w, h); const d = g.getImageData(0, 0, w, h); for (let p = 3; p < d.data.length; p += 4) d.data[p] = d.data[p] > 110 ? 255 : 0; g.putImageData(d, 0, 0); return c; };
+  const bao = new Map(), baoKhien = (p, f) => { const k = p + f; if (bao.has(k)) return bao.get(k); const { c } = hang(p, null), a = c.getContext('2d').getImageData(f * 64, 0, 64, 64).data, B = [64, 64, 0, 0]; for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (a[(y * 64 + x) * 4 + 3]) { B[0] = Math.min(B[0], x); B[1] = Math.min(B[1], y); B[2] = Math.max(B[2], x + 1); B[3] = Math.max(B[3], y + 1); } bao.set(k, B); return B; };
+  const veKhien = (g, V, ten, i, p, h, f, x, y) => { if (ten === '@khienLung') { const m = layDau(V, h, f); g.drawImage(khienNho(i, 17, 26), x + m.L - 8, y + m.B - 5); return; } const [a, b, c, d] = baoKhien(p, f); if (c > a) g.drawImage(khienNho(i, c - a + 2, d - b + 3), x + a - 1, y + b - 1); };
   const khung = new Map(), ra = [];
   for (const V of viec) {   // vẽ lên ô rộng 256 rồi cắt theo khung chung của cả nam và nữ
-    const cot = Math.max(9, V.n), t = vai(cot * C, 8 * C), g = t.getContext('2d'); V.t = t; V.cot = cot;
-    for (const [nhom, h, p, mau, kieu] of V.ds) if (VE[p]) for (let f = 0; f < (h ? V.n : 9); f++) VE[p]((x, y, m, o = 1) => { g.globalAlpha = o; g.fillStyle = m; g.fillRect(f * C + 96 + x, (nhom * 2 + h) * C + 96 + y, 1, 1); g.globalAlpha = 1; }, layDau(V, h, f), h, f, mau, kieu); else { const { c, s } = hang(p, mau), n = h ? V.n : 9, le = (C - s) / 2; for (let f = 0; f < n; f++) { const trai = kieu === 'trai', q = trai ? h ? Math.max(0, f - 1) : f ? 1 + (f + 3) % 8 : 0 : f; g.drawImage(c, q * s, 0, s, s, f * C + le + (trai ? h ? 1 : 2 : 0), (nhom * 2 + h) * C + le + (trai ? h ? -5 : -2 : 0), s, s); } }
+    const { cot, hg } = V, R = hg.length, t = vai(cot * C, 4 * R * C), g = t.getContext('2d'); V.t = t;
+    for (const [nhom, h, p, mau, kieu] of V.ds) { const n = hg[h][1], Y = (nhom * R + h) * C; if (p.startsWith('@khien')) for (let f = 0; f < n; f++) veKhien(g, V, p, mau, kieu, h, f, f * C + 96, Y + 96); else if (VE[p]) for (let f = 0; f < n; f++) VE[p]((x, y, m, o = 1) => { g.globalAlpha = o; g.fillStyle = m; g.fillRect(f * C + 96 + x, Y + 96 + y, 1, 1); g.globalAlpha = 1; }, layDau(V, h, f), Math.min(h, 1), f, mau, kieu); else { const { c, s } = hang(p, mau), le = (C - s) / 2; for (let f = 0; f < n; f++) { const trai = kieu === 'trai', q = trai ? h ? Math.max(0, f - 1) : f ? 1 + (f + 3) % 8 : 0 : f; g.drawImage(c, q * s, 0, s, s, f * C + le + (trai ? h ? 1 : 2 : 0), Y + le + (trai ? h ? -5 : -2 : 0), s, s); } } }
     if (V.quang) { const d = g.getImageData(0, 0, t.width, t.height), a = d.data, W = t.width * 4, co = new Uint8Array(a.length / 4).map((_, i) => a[i * 4 + 3] > 200); for (let i = 0; i < a.length; i += 4) if (!a[i + 3] && (co[i / 4 - 1] || co[i / 4 + 1] || co[(i - W) / 4] || co[(i + W) / 4])) { a[i] = 70; a[i + 1] = 170; a[i + 2] = 255; a[i + 3] = 150; } g.putImageData(d, 0, 0); }   // viền sáng quanh lưỡi kiếm
     const a = g.getImageData(0, 0, t.width, t.height).data, k = V.nghe + V.i, B = khung.get(k) || [96, 96, 160, 160];
     for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) if (a[(y * t.width + x) * 4 + 3]) { const u = x % C, v = y % C; B[0] = Math.min(B[0], u); B[1] = Math.min(B[1], v); B[2] = Math.max(B[2], u + 1); B[3] = Math.max(B[3], v + 1); }
     khung.set(k, B);
   }
   for (const V of viec) {
-    const [x0, y0, x1, y1] = khung.get(V.nghe + V.i), w = x1 - x0, h = y1 - y0, c = vai(V.cot * w, 8 * h), g = c.getContext('2d');
-    for (let f = 0; f < V.cot; f++) for (let r = 0; r < 8; r++) g.drawImage(V.t, f * C + x0, r * C + y0, w, h, f * w, r * h, w, h);
-    ra.push({ ten: V.ten, nghe: V.nghe, i: V.i, trum: V.trum, boMu: V.boMu, w, h, x: 96 - x0, y: 96 - y0, anh: c.toDataURL('image/png') });
+    const B = khung.get(V.nghe + V.i), x0 = B[0] - V.le, y0 = B[1] - V.le, x1 = B[2] + V.le, y1 = B[3] + V.le, w = x1 - x0, h = y1 - y0, H = 4 * V.hg.length, c = vai(V.cot * w, H * h), g = c.getContext('2d');
+    for (let f = 0; f < V.cot; f++) for (let r = 0; r < H; r++) g.drawImage(V.t, f * C + x0, r * C + y0, w, h, f * w, r * h, w, h);
+    ra.push({ ten: V.ten, nghe: V.nghe, i: V.i, trum: V.trum, boMu: V.boMu, dau: V.dau, vong: V.vong, w, h, x: 96 - x0, y: 96 - y0, anh: c.toDataURL('image/png') });
   }
   return ra;
-}, { viec, dung, nguoi, LOP });
+}, { viec, dung, nguoi, LOP, icon });
 await b.close();
 
 mkdirSync(new URL('game/art/skin/', goc), { recursive: true }); let tong = 0; const S = {};
 rmSync(new URL('game/art/skin/', goc), { recursive: true, force: true }); mkdirSync(new URL('game/art/skin/', goc)); const theo = Object.fromEntries(kq.map(x => [x.ten, x.anh])), chung = new Set(kq.filter(x => theo[x.ten.replace('-female', '-male')] === theo[x.ten.replace('-male', '-female')]).map(x => x.ten.replace(/-[a-z]+$/, '')));
-for (let { ten: t, nghe, i, anh, trum, boMu, ...k } of kq) { if (chung.has(t.replace('-male', '')) && t.endsWith('-male')) t = t.replace('-male', ''); else if (chung.has(t.replace('-female', ''))) continue; const d = Buffer.from(anh.split(',')[1], 'base64'); writeFileSync(new URL(`game/art/skin/${t}.png`, goc), d); tong += d.length; (S[nghe] ||= {})[i] = { ...k, ...(trum ? { trum: 1 } : {}), ...(boMu ? { boMu } : {}), ...(chung.has(t) ? { chung: 1 } : {}) }; }
-writeFileSync(new URL('game/art/skin.js', goc), `// Tạo tự động bởi tools/art/cat-skin.mjs. SKIN[nghề][khóa]: khóa 0–2 là hướng nghề 2, b… món thêm nghề 3, c… nghề 4; w, h cỡ một khung; x, y chỗ của ô 64 × 64 trong khung; trum: mũ trùm kín nên không vẽ tóc; boMu: các hướng nghề 2 phải bỏ mũ; chung: nam nữ dùng chung một hình.\nexport const SKIN = ${JSON.stringify(S)};\n`);
+for (let { ten: t, nghe, i, anh, trum, boMu, dau, vong, ...k } of kq) { if (chung.has(t.replace('-male', '')) && t.endsWith('-male')) t = t.replace('-male', ''); else if (chung.has(t.replace('-female', ''))) continue; const d = Buffer.from(anh.split(',')[1], 'base64'); writeFileSync(new URL(`game/art/skin/${t}.png`, goc), d); tong += d.length; (S[nghe] ||= {})[i] = { ...k, ...(trum ? { trum: 1 } : {}), ...(boMu ? { boMu } : {}), ...(dau ? { dau: 1 } : {}), ...(vong ? { vong: 1 } : {}), ...(chung.has(t) ? { chung: 1 } : {}) }; }
+writeFileSync(new URL('game/art/skin.js', goc), `// Tạo tự động bởi tools/art/cat-skin.mjs. SKIN[nghề][khóa]: khóa 0–2 là hướng nghề 2, b… món thêm nghề 3, c… nghề 4, v… vũ khí và k… khiên của bộ nghề 2; nt: ngoại trang (ao, pk, kh + số bộ, 5 hàng động tác mỗi nhóm); w, h cỡ một khung; x, y chỗ của ô 64 × 64 trong khung; trum: mũ trùm kín nên không vẽ tóc; boMu: các hướng nghề 2 phải bỏ mũ; chung: nam nữ dùng chung một hình; dau: phụ kiện đội đầu, thay mũ của nghề; vong: vòng sáng dưới chân, phụ kiện không che.\nexport const SKIN = ${JSON.stringify(S)};\n`);
 
 // Tác giả và giấy phép từng lớp, theo CREDITS.csv của bộ LPC
 const csv = (await taiAnh('CREDITS.csv')).toString('utf8'), hang = []; { let o = '', d = [], q = false; for (const c of csv) if (c === '"') q = !q; else if (c === ',' && !q) { d.push(o.trim()); o = ''; } else if (c === '\n' && !q) { d.push(o.trim()); hang.push(d); d = []; o = ''; } else o += c; }

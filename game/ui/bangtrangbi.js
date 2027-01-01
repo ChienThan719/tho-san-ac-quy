@@ -19,12 +19,13 @@ import { hinhO } from './odo.js';
 import { khoThu } from './bangthu.js';
 import { quayDa } from './bangcuahang.js';
 import { quayRuong } from './bangruong.js';
+import { quayNT, khoNT } from './bangngoaitrang.js';
 import { conFree } from '../logic/ruong.js';
 import { DOI_CT } from '../data/nguyetthuc.js';
 import { khoiTT, khoiBo, chuTon } from './bangnguyet.js';
 
 const dong = (a, b, lop = '') => `<div class="dong ${lop}"><span>${a}</span><b>${b}</b></div>`, vang = n => `${icon('vang')} ${so(n)}`;
-const nhom = (ten, act, ds, dang) => `<div class="chon rong" role="group" aria-label="${ten}">${ds.map(([k, t, cham]) => `<button data-act="${act}:${k}" aria-pressed="${dang === k}"${cham ? ` class="cocham" aria-label="${t}, ${cham}"` : ''}>${t}</button>`).join('')}</div>`;
+const nhom = (ten, act, ds, dang) => `<div class="chon rong${ds.length > 5 ? ' sau' : ''}" role="group" aria-label="${ten}">${ds.map(([k, t, cham]) => `<button data-act="${act}:${k}" aria-pressed="${dang === k}"${cham ? ` class="cocham" aria-label="${t}, ${cham}"` : ''}>${t}</button>`).join('')}</div>`;
 const DS_NHOM = Object.entries(NHOM_TB).map(([k, v]) => [k, v[0]]);
 const cs = it => TEN_CS[T.loaiCua(it).cs] + ' +' + so(T.chinh(it)), chuPhu = it => T.chuDong(it).join('<br>');
 const khuTB = S => Object.entries(KHU_TB).filter(([, v]) => !v.bac || S.tg >= (v.tu ?? TG_QUAI_MOI)).map(([k, v]) => [k, v.ten]), khuVT = it => `--khu:${KHU_TB[it.k].mau}`;
@@ -110,7 +111,7 @@ function khoiDoi(S, U, h, it) {
 
 // --- Shop ---
 export function bangShop(S, U, ngay) {
-  const ds = S.tb.filter(it => !it.khoa), ngan = nhom('Quầy', 'quay', [['tb', 'Trang bị'], ['da', 'Cửa hàng'], ['ruong', 'Rương', conFree(S) && 'có rương miễn phí']], U.quay); if (U.quay !== 'tb') return ngan + (U.quay === 'da' ? quayDa(S, ngay) : quayRuong(S));
+  const ds = S.tb.filter(it => !it.khoa), ngan = nhom('Quầy', 'quay', [['tb', 'Trang bị'], ['da', 'Cửa hàng'], ['ruong', 'Rương', conFree(S) && 'có rương miễn phí'], ['nt', 'Ngoại trang']], U.quay); if (U.quay !== 'tb') return ngan + (U.quay === 'da' ? quayDa(S, ngay) : U.quay === 'nt' ? quayNT(S) : quayRuong(S));
   return `${ngan}<h3>Đang bày bán</h3>${ds.length ? `<div class="luoi">${ds.map(it => { const h = T.nguoiMua(S, it); return oMon(it, 'mon:' + it.id, '', h ? h.ten + ' đã mua' : vang(T.giaTB(it))); }).join('')}</div>` : '<p class="phu">Chưa có món nào. Rèn đồ ở Lò rèn trước.</p><button class="nut" data-act="ct:smith">Tới Lò rèn</button>'}
     <p class="phu">Chạm một món để chọn người mua. Món đã khóa trong Kho thì không bày.</p>`;
 }
@@ -139,8 +140,8 @@ export function theSam(S, id) {
 
 // --- Kho ---
 export function bangKho(S, U, nl) {
-  const t = { tb: khoTB, nl: khoNL, vp: khoVP, tt: khoTT, thu: khoThu }[U.kho](S, U, nl);
-  return { ten: 'Kho', html: nhom('Ngăn', 'kho', [['tb', `Trang bị ${S.tb.length || ''}`], ['nl', 'Nguyên liệu'], ['vp', 'Vật phẩm'], ['tt', 'Truyền thừa'], ['thu', 'Thú cưng']], U.kho) + t };
+  const t = { tb: khoTB, nl: khoNL, vp: khoVP, tt: khoTT, thu: khoThu, nt: khoNT }[U.kho](S, U, nl);
+  return { ten: 'Kho', html: nhom('Ngăn', 'kho', [['tb', `Trang bị ${S.tb.length || ''}`], ['nl', 'Nguyên liệu'], ['vp', 'Vật phẩm'], ['tt', 'Truyền thừa'], ['thu', 'Thú cưng'], ['nt', 'Ngoại trang']], U.kho) + t };
 }
 function khoTB(S, U) {
   if (!S.tb.length) return `<div class="sapco">${icon('kho')}<h3>Chưa có trang bị</h3><p>Đồ rèn xong sẽ nằm ở đây.</p></div><button class="nut chinh" data-act="ct:smith">Tới Lò rèn</button>`;

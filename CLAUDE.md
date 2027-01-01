@@ -45,7 +45,7 @@
   - Săn quái, boss, bí cảnh: Khu săn, Thế giới và thức tỉnh, Hai boss, Quỷ Vây Thành, Thời tiết, Nguyên liệu ghi là `tên.bậc`, Từ thế giới 6, Bí cảnh, Bí cảnh Diệt Thế, Ngục Sâu, Đo Ngục.
   - Thợ săn: lệnh, kỹ năng, nghề: Thú cưng, Kỹ năng, Học viện, Nghề 2, Nghề 3, Nghề 4, Bí Pháp, Thanh lệnh của Linh, Đi tới nơi rồi mới tương tác.
   - Trang bị: Trang bị, Nâng trang bị, Vũ khí bậc 6 là khu đồ `thu`, Giáp, trang sức bậc 6, Đồ bậc 7 là khu đồ `nguyet`, Vũ khí bậc 8 là khu đồ `diet`, Mũ.
-  - Thị trấn và phần thưởng: Nấu món ở bốn nơi phục vụ, Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Sự kiện theo mùa, Sự kiện cuối tuần, Nhiệm vụ ngày, Điểm danh, Thành tựu, Thám hiểm, Sổ tay quái vật, Cửa hàng đá quý, Rương, Mã quà.
+  - Thị trấn và phần thưởng: Nấu món ở bốn nơi phục vụ, Bốn công trình mới, Tiệm thuốc, Bảng tin làng, Sự kiện theo mùa, Sự kiện cuối tuần, Nhiệm vụ ngày, Điểm danh, Thành tựu, Thám hiểm, Sổ tay quái vật, Cửa hàng đá quý, Rương, Ngoại trang, Mã quà.
   - Giao diện, âm thanh, chơi không mạng: Âm thanh, Vỏ giao diện, Chơi không mạng.
 
 ## Nơi đăng

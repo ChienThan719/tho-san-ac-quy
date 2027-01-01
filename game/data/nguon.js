@@ -103,73 +103,79 @@ export const NGUON = [
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 1: hat/helmet/barbarian, hat/helmet/greathelm",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 1: hat/helmet/barbarian, hat/helmet/greathelm",
   "tg": "bluecarrot16, JaidynReiman, Napsio (Vitruvian Studio)",
   "gp": "CC-BY 3.0 / CC-BY 4.0 / GPL 2.0 / GPL 3.0 / OGA-BY 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 2: dress/kimono/normal, dress/kimono/sleeves, hat/headband/thick",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 2: dress/kimono/normal, dress/kimono/sleeves, hat/headband/thick",
   "tg": "JaidynReiman, Stephen Challener (Redshrike), Johannes Sjölund (wulax)",
   "gp": "CC-BY 3.0+ / GPL 3.0 / OGA-BY 3.0+",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 3: weapon/magic/crystal, weapon/magic/diamond, weapon/magic/gnarled, weapon/magic/loop",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 3: weapon/magic/crystal, weapon/magic/diamond, weapon/magic/gnarled, weapon/magic/loop",
   "tg": "bluecarrot16",
   "gp": "CC-BY 4.0 / GPL 3.0 / OGA-BY 3.0+",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 4: torso/jacket/frock, weapon/polearm/dragonspear, weapon/polearm/spear, weapon/ranged/bow",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 4: torso/jacket/frock, weapon/polearm/dragonspear, weapon/polearm/spear, weapon/ranged/bow",
   "tg": "Daniel Eddeland (daneeklu), gr3yh47, Johannes Sjölund (wulax), Pierre Vigier (pvigier), bluecarrot16, Inboxninja",
   "gp": "CC-BY-SA 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 5: hat/magic/wizard, shield/kite",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 5: hat/accessory/plumage",
+  "tg": "ElizaWy",
+  "gp": "CC-BY-SA 3.0 / CC-BY-SA 4.0 / GPL 3.0 / OGA-BY 3.0",
+  "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+ },
+ {
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 6: hat/magic/wizard, shield/kite",
   "tg": "Michael Whitlock (bigbeargames), Tuomo Untinen (reemax), JaidynReiman, DarkwallLKE",
   "gp": "CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 6: feet/boots/basic, hat/accessory/plumage_legion, hat/helmet/legion",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 7: feet/boots/basic, hat/accessory/plumage_legion, hat/helmet/legion, torso/waist/sash",
   "tg": "JaidynReiman, bluecarrot16, Nila122, Matthew Krohn (makrohn), Johannes Sjölund (wulax)",
   "gp": "CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0 / OGA-BY 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 7: neck/scarf",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 8: neck/scarf",
   "tg": "Nila122, JaidynReiman, Johannes Sjölund (wulax), Stephen Challener (Redshrike)",
   "gp": "CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0 / OGA-SA 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 8: hat/formal/crown, weapon/polearm/halberd",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 9: hat/formal/crown, weapon/polearm/halberd",
   "tg": "Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia), DarkwallLKE, Charles Sanchez (CharlesGabriel)",
   "gp": "CC-BY-SA 3.0 / GPL 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 9: arms/armour/plate, arms/bracers, arms/hands/gloves, cape/solid, cape/tattered, feet/armour/plate, hat/cloth/hood, hat/cloth/leather_cap, hat/headband/tied, hat/helmet/armet, legs/armour/plate, legs/pants, legs/skirts/plain, quiver, shield/round, shoulders/pauldrons, torso/armour/leather, torso/armour/plate, torso/clothes/longsleeve, weapon/ranged/bow",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 10: arms/armour/plate, arms/bracers, arms/hands/gloves, cape/solid, cape/tattered, feet/armour/plate, hat/cloth/hood, hat/cloth/leather_cap, hat/headband/tied, hat/helmet/armet, legs/armour/plate, legs/pants, legs/skirts/plain, quiver, shield/round, shoulders/pauldrons, torso/armour/leather, torso/armour/plate, torso/clothes/longsleeve, torso/waist/belt_leather, weapon/ranged/bow",
   "tg": "bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike), Joe White, Michael Whitlock (bigbeargames), Nila122, Napsio (Vitruvian Studio), Pierre Vigier (pvigier), Ahmad3366, DarkwallLKE, Tuomo Untinen (reemax), Matthew Krohn (Makrohn)",
   "gp": "CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 10: hat/cloth/bandana, shoulders/epaulets, weapon/blunt/mace, weapon/sword/longsword",
-  "tg": "Matthew Krohn (makrohn), JaidynReiman, Marcel van de Steeg (MadMarcel), Johannes Sjölund (wulax), bluecarrot16",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 11: hat/cloth/bandana, hat/cloth/bandana2, shoulders/epaulets, weapon/blunt/mace, weapon/sword/longsword",
+  "tg": "Matthew Krohn (makrohn), JaidynReiman, Marcel van de Steeg (MadMarcel), Johannes Sjölund (wulax), bluecarrot16, Napsio (Vitruvian Studio), Michael Whitlock (bigbeargames)",
   "gp": "CC-BY-SA 3.0 / OGA-BY 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 11: shoulders/mantal",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 12: shoulders/mantal",
   "tg": "bluecarrot16, JaidynReiman",
   "gp": "GPL 3.0 / OGA-BY 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
  },
  {
-  "ten": "Skin nghề 2, 3, 4 từ LPC, nhóm 12: body/wings/bat, body/wings/feathered, hat/accessory/horns_downward, hat/accessory/horns_upward, shield/heater/original, weapon/sword/arming, weapon/sword/longsword_alt",
+  "ten": "Skin nghề 2, 3, 4 và ngoại trang từ LPC, nhóm 13: body/wings/bat, body/wings/feathered, hat/accessory/horns_downward, hat/accessory/horns_upward, shield/heater/original, weapon/sword/arming, weapon/sword/longsword_alt",
   "tg": "ElizaWy; walk and down by JaidynReiman, bluecarrot16, ElizaWy, JaidynReiman, Sander Frenken (castelonia), Pierre Vigier and DCSS artists (see https://github.com/crawl/tiles/blob/master/ARTISTS.md), Stephen Challener (Redshrike)",
   "gp": "OGA-BY 3.0",
   "link": "github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
@@ -181,7 +187,7 @@ export const NGUON = [
   "link": "fonts.google.com"
  },
  {
-  "ten": "18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 15 icon nghề 2, 15 icon nghề 3, 10 icon nghề 4, icon Ngọc Truyền Kỳ, 6 icon vật phẩm nâng trang bị, 5 icon vũ khí và 5 icon giáp, trang sức bậc 6, 5 icon vũ khí và 5 icon giáp, trang sức bậc 7, 5 icon vũ khí bậc 8, 9 loài quái, 6 boss (Núi Lửa, Hư Không, Cự Thú Nuốt Trăng, Cổ Thụ Diệt Thế, Cai Ngục, Chúa Ngục), 6 icon vật phẩm Ngục Sâu, icon Nhựa Diệt Thế, 18 nguyên liệu, 6 tinh chất quái, 4 nguyên liệu Cự Thú, icon Tinh chất và Lõi thế giới, 12 icon trang bị, 2 viên đá, 15 icon kỹ năng, 24 icon món ăn uống, 5 icon thuốc, icon Danh vọng và 3 quả trứng, 8 thú cưng, 3 quái, 9 icon của sự kiện theo mùa, 3 icon nhiệm vụ ngày, 3 icon điểm danh, 8 icon thành tựu, 4 icon Cửa hàng, 3 con thú và 12 icon thám hiểm, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh",
+  "ten": "18 công trình, 8 đồ trang trí, 10 chân dung thợ săn, 15 icon nghề 2, 15 icon nghề 3, 10 icon nghề 4, icon Ngọc Truyền Kỳ, 6 icon vật phẩm nâng trang bị, 5 icon vũ khí và 5 icon giáp, trang sức bậc 6, 5 icon vũ khí và 5 icon giáp, trang sức bậc 7, 5 icon vũ khí bậc 8, 9 loài quái, 6 boss (Núi Lửa, Hư Không, Cự Thú Nuốt Trăng, Cổ Thụ Diệt Thế, Cai Ngục, Chúa Ngục), 6 icon vật phẩm Ngục Sâu, icon Nhựa Diệt Thế, 18 nguyên liệu, 6 tinh chất quái, 4 nguyên liệu Cự Thú, icon Tinh chất và Lõi thế giới, 12 icon trang bị, 2 viên đá, 15 icon kỹ năng, 24 icon món ăn uống, 5 icon thuốc, icon Danh vọng và 3 quả trứng, 8 thú cưng, 3 quái, 9 icon của sự kiện theo mùa, 3 icon nhiệm vụ ngày, 3 icon điểm danh, 8 icon thành tựu, 4 icon Cửa hàng, 32 icon ngoại trang (hình khiên trên người thu nhỏ từ đây), 3 con thú và 12 icon thám hiểm, icon ứng dụng, 12 icon giao diện, ảnh thư ký Linh và 5 icon thanh lệnh",
   "tg": "Chủ dự án tạo bằng Google Gemini cho game này",
   "gp": "dùng riêng cho game này, phi thương mại",
   "link": "thietke/"

@@ -1,12 +1,5 @@
 [
  {
-  "tg": "ElizaWy; walk and down by JaidynReiman",
-  "gp": "OGA-BY 3.0",
-  "bo": [
-   "weapon/sword/arming"
-  ]
- },
- {
   "tg": "bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike)",
   "gp": "OGA-BY 3.0 / GPL 3.0 / CC-BY-SA 3.0",
   "bo": [
@@ -65,19 +58,18 @@
   ]
  },
  {
+  "tg": "ElizaWy; walk and down by JaidynReiman",
+  "gp": "OGA-BY 3.0",
+  "bo": [
+   "weapon/sword/arming"
+  ]
+ },
+ {
   "tg": "Nila122, JaidynReiman",
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
   "bo": [
    "cape/solid",
    "cape/tattered"
-  ]
- },
- {
-  "tg": "Johannes Sjölund (wulax), bluecarrot16",
-  "gp": "OGA-BY 3.0 / CC-BY-SA 3.0",
-  "bo": [
-   "weapon/blunt/mace",
-   "weapon/sword/longsword"
   ]
  },
  {
@@ -116,6 +108,14 @@
   ]
  },
  {
+  "tg": "Johannes Sjölund (wulax), bluecarrot16",
+  "gp": "OGA-BY 3.0 / CC-BY-SA 3.0",
+  "bo": [
+   "weapon/blunt/mace",
+   "weapon/sword/longsword"
+  ]
+ },
+ {
   "tg": "Matthew Krohn (makrohn), Johannes Sjölund (wulax), JaidynReiman",
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
   "bo": [
@@ -146,13 +146,6 @@
   ]
  },
  {
-  "tg": "Daniel Eddeland (daneeklu), gr3yh47, Johannes Sjölund (wulax), Pierre Vigier (pvigier)",
-  "gp": "CC-BY-SA 3.0",
-  "bo": [
-   "weapon/ranged/bow"
-  ]
- },
- {
   "tg": "bluecarrot16, JaidynReiman",
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
   "bo": [
@@ -164,6 +157,13 @@
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
   "bo": [
    "hat/cloth/hood"
+  ]
+ },
+ {
+  "tg": "Daniel Eddeland (daneeklu), gr3yh47, Johannes Sjölund (wulax), Pierre Vigier (pvigier)",
+  "gp": "CC-BY-SA 3.0",
+  "bo": [
+   "weapon/ranged/bow"
   ]
  },
  {
@@ -195,16 +195,6 @@
   ]
  },
  {
-  "tg": "bluecarrot16",
-  "gp": "OGA-BY 3.0+ / GPL 3.0 / CC-BY 4.0",
-  "bo": [
-   "weapon/magic/crystal",
-   "weapon/magic/diamond",
-   "weapon/magic/gnarled",
-   "weapon/magic/loop"
-  ]
- },
- {
   "tg": "bluecarrot16, Pierre Vigier (pvigier), Johannes Sjölund (wulax), Ahmad3366, JaidynReiman",
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
   "bo": [
@@ -224,6 +214,16 @@
   "bo": [
    "dress/kimono/normal",
    "dress/kimono/sleeves"
+  ]
+ },
+ {
+  "tg": "bluecarrot16",
+  "gp": "OGA-BY 3.0+ / GPL 3.0 / CC-BY 4.0",
+  "bo": [
+   "weapon/magic/crystal",
+   "weapon/magic/diamond",
+   "weapon/magic/gnarled",
+   "weapon/magic/loop"
   ]
  },
  {
@@ -269,18 +269,18 @@
   ]
  },
  {
-  "tg": "Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia)",
-  "gp": "CC-BY-SA 3.0 / GPL 3.0",
-  "bo": [
-   "weapon/polearm/halberd"
-  ]
- },
- {
   "tg": "bluecarrot16, Nila122, JaidynReiman, Matthew Krohn (makrohn), Johannes Sjölund (wulax)",
   "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 2.0 / GPL 3.0",
   "bo": [
    "hat/accessory/plumage_legion",
    "hat/helmet/legion"
+  ]
+ },
+ {
+  "tg": "Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia)",
+  "gp": "CC-BY-SA 3.0 / GPL 3.0",
+  "bo": [
+   "weapon/polearm/halberd"
   ]
  },
  {
@@ -344,6 +344,34 @@
   "gp": "OGA-BY 3.0",
   "bo": [
    "body/wings/bat"
+  ]
+ },
+ {
+  "tg": "bluecarrot16, Johannes Sjölund (wulax), Matthew Krohn (makrohn)",
+  "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / GPL 3.0",
+  "bo": [
+   "torso/waist/belt_leather"
+  ]
+ },
+ {
+  "tg": "bluecarrot16, Nila122",
+  "gp": "OGA-BY 3.0 / GPL 2.0 / GPL 3.0 / CC-BY-SA 3.0",
+  "bo": [
+   "torso/waist/sash"
+  ]
+ },
+ {
+  "tg": "ElizaWy",
+  "gp": "OGA-BY 3.0 / CC-BY-SA 3.0 / CC-BY-SA 4.0 / GPL 3.0",
+  "bo": [
+   "hat/accessory/plumage"
+  ]
+ },
+ {
+  "tg": "Napsio (Vitruvian Studio), JaidynReiman, Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Marcel van de Steeg (MadMarcel)",
+  "gp": "OGA-BY 3.0 / CC-BY-SA 3.0",
+  "bo": [
+   "hat/cloth/bandana2"
   ]
  }
 ]
